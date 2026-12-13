@@ -1,53 +1,55 @@
-⚽ VITANGI
-BET INTELLIGENCE • DATA • DISCIPLINE
-INTELLIGENCE DASHBOARD
-DAILY ODDS TARGET
-4–5 ODDS
-MINIMUM PROBABILITY
-80%
-MARKETS ANALYSED
-12
-BETTING DISCIPLINE
-NO BET
-12 FOOTBALL MARKETS
-Over 1.5 Goals
-Over 2.5 Goals
-Under 2.5 Goals
-Under 3.5 Goals
-BTTS
-Team to Score
-Straight Win
-Double Chance
-Draw No Bet
-First Half Goals
-Half Time / Full Time
-Team Total Goals
-MATCH ANALYSIS
-Home Team 
-Enter home team
- Away Team 
-Enter away team
- Select Betting Market 
-Over 1.5 Goals
- Estimated Probability (%) 
-Enter probability
- Available Decimal Odds 
-Enter odds
- CHECK SELECTION
-Awaiting match analysis.
-VITANGI BETTING RULES
-✓ Minimum 80% probability for qualifying selections.
-
-✓ NO BET below 80%.
-
-✓ Analyse worldwide eligible leagues.
-
-✓ Include women's and Under-21 competitions.
-
-✓ Exclude Under-19 and Under-18 competitions.
-
-✓ Never force selections to reach odds targets.
-
-✓ Never guarantee a winning outcome.
-
-VITANGI BET INTELLIGENCE © 2026
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2b">
+<title>Vitangi Bet Intelligence</title>
+<style>
+:root{--green:#073b2b;--green2:#0c513b;--gold:#d6b34a;--gold2:#f1d77c;--ink:#10231c;--muted:#6c7b73;--paper:#f4f7f3;--white:#fff;--line:#e2e9e2;--red:#b43c36}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#052c21,#0b5139);color:#fff;padding:22px max(18px,calc((100% - 1160px)/2));border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:50px;height:50px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:25px;background:#ffffff0d}
+h1{font-size:clamp(19px,3vw,27px);letter-spacing:.06em;margin:0}.tag{margin:4px 0 0;color:#e8dfbd;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:auto;padding:22px 18px 48px}.topline,.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.topline{margin-bottom:18px}
+h2{font-size:19px;margin:0}.date{font-size:12px;color:var(--muted)}
+.notice{background:#fff8e4;border:1px solid #ead69a;border-left:4px solid var(--gold);padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.section{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #153a2410}
+.stat{padding:15px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.stat strong{display:block;font-size:22px;margin-top:7px;color:var(--green)}.stat em{font-style:normal;font-size:11px;color:var(--muted)}
+.section{padding:17px;margin:0 0 16px}.sectionhead{margin-bottom:13px}.pill{border-radius:30px;background:#edf4ef;color:var(--green);padding:6px 10px;font-size:11px;font-weight:700}
+.controls{display:flex;gap:9px;flex-wrap:wrap}.controls input,.controls select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 11px;color:var(--ink);font:inherit;font-size:13px;min-width:150px}
+.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.market{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:9px;align-items:center;font-size:13px}.market b{color:var(--gold);font-size:12px}.market span{font-weight:650}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #edf1ed}
+.empty{text-align:center;padding:28px 14px;color:var(--muted);font-size:13px;line-height:1.6}.empty strong{display:block;color:var(--green);font-size:15px;margin-bottom:5px}
+.rulegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rule{background:#f7faf7;border-radius:10px;padding:13px}.rule strong{display:block;color:var(--green);font-size:14px;margin-bottom:4px}.rule span{font-size:12px;color:var(--muted);line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.markets{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}.wrap{padding:16px 12px 36px}}
+@media(max-width:390px){.markets{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
+<main class="wrap">
+<div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
+<div class="notice"><strong>Verified data required:</strong> The dashboard will not invent fixtures, odds or winning probabilities. Live predictions remain unavailable until a trusted football data feed is connected and checked.</div>
+<section class="stats" aria-label="VBI strategy overview">
+<div class="stat"><small>Daily Safe Bet target</small><strong>3–4 Odds</strong><em>Target only — never forced</em></div>
+<div class="stat"><small>Minimum probability</small><strong>80%</strong><em>Below threshold = NO BET</em></div>
+<div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
+<div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
+</section>
+<section class="section">
+<div class="sectionhead"><h2>Match Intelligence</h2><span class="pill">Live data not connected</span></div>
+<div class="controls"><input id="search" type="search" placeholder="Search team or league" aria-label="Search team or league"><select id="competition" aria-label="Competition type"><option value="all">All eligible competitions</option><option value="men">Men's football</option><option value="women">Women's football</option><option value="amateur">Amateur football</option><option value="u21">Under-21</option></select></div>
+<div class="empty"><strong>No verified fixtures available yet</strong>Worldwide senior, women's, amateur and Under-21 competitions are eligible. Under-19 and Under-18 competitions are excluded. Connect a trusted data source before predictions are displayed.</div>
+</section>
+<section class="section"><div class="sectionhead"><h2>12 Betting Markets</h2><span class="pill">Analysis framework</span></div><div class="markets">
+<div class="market"><b>01</b><span>Over 1.5 Goals</span></div><div class="market"><b>02</b><span>Over 2.5 Goals</span></div><div class="market"><b>03</b><span>Under 2.5 Goals</span></div><div class="market"><b>04</b><span>Under 3.5 Goals</span></div><div class="market"><b>05</b><span>Both Teams to Score</span></div><div class="market"><b>06</b><span>Team to Score</span></div><div class="market"><b>07</b><span>Straight Win</span></div><div class="market"><b>08</b><span>Double Chance</span></div><div class="market"><b>09</b><span>Draw No Bet</span></div><div class="market"><b>10</b><span>First-Half Goals</span></div><div class="market"><b>11</b><span>Half Time / Full Time</span></div><div class="market"><b>12</b><span>Team Total Goals</span></div>
+</div></section>
+<section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">3–4 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — no selections qualified</strong>No selection is added unless verified analysis supports at least 80% estimated probability. The 3–4 odds target never overrides this rule.</div></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>80% minimum</strong><span>Any selection below 80% is rejected as NO BET.</span></div><div class="rule"><strong>Over 1.5 discipline</strong><span>Over 1.5 Goals must independently meet the 80% minimum.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
+<footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
+</main>
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});</script>
+</body>
+</html>
