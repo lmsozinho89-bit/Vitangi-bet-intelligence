@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T19:34:31.734786+00:00",
+  "updatedAt": "2026-12-13T20:26:56.868234+00:00",
   "source": "Sportmonks Football API v3",
   "leagueCount": 4,
   "lookbackDays": 180,
-  "fixtureCount": 471,
+  "fixtureCount": 472,
   "fixtures": [
     {
       "id": 19714016,
@@ -9424,6 +9424,26 @@
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/23/503.png",
       "homeGoals": 3,
       "awayGoals": 1
+    },
+    {
+      "id": 19735082,
+      "date": "2026-12-13 18:30:00",
+      "timestamp": 1797186600,
+      "status": "FT",
+      "statusLong": "Full Time",
+      "leagueId": 82,
+      "league": "Bundesliga",
+      "country": null,
+      "season": null,
+      "type": "men",
+      "home": "Werder Bremen",
+      "away": "Bayer 04 Leverkusen",
+      "homeId": 82,
+      "awayId": 3321,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/18/82.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/25/3321.png",
+      "homeGoals": 0,
+      "awayGoals": 3
     }
   ]
 }

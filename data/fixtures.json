@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T19:34:31.734786+00:00",
+  "updatedAt": "2026-12-13T20:26:56.868234+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
-  "fixtureCount": 44,
-  "historyCount": 471,
+  "fixtureCount": 43,
+  "historyCount": 472,
   "historyLeagueCount": 4,
   "datesRequested": [
     "2026-06-16",
@@ -12,31 +12,11 @@
   "errors": [],
   "fixtures": [
     {
-      "id": 19735082,
-      "date": "2026-12-13 18:30:00",
-      "timestamp": 1797186600,
-      "status": "HT",
-      "statusLong": "Half Time",
-      "leagueId": 82,
-      "league": "Bundesliga",
-      "country": null,
-      "season": null,
-      "type": "men",
-      "home": "Werder Bremen",
-      "away": "Bayer 04 Leverkusen",
-      "homeId": 82,
-      "awayId": 3321,
-      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/18/82.png",
-      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/25/3321.png",
-      "homeGoals": 0,
-      "awayGoals": 1
-    },
-    {
       "id": 19722060,
       "date": "2026-12-13 19:00:00",
       "timestamp": 1797188400,
-      "status": "1ST",
-      "statusLong": "1st Half",
+      "status": "2ND",
+      "statusLong": "2nd Half",
       "leagueId": 8,
       "league": "Premier League",
       "country": null,
@@ -48,7 +28,7 @@
       "awayId": 14,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/19/51.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/14/14.png",
-      "homeGoals": 0,
+      "homeGoals": 2,
       "awayGoals": 0
     },
     {
