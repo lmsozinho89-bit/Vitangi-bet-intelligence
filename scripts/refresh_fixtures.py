@@ -230,5 +230,6 @@ coverage = {
     "enrichmentErrors": enrichment_errors[:8]
 }
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includesRequested":ENRICHMENT_INCLUDES,"fixtureCount":len(enrichment_rows),"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
