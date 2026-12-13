@@ -45,7 +45,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIn(result["markets"]["straight_win"]["selection"], {"HOME","AWAY"})
         self.assertGreater(result["expectedGoals"]["home"], 0)
         self.assertGreater(result["expectedGoals"]["away"], 0)
-        self.assertIn("venue scoring rate", result["teamScoringModel"]["method"])
+        self.assertIn("venue rates", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
 
     def test_shrinkage_reduces_extreme_small_sample_rates(self):
