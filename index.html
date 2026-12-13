@@ -33,7 +33,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
 <div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
-<div class="notice"><strong>Verified data required:</strong> The dashboard will not invent fixtures, odds or winning probabilities. Live predictions remain unavailable until a trusted football data feed is connected and checked.</div>
+<div class="notice"><strong>Verified data required:</strong> Fixtures will load from the connected football data feed once its private API key is configured. VBI will never invent odds or winning probabilities.</div>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily Safe Bet target</small><strong>3–4 Odds</strong><em>Target only — never forced</em></div>
 <div class="stat"><small>Minimum probability</small><strong>80%</strong><em>Below threshold = NO BET</em></div>
@@ -41,9 +41,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
 </section>
 <section class="section">
-<div class="sectionhead"><h2>Match Intelligence</h2><span class="pill">Live data not connected</span></div>
+<div class="sectionhead"><h2>Match Intelligence</h2><span class="pill" id="feed-status">Feed setup pending</span></div>
 <div class="controls"><input id="search" type="search" placeholder="Search team or league" aria-label="Search team or league"><select id="competition" aria-label="Competition type"><option value="all">All eligible competitions</option><option value="men">Men's football</option><option value="women">Women's football</option><option value="amateur">Amateur football</option><option value="u21">Under-21</option></select></div>
-<div class="empty"><strong>No verified fixtures available yet</strong>Worldwide senior, women's, amateur and Under-21 competitions are eligible. Under-19 and Under-18 competitions are excluded. Connect a trusted data source before predictions are displayed.</div>
+<div id="fixtures" class="empty"><strong>Waiting for the first verified fixture update</strong>Worldwide competitions are being prepared. Under-18 and Under-19 competitions are excluded.</div>
 </section>
 <section class="section"><div class="sectionhead"><h2>12 Betting Markets</h2><span class="pill">Analysis framework</span></div><div class="markets">
 <div class="market"><b>01</b><span>Over 1.5 Goals</span></div><div class="market"><b>02</b><span>Over 2.5 Goals</span></div><div class="market"><b>03</b><span>Under 2.5 Goals</span></div><div class="market"><b>04</b><span>Under 3.5 Goals</span></div><div class="market"><b>05</b><span>Both Teams to Score</span></div><div class="market"><b>06</b><span>Team to Score</span></div><div class="market"><b>07</b><span>Straight Win</span></div><div class="market"><b>08</b><span>Double Chance</span></div><div class="market"><b>09</b><span>Draw No Bet</span></div><div class="market"><b>10</b><span>First-Half Goals</span></div><div class="market"><b>11</b><span>Half Time / Full Time</span></div><div class="market"><b>12</b><span>Team Total Goals</span></div>
@@ -52,6 +52,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>80% minimum</strong><span>Any selection below 80% is rejected as NO BET.</span></div><div class="rule"><strong>Over 1.5 discipline</strong><span>Over 1.5 Goals must independently meet the 80% minimum.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
-<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fixtureHost=document.getElementById('fixtures');
+const statusHost=document.getElementById('feed-status');
+let fixtureData=[];
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFixtures(){
+ const term=document.getElementById('search').value.trim().toLowerCase();
+ const category=document.getElementById('competition').value;
+ const list=fixtureData.filter(f=>(category==='all'||f.type===category)&&[f.home,f.away,f.league,f.country].join(' ').toLowerCase().includes(term));
+ if(!list.length){fixtureHost.className='empty';fixtureHost.innerHTML='<strong>No matching verified fixtures</strong>Try another competition filter or check again after the next data refresh.';return;}
+ fixtureHost.className='tablewrap';
+ fixtureHost.innerHTML='<table><thead><tr><th>Kick-off (SA)</th><th>Competition</th><th>Match</th><th>Status</th></tr></thead><tbody>'+list.map(f=>{const d=new Date(f.date);const when=d.toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});return '<tr><td>'+when+'</td><td>'+escapeHtml(f.league)+'<br><small>'+escapeHtml(f.country||'')+'</small></td><td><strong>'+escapeHtml(f.home||'TBC')+'</strong><br>vs<br><strong>'+escapeHtml(f.away||'TBC')+'</strong></td><td>'+escapeHtml(f.statusLong||'Scheduled')+'</td></tr>';}).join('')+'</tbody></table>';
+}
+document.getElementById('search').addEventListener('input',renderFixtures);
+document.getElementById('competition').addEventListener('change',renderFixtures);
+fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];statusHost.textContent=data.updatedAt?'Updated '+new Date(data.updatedAt).toLocaleString():'Waiting for API key';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Fixture feed not available yet</strong>Add the API key in GitHub Actions secrets, then run the refresh workflow.';});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>
