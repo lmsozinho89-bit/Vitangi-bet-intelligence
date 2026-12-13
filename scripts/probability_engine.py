@@ -70,6 +70,16 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4):
+    """Blend goal-model probability with a venue-specific, league-shrunk scoring rate."""
+    if not matches:
+        return max(0.0, min(1.0, poisson_probability))
+    league_prior = 0.5 if league_rate is None else max(0.05, min(0.95, league_rate))
+    scored = sum(goals_for > 0 for goals_for, _, _ in matches)
+    posterior = (scored + prior_matches * league_prior) / (len(matches) + prior_matches)
+    return max(0.0, min(1.0, 0.65 * poisson_probability + 0.35 * posterior))
+
+
 def poisson_probabilities(lam):
     probs = [math.exp(-lam)]
     for goals in range(1, MAX_GOALS + 1):
@@ -113,13 +123,24 @@ def estimate_fixture(fixture, history, enrichment=None):
 
     home_win = sum(hp[i] * ap[j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i > j)
     away_win = sum(hp[i] * ap[j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i < j)
-    p_home_blank = hp[0]
-    p_away_blank = ap[0]
+    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"))
+    # Score probabilities combine the Poisson goal estimate with each side's
+    # actual scoring frequency at the relevant venue, shrunk toward league rates.
+    home_scoring_sample = home_at_home or home_form
+    away_scoring_sample = away_away or away_form
+    poisson_home_score = 1 - hp[0]
+    poisson_away_score = 1 - ap[0]
+    home_team_to_score = _scoring_probability(
+        poisson_home_score, home_scoring_sample, league.get("homeScoringRate")
+    )
+    away_team_to_score = _scoring_probability(
+        poisson_away_score, away_scoring_sample, league.get("awayScoringRate")
+    )
+    p_home_blank = 1 - home_team_to_score
+    p_away_blank = 1 - away_team_to_score
     # Either Team to Score: at least one of the two teams scores one or more goals.
     either_team_to_score = 1 - (p_home_blank * p_away_blank)
-    home_team_to_score = 1 - p_home_blank
-    away_team_to_score = 1 - p_away_blank
-    btts = (1 - p_home_blank) * (1 - p_away_blank)
+    btts = home_team_to_score * away_team_to_score
     total_probs = [
         sum(
             hp[i] * ap[total - i]
@@ -174,13 +195,21 @@ def estimate_fixture(fixture, history, enrichment=None):
             "home": round(home_lambda, 3),
             "away": round(away_lambda, 3),
         },
+        "teamScoringModel": {
+            "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+            "homePoissonProbability": round(poisson_home_score, 4),
+            "awayPoissonProbability": round(poisson_away_score, 4),
+            "homeVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in home_scoring_sample]), 4) if home_scoring_sample else None,
+            "awayVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in away_scoring_sample]), 4) if away_scoring_sample else None,
+            "priorMatches": 4,
+        },
         "form": {
             "home": team_profile(history, home, home_id, window=8),
             "away": team_profile(history, away, away_id, window=8),
             "homeAtHome": team_profile(history, home, home_id, venue="home", window=5),
             "awayAway": team_profile(history, away, away_id, venue="away", window=5),
         },
-        "leagueBaseline": league_baseline(history, fixture.get("leagueId"), fixture.get("league")),
+        "leagueBaseline": league,
         "headToHead": head_to_head(history, fixture, window=5),
         "dataAvailability": enrichment_availability(enrichment),
         "advancedStats": extract_xg(enrichment, fixture),
