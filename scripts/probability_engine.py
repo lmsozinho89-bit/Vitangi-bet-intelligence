@@ -6,6 +6,7 @@ forecasts. Every market remains NO BET unless its explicit threshold is met.
 """
 import json
 import math
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
@@ -47,6 +48,22 @@ def valid_result(match):
     )
 
 
+def _recency_key(match):
+    timestamp = match.get("timestamp")
+    if isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool):
+        return float(timestamp)
+    value = match.get("date")
+    if isinstance(value, str):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed.timestamp()
+        except ValueError:
+            pass
+    return float("-inf")
+
+
 def team_matches(history, team, venue=None, team_id=None):
     found = []
     for match in history:
@@ -55,10 +72,10 @@ def team_matches(history, team, venue=None, team_id=None):
         home_match = (match.get("homeId") == team_id if team_id is not None and match.get("homeId") is not None else match["home"] == team)
         away_match = (match.get("awayId") == team_id if team_id is not None and match.get("awayId") is not None else match["away"] == team)
         if home_match and venue in (None, "home"):
-            found.append((match["homeGoals"], match["awayGoals"], "home"))
+            found.append((match["homeGoals"], match["awayGoals"], "home", _recency_key(match)))
         elif away_match and venue in (None, "away"):
-            found.append((match["awayGoals"], match["homeGoals"], "away"))
-    return found
+            found.append((match["awayGoals"], match["homeGoals"], "away", _recency_key(match)))
+    return [item[:3] for item in sorted(found, key=lambda item: item[3])]
 
 
 def smoothed_rate(matches, predicate):
