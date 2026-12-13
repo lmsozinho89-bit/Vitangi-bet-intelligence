@@ -16,6 +16,8 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertTrue(valid_result(self.history[0]))
         self.assertFalse(valid_result({"status":"NS","homeGoals":None,"awayGoals":None}))
         self.assertFalse(valid_result({"status":"FT","home":"A","away":"A","homeGoals":1,"awayGoals":0}))
+        self.assertFalse(valid_result({"status":"FT","home":"A","away":"B","homeGoals":True,"awayGoals":0}))
+        self.assertFalse(valid_result({"status":"FT","home":"A","away":"B","homeGoals":-1,"awayGoals":0}))
 
     def test_venue_samples_and_market_thresholds(self):
         result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history)
