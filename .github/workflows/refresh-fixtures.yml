@@ -24,7 +24,10 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python scripts/refresh_fixtures.py
-      - name: Generate experimental VBI estimates\n        run: python scripts/probability_engine.py\n      - name: Commit refreshed data\n
+      - name: Generate experimental VBI estimates
+        run: python scripts/probability_engine.py
+      - name: Commit refreshed data
+
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
