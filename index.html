@@ -190,8 +190,9 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
  ];
  const fmt=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+'%':'—';
- // Assign each fixture to exactly one market: its highest-probability
- // qualifying selection. A fixture can never appear in two sections.
+ // Rank qualifying markets per fixture and keep at most the two
+ // strongest selections. A fixture may appear in two sections, never more.
+ const MAX_SELECTIONS_PER_FIXTURE=2;
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
  const candidates=[];
  predictions.forEach(p=>{
@@ -225,15 +226,18 @@ fetch('./data/fixtures.json',{cache:'no-store'})
    });
   });
  });
- const winners=new Map();
+ const rankedByFixture=new Map();
  candidates.forEach(candidate=>{
-  const previous=winners.get(candidate.fixtureKey);
-  if(!previous||candidate.probability>previous.probability){
-   winners.set(candidate.fixtureKey,candidate);
-  }
+  if(!rankedByFixture.has(candidate.fixtureKey))rankedByFixture.set(candidate.fixtureKey,[]);
+  rankedByFixture.get(candidate.fixtureKey).push(candidate);
+ });
+ const selected=[];
+ rankedByFixture.forEach(rows=>{
+  rows.sort((a,b)=>b.probability-a.probability);
+  selected.push(...rows.slice(0,MAX_SELECTIONS_PER_FIXTURE));
  });
  function rowsFor(item){
-  return Array.from(winners.values())
+  return selected
    .filter(x=>x.item.key===item.key)
    .sort((a,b)=>b.probability-a.probability);
  }
