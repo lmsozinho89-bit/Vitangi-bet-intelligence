@@ -112,7 +112,10 @@ def estimate_fixture(fixture, history):
     away_team_to_score = 1 - p_away_blank
     btts = (1 - p_home_blank) * (1 - p_away_blank)
     total_probs = [
-        sum(hp[i] * ap[total - i] for i in range(total + 1))
+        sum(
+            hp[i] * ap[total - i]
+            for i in range(max(0, total - MAX_GOALS), min(MAX_GOALS, total) + 1)
+        )
         for total in range(MAX_GOALS * 2 + 1)
     ]
     under15 = total_probs[0] + total_probs[1]
