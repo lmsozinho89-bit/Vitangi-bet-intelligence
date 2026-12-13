@@ -1,5 +1,5 @@
 import unittest
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics
+from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler
 
 
 class BacktestTests(unittest.TestCase):
@@ -33,6 +33,20 @@ class BacktestTests(unittest.TestCase):
         self.assertGreater(interval[1], 0.8)
         self.assertGreater(interval[1] - interval[0], 0.25)
         self.assertIsNone(_wilson_interval(0, 0))
+
+    def test_platt_calibrator_requires_minimum_training_sample(self):
+        self.assertIsNone(_fit_platt_scaler([(0.7, 1)] * 49))
+
+    def test_platt_calibrator_is_fitted_and_preserves_probability_order(self):
+        rows = []
+        for i in range(100):
+            rows.append((0.8, 1 if i % 10 < 7 else 0))
+            rows.append((0.2, 1 if i % 10 < 3 else 0))
+        scaler = _fit_platt_scaler(rows)
+        self.assertIsNotNone(scaler)
+        calibrated = _apply_platt_scaler([(0.2, 0), (0.8, 1)], scaler)
+        self.assertGreater(calibrated[1][0], calibrated[0][0])
+        self.assertTrue(all(0 < probability < 1 for probability, _ in calibrated))
 
     def test_calibration_diagnostics_reports_error_and_skill(self):
         rows = [(0.8, 1), (0.8, 0), (0.6, 1), (0.6, 1)]
