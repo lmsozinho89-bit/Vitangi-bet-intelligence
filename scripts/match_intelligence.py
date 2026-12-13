@@ -66,6 +66,8 @@ def league_baseline(history, league_id=None, league_name=None):
         "over15Rate": round(sum(x >= 2 for x in totals) / n, 3),
         "over25Rate": round(sum(x >= 3 for x in totals) / n, 3),
         "bttsRate": round(sum(r["homeGoals"] > 0 and r["awayGoals"] > 0 for r in rows) / n, 3),
+        "homeScoringRate": round(sum(r["homeGoals"] > 0 for r in rows) / n, 3),
+        "awayScoringRate": round(sum(r["awayGoals"] > 0 for r in rows) / n, 3),
         "status": "AVAILABLE",
     }
 
