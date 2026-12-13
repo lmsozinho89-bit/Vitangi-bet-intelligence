@@ -40,14 +40,18 @@ jobs:
           echo "Sportmonks API secret is present (value hidden)."
 
       - name: Fetch fixtures and recent results from Sportmonks
+        id: refresh
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: python scripts/refresh_fixtures.py
       - name: Generate experimental VBI estimates
+        if: steps.refresh.outputs.rate_limited != 'true'
         run: python scripts/probability_engine.py
       - name: Run chronological model backtest
+        if: steps.refresh.outputs.rate_limited != 'true'
         run: python scripts/backtest.py
       - name: Commit refreshed data
+        if: steps.refresh.outputs.rate_limited != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
