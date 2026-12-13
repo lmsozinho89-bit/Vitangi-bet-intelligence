@@ -173,7 +173,7 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
 fetch('./data/fixtures.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('Cannot verify live fixture feed');return r.json();})
 .then(feed=>{
- if(feed.headers.get('X-VBI-Data-Source')==='cache-fallback')throw new Error('Offline cached fixture data is stale; suppressing old predictions');
+ const snapshotTime=Date.parse(feed.updatedAt||'');if(!Number.isFinite(snapshotTime)||Date.now()-snapshotTime>36*60*60*1000)throw new Error('Fixture snapshot is missing or older than 36 hours; suppressing stale predictions');
  const blocked=(feed.errors||[]).some(e=>/access|suspend|ratelimit|rate limit/i.test(String(e.error||'')));
  if(blocked)throw new Error('Sportmonks access is blocked; suppressing stale predictions');
  return fetch('./data/predictions.json',{cache:'no-store'});
