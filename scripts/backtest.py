@@ -10,7 +10,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+try:
+    from .probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+except ImportError:
+    from probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
 
 MARKET_NAMES = (
     "over_1_5", "either_team_to_score", "home_team_to_score",
