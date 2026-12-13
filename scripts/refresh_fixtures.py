@@ -124,8 +124,7 @@ for league_id in league_ids:
         })
         req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
         try:
-            with urllib.request.urlopen(req, timeout=30) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+            payload = fetch_payload(req)
             if payload.get("errors"):
                 errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
                 continue
