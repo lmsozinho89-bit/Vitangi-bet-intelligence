@@ -15,7 +15,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Both Teams to Score: minimum estimated probability 75%.
 - Straight Win: minimum estimated probability 75%.
 - Other markets remain NO BET until their individual thresholds are agreed.
-- Under-18 and Under-19 competitions are excluded; worldwide men's, women's, amateur and Under-21 competitions are intended.
+- Under-18 and Under-19 competitions are excluded; the currently enabled Sportmonks competitions are used; additional league coverage is reserved for the subscriber stage.
 
 ## Current development status
 
@@ -24,7 +24,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Fixture horizon is 14 days ahead; historical form uses the latest 85 days.
 - A separate, non-blocking enrichment pass samples up to four upcoming fixtures for statistics, xG, expected lineups, sidelined players, pre-match news and confirmed lineups.
 - Match analysis now reports recent scoring patterns, clean-sheet/failed-to-score rates, league goal baselines and head-to-head context when the history contains enough matches.
-- League expansion watchlist covers England, Switzerland, Norway, Denmark, Netherlands, Turkey, Serbia, Sweden, Singapore, Cyprus, Croatia, Azerbaijan and Bolivia.
+- Current enabled league coverage is retained as-is. Expansion is intentionally postponed until subscriber tiers are introduced; no additional leagues are required for the current development stage.
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
 - Historical-form probability engine remains experimental and unvalidated; all selections remain NO BET until approved.
 - Dashboard market sections are exclusive: each fixture is assigned once to the highest-probability qualifying selection across Over 1.5, selected Team to Score, Straight Win and BTTS. Fixtures are never repeated in another section.
