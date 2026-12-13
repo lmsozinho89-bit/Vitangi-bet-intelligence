@@ -235,8 +235,8 @@ coverage = {
     "upcomingDays": 14,
     "coverageTargetMinimum": 15,
     "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
-    "enrichmentAuditStatus": "available" if enrichment_rows and not enrichment_errors else ("partial" if enrichment_rows else "unavailable"),
-    "enrichmentFixtureCount": sum(x.get("status") == "available" for x in enrichment_rows),
+    "enrichmentAuditStatus": ("partial" if enrichment_errors and any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else ("available" if any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else "unavailable")),
+    "enrichmentFixtureCount": sum(x.get("status") == "available" and any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows),
     "enrichmentRequestedFixtureCount": len(enrichment_rows),
     "enrichmentErrors": enrichment_errors[:8]
 }
