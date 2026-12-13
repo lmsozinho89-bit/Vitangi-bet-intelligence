@@ -6,6 +6,12 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 TOKEN = os.environ.get("SPORTMONKS_API_TOKEN", "").strip()
+# Accept a copied token with an optional Bearer prefix or surrounding quotes.
+# Sportmonks expects the raw token in the Authorization header.
+if TOKEN[:7].lower() == "bearer ":
+    TOKEN = TOKEN[7:].strip()
+if len(TOKEN) >= 2 and TOKEN[0] == TOKEN[-1] and TOKEN[0] in ("'", '"'):
+    TOKEN = TOKEN[1:-1].strip()
 if not TOKEN:
     print("Missing SPORTMONKS_API_TOKEN GitHub Actions secret; no data was changed.")
     sys.exit(2)
@@ -94,6 +100,14 @@ try:
         page += 1
         time.sleep(1.2)
     else: raise RuntimeError("Pagination safety limit reached; existing data preserved.")
+except urllib.error.HTTPError as exc:
+    # Report provider details without printing request headers or the token.
+    try:
+        detail = exc.read().decode("utf-8", errors="replace")[:1200]
+    except Exception:
+        detail = "No response details supplied."
+    print(f"Sportmonks refresh failed: HTTP {exc.code}. Provider response: {detail}. Existing data preserved.", file=sys.stderr)
+    sys.exit(3)
 except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
     print(f"Sportmonks refresh failed: {exc}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
