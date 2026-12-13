@@ -18,7 +18,7 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-start_date, end_date = today - timedelta(days=90), today + timedelta(days=7)
+start_date, end_date = today - timedelta(days=90), today + timedelta(days=14)
 BASE = f"https://api.sportmonks.com/v3/football/fixtures/between/{start_date}/{end_date}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
 FINISHED = {"FT", "AET", "PEN"}
@@ -164,6 +164,48 @@ items = sorted({m["id"]:m for m in items}.values(), key=lambda m:m.get("timestam
 history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get("homeGoals"),int) and isinstance(m.get("awayGoals"),int)]
 upcoming = [m for m in items if m.get("date") and start_date.isoformat() <= m["date"][:10] <= end_date.isoformat() and m.get("status") not in FINISHED]
 league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not None})
+
+# Optional match enrichment is deliberately isolated from the core fixture feed.
+# If a data include is unavailable on the account, base fixtures still refresh normally.
+ENRICHMENT_INCLUDES = "statistics;xGFixture;expectedLineups;sidelined;prematchNews;lineups"
+enrichment_rows = []
+enrichment_errors = []
+for fixture in sorted(
+    (x for x in upcoming if x.get("status") in {"NS", "TBD"} and x.get("id") is not None),
+    key=lambda x:x.get("timestamp") or 0
+)[:8]:
+    try:
+        query = urllib.parse.urlencode({"include": ENRICHMENT_INCLUDES})
+        req = urllib.request.Request(
+            f"https://api.sportmonks.com/v3/football/fixtures/{fixture['id']}?{query}",
+            headers=HEADERS
+        )
+        with urllib.request.urlopen(req, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+            raise RuntimeError("Unexpected optional enrichment response.")
+        raw = payload["data"]
+        enrichment_rows.append({
+            "fixtureId": fixture["id"],
+            "fetchedAt": datetime.now(timezone.utc).isoformat(),
+            "status": "available",
+            "statistics": raw.get("statistics") or [],
+            "xGFixture": raw.get("xGFixture") or raw.get("xgfixture") or [],
+            "expectedLineups": raw.get("expectedLineups") or raw.get("expected_lineups") or [],
+            "sidelined": raw.get("sidelined") or [],
+            "prematchNews": raw.get("prematchNews") or raw.get("prematch_news") or [],
+            "lineups": raw.get("lineups") or []
+        })
+        time.sleep(0.25)
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"{type(exc).__name__}: {exc}"})
+        enrichment_rows.append({
+            "fixtureId": fixture["id"],
+            "fetchedAt": datetime.now(timezone.utc).isoformat(),
+            "status": "unavailable",
+            "error": f"{type(exc).__name__}: {exc}"
+        })
+
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
 Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":90,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -179,7 +221,13 @@ coverage = {
     "leaguesWithFixtures": sorted(fixture_league_ids),
     "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
     "lookbackDays": 90,
-    "upcomingDays": 7
+    "upcomingDays": 14,
+    "coverageTargetMinimum": 15,
+    "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
+    "enrichmentAuditStatus": "available" if enrichment_rows and not enrichment_errors else ("partial" if enrichment_rows else "unavailable"),
+    "enrichmentFixtureCount": sum(x.get("status") == "available" for x in enrichment_rows),
+    "enrichmentRequestedFixtureCount": len(enrichment_rows),
+    "enrichmentErrors": enrichment_errors[:8]
 }
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
