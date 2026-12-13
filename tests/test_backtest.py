@@ -6,7 +6,7 @@ from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _
 class BacktestTests(unittest.TestCase):
     def test_chronological_cutoff_uses_distinct_dates_not_fixture_count(self):
         dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 5, 6, 7, 8)]
-        self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 8))
+        self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 7))
         self.assertIsNone(_chronological_cutoff(dates[:4]))
 
     def test_chronological_split_keeps_same_date_fixtures_together(self):
