@@ -1,9 +1,14 @@
 import unittest
 from datetime import datetime, timedelta
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_split, _league_market_holdout
+from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
 
 
 class BacktestTests(unittest.TestCase):
+    def test_chronological_cutoff_uses_distinct_dates_not_fixture_count(self):
+        dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 5, 6, 7, 8)]
+        self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 8))
+        self.assertIsNone(_chronological_cutoff(dates[:4]))
+
     def test_chronological_split_keeps_same_date_fixtures_together(self):
         dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 6, 7, 8, 9)]
         rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
