@@ -48,12 +48,34 @@ def outcomes(match):
     }
 
 
+
+def _summarize_threshold(rows):
+    """Summarize only historical predictions that met their market threshold."""
+    count = len(rows)
+    if not count:
+        return {
+            "observations": 0,
+            "hitRate": None,
+            "brierScore": None,
+            "meanPredictedProbability": None,
+            "status": "INSUFFICIENT_SAMPLE",
+        }
+    return {
+        "observations": count,
+        "hitRate": round(sum(y for _, y in rows) / count, 4),
+        "brierScore": round(sum((p - y) ** 2 for p, y in rows) / count, 4),
+        "meanPredictedProbability": round(sum(p for p, _ in rows) / count, 4),
+        "status": "READY_FOR_MANUAL_REVIEW" if count >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
+    }
+
+
 def evaluate(history):
     ordered = sorted(
         (m for m in history if valid_result(m) and parse_date(m)),
         key=parse_date,
     )
     samples = defaultdict(list)
+    threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
     skipped = 0
     for index, actual in enumerate(ordered):
@@ -75,15 +97,19 @@ def evaluate(history):
             result = actual_outcomes[market]
             if market == "straight_win" and entry.get("selection") == "AWAY":
                 result = int(actual["awayGoals"] > actual["homeGoals"])
-            pair = (float(entry["probability"]), result)
+            probability = float(entry["probability"])
+            pair = (probability, result)
             samples[market].append(pair)
+            minimum = float(entry.get("minimum", 0.0))
+            if probability >= minimum:
+                threshold_samples[market].append(pair)
             league_samples[actual.get("league") or "Unknown"][market].append(pair)
 
     report = {}
     for market in MARKET_NAMES:
         rows = samples[market]
         if not rows:
-            report[market] = {"observations": 0, "status": "INSUFFICIENT_SAMPLE"}
+            report[market] = {"observations": 0, "status": "INSUFFICIENT_SAMPLE", "thresholdPerformance": _summarize_threshold([])}
             continue
         brier = sum((p - y) ** 2 for p, y in rows) / len(rows)
         mean_probability = sum(p for p, _ in rows) / len(rows)
@@ -96,6 +122,7 @@ def evaluate(history):
             "observedSuccessRate": round(observed_rate, 4),
             "absoluteCalibrationGap": round(calibration_gap, 4),
             "status": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
+            "thresholdPerformance": _summarize_threshold(threshold_samples[market]),
         }
 
     for market, rows in samples.items():
