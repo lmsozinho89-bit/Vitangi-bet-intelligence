@@ -131,6 +131,30 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
     }
 
 
+
+def _calibration_review(diagnostics, minimum_observations=100, minimum_training=100,
+                        maximum_gap=0.05, maximum_ece=0.05, maximum_mce=0.10):
+    """Conservative review gate; passing it still never enables live betting."""
+    calibrated = diagnostics.get("calibratedHoldout") or {}
+    checks = {
+        "holdout_sample": diagnostics.get("observations", 0) >= minimum_observations,
+        "training_sample": diagnostics.get("trainingObservations", 0) >= minimum_training,
+        "positive_brier_skill": calibrated.get("brierSkillScore") is not None
+            and calibrated.get("brierSkillScore", -1) > 0,
+        "calibration_gap": calibrated.get("absoluteCalibrationGap") is not None
+            and calibrated.get("absoluteCalibrationGap", 1) <= maximum_gap,
+        "expected_calibration_error": calibrated.get("expectedCalibrationError") is not None
+            and calibrated.get("expectedCalibrationError", 1) <= maximum_ece,
+        "maximum_calibration_error": calibrated.get("maximumCalibrationError") is not None
+            and calibrated.get("maximumCalibrationError", 1) <= maximum_mce,
+    }
+    return {
+        "status": "PASS_FOR_MANUAL_REVIEW" if all(checks.values()) else "NOT_READY",
+        "checks": checks,
+        "note": "A pass permits manual review only; it does not approve or activate the model.",
+    }
+
+
 def _logit(probability):
     probability = max(1e-6, min(1 - 1e-6, float(probability)))
     return math.log(probability / (1 - probability))
@@ -284,6 +308,7 @@ def evaluate(history):
                 _apply_platt_scaler(holdout_rows, scaler),
                 reference_rate=training_rate,
             )
+        diagnostics["calibrationReview"] = _calibration_review(diagnostics)
         holdout_report[market] = diagnostics
 
     league_report = {}
