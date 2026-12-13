@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_split, _league_market_holdout
 
 
@@ -34,7 +34,7 @@ class BacktestTests(unittest.TestCase):
 
     def test_threshold_holdout_uses_its_own_training_only_calibrator(self):
         rows = [
-            (datetime(2026, 1, day), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
+            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
             for day in range(1, 151)
         ]
         threshold_rows = [row for row in rows if row[0].day % 2 == 0]
