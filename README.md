@@ -36,3 +36,17 @@ See [API_SETUP.md](API_SETUP.md) for the fixture feed setup.
 ## Current provider issue (13 December 2026)
 
 The latest GitHub Actions refresh passed all four probability-engine tests but the fixture-import step stopped because API-Football returned an account-suspension error. The importer now fails safely before replacing existing data when the provider blocks access. Live fixtures and fresh predictions remain unavailable until the provider restores the account or a suitable replacement source is configured. Do not treat the dashboard as live while this status remains unresolved.
+
+
+## Publish the dashboard (one-time GitHub setting)
+
+The static dashboard build is configured in `.github/workflows/deploy-pages.yml`. The build job succeeds, but the first deployment cannot be created until GitHub Pages is enabled for this repository.
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Save the setting. The next push to `main` will run the deployment workflow automatically.
+4. When the workflow's deploy job succeeds, the public dashboard URL is `https://lmsozinho89-bit.github.io/Vitangi-bet-intelligence/`.
+
+## Live-data status
+
+The dashboard code and static build are present. Live fixture refresh is currently blocked because the configured API-Football account is returning an account-suspension error. Enabling GitHub Pages publishes the dashboard but does not restore the football feed. Restore the provider account or configure a replacement data source before treating fixtures or model outputs as live. Until then, the app must show NO BET rather than invent fixtures, probabilities or bookmaker odds.
