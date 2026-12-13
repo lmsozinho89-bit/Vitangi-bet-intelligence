@@ -69,26 +69,57 @@ def team_profile(history, team, team_id=None, venue=None, window=8):
     }
 
 
-def league_baseline(history, league_id=None, league_name=None):
-    rows = [
-        r for r in history if _valid(r)
-        and ((league_id is not None and r.get("leagueId") == league_id)
-             or (league_id is None and league_name and r.get("league") == league_name))
-    ]
+def league_baseline(history, league_id=None, league_name=None, prior_matches=20):
+    """Estimate league rates with empirical-Bayes shrinkage toward other leagues.
+
+    The comparison prior excludes the target competition, preventing its raw
+    observations from being counted twice. When no other competition exists,
+    retain the observed league rates rather than inventing a prior.
+    """
+    def belongs(row):
+        if league_id is not None:
+            return row.get("leagueId") == league_id
+        return bool(league_name) and row.get("league") == league_name
+
+    valid_rows = [row for row in history if _valid(row)]
+    rows = [row for row in valid_rows if belongs(row)]
     n = len(rows)
     if not n:
         return {"matches": 0, "status": "INSUFFICIENT_DATA"}
-    totals = [r["homeGoals"] + r["awayGoals"] for r in rows]
+
+    comparison = [row for row in valid_rows if not belongs(row)]
+    prior_n = len(comparison)
+    weight = min(1.0, prior_n / max(1, prior_matches)) if prior_n else 0.0
+
+    def metrics(sample):
+        count = len(sample)
+        totals = [row["homeGoals"] + row["awayGoals"] for row in sample]
+        return {
+            "goalsPerMatch": sum(totals) / count,
+            "homeGoalsPerMatch": sum(row["homeGoals"] for row in sample) / count,
+            "awayGoalsPerMatch": sum(row["awayGoals"] for row in sample) / count,
+            "over15Rate": sum(total >= 2 for total in totals) / count,
+            "over25Rate": sum(total >= 3 for total in totals) / count,
+            "bttsRate": sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in sample) / count,
+            "homeScoringRate": sum(row["homeGoals"] > 0 for row in sample) / count,
+            "awayScoringRate": sum(row["awayGoals"] > 0 for row in sample) / count,
+        }
+
+    raw = metrics(rows)
+    prior = metrics(comparison) if comparison else raw
+    shrunk = {
+        key: (raw[key] * n + prior[key] * prior_matches * weight)
+             / (n + prior_matches * weight)
+        for key in raw
+    }
     return {
         "matches": n,
-        "goalsPerMatch": round(sum(totals) / n, 3),
-        "homeGoalsPerMatch": round(sum(r["homeGoals"] for r in rows) / n, 3),
-        "awayGoalsPerMatch": round(sum(r["awayGoals"] for r in rows) / n, 3),
-        "over15Rate": round(sum(x >= 2 for x in totals) / n, 3),
-        "over25Rate": round(sum(x >= 3 for x in totals) / n, 3),
-        "bttsRate": round(sum(r["homeGoals"] > 0 and r["awayGoals"] > 0 for r in rows) / n, 3),
-        "homeScoringRate": round(sum(r["homeGoals"] > 0 for r in rows) / n, 3),
-        "awayScoringRate": round(sum(r["awayGoals"] > 0 for r in rows) / n, 3),
+        **{key: round(value, 3) for key, value in shrunk.items()},
+        "rawRates": {key: round(value, 3) for key, value in raw.items()},
+        "comparisonMatches": prior_n,
+        "priorMatches": round(prior_matches * weight, 2),
+        "shrinkageWeight": round((prior_matches * weight) / (n + prior_matches * weight), 4),
+        "baselineMethod": "competition rates shrunk toward leave-one-league-out global rates",
         "status": "AVAILABLE",
     }
 
