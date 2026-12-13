@@ -32,6 +32,24 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
 
+    def test_threshold_holdout_uses_its_own_training_only_calibrator(self):
+        rows = [
+            (datetime(2026, 1, day), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
+            for day in range(1, 151)
+        ]
+        threshold_rows = [row for row in rows if row[0].day % 2 == 0]
+        threshold_training, threshold_holdout, _ = _chronological_split(threshold_rows)
+        expected_scaler = _fit_platt_scaler(threshold_training)
+
+        result = _league_market_holdout(rows, threshold_rows)
+        selection = result["thresholdSelectionHoldout"]
+
+        self.assertIsNotNone(expected_scaler)
+        self.assertEqual(selection["calibrationMethod"], expected_scaler)
+        self.assertEqual(selection["trainingObservations"], len(threshold_training))
+        self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
+        self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
+
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)
