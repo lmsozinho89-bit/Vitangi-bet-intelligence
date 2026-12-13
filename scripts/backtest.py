@@ -131,6 +131,58 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
     }
 
 
+def _logit(probability):
+    probability = max(1e-6, min(1 - 1e-6, float(probability)))
+    return math.log(probability / (1 - probability))
+
+
+def _sigmoid(value):
+    if value >= 0:
+        exp_value = math.exp(-min(value, 700))
+        return 1 / (1 + exp_value)
+    exp_value = math.exp(max(value, -700))
+    return exp_value / (1 + exp_value)
+
+
+def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=50):
+    """Fit a regularized monotonic logistic calibrator on training predictions only."""
+    if len(rows) < minimum_observations:
+        return None
+    xs = [_logit(p) for p, _ in rows]
+    ys = [int(y) for _, y in rows]
+    intercept, slope = 0.0, 1.0
+    for _ in range(100):
+        probabilities = [_sigmoid(intercept + slope * x) for x in xs]
+        weights = [max(1e-8, p * (1 - p)) for p in probabilities]
+        residuals = [p - y for p, y in zip(probabilities, ys)]
+        g0 = sum(residuals)
+        g1 = sum(r * x for r, x in zip(residuals, xs)) + ridge * slope
+        h00 = sum(weights)
+        h01 = sum(w * x for w, x in zip(weights, xs))
+        h11 = sum(w * x * x for w, x in zip(weights, xs)) + ridge
+        determinant = h00 * h11 - h01 * h01
+        if determinant <= 1e-12:
+            return None
+        step0 = (g0 * h11 - g1 * h01) / determinant
+        step1 = (g1 * h00 - g0 * h01) / determinant
+        next_intercept = intercept - step0
+        next_slope = max(0.01, slope - step1)
+        if not math.isfinite(next_intercept) or not math.isfinite(next_slope):
+            return None
+        if abs(next_intercept - intercept) + abs(next_slope - slope) < 1e-7:
+            intercept, slope = next_intercept, next_slope
+            break
+        intercept, slope = next_intercept, next_slope
+    return {"intercept": round(intercept, 6), "slope": round(slope, 6), "method": "regularized_monotonic_platt"}
+
+
+def _apply_platt_scaler(rows, scaler):
+    return [
+        (_sigmoid(scaler["intercept"] + scaler["slope"] * _logit(p)), y)
+        for p, y in rows
+    ]
+
+
 def evaluate(history):
     ordered = sorted(
         (m for m in history if valid_result(m) and parse_date(m)),
@@ -221,6 +273,17 @@ def evaluate(history):
         diagnostics = _calibration_diagnostics(holdout_rows, reference_rate=training_rate)
         diagnostics["status"] = "READY_FOR_REVIEW" if len(holdout_rows) >= 50 else "INSUFFICIENT_SAMPLE"
         diagnostics["trainingObservations"] = len(train_rows)
+        # Fit only on the earlier chronological training segment; assess once
+        # on the untouched final 20% holdout.
+        scaler = _fit_platt_scaler(train_rows)
+        diagnostics["calibrationMethod"] = "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
+        diagnostics["calibratedHoldout"] = None
+        if scaler is not None:
+            diagnostics["calibrationMethod"] = scaler
+            diagnostics["calibratedHoldout"] = _calibration_diagnostics(
+                _apply_platt_scaler(holdout_rows, scaler),
+                reference_rate=training_rate,
+            )
         holdout_report[market] = diagnostics
 
     league_report = {}
