@@ -170,7 +170,8 @@ league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not
 ENRICHMENT_GROUPS = {
     "statisticsLineups": "statistics;lineups",
     "xG": "xGFixture",
-    "teamNews": "expectedLineups;sidelined;prematchNews"
+    "expectedLineups": "expectedLineups",
+    "teamNews": "sidelined;prematchNews"
 }
 enrichment_rows = []
 enrichment_errors = []
@@ -214,8 +215,9 @@ for fixture in sorted(
                 record["lineups"] = raw.get("lineups") or []
             elif group == "xG":
                 record["xGFixture"] = raw.get("xgfixture") or raw.get("xGFixture") or []
-            elif group == "teamNews":
+            elif group == "expectedLineups":
                 record["expectedLineups"] = raw.get("expectedLineups") or raw.get("expected_lineups") or []
+            elif group == "teamNews":
                 record["sidelined"] = raw.get("sidelined") or []
                 record["prematchNews"] = raw.get("prematchNews") or raw.get("prematch_news") or []
             time.sleep(0.2)
