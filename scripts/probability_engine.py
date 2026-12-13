@@ -9,7 +9,7 @@ import math
 from pathlib import Path
 
 try:
-    from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
+    from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
 except ImportError:
     from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
 
@@ -183,6 +183,7 @@ def estimate_fixture(fixture, history, enrichment=None):
         "leagueBaseline": league_baseline(history, fixture.get("leagueId"), fixture.get("league")),
         "headToHead": head_to_head(history, fixture, window=5),
         "dataAvailability": enrichment_availability(enrichment),
+        "advancedStats": extract_xg(enrichment, fixture),
         "markets": markets,
     }
 
