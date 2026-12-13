@@ -46,24 +46,42 @@ def get_page(page):
     return payload
 
 def get_my_leagues():
-    """Return all competitions enabled for this token.
+    """Return football competitions enabled for this Sportmonks token.
 
-    Sportmonks documents /my/leagues without pagination or includes. The
-    previous request added unsupported query parameters and returned HTTP 400.
+    Use the football-scoped leagues endpoint. /my/leagues also lists other
+    sports (for example cricket), which must not inflate football coverage.
     """
-    req = urllib.request.Request("https://api.sportmonks.com/v3/my/leagues", headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=45) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise RuntimeError("Unexpected Sportmonks /my/leagues response; existing data preserved.")
+    leagues, page = [], 1
+    while page <= 100:
+        query = urllib.parse.urlencode({"per_page":50, "page":page})
+        req = urllib.request.Request("https://api.sportmonks.com/v3/football/leagues?" + query, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=45) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            raise RuntimeError("Unexpected Sportmonks football leagues response; existing data preserved.")
+        leagues.extend(payload["data"])
+        pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+        total_pages = pagination.get("total_pages")
+        has_more = pagination.get("has_more")
+        if has_more is False or (total_pages is not None and page >= int(total_pages)): break
+        if has_more is None and total_pages is None and len(payload["data"]) < 50: break
+        page += 1
+        time.sleep(0.5)
+    else:
+        raise RuntimeError("Sportmonks football league pagination safety limit reached; existing data preserved.")
     result = []
-    for league in payload["data"]:
-        country = league.get("country")
-        if isinstance(country, dict): country = country.get("name")
-        result.append({"id":league.get("id"), "name":league.get("name"), "country":country})
+    for league in leagues:
+        sport_id = league.get("sport_id")
+        if sport_id is not None and sport_id != 1: continue
+        result.append({
+            "id":league.get("id"), "name":league.get("name"),
+            "countryId":league.get("country_id"), "sportId":sport_id,
+            "active":league.get("active"), "type":league.get("type"),
+            "subType":league.get("sub_type")
+        })
     return sorted(
         {x["id"]:x for x in result if x.get("id") is not None}.values(),
-        key=lambda x:(x.get("country") or "", x.get("name") or "")
+        key=lambda x:(x.get("countryId") or 0, x.get("name") or "")
     )
 
 def normalize(item):
@@ -154,7 +172,7 @@ coverage = {
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
     "availabilityAuditError": league_audit_error,
     "updatedAt": updated,
-    "source": "Sportmonks Football API v3 /my/leagues",
+    "source": "Sportmonks Football API v3 /football/leagues",
     "availableLeagueCount": len(available_leagues) if league_audit_error is None else None,
     "fixtureLeagueCount": len(fixture_league_ids),
     "availableLeagues": available_leagues,
