@@ -79,7 +79,7 @@ footer{color:#84988a}
 <div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
 <div class="notice"><strong>Live data connection:</strong> VITANGI is connected to Sportmonks Football API. Fixture and historical coverage updates automatically. Experimental probabilities remain marked NO BET until the model passes validation; bookmaker odds are not currently supplied.</div>
 <section class="stats" aria-label="VBI strategy overview">
-<div class="stat"><small>Daily Safe Bet target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
+<div class="stat"><small>Daily accumulator target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75%+</strong><em>Markets below 75% are hidden</em></div>
 <div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
 <div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
@@ -109,7 +109,7 @@ footer{color:#84988a}
 <section class="section"><div class="sectionhead"><h2>Team to Score</h2><span class="pill">Best scoring side per match</span></div><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Home or away win</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">4–5 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own agreed probability threshold. The 4–5 total-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><h2>Accumulator Planning</h2><span class="pill">4–5 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The 4–5 combined-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Either Team to Score · 80%+</strong><span>At least one of the two teams must score; qualify only at 80% or higher.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 4–5 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
@@ -152,14 +152,14 @@ Promise.all([
  const targetCountries=Array.isArray(targets?.targets)?targets.targets.map(x=>escapeHtml(x.country)).join(' · '):'';
  auditCoverageHtml=availability+
  '<p><strong>Football competitions enabled:</strong> '+(coverage?.availableLeagueCount??'Not verified')+'.</p>'+
- '<p><strong>League expansion gap:</strong> '+(coverage?.coverageGap??'Not verified')+' additional competitions to reach the 15-league minimum target.</p>'+
- '<p><strong>Leagues with historical fixtures:</strong> '+leagues+'.</p>'+
+ 
+ '<p><strong>Competitions with historical fixtures:</strong> '+leagues+'.</p>'+
  '<p><strong>Upcoming fixtures in feed:</strong> '+(Number(data.fixtureCount)||0)+' across the next '+(coverage?.upcomingDays??14)+' days.</p>'+
  (activeNames?'<p><strong>Enabled competitions:</strong> '+activeNames+'.</p>':'')+
  (noFixtureNames?'<p><strong>Enabled, but no fixtures in this date window:</strong> '+noFixtureNames+'.</p>':'')+
  enrichmentLine+
- (targetCountries?'<p><strong>Expansion watchlist (not yet confirmed as subscribed):</strong> '+targetCountries+'.</p>':'')+
- '<p><strong>Important:</strong> Sportmonks only returns competitions enabled for this token. Add more leagues in MySportmonks to expand beyond the current subscription; VITANGI will discover them automatically.</p>';
+ 
+ '<p><strong>Coverage policy:</strong> VITANGI is using the currently enabled Sportmonks competitions. League expansion is intentionally postponed until the subscriber stage.</p>';
  document.getElementById('audit-status').textContent=auditState==='available'?(Number(coverage?.availableLeagueCount||0)<15?'Coverage '+Number(coverage?.availableLeagueCount||0)+'/15 · add leagues':'Coverage target met'):'Fixture feed active · league audit limited';
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
