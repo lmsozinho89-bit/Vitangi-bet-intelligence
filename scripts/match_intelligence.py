@@ -133,9 +133,13 @@ def enrichment_availability(enrichment):
         return bool(value) and value not in ([], {}, None)
     return {
         "statistics": present("statistics"),
+        "statisticsCount": len(row.get("statistics") or []),
         "xg": present("xGFixture") or present("xgfixture"),
         "expectedLineups": present("expectedLineups") or present("expected_lineups"),
+        "expectedLineupsCount": len(row.get("expectedLineups") or row.get("expected_lineups") or []),
         "teamNews": present("prematchNews") or present("prematch_news"),
         "sidelined": present("sidelined"),
+        "sidelinedCount": len(row.get("sidelined") or []),
         "lineups": present("lineups"),
+        "lineupsCount": len(row.get("lineups") or []),
     }
