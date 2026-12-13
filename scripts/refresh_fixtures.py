@@ -171,7 +171,8 @@ ENRICHMENT_GROUPS = {
     "statisticsLineups": "statistics;lineups",
     "xG": "xGFixture",
     "expectedLineups": "expectedLineups",
-    "teamNews": "sidelined;prematchNews"
+    "sidelined": "sidelined",
+    "prematchNews": "prematchNews"
 }
 enrichment_rows = []
 enrichment_errors = []
@@ -217,8 +218,9 @@ for fixture in sorted(
                 record["xGFixture"] = raw.get("xgfixture") or raw.get("xGFixture") or []
             elif group == "expectedLineups":
                 record["expectedLineups"] = raw.get("expectedLineups") or raw.get("expected_lineups") or []
-            elif group == "teamNews":
+            elif group == "sidelined":
                 record["sidelined"] = raw.get("sidelined") or []
+            elif group == "prematchNews":
                 record["prematchNews"] = raw.get("prematchNews") or raw.get("prematch_news") or []
             time.sleep(0.2)
         except urllib.error.HTTPError as exc:
