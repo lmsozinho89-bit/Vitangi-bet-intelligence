@@ -305,9 +305,9 @@ def main():
             })
     output = {
         "source": "VBI experimental Poisson model",
-        "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
+        "method": "League-relative attack/defence Poisson with four-match venue shrinkage and independent score probabilities",
         "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
-        "analysisLayers": ["recent_form", "goal_patterns", "league_baseline", "head_to_head_context", "provider_data_availability"],
+        "analysisLayers": ["recent_form", "goal_patterns", "league_relative_attack_defence", "venue_sample_shrinkage", "head_to_head_context", "provider_data_availability"],
         "fixtureCount": len(results),
         "historyCount": len(history),
         "predictions": results,
