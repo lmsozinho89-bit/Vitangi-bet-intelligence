@@ -82,7 +82,10 @@ footer{color:#84988a}
 <div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
-<section class="section"><div class="sectionhead"><h2>Market Probability Analysis</h2><span class="pill" id="model-status">Waiting for model data</span></div><div id="predictions" class="empty"><strong>NO BET — waiting for historical data</strong>Probabilities appear only when verified results provide enough history.</div></section>
+<section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Highest probabilities first</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Team to Score</h2><span class="pill">Best scoring side per match</span></div><div id="market-team-score" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Home or away win</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">4–5 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own agreed probability threshold. The 4–5 total-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Either Team to Score · 80%+</strong><span>At least one of the two teams must score; qualify only at 80% or higher.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 4–5 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
@@ -147,23 +150,42 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
 fetch('./data/predictions.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
- const topRows=[];
- (data.predictions||[]).forEach(p=>{
-  const candidates=Object.entries(p.markets||{}).map(([key,m])=>({
-   home:p.home,away:p.away,key,prob:Number(m.probability),min:Number(m.minimum),
-   decision:m.decision||'NO BET',modelValidated:Boolean(m.modelValidated),
-   form:p.form,leagueBaseline:p.leagueBaseline,headToHead:p.headToHead,dataAvailability:p.dataAvailability,advancedStats:p.advancedStats
-  }))
-   .filter(x=>Number.isFinite(x.prob))
-   .sort((a,b)=>b.prob-a.prob)
-   .slice(0,2);
-  topRows.push(...candidates);
+ const predictions=Array.isArray(data.predictions)?data.predictions:[];
+ const config=[
+  {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
+  {id:'market-team-score',key:'team_score',title:'Team to Score',label:p=>p.team+' to score'},
+  {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'},
+  {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
+ ];
+ const fmt=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+'%':'—';
+ function rowsFor(item){
+  const out=[];
+  predictions.forEach(p=>{
+   const markets=p.markets||{};
+   if(item.key==='team_score'){
+    const h=markets.home_team_to_score,a=markets.away_team_to_score;
+    const best=[h&&{...h,team:p.home,side:'HOME'},a&&{...a,team:p.away,side:'AWAY'}].filter(Boolean).sort((x,y)=>Number(y.probability)-Number(x.probability))[0];
+    if(best)out.push({...best,home:p.home,away:p.away,league:p.league,date:p.date});
+   }else{
+    const m=markets[item.key];
+    if(m)out.push({...m,home:p.home,away:p.away,league:p.league,date:p.date});
+   }
+  });
+  return out.filter(x=>Number.isFinite(Number(x.probability))).sort((a,b)=>Number(b.probability)-Number(a.probability));
+ }
+ function render(item){
+  const host=document.getElementById(item.id),rows=rowsFor(item);
+  if(!rows.length){host.className='empty';host.innerHTML='<strong>No estimates available</strong>There is not enough verified historical data for this market yet.';return;}
+  host.className='tablewrap';
+  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(item.label(x))+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(x.decision||'NO BET')+(x.modelValidated?'':' · unvalidated')+'</td></tr>').join('')+'</tbody></table>';
+ }
+ config.forEach(render);
+ document.getElementById('model-status')?.remove();
+}).catch(()=>{
+ ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
+  const host=document.getElementById(id);if(host){host.className='empty';host.innerHTML='<strong>NO BET — waiting for model data</strong>Market probabilities will appear after the next successful verified data refresh.';}
  });
- modelStatus.textContent='Two highest-probability markets per match · ranked';
- if(!topRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO BET — NO MODEL ESTIMATES</strong>Verified match history is not yet sufficient to calculate market probabilities.';return;}
- predictionHost.className='tablewrap';
- predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Rank</th><th>Market</th><th>Probability</th><th>Recent form</th><th>League baseline</th><th>H2H</th><th>Actual xG</th><th>Data</th><th>Decision</th></tr></thead><tbody>'+topRows.map((x,i)=>{const hp=x.form?.home?.over15Rate,ap=x.form?.away?.over15Rate;const formText=Number.isFinite(hp)&&Number.isFinite(ap)?'O1.5 '+Math.round(hp*100)+'% / '+Math.round(ap*100)+'%':'Form n/a';const base=x.leagueBaseline;const baseText=base?.matches?(base.matches+' games · O1.5 '+Math.round((base.over15Rate||0)*100)+'% · BTTS '+Math.round((base.bttsRate||0)*100)+'%'):'League data n/a';const h2hText=x.headToHead?.matches?x.headToHead.matches+' games':'No recent H2H';const flags=x.dataAvailability||{};const adv=x.advancedStats||{};const xgText=Number.isFinite(adv.homeXg)&&Number.isFinite(adv.awayXg)?adv.homeXg+' – '+adv.awayXg:'Not available';const dataText=['xG '+(flags.xg?'yes':'—'),'stats '+(flags.statistics?'yes':'—'),'sidelined '+(flags.sidelined?flags.sidelinedCount:'—'),'news '+(flags.teamNews?'yes':'—'),'XI '+(flags.expectedLineups?'yes':'—')].join(' / ');return '<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+(i%2+1)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%<br><small>minimum '+(x.min*100).toFixed(0)+'%</small></td><td>'+formText+'</td><td>'+baseText+'</td><td>'+h2hText+'</td><td>'+xgText+'</td><td>'+dataText+'</td><td>'+escapeHtml(x.decision)+(x.modelValidated?'':' · unvalidated')+'</td></tr>';}).join('')+'</tbody></table>';
-}).catch(()=>{modelStatus.textContent='Waiting for data';});
+});
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
