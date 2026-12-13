@@ -11,7 +11,7 @@ The dashboard is connected to a scheduled API-Football fixture importer.
 5. Paste the API key into the Secret field and save. Do not put the key in a source file or send it in chat.
 6. Open **Actions → Refresh VBI football fixtures → Run workflow** to start the first import.
 
-The scheduled workflow checks today's and tomorrow's fixtures, plus yesterday's completed matches for historical data (three date requests per daily refresh). The free plan blocks the API's `last` parameter, so VBI does not use it. This means the free plan currently supplies only a small recent-history sample; deeper history may require a provider plan that permits historical fixture queries. Check the account's actual request allowance and date access.
+The scheduled workflow checks today's and tomorrow's fixtures (two date requests) and attempts to retrieve completed results for up to 30 upcoming league-season combinations (up to 32 requests total). The free plan blocks the API's `last` parameter, so VBI uses league-season fixture queries instead. Whether the account can access completed season fixtures is verified by the workflow response; unsupported league-season requests are recorded as errors and result in NO BET rather than fabricated history.
 
 ## Worldwide coverage
 
@@ -20,7 +20,7 @@ The importer requests fixtures by date without restricting the country or league
 ## Data and safety notes
 
 - The importer stores upcoming fixtures and yesterday's completed results separately; it does not invent odds or probabilities.
-- The free plan currently limits available historical depth, so the probability engine will often correctly return NO BET until enough history is available.
+- Historical depth depends on the provider's access to league-season fixtures. The probability engine returns NO BET when it cannot obtain enough completed matches.
 - Under-18 and Under-19 competitions are excluded when their competition names identify those age groups.
 - Competition type labels are best-effort labels based on competition names. Confirm each competition's actual coverage before relying on it.
 - Provider coverage and statistics vary by league, season and fixture. A listed competition does not guarantee every data field is available.
