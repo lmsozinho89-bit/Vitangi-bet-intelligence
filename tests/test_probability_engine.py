@@ -102,6 +102,16 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["status"], "INSUFFICIENT_DATA")
         self.assertEqual(result["markets"], {})
 
+    def test_team_matches_selects_latest_results_even_when_feed_is_shuffled(self):
+        rows = [
+            {"status":"FT","home":"Alpha","away":"Rival","homeGoals":1,"awayGoals":0,"date":"2026-01-01"},
+            {"status":"FT","home":"Alpha","away":"Rival","homeGoals":3,"awayGoals":0,"date":"2026-03-01"},
+            {"status":"FT","home":"Alpha","away":"Rival","homeGoals":2,"awayGoals":0,"date":"2026-02-01"},
+        ]
+        selected = team_matches(rows, "Alpha")
+        self.assertEqual([item[0] for item in selected], [1, 2, 3])
+        self.assertEqual([item[0] for item in selected[-2:]], [2, 3])
+
     def test_team_matches_does_not_count_wrong_venue(self):
         home_only = team_matches(self.history, "Alpha", "home")
         self.assertTrue(all(item[2] == "home" for item in home_only))
