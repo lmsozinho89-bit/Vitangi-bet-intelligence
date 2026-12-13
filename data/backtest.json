@@ -1,0 +1,58 @@
+{
+  "method": "Chronological walk-forward; each prediction uses only prior 90-day results",
+  "historyFixtures": 323,
+  "skippedForInsufficientHistory": 159,
+  "minimumObservationsForManualReview": 100,
+  "markets": {
+    "over_1_5": {
+      "observations": 164,
+      "brierScore": 0.1518,
+      "meanPredictedProbability": 0.7875,
+      "observedSuccessRate": 0.8232,
+      "absoluteCalibrationGap": 0.0357,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "either_team_to_score": {
+      "observations": 164,
+      "brierScore": 0.0571,
+      "meanPredictedProbability": 0.9405,
+      "observedSuccessRate": 0.939,
+      "absoluteCalibrationGap": 0.0015,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "home_team_to_score": {
+      "observations": 164,
+      "brierScore": 0.1488,
+      "meanPredictedProbability": 0.8004,
+      "observedSuccessRate": 0.811,
+      "absoluteCalibrationGap": 0.0106,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "away_team_to_score": {
+      "observations": 164,
+      "brierScore": 0.2149,
+      "meanPredictedProbability": 0.695,
+      "observedSuccessRate": 0.7256,
+      "absoluteCalibrationGap": 0.0306,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "btts": {
+      "observations": 164,
+      "brierScore": 0.2483,
+      "meanPredictedProbability": 0.5548,
+      "observedSuccessRate": 0.5976,
+      "absoluteCalibrationGap": 0.0427,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "straight_win": {
+      "observations": 164,
+      "brierScore": 0.267,
+      "meanPredictedProbability": 0.5484,
+      "observedSuccessRate": 0.4939,
+      "absoluteCalibrationGap": 0.0545,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    }
+  },
+  "modelValidation": "NOT_APPROVED",
+  "note": "This diagnostic report does not validate or enable the model. Review sample size, calibration, league coverage and market-specific performance before any approval."
+}
