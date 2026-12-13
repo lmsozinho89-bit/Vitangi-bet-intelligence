@@ -1,5 +1,5 @@
 import unittest
-from scripts.match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
+from scripts.match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
 
 
 class MatchIntelligenceTests(unittest.TestCase):
@@ -28,6 +28,19 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["matches"], 2)
         self.assertEqual(result["homeWins"], 2)
         self.assertEqual(result["awayWins"], 0)
+
+    def test_xg_is_matched_by_home_away_and_metric_type(self):
+        fixture = {"homeId": 1, "awayId": 2}
+        enrichment = {"xgfixture": [
+            {"type_id": 5304, "location": "home", "data": {"value": 1.23456}},
+            {"type_id": 5304, "location": "away", "data": {"value": 0.8}},
+            {"type_id": 5305, "participant_id": 1, "data": {"value": 1.7}},
+        ]}
+        result = extract_xg(enrichment, fixture)
+        self.assertEqual(result["homeXg"], 1.235)
+        self.assertEqual(result["awayXg"], 0.8)
+        self.assertEqual(result["homeXgot"], 1.7)
+        self.assertIsNone(result["awayXgot"])
 
     def test_enrichment_flags_are_explicit(self):
         flags = enrichment_availability({"statistics":[{"type_id":1}],"xGFixture":[],"expectedLineups":[{"team_id":1}]})
