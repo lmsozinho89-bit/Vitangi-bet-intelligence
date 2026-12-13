@@ -252,7 +252,7 @@ for fixture in sorted(
 
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
-Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":85,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":HISTORY_LOOKBACK_DAYS,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
 coverage = {
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
