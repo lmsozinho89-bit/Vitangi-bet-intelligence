@@ -137,7 +137,7 @@ Path("data/history.json").write_text(
         "historyDateRequested": history_day,
         "fixtureCount": len(history),
         "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\\n",
+    }, ensure_ascii=False, indent=2) + "\n",
     encoding="utf-8",
 )
 
@@ -149,7 +149,7 @@ out = {
     "fixtureCount": len(fixtures),
     "historyCount": len(history),
     "historyDateRequested": history_day,
-    "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(3)],
+    "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(2)],
     "errors": errors,
     "fixtures": fixtures
 }
