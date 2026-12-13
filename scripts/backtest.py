@@ -106,7 +106,7 @@ def main():
     history = json.loads(path.read_text(encoding="utf-8")).get("fixtures", [])
     result = evaluate(history)
     Path("data/backtest.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({
