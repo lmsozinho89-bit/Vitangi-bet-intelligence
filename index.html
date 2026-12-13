@@ -57,7 +57,7 @@ footer{color:#84988a}
 <div class="notice"><strong>Verified data required:</strong> Fixtures will load from the connected football data feed once its private API key is configured. VBI will never invent odds or winning probabilities.</div>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily Safe Bet target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
-<div class="stat"><small>Market thresholds</small><strong>75–80%</strong><em>Each market has its own minimum</em></div>
+<div class="stat"><small>Market thresholds</small><strong>75%+</strong><em>Markets below 75% are hidden</em></div>
 <div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
 <div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
 </section>
@@ -111,10 +111,11 @@ fetch('./data/predictions.json',{cache:'no-store'})
    if(m.probability!==null&&m.probability!==undefined)rows.push({home:p.home,away:p.away,key,prob:m.probability,min:m.minimum,decision:m.decision});
   });
  });
- modelStatus.textContent='Experimental estimates';
- if(!rows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO BET — insufficient verified history</strong>No market has enough evidence to display a probability yet.';return;}
+ modelStatus.textContent='Experimental estimates · 75% display floor';
+ const qualifyingRows=rows.filter(x=>Number.isFinite(Number(x.prob))&&Number(x.prob)>=0.75);
+ if(!qualifyingRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO QUALIFYING MARKETS — NO BET</strong>Only markets at 75% probability or higher are displayed. Lower estimates are hidden to keep the dashboard focused.';return;}
  predictionHost.className='tablewrap';
- predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
+ predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+qualifyingRows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
 }).catch(()=>{modelStatus.textContent='Waiting for data';});
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
