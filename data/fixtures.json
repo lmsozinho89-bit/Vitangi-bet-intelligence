@@ -1,15 +1,166 @@
 {
-  "updatedAt": "2026-12-13T09:42:27.381428+00:00",
+  "updatedAt": "2026-12-13T09:43:42.867973+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "API-Football",
   "fixtureCount": 964,
-  "historyCount": 801,
-  "historyDateRequested": "2026-12-12",
+  "historyCount": 0,
+  "historyLeagueSeasonsRequested": 30,
   "datesRequested": [
     "2026-12-13",
     "2026-12-14"
   ],
-  "errors": [],
+  "errors": [
+    {
+      "leagueId": 128,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 421,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 253,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 370,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 339,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 673,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 1056,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 234,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 396,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 162,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 100,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 98,
+      "season": 2027,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 99,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 190,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 380,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 589,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 188,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 647,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 410,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 274,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 275,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 1253,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 284,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 588,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 1243,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 962,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 219,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 705,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 877,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    },
+    {
+      "leagueId": 552,
+      "season": 2026,
+      "error": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    }
+  ],
   "fixtures": [
     {
       "id": 1654478,
@@ -668,7 +819,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 78,
+      "elapsed": 80,
       "leagueId": 188,
       "league": "A-League",
       "country": "Australia",
@@ -689,7 +840,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 85,
+      "elapsed": 87,
       "leagueId": 589,
       "league": "Taiwan Football Premier League",
       "country": "Chinese-Taipei",
@@ -731,7 +882,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 83,
+      "elapsed": 84,
       "leagueId": 647,
       "league": "Lao League",
       "country": "Laos",
@@ -752,7 +903,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 83,
+      "elapsed": 84,
       "leagueId": 647,
       "league": "Lao League",
       "country": "Laos",
@@ -773,7 +924,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 55,
+      "elapsed": 56,
       "leagueId": 380,
       "league": "Premier League",
       "country": "Hong-Kong",
@@ -794,7 +945,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 52,
+      "elapsed": 53,
       "leagueId": 410,
       "league": "C-League",
       "country": "Cambodia",
@@ -815,7 +966,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 52,
+      "elapsed": 53,
       "leagueId": 274,
       "league": "Liga 1",
       "country": "Indonesia",
@@ -836,7 +987,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 54,
+      "elapsed": 55,
       "leagueId": 275,
       "league": "Liga 2",
       "country": "Indonesia",
@@ -878,7 +1029,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 50,
+      "elapsed": 51,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -920,7 +1071,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 55,
+      "elapsed": 56,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -962,7 +1113,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 52,
+      "elapsed": 53,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -983,7 +1134,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 41,
+      "elapsed": 42,
       "leagueId": 284,
       "league": "Liga II",
       "country": "Romania",
@@ -1004,7 +1155,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 43,
+      "elapsed": 44,
       "leagueId": 588,
       "league": "National League",
       "country": "Myanmar",
@@ -1025,7 +1176,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 42,
+      "elapsed": 43,
       "leagueId": 588,
       "league": "National League",
       "country": "Myanmar",
@@ -1088,7 +1239,7 @@
       "timestamp": 1797154200,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 12,
+      "elapsed": 13,
       "leagueId": 219,
       "league": "2. Liga",
       "country": "Austria",

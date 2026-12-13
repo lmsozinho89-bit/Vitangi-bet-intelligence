@@ -3,7 +3,7 @@
   "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
   "warning": "Experimental, uncalibrated estimates; not guarantees. No bookmaker odds are supplied.",
   "fixtureCount": 933,
-  "historyCount": 801,
+  "historyCount": 0,
   "predictions": [
     {
       "fixtureId": 1593719,
@@ -6860,7 +6860,7 @@
       "away": "FC Renaissance",
       "status": "INSUFFICIENT_DATA",
       "sample": {
-        "home": 1,
+        "home": 0,
         "away": 0
       },
       "markets": {}
@@ -9268,8 +9268,8 @@
       "away": "Dynamo Kyiv",
       "status": "INSUFFICIENT_DATA",
       "sample": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "markets": {}
     },
@@ -12964,8 +12964,8 @@
       "away": "Forest Green",
       "status": "INSUFFICIENT_DATA",
       "sample": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "markets": {}
     },
@@ -12978,8 +12978,8 @@
       "away": "Enfield Town",
       "status": "INSUFFICIENT_DATA",
       "sample": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "markets": {}
     },
