@@ -1,8 +1,329 @@
 {
   "source": "VBI experimental Poisson model",
   "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
-  "warning": "No verified Sportmonks history is available yet. Estimates are experimental and uncalibrated; all markets remain NO BET. No bookmaker odds are supplied.",
-  "fixtureCount": 0,
-  "historyCount": 0,
-  "predictions": []
+  "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
+  "fixtureCount": 5,
+  "historyCount": 323,
+  "predictions": [
+    {
+      "fixtureId": 19722061,
+      "date": "2026-12-13 16:30:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 10,
+        "away_all": 10,
+        "home_at_home": 5,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 2.2,
+        "away": 1.75
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.9047,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9807,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8892,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8262,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7347,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4848,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19735087,
+      "date": "2026-12-13 16:30:00",
+      "league": "Bundesliga",
+      "country": null,
+      "home": "TSG Hoffenheim",
+      "away": "FC Bayern München",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 9,
+        "away_all": 9,
+        "home_at_home": 4,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 1.375,
+        "away": 1.875
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8352,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9612,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7472,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8466,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6326,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4926,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19735082,
+      "date": "2026-12-13 18:30:00",
+      "league": "Bundesliga",
+      "country": null,
+      "home": "Werder Bremen",
+      "away": "Bayer 04 Leverkusen",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 9,
+        "away_all": 9,
+        "home_at_home": 5,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 2.4,
+        "away": 1.7
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.9155,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9834,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.9093,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8173,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7432,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5345,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722060,
+      "date": "2026-12-13 19:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 10,
+        "away_all": 10,
+        "home_at_home": 4,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.75,
+        "away": 1.425
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8255,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9582,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8262,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7595,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6275,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4533,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722058,
+      "date": "2026-12-14 20:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 10,
+        "away_all": 10,
+        "home_at_home": 5,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 1.05,
+        "away": 1.225
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.6633,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.8972,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.6501,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7062,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.4591,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4013,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    }
+  ]
 }
