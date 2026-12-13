@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 
+from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
+
 THRESHOLDS = {
     "over_1_5": 0.80,
     "over_2_5": 0.75,
@@ -73,7 +75,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history):
+def estimate_fixture(fixture, history, enrichment=None):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -169,6 +171,15 @@ def estimate_fixture(fixture, history):
             "home": round(home_lambda, 3),
             "away": round(away_lambda, 3),
         },
+        "form": {
+            "home": team_profile(history, home, home_id, window=8),
+            "away": team_profile(history, away, away_id, window=8),
+            "homeAtHome": team_profile(history, home, home_id, venue="home", window=5),
+            "awayAway": team_profile(history, away, away_id, venue="away", window=5),
+        },
+        "leagueBaseline": league_baseline(history, fixture.get("leagueId"), fixture.get("league")),
+        "headToHead": head_to_head(history, fixture, window=5),
+        "dataAvailability": enrichment_availability(enrichment),
         "markets": markets,
     }
 
@@ -181,6 +192,9 @@ def main():
         return
     fixtures = json.loads(fixtures_path.read_text(encoding="utf-8")).get("fixtures", [])
     history = json.loads(history_path.read_text(encoding="utf-8")).get("fixtures", [])
+    enrichment_path = Path("data/enrichment.json")
+    enrichment_rows = json.loads(enrichment_path.read_text(encoding="utf-8")).get("fixtures", []) if enrichment_path.exists() else []
+    enrichment_by_id = {str(row.get("fixtureId")): row for row in enrichment_rows if row.get("fixtureId") is not None}
     results = []
     for fixture in fixtures:
         # Never publish pre-match probabilities for fixtures already live or finished.
@@ -192,12 +206,13 @@ def main():
                 "country": fixture.get("country"),
                 "home": fixture.get("home"),
                 "away": fixture.get("away"),
-                **estimate_fixture(fixture, history),
+                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id")))),
             })
     output = {
         "source": "VBI experimental Poisson model",
         "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
         "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
+        "analysisLayers": ["recent_form", "goal_patterns", "league_baseline", "head_to_head_context", "provider_data_availability"],
         "fixtureCount": len(results),
         "historyCount": len(history),
         "predictions": results,
