@@ -20,6 +20,7 @@ MIN_MATCHES = 5
 # Keep every market NO BET until an out-of-sample backtest and calibration review pass.
 MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
+PREMATCH_STATUSES = {"NS", "TBD"}
 MAX_GOALS = 10
 
 
@@ -163,7 +164,8 @@ def main():
     history = json.loads(history_path.read_text(encoding="utf-8")).get("fixtures", [])
     results = []
     for fixture in fixtures:
-        if fixture.get("status") not in FINISHED_STATUSES:
+        # Never publish pre-match probabilities for fixtures already live or finished.
+        if fixture.get("status") in PREMATCH_STATUSES:
             results.append({
                 "fixtureId": fixture.get("id"),
                 "date": fixture.get("date"),
