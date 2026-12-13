@@ -99,6 +99,33 @@ def head_to_head(history, fixture, window=5):
     }
 
 
+def extract_xg(enrichment, fixture):
+    """Extract fixture xG/xGoT only when Sportmonks returned typed values."""
+    row = enrichment or {}
+    records = row.get("xGFixture") or row.get("xgfixture") or []
+    output = {"homeXg": None, "awayXg": None, "homeXgot": None, "awayXgot": None}
+    for item in records:
+        metric_type = item.get("type") or {}
+        type_id = item.get("type_id") or metric_type.get("id")
+        code = str(metric_type.get("developer_name") or metric_type.get("code") or "").lower()
+        metric = "xg" if type_id == 5304 or code in {"expected_goals", "expected-goals"} else (
+            "xgot" if type_id == 5305 or code in {"expected_goals_on_target", "expected-goals-on-target"} else None
+        )
+        if not metric:
+            continue
+        side = str(item.get("location") or "").lower()
+        if side not in {"home", "away"}:
+            participant_id = item.get("participant_id")
+            if participant_id is not None and participant_id == fixture.get("homeId"):
+                side = "home"
+            elif participant_id is not None and participant_id == fixture.get("awayId"):
+                side = "away"
+        value = (item.get("data") or {}).get("value")
+        if side in {"home", "away"} and isinstance(value, (int, float)):
+            output[f"{side}{'Xg' if metric == 'xg' else 'Xgot'}"] = round(float(value), 3)
+    return output
+
+
 def enrichment_availability(enrichment):
     row = enrichment or {}
     def present(key):
