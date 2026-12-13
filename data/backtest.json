@@ -12,6 +12,30 @@
       "absoluteCalibrationGap": 0.0357,
       "status": "READY_FOR_MANUAL_REVIEW"
     },
+    "over_2_5": {
+      "observations": 164,
+      "brierScore": 0.2459,
+      "meanPredictedProbability": 0.5766,
+      "observedSuccessRate": 0.6341,
+      "absoluteCalibrationGap": 0.0575,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "under_2_5": {
+      "observations": 164,
+      "brierScore": 0.2459,
+      "meanPredictedProbability": 0.4234,
+      "observedSuccessRate": 0.3659,
+      "absoluteCalibrationGap": 0.0575,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
+    "under_3_5": {
+      "observations": 164,
+      "brierScore": 0.2545,
+      "meanPredictedProbability": 0.6288,
+      "observedSuccessRate": 0.5854,
+      "absoluteCalibrationGap": 0.0435,
+      "status": "READY_FOR_MANUAL_REVIEW"
+    },
     "either_team_to_score": {
       "observations": 164,
       "brierScore": 0.0571,

@@ -31,6 +31,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.7762,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2238,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4142,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9834,
           "minimum": 0.8,
@@ -92,6 +113,27 @@
           "probability": 0.8255,
           "minimum": 0.8,
           "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6149,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3851,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6081,
+          "minimum": 0.75,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -159,6 +201,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.3973,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.6027,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.8044,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.8972,
           "minimum": 0.8,
@@ -223,6 +286,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.7188,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2812,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.489,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9759,
           "minimum": 0.8,
@@ -283,6 +367,27 @@
         "over_1_5": {
           "probability": 0.7745,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5385,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4615,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6845,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -351,6 +456,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.7897,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2103,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.3955,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.985,
           "minimum": 0.8,
@@ -415,6 +541,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.6406,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3594,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5803,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9631,
           "minimum": 0.8,
@@ -475,6 +622,27 @@
         "over_1_5": {
           "probability": 0.7374,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4878,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5122,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7306,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -543,6 +711,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.7311,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2689,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4735,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9776,
           "minimum": 0.8,
@@ -604,6 +793,27 @@
           "probability": 0.8288,
           "minimum": 0.8,
           "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6201,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3799,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6025,
+          "minimum": 0.75,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -671,6 +881,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.4128,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5872,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7925,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.903,
           "minimum": 0.8,
@@ -732,6 +963,27 @@
           "probability": 0.6805,
           "minimum": 0.8,
           "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4172,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5828,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7891,
+          "minimum": 0.75,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -799,6 +1051,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.5952,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4048,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6286,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9542,
           "minimum": 0.8,
@@ -859,6 +1132,27 @@
         "over_1_5": {
           "probability": 0.7408,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4923,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5077,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7266,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -927,6 +1221,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.6985,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3015,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5137,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9729,
           "minimum": 0.8,
@@ -988,6 +1303,27 @@
           "probability": 0.8361,
           "minimum": 0.8,
           "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6319,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3681,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5898,
+          "minimum": 0.75,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -1055,6 +1391,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.312,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.688,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.8646,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.8589,
           "minimum": 0.8,
@@ -1119,6 +1476,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.6456,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3544,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5748,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.964,
           "minimum": 0.8,
@@ -1179,6 +1557,27 @@
         "over_1_5": {
           "probability": 0.7603,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5185,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4815,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.703,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1247,6 +1646,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.494,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.506,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7251,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9293,
           "minimum": 0.8,
@@ -1311,6 +1731,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.4605,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5395,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.754,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9193,
           "minimum": 0.8,
@@ -1371,6 +1812,27 @@
         "over_1_5": {
           "probability": 0.7717,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5345,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4655,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6882,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1439,6 +1901,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.7941,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2059,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.3893,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9855,
           "minimum": 0.8,
@@ -1503,6 +1986,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.5988,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4012,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6248,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.955,
           "minimum": 0.8,
@@ -1563,6 +2067,27 @@
         "over_1_5": {
           "probability": 0.7689,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5305,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4695,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6919,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1631,6 +2156,27 @@
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "over_2_5": {
+          "probability": 0.4303,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5697,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7787,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "either_team_to_score": {
           "probability": 0.9093,
           "minimum": 0.8,
@@ -1691,6 +2237,27 @@
         "over_1_5": {
           "probability": 0.7326,
           "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4816,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5184,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.736,
+          "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
