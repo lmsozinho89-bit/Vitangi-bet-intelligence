@@ -10,7 +10,9 @@ from pathlib import Path
 
 THRESHOLDS = {
     "over_1_5": 0.80,
-    "team_to_score": 0.80,
+    "either_team_to_score": 0.80,
+    "home_team_to_score": 0.80,
+    "away_team_to_score": 0.80,
     "btts": 0.75,
     "straight_win": 0.75,
 }
@@ -101,7 +103,9 @@ def estimate_fixture(fixture, history):
     p_home_blank = hp[0]
     p_away_blank = ap[0]
     # Either Team to Score: at least one of the two teams scores one or more goals.
-    team_to_score = 1 - (p_home_blank * p_away_blank)
+    either_team_to_score = 1 - (p_home_blank * p_away_blank)
+    home_team_to_score = 1 - p_home_blank
+    away_team_to_score = 1 - p_away_blank
     btts = (1 - p_home_blank) * (1 - p_away_blank)
     p_total_0 = hp[0] * ap[0]
     p_total_1 = hp[0] * ap[1] + hp[1] * ap[0]
@@ -111,7 +115,9 @@ def estimate_fixture(fixture, history):
     straight_probability = max(home_win, away_win)
     values = {
         "over_1_5": over15,
-        "team_to_score": team_to_score,
+        "either_team_to_score": either_team_to_score,
+        "home_team_to_score": home_team_to_score,
+        "away_team_to_score": away_team_to_score,
         "btts": btts,
         "straight_win": straight_probability,
     }
