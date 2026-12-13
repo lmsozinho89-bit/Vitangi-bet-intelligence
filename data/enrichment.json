@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T19:27:09.784575+00:00",
+  "updatedAt": "2026-12-13T19:28:31.891828+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -9,10 +9,46 @@
     "prematchNews": "prematchNews"
   },
   "fixtureCount": 4,
+  "coverage": {
+    "requestedFixtures": 4,
+    "features": {
+      "statistics": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 0
+      },
+      "xG": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "expectedLineups": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "sidelined": {
+        "availableFixtures": 4,
+        "coverageRate": 1.0,
+        "providerErrors": 0
+      },
+      "prematchNews": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "lineups": {
+        "availableFixtures": 1,
+        "coverageRate": 0.25,
+        "providerErrors": 0
+      }
+    },
+    "note": "Feature availability is measured from returned non-empty data; unavailable optional fields are not treated as zero."
+  },
   "fixtures": [
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-13T19:27:03.596076+00:00",
+      "fetchedAt": "2026-12-13T19:28:25.476744+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -380,7 +416,7 @@
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-13T19:27:06.055465+00:00",
+      "fetchedAt": "2026-12-13T19:28:27.911147+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -509,7 +545,7 @@
     },
     {
       "fixtureId": 19722051,
-      "fetchedAt": "2026-12-13T19:27:07.313738+00:00",
+      "fetchedAt": "2026-12-13T19:28:29.222227+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -550,7 +586,7 @@
     },
     {
       "fixtureId": 19735072,
-      "fetchedAt": "2026-12-13T19:27:08.666511+00:00",
+      "fetchedAt": "2026-12-13T19:28:30.605863+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],

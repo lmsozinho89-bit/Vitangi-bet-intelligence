@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T19:27:09.784575+00:00",
+  "updatedAt": "2026-12-13T19:28:31.891828+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
@@ -94,6 +94,42 @@
   "enrichmentAuditStatus": "partial",
   "enrichmentFixtureCount": 4,
   "enrichmentRequestedFixtureCount": 4,
+  "enrichmentFeatureCoverage": {
+    "requestedFixtures": 4,
+    "features": {
+      "statistics": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 0
+      },
+      "xG": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "expectedLineups": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "sidelined": {
+        "availableFixtures": 4,
+        "coverageRate": 1.0,
+        "providerErrors": 0
+      },
+      "prematchNews": {
+        "availableFixtures": 0,
+        "coverageRate": 0.0,
+        "providerErrors": 4
+      },
+      "lineups": {
+        "availableFixtures": 1,
+        "coverageRate": 0.25,
+        "providerErrors": 0
+      }
+    },
+    "note": "Feature availability is measured from returned non-empty data; unavailable optional fields are not treated as zero."
+  },
   "enrichmentErrors": [
     {
       "fixtureId": 19722058,
