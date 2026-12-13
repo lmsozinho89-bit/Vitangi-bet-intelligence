@@ -6,7 +6,6 @@ on:
       - '.github/workflows/refresh-fixtures.yml'
       - 'scripts/**'
       - 'tests/**'
-      - 'data/enrichment.json'
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * *"
