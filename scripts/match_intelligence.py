@@ -1,8 +1,25 @@
 #!/usr/bin/env python3
 """Transparent match-context metrics derived only from verified Sportmonks results."""
-from collections import Counter
+from datetime import datetime, timezone
 
 FINISHED = {"FT", "AET", "PEN"}
+
+
+def _recency_key(row):
+    """Normalize provider timestamps so mixed date formats sort chronologically."""
+    timestamp = row.get("timestamp")
+    if isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool):
+        return float(timestamp)
+    value = row.get("date")
+    if isinstance(value, str):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed.timestamp()
+        except ValueError:
+            pass
+    return float("-inf")
 
 
 def _valid(row):
@@ -32,8 +49,7 @@ def team_profile(history, team, team_id=None, venue=None, window=8):
             rows.append((row, row["homeGoals"], row["awayGoals"]))
         elif venue in (None, "away") and _is_team(row, team, team_id, "away"):
             rows.append((row, row["awayGoals"], row["homeGoals"]))
-    rows.sort(key=lambda item: str(item[0].get('date') or item[0].get('timestamp') or ''))
-    rows.sort(key=lambda item: str(item[0].get('date') or item[0].get('timestamp') or ''))
+    rows.sort(key=lambda item: _recency_key(item[0]))
     rows = rows[-window:]
     n = len(rows)
     if not n:
@@ -90,7 +106,7 @@ def head_to_head(history, fixture, window=5):
             hg, ag = row["homeGoals"], row["awayGoals"]
             home_goals, away_goals = (hg, ag) if direct else (ag, hg)
             rows.append((str(row.get("date") or row.get("timestamp") or ""), home_goals, away_goals))
-    rows.sort(key=lambda item: item[0])
+    rows.sort(key=lambda item: _recency_key({"date": item[0]}))
     rows = [(home_goals, away_goals) for _, home_goals, away_goals in rows[-window:]]
     n = len(rows)
     if not n:
