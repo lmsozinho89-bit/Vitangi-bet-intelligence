@@ -34,6 +34,27 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertAlmostEqual(result["awayScoringRate"], 2 / 3, places=3)
         self.assertEqual(league_baseline(self.history, 999)["matches"], 0)
 
+    def test_small_league_rates_are_shrunk_toward_other_competitions(self):
+        other = [
+            {"status":"FT","home":"C","away":"D","homeGoals":2,"awayGoals":1,"leagueId":9,"league":"Other"},
+            {"status":"FT","home":"E","away":"F","homeGoals":3,"awayGoals":2,"leagueId":9,"league":"Other"},
+            {"status":"FT","home":"G","away":"H","homeGoals":1,"awayGoals":1,"leagueId":9,"league":"Other"},
+        ]
+        result = league_baseline(self.history + other, 8, prior_matches=20)
+        raw_rate = result["rawRates"]["bttsRate"]
+        other_rate = 1.0
+        self.assertGreater(result["shrinkageWeight"], 0)
+        self.assertGreater(result["bttsRate"], raw_rate)
+        self.assertLess(result["bttsRate"], other_rate)
+        self.assertEqual(result["comparisonMatches"], 3)
+        self.assertEqual(result["baselineMethod"], "competition rates shrunk toward leave-one-league-out global rates")
+
+    def test_league_baseline_does_not_shrink_when_no_comparison_league_exists(self):
+        result = league_baseline(self.history, 8)
+        self.assertEqual(result["priorMatches"], 0)
+        self.assertEqual(result["shrinkageWeight"], 0)
+        self.assertEqual(result["bttsRate"], result["rawRates"]["bttsRate"])
+
     def test_head_to_head_respects_home_away_identity(self):
         result = head_to_head(self.history, {"home":"Alpha","away":"Beta","homeId":1,"awayId":2})
         self.assertEqual(result["matches"], 2)
