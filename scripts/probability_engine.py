@@ -181,6 +181,7 @@ def estimate_fixture(fixture, history, enrichment=None):
     ap = poisson_probabilities(away_lambda)
 
     home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
+    draw_probability = sum(hp[i] * ap[i] for i in range(min(len(hp), len(ap))))
     away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
     # Score probabilities combine the Poisson goal estimate with each side's
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
@@ -240,6 +241,10 @@ def estimate_fixture(fixture, history, enrichment=None):
         }
         if market == "straight_win":
             entry["selection"] = straight_selection
+            entry["homeWinProbability"] = round(home_win, 4)
+            entry["drawProbability"] = round(draw_probability, 4)
+            entry["awayWinProbability"] = round(away_win, 4)
+            entry["selectionProbability"] = round(straight_probability, 4)
         markets[market] = entry
 
     return {
@@ -253,6 +258,12 @@ def estimate_fixture(fixture, history, enrichment=None):
         "expectedGoals": {
             "home": round(home_lambda, 3),
             "away": round(away_lambda, 3),
+        },
+        "matchOutcomeProbabilities": {
+            "homeWin": round(home_win, 4),
+            "draw": round(draw_probability, 4),
+            "awayWin": round(away_win, 4),
+            "sum": round(home_win + draw_probability + away_win, 6),
         },
         "teamScoringModel": {
             "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
