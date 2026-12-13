@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timedelta
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
+from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
 
 
 class BacktestTests(unittest.TestCase):
@@ -142,6 +142,21 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 0)
         self.assertIsNone(result["hitRate"])
         self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
+
+    def test_straight_win_scores_the_selected_side_not_always_the_home_side(self):
+        home_win = {"homeGoals": 2, "awayGoals": 0}
+        away_win = {"homeGoals": 0, "awayGoals": 2}
+        draw = {"homeGoals": 1, "awayGoals": 1}
+        self.assertEqual(_straight_win_outcome(home_win, "HOME"), 1)
+        self.assertEqual(_straight_win_outcome(home_win, "AWAY"), 0)
+        self.assertEqual(_straight_win_outcome(away_win, "AWAY"), 1)
+        self.assertEqual(_straight_win_outcome(away_win, "HOME"), 0)
+        self.assertEqual(_straight_win_outcome(draw, "HOME"), 0)
+        self.assertEqual(_straight_win_outcome(draw, "AWAY"), 0)
+
+    def test_invalid_straight_win_selection_is_rejected(self):
+        with self.assertRaises(ValueError):
+            _straight_win_outcome({"homeGoals": 1, "awayGoals": 0}, "DRAW")
 
     def test_draw_is_not_a_straight_win(self):
         result = outcomes({"homeGoals": 1, "awayGoals": 1})
