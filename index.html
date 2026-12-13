@@ -48,6 +48,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <section class="section"><div class="sectionhead"><h2>12 Betting Markets</h2><span class="pill">Analysis framework</span></div><div class="markets">
 <div class="market"><b>01</b><span>Over 1.5 Goals</span></div><div class="market"><b>02</b><span>Over 2.5 Goals</span></div><div class="market"><b>03</b><span>Under 2.5 Goals</span></div><div class="market"><b>04</b><span>Under 3.5 Goals</span></div><div class="market"><b>05</b><span>Both Teams to Score</span></div><div class="market"><b>06</b><span>Team to Score</span></div><div class="market"><b>07</b><span>Straight Win</span></div><div class="market"><b>08</b><span>Double Chance</span></div><div class="market"><b>09</b><span>Draw No Bet</span></div><div class="market"><b>10</b><span>First-Half Goals</span></div><div class="market"><b>11</b><span>Half Time / Full Time</span></div><div class="market"><b>12</b><span>Team Total Goals</span></div>
 </div></section>
+<section class="section"><div class="sectionhead"><h2>Market Probability Analysis</h2><span class="pill" id="model-status">Waiting for model data</span></div><div id="predictions" class="empty"><strong>NO BET — waiting for historical data</strong>Probabilities appear only when verified results provide enough history.</div></section>
 <section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">3–4 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own agreed probability threshold. The 3–4 odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Team to Score · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
@@ -55,6 +56,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const fixtureHost=document.getElementById('fixtures');
 const statusHost=document.getElementById('feed-status');
+const predictionHost=document.getElementById('predictions');
+const modelStatus=document.getElementById('model-status');
 let fixtureData=[];
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderFixtures(){
@@ -68,6 +71,22 @@ function renderFixtures(){
 document.getElementById('search').addEventListener('input',renderFixtures);
 document.getElementById('competition').addEventListener('change',renderFixtures);
 fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];statusHost.textContent=data.updatedAt?'Updated '+new Date(data.updatedAt).toLocaleString():'Waiting for API key';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Fixture feed not available yet</strong>Add the API key in GitHub Actions secrets, then run the refresh workflow.';});
+
+fetch('./data/predictions.json',{cache:'no-store'})
+.then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
+.then(data=>{
+ const rows=[];
+ (data.predictions||[]).forEach(p=>{
+  Object.entries(p.markets||{}).forEach(([key,m])=>{
+   if(m.probability!==null&&m.probability!==undefined)rows.push({home:p.home,away:p.away,key,prob:m.probability,min:m.minimum,decision:m.decision});
+  });
+ });
+ modelStatus.textContent='Experimental estimates';
+ if(!rows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO BET — insufficient verified history</strong>No market has enough evidence to display a probability yet.';return;}
+ predictionHost.className='tablewrap';
+ predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml(x.key.replace(/_/g,' '))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
+}).catch(()=>{modelStatus.textContent='Waiting for data';});
+
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>
