@@ -1,5 +1,5 @@
 import unittest
-from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities
+from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities, _shrunk_average
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -47,6 +47,32 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreater(result["expectedGoals"]["away"], 0)
         self.assertIn("venue scoring rate", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
+
+    def test_shrinkage_reduces_extreme_small_sample_rates(self):
+        self.assertAlmostEqual(_shrunk_average([4.0], 2.0, prior_matches=4), 2.4)
+        self.assertEqual(_shrunk_average([], 1.7), 1.7)
+
+    def test_expected_goals_use_league_relative_attack_and_defence(self):
+        history = []
+        for i in range(5):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"HomeRival{i}",
+                "homeId": 1, "awayId": 100 + i, "leagueId": 10,
+                "homeGoals": 3, "awayGoals": 0,
+            })
+            history.append({
+                "status": "FT", "home": f"AwayRival{i}", "away": "Beta",
+                "homeId": 200 + i, "awayId": 2, "leagueId": 10,
+                "homeGoals": 0, "awayGoals": 2,
+            })
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta", "homeId": 1, "awayId": 2, "leagueId": 10},
+            history,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["teamScoringModel"]["leaguePriorSource"], "competition")
+        self.assertAlmostEqual(result["expectedGoals"]["home"], 1.037, places=3)
+        self.assertAlmostEqual(result["expectedGoals"]["away"], 0.691, places=3)
 
     def test_poisson_distribution_captures_tail_without_fixed_ten_goal_cutoff(self):
         probabilities = poisson_probabilities(5.0)
