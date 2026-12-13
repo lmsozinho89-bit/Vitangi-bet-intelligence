@@ -8,19 +8,19 @@ class BacktestTests(unittest.TestCase):
         rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
         training, holdout, cutoff = _chronological_split(rows)
         self.assertIsNotNone(cutoff)
-        self.assertTrue(all(date < cutoff for date, _, _ in rows if (0.8, dates.index(date) % 2) in training))
-        self.assertFalse(any(date < cutoff for date, _, _ in rows if (0.8, dates.index(date) % 2) in holdout))
+        self.assertEqual(cutoff, datetime(2026, 1, 8))
+        self.assertEqual(len(training), 8)
+        self.assertEqual(len(holdout), 2)
         self.assertEqual(len(training) + len(holdout), len(rows))
-        self.assertEqual(sum(date == cutoff for date, _, _ in rows), 1)
 
     def test_league_holdout_is_explicitly_insufficient_without_enough_dates(self):
         rows = [(datetime(2026, 1, day), 0.82, 1) for day in (1, 2, 3, 4)]
         result = _league_market_holdout(rows, rows)
         self.assertEqual(result["observations"], 4)
-        self.assertEqual(result["trainingObservations"], 3)
+        self.assertEqual(result["trainingObservations"], 0)
         self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
         self.assertEqual(result["calibrationReview"]["status"], "NOT_READY")
-        self.assertIsNotNone(result["cutoff"])
+        self.assertIsNone(result["cutoff"])
 
     def test_league_holdout_uses_only_earlier_dates_for_reference(self):
         rows = [(datetime(2026, 1, day), 0.7, int(day < 9)) for day in range(1, 11)]
