@@ -1,5 +1,5 @@
 import unittest
-from scripts.backtest import outcomes
+from scripts.backtest import outcomes, _summarize_threshold
 
 
 class BacktestTests(unittest.TestCase):
@@ -15,6 +15,18 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["away_team_to_score"], 1)
         self.assertEqual(result["btts"], 1)
         self.assertEqual(result["straight_win"], 1)
+
+    def test_threshold_summary_uses_only_qualifying_predictions(self):
+        result = _summarize_threshold([(0.82, 1), (0.91, 0), (0.85, 1)])
+        self.assertEqual(result["observations"], 3)
+        self.assertAlmostEqual(result["hitRate"], 2 / 3, places=4)
+        self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
+
+    def test_empty_threshold_summary_is_explicit(self):
+        result = _summarize_threshold([])
+        self.assertEqual(result["observations"], 0)
+        self.assertIsNone(result["hitRate"])
+        self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
 
     def test_draw_is_not_a_straight_win(self):
         result = outcomes({"homeGoals": 1, "awayGoals": 1})
