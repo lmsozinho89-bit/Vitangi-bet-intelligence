@@ -29,13 +29,13 @@ def normalized_name(name):
 def is_excluded(name):
     # Match common spellings such as U18, U-18, U 18, Under-19 and Under 19.
     n = normalized_name(name)
-    return bool(re.search(r"\\b(?:u\\s*18|under\\s*18|u\\s*19|under\\s*19)\\b", n))
+    return bool(re.search(r"\b(?:u\s*18|under\s*18|u\s*19|under\s*19)\\b", n))
 
 def competition_type(name):
     n = normalized_name(name)
     if any(x in n for x in ("women", "woman", "feminine", "femenina", "femminile", "ladies")):
         return "women"
-    if re.search(r"\\b(?:u\\s*21|under\\s*21)\\b", n):
+    if re.search(r"\b(?:u\s*21|under\s*21)\\b", n):
         return "u21"
     if any(x in n for x in ("amateur", "regional", "county", "district", "non league")):
         return "amateur"
