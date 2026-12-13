@@ -62,6 +62,10 @@ footer{color:#84988a}
 <div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
 </section>
 <section class="section">
+<div class="sectionhead"><h2>Coverage &amp; Model Audit</h2><span class="pill" id="audit-status">Loading audit</span></div>
+<div id="audit-summary" class="empty">Loading verified data coverage and historical model test results.</div>
+</section>
+<section class="section">
 <div class="sectionhead"><h2>Match Intelligence</h2><span class="pill" id="feed-status">Feed setup pending</span></div>
 <div class="controls"><input id="search" type="search" placeholder="Search team or league" aria-label="Search team or league"><select id="competition" aria-label="Competition type"><option value="all">All eligible competitions</option><option value="men">Men's football</option><option value="women">Women's football</option><option value="amateur">Amateur football</option><option value="u21">Under-21</option></select></div>
 <div id="fixtures" class="empty"><strong>Waiting for the first verified fixture update</strong>Worldwide competitions are being prepared. Under-18 and Under-19 competitions are excluded.</div>
@@ -102,6 +106,20 @@ document.getElementById('search').addEventListener('input',renderFixtures);
 document.getElementById('competition').addEventListener('change',renderFixtures);
 fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];const blocked=(data.errors||[]).some(e=>/\b(access|suspend|ratelimit|rate limit)\b/i.test(String(e.error||'')));if(blocked){statusHost.textContent='Provider access blocked';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Football data access is suspended</strong>VBI is keeping the existing data safe. No new fixtures or predictions will be shown until the data provider restores access.';return;}statusHost.textContent=data.updatedAt?'Updated '+new Date(data.updatedAt).toLocaleString():'Waiting for API key';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Fixture feed not available yet</strong>Add the API key in GitHub Actions secrets, then run the refresh workflow.';});
 
+fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No coverage data');return r.json();}).then(data=>{
+ const leagues=Number(data.historyLeagueCount)||0;
+ const summary=document.getElementById('audit-summary');
+ document.getElementById('audit-status').textContent='Live feed coverage';
+ summary.className='tablewrap';
+ summary.innerHTML='<p><strong>Historical results:</strong> '+(Number(data.historyCount)||0)+' matches across '+leagues+' leagues.</p><p><strong>Upcoming fixtures:</strong> '+(Number(data.fixtureCount)||0)+'.</p><p><strong>Coverage target:</strong> 10–15+ leagues. Current feed is below target; coverage depends on competitions available in the Sportmonks account.</p>';
+}).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
+fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
+ const host=document.getElementById('audit-summary');
+ const rows=Object.entries(data.markets||{}).map(([market,m])=>'<tr><td>'+escapeHtml(market.replace(/_/g,' '))+'</td><td>'+(m.observations??0)+'</td><td>'+(m.brierScore??'—')+'</td><td>'+((m.absoluteCalibrationGap*100).toFixed(1))+'%</td><td>'+escapeHtml(m.status||'Pending')+'</td></tr>').join('');
+ const report='<h3>Historical walk-forward test</h3><p><strong>Model status:</strong> '+escapeHtml(data.modelValidation||'NOT APPROVED')+'</p><p><strong>Matches tested:</strong> '+(data.historyFixtures||0)+' historical matches; '+(data.skippedForInsufficientHistory||0)+' skipped for insufficient prior history.</p><div class="tablewrap"><table><thead><tr><th>Market</th><th>Samples</th><th>Brier score ↓</th><th>Calibration gap</th><th>Review status</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><small>Diagnostic only. “Ready for manual review” is not model approval or a betting recommendation. More leagues and independent validation are still required.</small></p>';
+ host.innerHTML=host.innerHTML+report;
+ document.getElementById('audit-status').textContent='Audit report loaded · NOT APPROVED';
+}).catch(()=>{document.getElementById('audit-status').textContent='Backtest pending';});
 fetch('./data/predictions.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
