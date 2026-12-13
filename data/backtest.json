@@ -11,11 +11,12 @@
       "observedSuccessRate": 0.8243,
       "absoluteCalibrationGap": 0.0418,
       "status": "READY_FOR_MANUAL_REVIEW",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 167,
         "hitRate": 0.8204,
         "brierScore": 0.1537,
-        "meanPredictedProbability": 0.8618,
+        "meanPredictedProbability": 0.8619,
         "status": "READY_FOR_MANUAL_REVIEW"
       },
       "calibrationBins": [
@@ -63,12 +64,13 @@
       "meanPredictedProbability": 0.5687,
       "observedSuccessRate": 0.5911,
       "absoluteCalibrationGap": 0.0224,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 36,
         "hitRate": 0.6389,
-        "brierScore": 0.2506,
-        "meanPredictedProbability": 0.807,
+        "brierScore": 0.2507,
+        "meanPredictedProbability": 0.8071,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
@@ -99,7 +101,7 @@
         {
           "range": "0.8-0.9",
           "observations": 15,
-          "meanPredicted": 0.8376,
+          "meanPredicted": 0.8377,
           "observedRate": 0.6667
         },
         {
@@ -116,7 +118,8 @@
       "meanPredictedProbability": 0.4313,
       "observedSuccessRate": 0.4089,
       "absoluteCalibrationGap": 0.0224,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 7,
         "hitRate": 0.5714,
@@ -166,10 +169,11 @@
     "under_3_5": {
       "observations": 313,
       "brierScore": 0.2524,
-      "meanPredictedProbability": 0.638,
+      "meanPredictedProbability": 0.6379,
       "observedSuccessRate": 0.607,
       "absoluteCalibrationGap": 0.0309,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 78,
         "hitRate": 0.641,
@@ -181,7 +185,7 @@
         {
           "range": "0.0-0.5",
           "observations": 52,
-          "meanPredicted": 0.3999,
+          "meanPredicted": 0.3998,
           "observedRate": 0.5769
         },
         {
@@ -223,6 +227,7 @@
       "observedSuccessRate": 0.9489,
       "absoluteCalibrationGap": 0.0102,
       "status": "READY_FOR_MANUAL_REVIEW",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 307,
         "hitRate": 0.9479,
@@ -258,6 +263,7 @@
       "observedSuccessRate": 0.7827,
       "absoluteCalibrationGap": 0.0031,
       "status": "READY_FOR_MANUAL_REVIEW",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 146,
         "hitRate": 0.8219,
@@ -310,7 +316,8 @@
       "meanPredictedProbability": 0.7183,
       "observedSuccessRate": 0.7476,
       "absoluteCalibrationGap": 0.0293,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 89,
         "hitRate": 0.7303,
@@ -363,7 +370,8 @@
       "meanPredictedProbability": 0.5593,
       "observedSuccessRate": 0.5815,
       "absoluteCalibrationGap": 0.0222,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 12,
         "hitRate": 0.5,
@@ -410,12 +418,13 @@
       "meanPredictedProbability": 0.5243,
       "observedSuccessRate": 0.4377,
       "absoluteCalibrationGap": 0.0866,
-      "status": "READY_FOR_MANUAL_REVIEW",
+      "status": "INSUFFICIENT_SAMPLE",
+      "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 15,
         "hitRate": 0.4667,
-        "brierScore": 0.3807,
-        "meanPredictedProbability": 0.8249,
+        "brierScore": 0.3808,
+        "meanPredictedProbability": 0.8251,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
@@ -446,13 +455,13 @@
         {
           "range": "0.8-0.9",
           "observations": 7,
-          "meanPredicted": 0.8421,
+          "meanPredicted": 0.8422,
           "observedRate": 0.4286
         },
         {
           "range": "0.9-1.0",
           "observations": 2,
-          "meanPredicted": 0.9299,
+          "meanPredicted": 0.9302,
           "observedRate": 0.5
         }
       ]
@@ -502,7 +511,7 @@
       },
       "straight_win": {
         "observations": 71,
-        "brierScore": 0.2831,
+        "brierScore": 0.2832,
         "observedSuccessRate": 0.4648
       }
     },
