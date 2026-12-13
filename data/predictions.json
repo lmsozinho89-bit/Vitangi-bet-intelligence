@@ -9,166 +9,9 @@
     "head_to_head_context",
     "provider_data_availability"
   ],
-  "fixtureCount": 43,
+  "fixtureCount": 42,
   "historyCount": 471,
   "predictions": [
-    {
-      "fixtureId": 19722060,
-      "date": "2026-12-13 19:00:00",
-      "league": "Premier League",
-      "country": null,
-      "home": "Crystal Palace",
-      "away": "Manchester United",
-      "status": "ESTIMATED",
-      "sample": {
-        "home_all": 8,
-        "away_all": 8,
-        "home_at_home": 5,
-        "away_away": 5
-      },
-      "expectedGoals": {
-        "home": 1.8,
-        "away": 1.5
-      },
-      "form": {
-        "home": {
-          "matches": 8,
-          "goalsForAvg": 1.125,
-          "goalsAgainstAvg": 2.875,
-          "over15Rate": 1.0,
-          "over25Rate": 0.75,
-          "bttsRate": 0.625,
-          "cleanSheetRate": 0.0,
-          "failedToScoreRate": 0.375
-        },
-        "away": {
-          "matches": 8,
-          "goalsForAvg": 1.125,
-          "goalsAgainstAvg": 2.625,
-          "over15Rate": 1.0,
-          "over25Rate": 0.75,
-          "bttsRate": 0.5,
-          "cleanSheetRate": 0.0,
-          "failedToScoreRate": 0.5
-        },
-        "homeAtHome": {
-          "matches": 5,
-          "goalsForAvg": 1.6,
-          "goalsAgainstAvg": 2.4,
-          "over15Rate": 1.0,
-          "over25Rate": 0.8,
-          "bttsRate": 0.8,
-          "cleanSheetRate": 0.0,
-          "failedToScoreRate": 0.2
-        },
-        "awayAway": {
-          "matches": 5,
-          "goalsForAvg": 0.6,
-          "goalsAgainstAvg": 2.0,
-          "over15Rate": 1.0,
-          "over25Rate": 0.4,
-          "bttsRate": 0.6,
-          "cleanSheetRate": 0.0,
-          "failedToScoreRate": 0.4
-        }
-      },
-      "leagueBaseline": {
-        "matches": 148,
-        "goalsPerMatch": 2.797,
-        "over15Rate": 0.791,
-        "over25Rate": 0.5,
-        "bttsRate": 0.514,
-        "status": "AVAILABLE"
-      },
-      "headToHead": {
-        "matches": 0,
-        "status": "NO_RECENT_H2H"
-      },
-      "dataAvailability": {
-        "statistics": false,
-        "statisticsCount": 0,
-        "xg": false,
-        "expectedLineups": false,
-        "expectedLineupsCount": 0,
-        "teamNews": false,
-        "sidelined": true,
-        "sidelinedCount": 4,
-        "lineups": true,
-        "lineupsCount": 40
-      },
-      "advancedStats": {
-        "homeXg": null,
-        "awayXg": null,
-        "homeXgot": null,
-        "awayXgot": null
-      },
-      "markets": {
-        "over_1_5": {
-          "probability": 0.8414,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "over_2_5": {
-          "probability": 0.6406,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_2_5": {
-          "probability": 0.3594,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_3_5": {
-          "probability": 0.5803,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "either_team_to_score": {
-          "probability": 0.9631,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "home_team_to_score": {
-          "probability": 0.8347,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.7769,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "btts": {
-          "probability": 0.6485,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "straight_win": {
-          "probability": 0.4492,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET",
-          "selection": "HOME"
-        }
-      }
-    },
     {
       "fixtureId": 19722058,
       "date": "2026-12-14 20:00:00",
@@ -405,8 +248,8 @@
         "expectedLineups": false,
         "expectedLineupsCount": 0,
         "teamNews": false,
-        "sidelined": true,
-        "sidelinedCount": 14,
+        "sidelined": false,
+        "sidelinedCount": 0,
         "lineups": false,
         "lineupsCount": 0
       },
@@ -562,8 +405,8 @@
         "expectedLineups": false,
         "expectedLineupsCount": 0,
         "teamNews": false,
-        "sidelined": true,
-        "sidelinedCount": 3,
+        "sidelined": false,
+        "sidelinedCount": 0,
         "lineups": false,
         "lineupsCount": 0
       },

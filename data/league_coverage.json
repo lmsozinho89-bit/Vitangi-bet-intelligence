@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T18:53:36.701796+00:00",
+  "updatedAt": "2026-12-13T19:07:17.318008+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
@@ -92,23 +92,38 @@
   "coverageTargetMinimum": 15,
   "coverageGap": 9,
   "enrichmentAuditStatus": "partial",
-  "enrichmentFixtureCount": 4,
+  "enrichmentFixtureCount": 1,
   "enrichmentRequestedFixtureCount": 4,
   "enrichmentErrors": [
     {
-      "fixtureId": 19722060,
+      "fixtureId": 19722058,
       "group": "xG",
       "error": "HTTP 403: optional xG data unavailable"
     },
     {
-      "fixtureId": 19722060,
+      "fixtureId": 19722058,
       "group": "expectedLineups",
       "error": "HTTP 403: optional expectedLineups data unavailable"
     },
     {
-      "fixtureId": 19722060,
+      "fixtureId": 19722058,
       "group": "prematchNews",
       "error": "HTTP 403: optional prematchNews data unavailable"
+    },
+    {
+      "fixtureId": 19735080,
+      "group": "sidelined",
+      "error": "HTTP 429: optional sidelined data unavailable"
+    },
+    {
+      "fixtureId": 19722051,
+      "group": "statisticsLineups",
+      "error": "HTTP 429: optional statisticsLineups data unavailable"
+    },
+    {
+      "fixtureId": 19735072,
+      "group": "statisticsLineups",
+      "error": "HTTP 429: optional statisticsLineups data unavailable"
     }
   ]
 }
