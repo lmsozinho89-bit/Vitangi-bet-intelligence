@@ -85,60 +85,61 @@ for offset in range(2):
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         errors.append({"date": day, "error": str(exc)})
 
-# The free provider plan blocks the "last" parameter. Instead, request
-# season fixtures by league (no country whitelist), then retain completed
-# results. A cap keeps the daily request budget predictable.
-league_seasons = []
+# The free provider plan blocks "last" and current-season history queries,
+# but reports access to historical seasons 2022-2024. Request a bounded
+# worldwide sample of leagues across those seasons (no country whitelist).
+league_ids = []
 for match in fixtures:
-    league_id, season = match.get("leagueId"), match.get("season")
-    pair = (league_id, season)
-    if league_id and season and pair not in league_seasons:
-        league_seasons.append(pair)
-    if len(league_seasons) >= 30:
+    league_id = match.get("leagueId")
+    if league_id and league_id not in league_ids:
+        league_ids.append(league_id)
+    if len(league_ids) >= 25:
         break
 
-for league_id, season in league_seasons:
-    query = urllib.parse.urlencode({
-        "league": league_id,
-        "season": season,
-        "timezone": TZ,
-    })
-    req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        if payload.get("errors"):
-            errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
-            continue
-        for item in payload.get("response", []):
-            league = item.get("league") or {}
-            name = league.get("name") or "Unknown competition"
-            if is_excluded(name):
+seasons_requested = [2024, 2023, 2022]
+for league_id in league_ids:
+    for season in seasons_requested:
+        query = urllib.parse.urlencode({
+            "league": league_id,
+            "season": season,
+            "timezone": TZ,
+        })
+        req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if payload.get("errors"):
+                errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
                 continue
-            fixture = item.get("fixture") or {}
-            status = (fixture.get("status") or {}).get("short")
-            teams = item.get("teams") or {}
-            goals = item.get("goals") or {}
-            home, away = teams.get("home") or {}, teams.get("away") or {}
-            hg, ag = goals.get("home"), goals.get("away")
-            if status not in {"FT", "AET", "PEN"} or not isinstance(hg, int) or not isinstance(ag, int):
-                continue
-            history.append({
-                "id": fixture.get("id"),
-                "date": fixture.get("date"),
-                "timestamp": fixture.get("timestamp"),
-                "status": status,
-                "league": name,
-                "country": league.get("country"),
-                "home": home.get("name"),
-                "away": away.get("name"),
-                "homeId": home.get("id"),
-                "awayId": away.get("id"),
-                "homeGoals": hg,
-                "awayGoals": ag,
-            })
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        errors.append({"leagueId": league_id, "season": season, "error": str(exc)})
+            for item in payload.get("response", []):
+                league = item.get("league") or {}
+                name = league.get("name") or "Unknown competition"
+                if is_excluded(name):
+                    continue
+                fixture = item.get("fixture") or {}
+                status = (fixture.get("status") or {}).get("short")
+                teams = item.get("teams") or {}
+                goals = item.get("goals") or {}
+                home, away = teams.get("home") or {}, teams.get("away") or {}
+                hg, ag = goals.get("home"), goals.get("away")
+                if status not in {"FT", "AET", "PEN"} or not isinstance(hg, int) or not isinstance(ag, int):
+                    continue
+                history.append({
+                    "id": fixture.get("id"),
+                    "date": fixture.get("date"),
+                    "timestamp": fixture.get("timestamp"),
+                    "status": status,
+                    "league": name,
+                    "country": league.get("country"),
+                    "home": home.get("name"),
+                    "away": away.get("name"),
+                    "homeId": home.get("id"),
+                    "awayId": away.get("id"),
+                    "homeGoals": hg,
+                    "awayGoals": ag,
+                })
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            errors.append({"leagueId": league_id, "season": season, "error": str(exc)})
 
 unique_history = {item["id"]: item for item in history if item.get("id") is not None}
 history = sorted(unique_history.values(), key=lambda x: x.get("timestamp") or 0)
@@ -147,10 +148,11 @@ Path("data/history.json").write_text(
     json.dumps({
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "API-Football",
-        "leagueSeasonsRequested": len(league_seasons),
+        "leagueCount": len(league_ids),
+        "seasonsRequested": seasons_requested,
         "fixtureCount": len(history),
         "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\n",
+    }, ensure_ascii=False, indent=2) + "\\n",
     encoding="utf-8",
 )
 
@@ -161,7 +163,8 @@ out = {
     "source": "API-Football",
     "fixtureCount": len(fixtures),
     "historyCount": len(history),
-    "historyLeagueSeasonsRequested": len(league_seasons),
+    "historyLeagueCount": len(league_ids),
+    "historySeasonsRequested": seasons_requested,
     "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(2)],
     "errors": errors,
     "fixtures": fixtures
