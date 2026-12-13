@@ -19,9 +19,11 @@ VBI is intended to research fixtures from **all around the world**, not only Sou
 ## Current development status
 
 - Verified upcoming fixture importer: implemented; requires the private `API_FOOTBALL_KEY` GitHub Actions secret.
-- Historical-form probability engine: initial experimental version added in `scripts/probability_engine.py`.
+- Historical-results importer: added for up to 30 teams per daily refresh, with completed results saved to `data/history.json`.
+- Historical-form probability engine: experimental estimates are generated into `data/predictions.json`.
+- Dashboard: now includes a Market Probability Analysis section that reads generated estimates; it keeps NO BET when data is missing.
 - Automated unit tests: added and run in GitHub Actions before fixture refresh.
-- Live probability predictions: not enabled yet. The engine needs a verified historical-results feed, back-testing, calibration and bookmaker odds before it can produce a responsible daily accumulator.
+- Daily accumulator: not enabled. The model still needs independent back-testing, calibration, better market-specific modelling and a bookmaker-odds source before it can produce a responsible 3–4 total-odds selection.
 
 ## Probability engine safeguards
 
