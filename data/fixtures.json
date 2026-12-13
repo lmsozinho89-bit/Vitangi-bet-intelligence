@@ -1,28 +1,12 @@
 {
-  "updatedAt": "2026-12-13T10:14:27.502727+00:00",
+  "updatedAt": null,
   "timezone": "Africa/Johannesburg",
-  "source": "API-Football",
+  "source": "Sportmonks Football API v3",
   "fixtureCount": 0,
   "historyCount": 0,
   "historyLeagueCount": 0,
-  "historySeasonsRequested": [
-    2024,
-    2023,
-    2022
-  ],
-  "datesRequested": [
-    "2026-12-13",
-    "2026-12-14"
-  ],
-  "errors": [
-    {
-      "date": "2026-12-13",
-      "error": "{'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}"
-    },
-    {
-      "date": "2026-12-14",
-      "error": "{'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}"
-    }
-  ],
+  "datesRequested": [],
+  "errors": [],
+  "status": "Awaiting first successful Sportmonks refresh; no legacy API-Football data is used.",
   "fixtures": []
 }
