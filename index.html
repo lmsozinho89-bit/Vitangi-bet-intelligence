@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073b2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Vitangi Bet Intelligence</title>
 <style>
 :root{--green:#073b2b;--green2:#0c513b;--gold:#d6b34a;--gold2:#f1d77c;--ink:#10231c;--muted:#6c7b73;--paper:#f4f7f3;--white:#fff;--line:#e2e9e2;--red:#b43c36}
@@ -50,6 +52,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>80% minimum</strong><span>Any selection below 80% is rejected as NO BET.</span></div><div class="rule"><strong>Over 1.5 discipline</strong><span>Over 1.5 Goals must independently meet the 80% minimum.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
-<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});</script>
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
 </body>
 </html>
