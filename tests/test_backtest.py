@@ -1,5 +1,5 @@
 import unittest
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler
+from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review
 
 
 class BacktestTests(unittest.TestCase):
@@ -56,6 +56,29 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNotNone(result["expectedCalibrationError"])
         self.assertIsNotNone(result["brierSkillScore"])
 
+    def test_calibration_review_requires_strong_independent_holdout_evidence(self):
+        passing = {
+            "observations": 120, "trainingObservations": 300,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.03, "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.03, "maximumCalibrationError": 0.08,
+            },
+        }
+        result = _calibration_review(passing)
+        self.assertEqual(result["status"], "PASS_FOR_MANUAL_REVIEW")
+        self.assertIn("does not approve", result["note"])
+
+        weak = {
+            "observations": 95, "trainingObservations": 218,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.005, "absoluteCalibrationGap": 0.06,
+                "expectedCalibrationError": 0.08, "maximumCalibrationError": 0.15,
+            },
+        }
+        result = _calibration_review(weak)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertFalse(result["checks"]["holdout_sample"])
+        self.assertFalse(result["checks"]["calibration_gap"])
     def test_empty_calibration_diagnostics_is_explicit(self):
         result = _calibration_diagnostics([])
         self.assertEqual(result["observations"], 0)
