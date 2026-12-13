@@ -32,14 +32,16 @@ def valid_result(match):
     )
 
 
-def team_matches(history, team, venue=None):
+def team_matches(history, team, venue=None, team_id=None):
     found = []
     for match in history:
         if not valid_result(match):
             continue
-        if match["home"] == team and venue in (None, "home"):
+        home_match = (match.get("homeId") == team_id if team_id is not None and match.get("homeId") is not None else match["home"] == team)
+        away_match = (match.get("awayId") == team_id if team_id is not None and match.get("awayId") is not None else match["away"] == team)
+        if home_match and venue in (None, "home"):
             found.append((match["homeGoals"], match["awayGoals"], "home"))
-        elif match["away"] == team and venue in (None, "away"):
+        elif away_match and venue in (None, "away"):
             found.append((match["awayGoals"], match["homeGoals"], "away"))
     return found
 
@@ -66,10 +68,11 @@ def estimate_fixture(fixture, history):
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
 
-    home_form = team_matches(history, home)
-    away_form = team_matches(history, away)
-    home_at_home = team_matches(history, home, "home")
-    away_away = team_matches(history, away, "away")
+    home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
+    home_form = team_matches(history, home, team_id=home_id)
+    away_form = team_matches(history, away, team_id=away_id)
+    home_at_home = team_matches(history, home, "home", home_id)
+    away_away = team_matches(history, away, "away", away_id)
     if min(len(home_form), len(away_form)) < MIN_MATCHES:
         return {
             "status": "INSUFFICIENT_DATA",
