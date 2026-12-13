@@ -216,6 +216,7 @@ def evaluate(history):
     threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
     dated_samples = defaultdict(list)
+    dated_threshold_samples = defaultdict(list)
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -243,6 +244,7 @@ def evaluate(history):
             minimum = float(entry.get("minimum", 0.0))
             if probability >= minimum:
                 threshold_samples[market].append(pair)
+                dated_threshold_samples[market].append((when, probability, result))
             league_samples[actual.get("league") or "Unknown"][market].append(pair)
 
     report = {}
@@ -309,6 +311,42 @@ def evaluate(history):
                 reference_rate=training_rate,
             )
         diagnostics["calibrationReview"] = _calibration_review(diagnostics)
+
+        # Separately evaluate the picks that would actually reach the dashboard.
+        # This prevents strong performance on low-confidence fixtures from
+        # masking poor calibration among threshold-qualified selections.
+        threshold_dated = dated_threshold_samples[market]
+        if holdout_cutoff is None:
+            threshold_train, threshold_holdout = [], []
+        else:
+            threshold_train = [
+                (p, y) for date, p, y in threshold_dated if date < holdout_cutoff
+            ]
+            threshold_holdout = [
+                (p, y) for date, p, y in threshold_dated if date >= holdout_cutoff
+            ]
+        threshold_diagnostics = _calibration_diagnostics(
+            threshold_holdout,
+            reference_rate=(sum(y for _, y in threshold_train) / len(threshold_train))
+                if threshold_train else None,
+        )
+        threshold_diagnostics["trainingObservations"] = len(threshold_train)
+        threshold_diagnostics["calibrationReview"] = _calibration_review(
+            {
+                "observations": len(threshold_holdout),
+                "trainingObservations": len(threshold_train),
+                "calibratedHoldout": threshold_diagnostics,
+            }
+        )
+        if scaler is not None:
+            threshold_diagnostics["calibrated"] = _calibration_diagnostics(
+                _apply_platt_scaler(threshold_holdout, scaler),
+                reference_rate=(sum(y for _, y in threshold_train) / len(threshold_train))
+                    if threshold_train else None,
+            )
+        else:
+            threshold_diagnostics["calibrated"] = None
+        diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
         holdout_report[market] = diagnostics
 
     league_report = {}
