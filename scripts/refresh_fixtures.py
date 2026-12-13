@@ -21,7 +21,9 @@ HEADERS = {"x-apisports-key": API_KEY}
 TZ = "Africa/Johannesburg"
 today = datetime.now(ZoneInfo(TZ)).date()
 fixtures = []
+history = []
 errors = []
+HISTORY_TEAM_LIMIT = 30
 
 def normalized_name(name):
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
@@ -73,6 +75,8 @@ for offset in range(3):
                 "type": competition_type(name),
                 "home": (teams.get("home") or {}).get("name"),
                 "away": (teams.get("away") or {}).get("name"),
+                "homeId": (teams.get("home") or {}).get("id"),
+                "awayId": (teams.get("away") or {}).get("id"),
                 "homeLogo": (teams.get("home") or {}).get("logo"),
                 "awayLogo": (teams.get("away") or {}).get("logo"),
                 "homeGoals": goals.get("home"),
@@ -81,16 +85,87 @@ for offset in range(3):
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         errors.append({"date": day, "error": str(exc)})
 
+# Fetch a bounded sample of recent completed results for teams in upcoming games.
+# A hard cap keeps API usage predictable on the provider's free plan.
+team_ids = []
+for match in fixtures:
+    for key in ("homeId", "awayId"):
+        team_id = match.get(key)
+        if team_id and team_id not in team_ids:
+            team_ids.append(team_id)
+        if len(team_ids) >= HISTORY_TEAM_LIMIT:
+            break
+    if len(team_ids) >= HISTORY_TEAM_LIMIT:
+        break
+
+for team_id in team_ids:
+    query = urllib.parse.urlencode({
+        "team": team_id,
+        "last": 10,
+        "status": "FT",
+        "timezone": TZ,
+    })
+    req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if payload.get("errors"):
+            errors.append({"teamId": team_id, "error": str(payload["errors"])})
+            continue
+        for item in payload.get("response", []):
+            league = item.get("league") or {}
+            name = league.get("name") or "Unknown competition"
+            if is_excluded(name):
+                continue
+            fixture = item.get("fixture") or {}
+            status = (fixture.get("status") or {}).get("short")
+            teams = item.get("teams") or {}
+            goals = item.get("goals") or {}
+            home, away = teams.get("home") or {}, teams.get("away") or {}
+            hg, ag = goals.get("home"), goals.get("away")
+            if status != "FT" or not isinstance(hg, int) or not isinstance(ag, int):
+                continue
+            history.append({
+                "id": fixture.get("id"),
+                "date": fixture.get("date"),
+                "timestamp": fixture.get("timestamp"),
+                "status": status,
+                "league": name,
+                "country": league.get("country"),
+                "home": home.get("name"),
+                "away": away.get("name"),
+                "homeGoals": hg,
+                "awayGoals": ag,
+            })
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        errors.append({"teamId": team_id, "error": str(exc)})
+
+# Deduplicate results because each team's history can include the same match.
+unique_history = {item["id"]: item for item in history if item.get("id") is not None}
+history = sorted(unique_history.values(), key=lambda x: x.get("timestamp") or 0)
+Path("data").mkdir(exist_ok=True)
+Path("data/history.json").write_text(
+    json.dumps({
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "source": "API-Football",
+        "fixtureCount": len(history),
+        "fixtures": history,
+    }, ensure_ascii=False, indent=2) + "\\n",
+    encoding="utf-8",
+)
+
 fixtures.sort(key=lambda x: x.get("timestamp") or 0)
 out = {
     "updatedAt": datetime.now(timezone.utc).isoformat(),
     "timezone": TZ,
     "source": "API-Football",
     "fixtureCount": len(fixtures),
+    "historyCount": len(history),
+    "historyTeamLimit": HISTORY_TEAM_LIMIT,
     "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(3)],
     "errors": errors,
     "fixtures": fixtures
 }
 Path("data").mkdir(exist_ok=True)
 Path("data/fixtures.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Saved {len(fixtures)} fixtures; {len(errors)} date request errors.")
+print(f"Saved {len(fixtures)} upcoming fixtures and {len(history)} historical results; {len(errors)} request errors.")
