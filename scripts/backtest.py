@@ -376,7 +376,9 @@ def evaluate(history):
                 "meanPredictedProbability": round(mean_probability, 4),
                 "observedSuccessRate": round(observed_rate, 4),
                 "absoluteCalibrationGap": round(abs(mean_probability - observed_rate), 4),
-                "status": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
+                # Review status must use the number of threshold-qualified
+                # selections, not the larger pool of all evaluated predictions.
+                "status": threshold_summary["status"],
                 "thresholdPerformance": threshold_summary,
             }
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
