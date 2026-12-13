@@ -48,6 +48,8 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertFalse(flags["xg"])
         self.assertTrue(flags["expectedLineups"])
         self.assertFalse(flags["teamNews"])
+        self.assertEqual(flags["expectedLineupsCount"], 1)
+        self.assertEqual(flags["sidelinedCount"], 0)
 
 
 if __name__ == "__main__":
