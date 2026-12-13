@@ -1,4 +1,4 @@
-const CACHE_NAME = "vbi-shell-v2";
+const CACHE_NAME = "vbi-shell-v3";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -33,7 +33,15 @@ self.addEventListener("fetch", event => {
         return response;
       }).catch(async () => {
         const cached = await caches.match(event.request);
-        if (cached) return cached;
+        if (cached) {
+          const headers = new Headers(cached.headers);
+          headers.set("X-VBI-Data-Source", "cache-fallback");
+          return new Response(cached.body, {
+            status: cached.status,
+            statusText: cached.statusText,
+            headers
+          });
+        }
         return new Response(JSON.stringify({
           error: "OFFLINE",
           message: "No saved data is available. Reconnect to refresh VITANGI."
