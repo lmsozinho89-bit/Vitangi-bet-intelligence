@@ -11,7 +11,7 @@ The dashboard is connected to a scheduled API-Football fixture importer.
 5. Paste the API key into the Secret field and save. Do not put the key in a source file or send it in chat.
 6. Open **Actions → Refresh VBI football fixtures → Run workflow** to start the first import.
 
-The scheduled workflow checks today and the next two days once daily (05:17 South African time). It makes up to three date requests plus up to 30 recent-history requests for teams in upcoming fixtures. This bounded daily workload is designed to stay below a 100-request daily allowance; actual provider limits and usage must still be checked in the account.
+The scheduled workflow checks today's and tomorrow's fixtures, plus yesterday's completed matches for historical data (three date requests per daily refresh). The free plan blocks the API's `last` parameter, so VBI does not use it. This means the free plan currently supplies only a small recent-history sample; deeper history may require a provider plan that permits historical fixture queries. Check the account's actual request allowance and date access.
 
 ## Worldwide coverage
 
@@ -19,7 +19,8 @@ The importer requests fixtures by date without restricting the country or league
 
 ## Data and safety notes
 
-- The importer stores fixture metadata only; it does not invent odds or probabilities.
+- The importer stores upcoming fixtures and yesterday's completed results separately; it does not invent odds or probabilities.
+- The free plan currently limits available historical depth, so the probability engine will often correctly return NO BET until enough history is available.
 - Under-18 and Under-19 competitions are excluded when their competition names identify those age groups.
 - Competition type labels are best-effort labels based on competition names. Confirm each competition's actual coverage before relying on it.
 - Provider coverage and statistics vary by league, season and fixture. A listed competition does not guarantee every data field is available.
