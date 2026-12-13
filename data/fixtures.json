@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:44:40.887431+00:00",
+  "updatedAt": "2026-12-13T09:46:43.577810+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "API-Football",
   "fixtureCount": 0,
@@ -17,11 +17,11 @@
   "errors": [
     {
       "date": "2026-12-13",
-      "error": "{'rateLimit': 'Too many requests. Your rate limit is 10 requests per minute.'}"
+      "error": "{'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}"
     },
     {
       "date": "2026-12-14",
-      "error": "{'rateLimit': 'Too many requests. Your rate limit is 10 requests per minute.'}"
+      "error": "{'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}"
     }
   ],
   "fixtures": []
