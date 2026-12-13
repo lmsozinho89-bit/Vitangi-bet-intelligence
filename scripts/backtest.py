@@ -33,6 +33,16 @@ def parse_date(match):
         return None
 
 
+def _straight_win_outcome(match, selection):
+    """Score the model-selected side; a draw is a losing straight-win result."""
+    home_goals, away_goals = match["homeGoals"], match["awayGoals"]
+    if selection == "HOME":
+        return int(home_goals > away_goals)
+    if selection == "AWAY":
+        return int(away_goals > home_goals)
+    raise ValueError("Straight-win selection must be HOME or AWAY.")
+
+
 def outcomes(match):
     hg, ag = match["homeGoals"], match["awayGoals"]
     return {
@@ -320,9 +330,10 @@ def evaluate(history):
             if not entry or entry.get("probability") is None:
                 continue
             # Straight-win probability is for the model's selected side; draws lose.
-            result = actual_outcomes[market]
-            if market == "straight_win" and entry.get("selection") == "AWAY":
-                result = int(actual["awayGoals"] > actual["homeGoals"])
+            result = (
+                _straight_win_outcome(actual, entry.get("selection"))
+                if market == "straight_win" else actual_outcomes[market]
+            )
             probability = float(entry["probability"])
             pair = (probability, result)
             samples[market].append(pair)
