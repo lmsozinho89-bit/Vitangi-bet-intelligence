@@ -14,8 +14,8 @@
       "away": "Bayer 04 Leverkusen",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 9,
-        "away_all": 9,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 4
       },
@@ -99,8 +99,8 @@
       "away": "Manchester United",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 4,
         "away_away": 5
       },
@@ -184,8 +184,8 @@
       "away": "Tottenham Hotspur",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 4
       },
@@ -269,8 +269,8 @@
       "away": "Werder Bremen",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 9,
-        "away_all": 9,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 4
       },
@@ -354,74 +354,74 @@
       "away": "Newcastle United",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 12,
-        "home_at_home": 6,
-        "away_away": 6
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.75,
-        "away": 1.083
+        "home": 1.4,
+        "away": 1.2
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7745,
+          "probability": 0.7326,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5385,
+          "probability": 0.4816,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4615,
+          "probability": 0.5184,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.6845,
+          "probability": 0.736,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9412,
+          "probability": 0.9257,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8262,
+          "probability": 0.7534,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6615,
+          "probability": 0.6988,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5466,
+          "probability": 0.5265,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5299,
+          "probability": 0.4156,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -439,8 +439,8 @@
       "away": "Hamburger SV",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 4,
         "away_away": 5
       },
@@ -524,8 +524,8 @@
       "away": "FC Köln",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
@@ -609,8 +609,8 @@
       "away": "Paderborn",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 4
       },
@@ -694,8 +694,8 @@
       "away": "Eintracht Frankfurt",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 9,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
@@ -779,14 +779,269 @@
       "away": "Hull City",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 10,
-        "home_at_home": 6,
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
         "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.767,
-        "away": 1.433
+        "home": 1.5,
+        "away": 1.3
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7689,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5305,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4695,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6919,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9392,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7769,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7275,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5651,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4196,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722048,
+      "date": "2026-12-19 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Leeds United",
+      "away": "Fulham",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.2,
+        "away": 0.8
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.594,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.3233,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.6767,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.8571,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.8647,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.6988,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.5507,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.3848,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.454,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722053,
+      "date": "2026-12-19 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "AFC Bournemouth",
+      "away": "Coventry City",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.8,
+        "away": 0.6
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.6916,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4303,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5697,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7787,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9093,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8347,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.4512,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.3766,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.6638,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722710,
+      "date": "2026-12-19 15:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "St. Mirren",
+      "away": "Falkirk",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.0,
+        "away": 2.2
       },
       "markets": {
         "over_1_5": {
@@ -825,283 +1080,28 @@
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8291,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.7615,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "btts": {
-          "probability": 0.6313,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "straight_win": {
-          "probability": 0.4554,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET",
-          "selection": "HOME"
-        }
-      }
-    },
-    {
-      "fixtureId": 19722048,
-      "date": "2026-12-19 15:00:00",
-      "league": "Premier League",
-      "country": null,
-      "home": "Leeds United",
-      "away": "Fulham",
-      "status": "ESTIMATED",
-      "sample": {
-        "home_all": 12,
-        "away_all": 11,
-        "home_at_home": 6,
-        "away_away": 6
-      },
-      "expectedGoals": {
-        "home": 1.5,
-        "away": 0.833
-      },
-      "markets": {
-        "over_1_5": {
-          "probability": 0.6768,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "over_2_5": {
-          "probability": 0.4128,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_2_5": {
-          "probability": 0.5872,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_3_5": {
-          "probability": 0.7925,
-          "minimum": 0.75,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "either_team_to_score": {
-          "probability": 0.903,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "home_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.6321,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5654,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "btts": {
-          "probability": 0.4392,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "straight_win": {
-          "probability": 0.5295,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET",
-          "selection": "HOME"
-        }
-      }
-    },
-    {
-      "fixtureId": 19722053,
-      "date": "2026-12-19 15:00:00",
-      "league": "Premier League",
-      "country": null,
-      "home": "AFC Bournemouth",
-      "away": "Coventry City",
-      "status": "ESTIMATED",
-      "sample": {
-        "home_all": 11,
-        "away_all": 10,
-        "home_at_home": 6,
-        "away_away": 5
-      },
-      "expectedGoals": {
-        "home": 1.7,
-        "away": 0.65
-      },
-      "markets": {
-        "over_1_5": {
-          "probability": 0.6805,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "over_2_5": {
-          "probability": 0.4172,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_2_5": {
-          "probability": 0.5828,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_3_5": {
-          "probability": 0.7891,
-          "minimum": 0.75,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "either_team_to_score": {
-          "probability": 0.9046,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "home_team_to_score": {
-          "probability": 0.8173,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.478,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "btts": {
-          "probability": 0.3906,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "straight_win": {
-          "probability": 0.6278,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET",
-          "selection": "HOME"
-        }
-      }
-    },
-    {
-      "fixtureId": 19722710,
-      "date": "2026-12-19 15:00:00",
-      "league": "Premiership",
-      "country": null,
-      "home": "St. Mirren",
-      "away": "Falkirk",
-      "status": "ESTIMATED",
-      "sample": {
-        "home_all": 12,
-        "away_all": 13,
-        "home_at_home": 6,
-        "away_away": 6
-      },
-      "expectedGoals": {
-        "home": 0.917,
-        "away": 2.167
-      },
-      "markets": {
-        "over_1_5": {
-          "probability": 0.813,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "over_2_5": {
-          "probability": 0.5952,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_2_5": {
-          "probability": 0.4048,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_3_5": {
-          "probability": 0.6286,
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "either_team_to_score": {
-          "probability": 0.9542,
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "home_team_to_score": {
-          "probability": 0.6002,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.8854,
+          "probability": 0.8892,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5314,
+          "probability": 0.5621,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6593,
+          "probability": 0.6462,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1119,74 +1119,74 @@
       "away": "Dundee",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 13,
-        "away_all": 12,
-        "home_at_home": 7,
-        "away_away": 6
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.357,
-        "away": 1.286
+        "home": 1.6,
+        "away": 0.9
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7408,
+          "probability": 0.7127,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.4923,
+          "probability": 0.4562,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.5077,
+          "probability": 0.5438,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.7266,
+          "probability": 0.7576,
           "minimum": 0.75,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9288,
+          "probability": 0.9179,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7426,
+          "probability": 0.7981,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7235,
+          "probability": 0.5934,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5373,
+          "probability": 0.4736,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.386,
+          "probability": 0.5382,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1204,74 +1204,74 @@
       "away": "St. Johnstone",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 12,
-        "away_all": 11,
-        "home_at_home": 7,
-        "away_away": 6
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.679,
-        "away": 1.929
+        "home": 2.0,
+        "away": 2.2
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.875,
+          "probability": 0.922,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.6985,
+          "probability": 0.7898,
           "minimum": 0.75,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.3015,
+          "probability": 0.2102,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.5137,
+          "probability": 0.3954,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9729,
+          "probability": 0.985,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8134,
+          "probability": 0.8647,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8546,
+          "probability": 0.8892,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6951,
+          "probability": 0.7689,
           "minimum": 0.75,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4417,
+          "probability": 0.4373,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1289,74 +1289,74 @@
       "away": "Kilmarnock",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 13,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
-        "away_away": 7
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.486,
-        "away": 1.771
+        "home": 1.5,
+        "away": 1.8
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.8361,
+          "probability": 0.8414,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.6319,
+          "probability": 0.6406,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.3681,
+          "probability": 0.3594,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.5898,
+          "probability": 0.5803,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9615,
+          "probability": 0.9631,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7737,
+          "probability": 0.7769,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8299,
+          "probability": 0.8347,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6421,
+          "probability": 0.6485,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4456,
+          "probability": 0.4492,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1374,79 +1374,79 @@
       "away": "Tottenham Hotspur",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 10,
-        "home_at_home": 6,
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
         "away_away": 4
       },
       "expectedGoals": {
-        "home": 0.917,
-        "away": 1.042
+        "home": 1.05,
+        "away": 0.825
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.5826,
+          "probability": 0.5591,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.312,
+          "probability": 0.2895,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.688,
+          "probability": 0.7105,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.8646,
+          "probability": 0.8789,
           "minimum": 0.75,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8589,
+          "probability": 0.8466,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6002,
+          "probability": 0.6501,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6471,
+          "probability": 0.5618,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.3884,
+          "probability": 0.3652,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3772,
+          "probability": 0.4014,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "HOME"
         }
       }
     },
@@ -1459,8 +1459,8 @@
       "away": "Borussia Dortmund",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 4,
         "away_away": 5
       },
@@ -1544,74 +1544,74 @@
       "away": "Celtic",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 13,
-        "away_all": 11,
-        "home_at_home": 6,
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
         "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.2,
-        "away": 1.55
+        "home": 1.3,
+        "away": 1.6
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7603,
+          "probability": 0.7854,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5185,
+          "probability": 0.554,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4815,
+          "probability": 0.446,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.703,
+          "probability": 0.6696,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9361,
+          "probability": 0.945,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.7275,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7878,
+          "probability": 0.7981,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5505,
+          "probability": 0.5806,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4541,
+          "probability": 0.4444,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1629,74 +1629,74 @@
       "away": "Crystal Palace",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
-        "away_away": 6
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 1.55,
-        "away": 1.1
+        "home": 1.8,
+        "away": 1.2
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7421,
+          "probability": 0.8009,
           "minimum": 0.8,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.494,
+          "probability": 0.5768,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.506,
+          "probability": 0.4232,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.7251,
+          "probability": 0.6472,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9293,
+          "probability": 0.9502,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7878,
+          "probability": 0.8347,
           "minimum": 0.8,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.6988,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5255,
+          "probability": 0.5833,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.477,
+          "probability": 0.5144,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1714,46 +1714,46 @@
       "away": "Everton",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 11,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
-        "away_away": 6
+        "away_away": 5
       },
       "expectedGoals": {
         "home": 1.6,
-        "away": 0.917
+        "away": 0.8
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7161,
+          "probability": 0.6916,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.4605,
+          "probability": 0.4303,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.5395,
+          "probability": 0.5697,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.754,
+          "probability": 0.7787,
           "minimum": 0.75,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9193,
+          "probability": 0.9093,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
@@ -1767,21 +1767,21 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6002,
+          "probability": 0.5507,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.479,
+          "probability": 0.4395,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.534,
+          "probability": 0.5637,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1799,74 +1799,74 @@
       "away": "Ipswich Town",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 11,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
-        "away_away": 6
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 2.2,
-        "away": 0.617
+        "home": 2.3,
+        "away": 0.7
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7717,
+          "probability": 0.8008,
           "minimum": 0.8,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5345,
+          "probability": 0.5768,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4655,
+          "probability": 0.4232,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.6882,
+          "probability": 0.6473,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9402,
+          "probability": 0.9502,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8892,
+          "probability": 0.8997,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.4603,
+          "probability": 0.5034,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4093,
+          "probability": 0.4529,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.7375,
+          "probability": 0.7347,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1884,74 +1884,74 @@
       "away": "Hearts",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 12,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
-        "away_away": 6
+        "away_away": 5
       },
       "expectedGoals": {
-        "home": 2.333,
-        "away": 1.9
+        "home": 2.3,
+        "away": 2.1
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.9241,
+          "probability": 0.9337,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.7941,
+          "probability": 0.8148,
           "minimum": 0.75,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.2059,
+          "probability": 0.1852,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.3893,
+          "probability": 0.3595,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9855,
+          "probability": 0.9877,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.903,
+          "probability": 0.8997,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8504,
+          "probability": 0.8775,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.768,
+          "probability": 0.7896,
           "minimum": 0.75,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4825,
+          "probability": 0.439,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1969,8 +1969,8 @@
       "away": "VfB Stuttgart",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
@@ -2054,8 +2054,8 @@
       "away": "Manchester United",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 11,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
@@ -2139,8 +2139,8 @@
       "away": "TSG Hoffenheim",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 9,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
@@ -2224,8 +2224,8 @@
       "away": "Borussia Mönchengladbach",
       "status": "ESTIMATED",
       "sample": {
-        "home_all": 10,
-        "away_all": 10,
+        "home_all": 8,
+        "away_all": 8,
         "home_at_home": 5,
         "away_away": 5
       },
