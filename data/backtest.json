@@ -487,117 +487,122 @@
   },
   "recentChronologicalHoldout": {
     "method": "Final 20% of dated history; benchmark event rates come only from the earlier 80%",
-    "cutoff": "2026-11-20T19:30:00",
+    "cutoff": "2026-11-08T14:00:00",
     "markets": {
       "over_1_5": {
-        "observations": 131,
-        "brierScore": 0.1386,
-        "meanPredictedProbability": 0.7912,
-        "observedSuccessRate": 0.8473,
-        "absoluteCalibrationGap": 0.0561,
-        "expectedCalibrationError": 0.0802,
+        "observations": 144,
+        "brierScore": 0.1358,
+        "meanPredictedProbability": 0.7946,
+        "observedSuccessRate": 0.8472,
+        "absoluteCalibrationGap": 0.0526,
+        "expectedCalibrationError": 0.0687,
         "maximumCalibrationError": 0.1787,
-        "logLoss": 0.4541,
-        "referenceBrierScore": 0.1304,
-        "brierSkillScore": -0.0628,
+        "logLoss": 0.4458,
+        "referenceBrierScore": 0.1306,
+        "brierSkillScore": -0.0398,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": 1.286574,
-          "slope": 0.145632,
+          "intercept": 1.414761,
+          "slope": 0.040124,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.13,
-          "meanPredictedProbability": 0.8168,
-          "observedSuccessRate": 0.8473,
-          "absoluteCalibrationGap": 0.0305,
-          "expectedCalibrationError": 0.0593,
-          "maximumCalibrationError": 0.1257,
-          "logLoss": 0.4296,
-          "referenceBrierScore": 0.1304,
-          "brierSkillScore": 0.0031
+          "observations": 144,
+          "brierScore": 0.1304,
+          "meanPredictedProbability": 0.8136,
+          "observedSuccessRate": 0.8472,
+          "absoluteCalibrationGap": 0.0336,
+          "expectedCalibrationError": 0.0336,
+          "maximumCalibrationError": 0.0336,
+          "logLoss": 0.4308,
+          "referenceBrierScore": 0.1306,
+          "brierSkillScore": 0.0019
         },
         "calibrationReview": {
-          "status": "NOT_READY",
+          "status": "PASS_FOR_MANUAL_REVIEW",
           "checks": {
             "holdout_sample": true,
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 70,
-          "brierScore": 0.1366,
-          "meanPredictedProbability": 0.8654,
-          "observedSuccessRate": 0.8429,
-          "absoluteCalibrationGap": 0.0226,
-          "expectedCalibrationError": 0.0226,
-          "maximumCalibrationError": 0.0238,
-          "logLoss": 0.4493,
-          "referenceBrierScore": 0.1351,
-          "brierSkillScore": -0.0114,
-          "trainingObservations": 96,
+          "observations": 80,
+          "brierScore": 0.1306,
+          "meanPredictedProbability": 0.8645,
+          "observedSuccessRate": 0.85,
+          "absoluteCalibrationGap": 0.0145,
+          "expectedCalibrationError": 0.0145,
+          "maximumCalibrationError": 0.0148,
+          "logLoss": 0.4327,
+          "referenceBrierScore": 0.1325,
+          "brierSkillScore": 0.0147,
+          "trainingObservations": 86,
+          "calibrationMethod": {
+            "intercept": 1.830745,
+            "slope": 0.01,
+            "method": "regularized_monotonic_platt"
+          },
+          "calibrated": {
+            "observations": 80,
+            "brierScore": 0.1277,
+            "meanPredictedProbability": 0.8641,
+            "observedSuccessRate": 0.85,
+            "absoluteCalibrationGap": 0.0141,
+            "expectedCalibrationError": 0.0141,
+            "maximumCalibrationError": 0.0141,
+            "logLoss": 0.4235,
+            "referenceBrierScore": 0.1325,
+            "brierSkillScore": 0.0365
+          },
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
               "holdout_sample": false,
               "training_sample": false,
-              "positive_brier_skill": false,
+              "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": true,
               "maximum_calibration_error": true
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 70,
-            "brierScore": 0.1328,
-            "meanPredictedProbability": 0.8273,
-            "observedSuccessRate": 0.8429,
-            "absoluteCalibrationGap": 0.0156,
-            "expectedCalibrationError": 0.0156,
-            "maximumCalibrationError": 0.0156,
-            "logLoss": 0.436,
-            "referenceBrierScore": 0.1351,
-            "brierSkillScore": 0.0167
           }
         }
       },
       "over_2_5": {
-        "observations": 131,
-        "brierScore": 0.229,
-        "meanPredictedProbability": 0.5789,
-        "observedSuccessRate": 0.6641,
-        "absoluteCalibrationGap": 0.0852,
-        "expectedCalibrationError": 0.115,
+        "observations": 144,
+        "brierScore": 0.2279,
+        "meanPredictedProbability": 0.5834,
+        "observedSuccessRate": 0.6667,
+        "absoluteCalibrationGap": 0.0833,
+        "expectedCalibrationError": 0.1167,
         "maximumCalibrationError": 0.7338,
-        "logLoss": 0.6493,
-        "referenceBrierScore": 0.2361,
-        "brierSkillScore": 0.03,
+        "logLoss": 0.648,
+        "referenceBrierScore": 0.2382,
+        "brierSkillScore": 0.0434,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": 0.225192,
+          "intercept": 0.195563,
           "slope": 0.01,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.2343,
-          "meanPredictedProbability": 0.5569,
-          "observedSuccessRate": 0.6641,
-          "absoluteCalibrationGap": 0.1072,
-          "expectedCalibrationError": 0.1072,
-          "maximumCalibrationError": 0.1072,
-          "logLoss": 0.6616,
-          "referenceBrierScore": 0.2361,
-          "brierSkillScore": 0.0075
+          "observations": 144,
+          "brierScore": 0.2357,
+          "meanPredictedProbability": 0.5496,
+          "observedSuccessRate": 0.6667,
+          "absoluteCalibrationGap": 0.117,
+          "expectedCalibrationError": 0.117,
+          "maximumCalibrationError": 0.117,
+          "logLoss": 0.6644,
+          "referenceBrierScore": 0.2382,
+          "brierSkillScore": 0.0107
         },
         "calibrationReview": {
           "status": "NOT_READY",
@@ -612,72 +617,62 @@
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 19,
-          "brierScore": 0.1889,
-          "meanPredictedProbability": 0.7974,
-          "observedSuccessRate": 0.7368,
-          "absoluteCalibrationGap": 0.0605,
-          "expectedCalibrationError": 0.0747,
-          "maximumCalibrationError": 0.107,
-          "logLoss": 0.5591,
-          "referenceBrierScore": 0.2382,
-          "brierSkillScore": 0.207,
-          "trainingObservations": 19,
+          "observations": 21,
+          "brierScore": 0.2056,
+          "meanPredictedProbability": 0.7971,
+          "observedSuccessRate": 0.7143,
+          "absoluteCalibrationGap": 0.0829,
+          "expectedCalibrationError": 0.0829,
+          "maximumCalibrationError": 0.0858,
+          "logLoss": 0.6002,
+          "referenceBrierScore": 0.2383,
+          "brierSkillScore": 0.1373,
+          "trainingObservations": 17,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
               "holdout_sample": false,
               "training_sample": false,
-              "positive_brier_skill": true,
+              "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
               "maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 19,
-            "brierScore": 0.2252,
-            "meanPredictedProbability": 0.5595,
-            "observedSuccessRate": 0.7368,
-            "absoluteCalibrationGap": 0.1774,
-            "expectedCalibrationError": 0.1774,
-            "maximumCalibrationError": 0.1774,
-            "logLoss": 0.6433,
-            "referenceBrierScore": 0.2382,
-            "brierSkillScore": 0.0547
           }
         }
       },
       "under_2_5": {
-        "observations": 131,
-        "brierScore": 0.229,
-        "meanPredictedProbability": 0.4211,
-        "observedSuccessRate": 0.3359,
-        "absoluteCalibrationGap": 0.0852,
-        "expectedCalibrationError": 0.115,
+        "observations": 144,
+        "brierScore": 0.2279,
+        "meanPredictedProbability": 0.4166,
+        "observedSuccessRate": 0.3333,
+        "absoluteCalibrationGap": 0.0833,
+        "expectedCalibrationError": 0.1167,
         "maximumCalibrationError": 0.7338,
-        "logLoss": 0.6493,
-        "referenceBrierScore": 0.2361,
-        "brierSkillScore": 0.03,
+        "logLoss": 0.648,
+        "referenceBrierScore": 0.2382,
+        "brierSkillScore": 0.0434,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": -0.225192,
+          "intercept": -0.195563,
           "slope": 0.01,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.2343,
-          "meanPredictedProbability": 0.4431,
-          "observedSuccessRate": 0.3359,
-          "absoluteCalibrationGap": 0.1072,
-          "expectedCalibrationError": 0.1072,
-          "maximumCalibrationError": 0.1072,
-          "logLoss": 0.6616,
-          "referenceBrierScore": 0.2361,
-          "brierSkillScore": 0.0075
+          "observations": 144,
+          "brierScore": 0.2357,
+          "meanPredictedProbability": 0.4504,
+          "observedSuccessRate": 0.3333,
+          "absoluteCalibrationGap": 0.117,
+          "expectedCalibrationError": 0.117,
+          "maximumCalibrationError": 0.117,
+          "logLoss": 0.6644,
+          "referenceBrierScore": 0.2382,
+          "brierSkillScore": 0.0107
         },
         "calibrationReview": {
           "status": "NOT_READY",
@@ -703,6 +698,8 @@
           "referenceBrierScore": 0.0,
           "brierSkillScore": null,
           "trainingObservations": 1,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
@@ -714,130 +711,38 @@
               "maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 2,
-            "brierScore": 0.3053,
-            "meanPredictedProbability": 0.4475,
-            "observedSuccessRate": 1.0,
-            "absoluteCalibrationGap": 0.5525,
-            "expectedCalibrationError": 0.5525,
-            "maximumCalibrationError": 0.5525,
-            "logLoss": 0.8041,
-            "referenceBrierScore": 0.0,
-            "brierSkillScore": null
           }
         }
       },
       "under_3_5": {
-        "observations": 131,
-        "brierScore": 0.2489,
-        "meanPredictedProbability": 0.6291,
-        "observedSuccessRate": 0.5573,
-        "absoluteCalibrationGap": 0.0718,
-        "expectedCalibrationError": 0.1119,
-        "maximumCalibrationError": 0.305,
-        "logLoss": 0.698,
-        "referenceBrierScore": 0.2544,
-        "brierSkillScore": 0.0219,
+        "observations": 144,
+        "brierScore": 0.2486,
+        "meanPredictedProbability": 0.625,
+        "observedSuccessRate": 0.5625,
+        "absoluteCalibrationGap": 0.0625,
+        "expectedCalibrationError": 0.1021,
+        "maximumCalibrationError": 0.2704,
+        "logLoss": 0.6968,
+        "referenceBrierScore": 0.2532,
+        "brierSkillScore": 0.0182,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": 0.596313,
+          "intercept": 0.615665,
           "slope": 0.01,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.2544,
-          "meanPredictedProbability": 0.6462,
-          "observedSuccessRate": 0.5573,
-          "absoluteCalibrationGap": 0.0889,
-          "expectedCalibrationError": 0.0889,
-          "maximumCalibrationError": 0.0889,
-          "logLoss": 0.7028,
-          "referenceBrierScore": 0.2544,
-          "brierSkillScore": 0.0002
-        },
-        "calibrationReview": {
-          "status": "NOT_READY",
-          "checks": {
-            "holdout_sample": true,
-            "training_sample": true,
-            "positive_brier_skill": true,
-            "calibration_gap": false,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": true
-          },
-          "note": "A pass permits manual review only; it does not approve or activate the model."
-        },
-        "thresholdSelectionHoldout": {
-          "observations": 29,
-          "brierScore": 0.292,
-          "meanPredictedProbability": 0.813,
-          "observedSuccessRate": 0.5862,
-          "absoluteCalibrationGap": 0.2268,
-          "expectedCalibrationError": 0.236,
-          "maximumCalibrationError": 0.305,
-          "logLoss": 0.8159,
-          "referenceBrierScore": 0.2455,
-          "brierSkillScore": -0.1894,
-          "trainingObservations": 50,
-          "calibrationReview": {
-            "status": "NOT_READY",
-            "checks": {
-              "holdout_sample": false,
-              "training_sample": false,
-              "positive_brier_skill": false,
-              "calibration_gap": false,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
-            },
-            "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 29,
-            "brierScore": 0.2463,
-            "meanPredictedProbability": 0.6483,
-            "observedSuccessRate": 0.5862,
-            "absoluteCalibrationGap": 0.0621,
-            "expectedCalibrationError": 0.0621,
-            "maximumCalibrationError": 0.0621,
-            "logLoss": 0.6862,
-            "referenceBrierScore": 0.2455,
-            "brierSkillScore": -0.0035
-          }
-        }
-      },
-      "either_team_to_score": {
-        "observations": 131,
-        "brierScore": 0.0694,
-        "meanPredictedProbability": 0.9417,
-        "observedSuccessRate": 0.9237,
-        "absoluteCalibrationGap": 0.0181,
-        "expectedCalibrationError": 0.0244,
-        "maximumCalibrationError": 0.2084,
-        "logLoss": 0.2627,
-        "referenceBrierScore": 0.0727,
-        "brierSkillScore": 0.0444,
-        "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
-        "calibrationMethod": {
-          "intercept": 3.780033,
-          "slope": 0.01,
-          "method": "regularized_monotonic_platt"
-        },
-        "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.0735,
-          "meanPredictedProbability": 0.9783,
-          "observedSuccessRate": 0.9237,
-          "absoluteCalibrationGap": 0.0547,
-          "expectedCalibrationError": 0.0547,
-          "maximumCalibrationError": 0.0547,
-          "logLoss": 0.3125,
-          "referenceBrierScore": 0.0727,
-          "brierSkillScore": -0.0114
+          "observations": 144,
+          "brierScore": 0.2536,
+          "meanPredictedProbability": 0.6505,
+          "observedSuccessRate": 0.5625,
+          "absoluteCalibrationGap": 0.088,
+          "expectedCalibrationError": 0.088,
+          "maximumCalibrationError": 0.088,
+          "logLoss": 0.7013,
+          "referenceBrierScore": 0.2532,
+          "brierSkillScore": -0.0014
         },
         "calibrationReview": {
           "status": "NOT_READY",
@@ -852,72 +757,147 @@
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 129,
-          "brierScore": 0.0698,
-          "meanPredictedProbability": 0.9441,
-          "observedSuccessRate": 0.9225,
-          "absoluteCalibrationGap": 0.0216,
-          "expectedCalibrationError": 0.0216,
-          "maximumCalibrationError": 0.2078,
-          "logLoss": 0.2632,
-          "referenceBrierScore": 0.0738,
-          "brierSkillScore": 0.0534,
-          "trainingObservations": 200,
+          "observations": 30,
+          "brierScore": 0.2833,
+          "meanPredictedProbability": 0.8132,
+          "observedSuccessRate": 0.6,
+          "absoluteCalibrationGap": 0.2132,
+          "expectedCalibrationError": 0.2221,
+          "maximumCalibrationError": 0.2704,
+          "logLoss": 0.7953,
+          "referenceBrierScore": 0.2411,
+          "brierSkillScore": -0.1752,
+          "trainingObservations": 49,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
+          "calibrationReview": {
+            "status": "NOT_READY",
+            "checks": {
+              "holdout_sample": false,
+              "training_sample": false,
+              "positive_brier_skill": false,
+              "calibration_gap": false,
+              "expected_calibration_error": false,
+              "maximum_calibration_error": false
+            },
+            "note": "A pass permits manual review only; it does not approve or activate the model."
+          }
+        }
+      },
+      "either_team_to_score": {
+        "observations": 144,
+        "brierScore": 0.0634,
+        "meanPredictedProbability": 0.9427,
+        "observedSuccessRate": 0.9306,
+        "absoluteCalibrationGap": 0.0122,
+        "expectedCalibrationError": 0.0208,
+        "maximumCalibrationError": 0.2084,
+        "logLoss": 0.2434,
+        "referenceBrierScore": 0.066,
+        "brierSkillScore": 0.0393,
+        "status": "READY_FOR_REVIEW",
+        "trainingObservations": 187,
+        "calibrationMethod": {
+          "intercept": 3.939179,
+          "slope": 0.01,
+          "method": "regularized_monotonic_platt"
+        },
+        "calibratedHoldout": {
+          "observations": 144,
+          "brierScore": 0.0672,
+          "meanPredictedProbability": 0.9815,
+          "observedSuccessRate": 0.9306,
+          "absoluteCalibrationGap": 0.0509,
+          "expectedCalibrationError": 0.0509,
+          "maximumCalibrationError": 0.0509,
+          "logLoss": 0.2941,
+          "referenceBrierScore": 0.066,
+          "brierSkillScore": -0.018
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": true,
+            "training_sample": true,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": true
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
+        },
+        "thresholdSelectionHoldout": {
+          "observations": 142,
+          "brierScore": 0.0637,
+          "meanPredictedProbability": 0.9449,
+          "observedSuccessRate": 0.9296,
+          "absoluteCalibrationGap": 0.0153,
+          "expectedCalibrationError": 0.0181,
+          "maximumCalibrationError": 0.1825,
+          "logLoss": 0.2436,
+          "referenceBrierScore": 0.0669,
+          "brierSkillScore": 0.0483,
+          "trainingObservations": 187,
+          "calibrationMethod": {
+            "intercept": 3.939179,
+            "slope": 0.01,
+            "method": "regularized_monotonic_platt"
+          },
+          "calibrated": {
+            "observations": 142,
+            "brierScore": 0.0681,
+            "meanPredictedProbability": 0.9815,
+            "observedSuccessRate": 0.9296,
+            "absoluteCalibrationGap": 0.0519,
+            "expectedCalibrationError": 0.0519,
+            "maximumCalibrationError": 0.0519,
+            "logLoss": 0.298,
+            "referenceBrierScore": 0.0669,
+            "brierSkillScore": -0.0181
+          },
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
               "holdout_sample": true,
               "training_sample": true,
-              "positive_brier_skill": true,
-              "calibration_gap": true,
-              "expected_calibration_error": true,
-              "maximum_calibration_error": false
+              "positive_brier_skill": false,
+              "calibration_gap": false,
+              "expected_calibration_error": false,
+              "maximum_calibration_error": true
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 129,
-            "brierScore": 0.0746,
-            "meanPredictedProbability": 0.9783,
-            "observedSuccessRate": 0.9225,
-            "absoluteCalibrationGap": 0.0559,
-            "expectedCalibrationError": 0.0559,
-            "maximumCalibrationError": 0.0559,
-            "logLoss": 0.317,
-            "referenceBrierScore": 0.0738,
-            "brierSkillScore": -0.0115
           }
         }
       },
       "home_team_to_score": {
-        "observations": 131,
-        "brierScore": 0.1752,
-        "meanPredictedProbability": 0.7934,
-        "observedSuccessRate": 0.771,
-        "absoluteCalibrationGap": 0.0224,
-        "expectedCalibrationError": 0.0802,
+        "observations": 144,
+        "brierScore": 0.1635,
+        "meanPredictedProbability": 0.7952,
+        "observedSuccessRate": 0.7917,
+        "absoluteCalibrationGap": 0.0035,
+        "expectedCalibrationError": 0.0779,
         "maximumCalibrationError": 0.4544,
-        "logLoss": 0.5421,
-        "referenceBrierScore": 0.1771,
-        "brierSkillScore": 0.0107,
+        "logLoss": 0.5126,
+        "referenceBrierScore": 0.165,
+        "brierSkillScore": 0.0094,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": 0.772682,
-          "slope": 0.449895,
+          "intercept": 0.758045,
+          "slope": 0.398721,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.1747,
-          "meanPredictedProbability": 0.8026,
-          "observedSuccessRate": 0.771,
-          "absoluteCalibrationGap": 0.0316,
-          "expectedCalibrationError": 0.0316,
-          "maximumCalibrationError": 0.666,
-          "logLoss": 0.5342,
-          "referenceBrierScore": 0.1771,
-          "brierSkillScore": 0.0138
+          "observations": 144,
+          "brierScore": 0.1623,
+          "meanPredictedProbability": 0.79,
+          "observedSuccessRate": 0.7917,
+          "absoluteCalibrationGap": 0.0016,
+          "expectedCalibrationError": 0.0256,
+          "maximumCalibrationError": 0.4313,
+          "logLoss": 0.5046,
+          "referenceBrierScore": 0.165,
+          "brierSkillScore": 0.0169
         },
         "calibrationReview": {
           "status": "NOT_READY",
@@ -932,97 +912,34 @@
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 70,
-          "brierScore": 0.1493,
-          "meanPredictedProbability": 0.8661,
-          "observedSuccessRate": 0.8286,
-          "absoluteCalibrationGap": 0.0375,
-          "expectedCalibrationError": 0.071,
-          "maximumCalibrationError": 0.2374,
-          "logLoss": 0.4911,
-          "referenceBrierScore": 0.1429,
-          "brierSkillScore": -0.0451,
-          "trainingObservations": 90,
-          "calibrationReview": {
-            "status": "NOT_READY",
-            "checks": {
-              "holdout_sample": false,
-              "training_sample": false,
-              "positive_brier_skill": false,
-              "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
-            },
-            "note": "A pass permits manual review only; it does not approve or activate the model."
+          "observations": 78,
+          "brierScore": 0.1356,
+          "meanPredictedProbability": 0.8676,
+          "observedSuccessRate": 0.8462,
+          "absoluteCalibrationGap": 0.0214,
+          "expectedCalibrationError": 0.0731,
+          "maximumCalibrationError": 0.2049,
+          "logLoss": 0.4538,
+          "referenceBrierScore": 0.1345,
+          "brierSkillScore": -0.0083,
+          "trainingObservations": 82,
+          "calibrationMethod": {
+            "intercept": -0.126203,
+            "slope": 0.775801,
+            "method": "regularized_monotonic_platt"
           },
           "calibrated": {
-            "observations": 70,
-            "brierScore": 0.1448,
-            "meanPredictedProbability": 0.8356,
-            "observedSuccessRate": 0.8286,
-            "absoluteCalibrationGap": 0.007,
-            "expectedCalibrationError": 0.007,
-            "maximumCalibrationError": 0.007,
-            "logLoss": 0.4682,
-            "referenceBrierScore": 0.1429,
-            "brierSkillScore": -0.0139
-          }
-        }
-      },
-      "away_team_to_score": {
-        "observations": 131,
-        "brierScore": 0.1989,
-        "meanPredictedProbability": 0.7172,
-        "observedSuccessRate": 0.7481,
-        "absoluteCalibrationGap": 0.0309,
-        "expectedCalibrationError": 0.0873,
-        "maximumCalibrationError": 0.5245,
-        "logLoss": 0.5899,
-        "referenceBrierScore": 0.1885,
-        "brierSkillScore": -0.0556,
-        "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
-        "calibrationMethod": {
-          "intercept": 1.143594,
-          "slope": 0.01,
-          "method": "regularized_monotonic_platt"
-        },
-        "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.1886,
-          "meanPredictedProbability": 0.7602,
-          "observedSuccessRate": 0.7481,
-          "absoluteCalibrationGap": 0.0121,
-          "expectedCalibrationError": 0.0121,
-          "maximumCalibrationError": 0.0121,
-          "logLoss": 0.5648,
-          "referenceBrierScore": 0.1885,
-          "brierSkillScore": -0.0007
-        },
-        "calibrationReview": {
-          "status": "NOT_READY",
-          "checks": {
-            "holdout_sample": true,
-            "training_sample": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "observations": 78,
+            "brierScore": 0.1387,
+            "meanPredictedProbability": 0.7936,
+            "observedSuccessRate": 0.8462,
+            "absoluteCalibrationGap": 0.0525,
+            "expectedCalibrationError": 0.1239,
+            "maximumCalibrationError": 0.1358,
+            "logLoss": 0.4545,
+            "referenceBrierScore": 0.1345,
+            "brierSkillScore": -0.0316
           },
-          "note": "A pass permits manual review only; it does not approve or activate the model."
-        },
-        "thresholdSelectionHoldout": {
-          "observations": 33,
-          "brierScore": 0.1871,
-          "meanPredictedProbability": 0.8428,
-          "observedSuccessRate": 0.7576,
-          "absoluteCalibrationGap": 0.0852,
-          "expectedCalibrationError": 0.0852,
-          "maximumCalibrationError": 0.1641,
-          "logLoss": 0.5694,
-          "referenceBrierScore": 0.1847,
-          "brierSkillScore": -0.0133,
-          "trainingObservations": 51,
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
@@ -1034,50 +951,108 @@
               "maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 33,
-            "brierScore": 0.1836,
-            "meanPredictedProbability": 0.7615,
-            "observedSuccessRate": 0.7576,
-            "absoluteCalibrationGap": 0.0039,
-            "expectedCalibrationError": 0.0039,
-            "maximumCalibrationError": 0.0039,
-            "logLoss": 0.5537,
-            "referenceBrierScore": 0.1847,
-            "brierSkillScore": 0.0058
           }
         }
       },
-      "btts": {
-        "observations": 131,
-        "brierScore": 0.2509,
-        "meanPredictedProbability": 0.5688,
-        "observedSuccessRate": 0.5954,
-        "absoluteCalibrationGap": 0.0266,
-        "expectedCalibrationError": 0.1094,
-        "maximumCalibrationError": 0.3186,
-        "logLoss": 0.6968,
-        "referenceBrierScore": 0.2413,
-        "brierSkillScore": -0.0397,
+      "away_team_to_score": {
+        "observations": 144,
+        "brierScore": 0.1962,
+        "meanPredictedProbability": 0.7176,
+        "observedSuccessRate": 0.7431,
+        "absoluteCalibrationGap": 0.0254,
+        "expectedCalibrationError": 0.0814,
+        "maximumCalibrationError": 0.5245,
+        "logLoss": 0.5826,
+        "referenceBrierScore": 0.191,
+        "brierSkillScore": -0.0272,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": 0.319065,
+          "intercept": 1.369753,
           "slope": 0.01,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.2411,
-          "meanPredictedProbability": 0.5798,
-          "observedSuccessRate": 0.5954,
-          "absoluteCalibrationGap": 0.0156,
-          "expectedCalibrationError": 0.0156,
-          "maximumCalibrationError": 0.0156,
-          "logLoss": 0.6753,
-          "referenceBrierScore": 0.2413,
-          "brierSkillScore": 0.0008
+          "observations": 144,
+          "brierScore": 0.194,
+          "meanPredictedProbability": 0.7989,
+          "observedSuccessRate": 0.7431,
+          "absoluteCalibrationGap": 0.0559,
+          "expectedCalibrationError": 0.0808,
+          "maximumCalibrationError": 0.128,
+          "logLoss": 0.5788,
+          "referenceBrierScore": 0.191,
+          "brierSkillScore": -0.0155
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": true,
+            "training_sample": true,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
+        },
+        "thresholdSelectionHoldout": {
+          "observations": 36,
+          "brierScore": 0.1737,
+          "meanPredictedProbability": 0.8426,
+          "observedSuccessRate": 0.7778,
+          "absoluteCalibrationGap": 0.0648,
+          "expectedCalibrationError": 0.0648,
+          "maximumCalibrationError": 0.1641,
+          "logLoss": 0.5365,
+          "referenceBrierScore": 0.1777,
+          "brierSkillScore": 0.022,
+          "trainingObservations": 48,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
+          "calibrationReview": {
+            "status": "NOT_READY",
+            "checks": {
+              "holdout_sample": false,
+              "training_sample": false,
+              "positive_brier_skill": false,
+              "calibration_gap": false,
+              "expected_calibration_error": false,
+              "maximum_calibration_error": false
+            },
+            "note": "A pass permits manual review only; it does not approve or activate the model."
+          }
+        }
+      },
+      "btts": {
+        "observations": 144,
+        "brierScore": 0.2453,
+        "meanPredictedProbability": 0.5701,
+        "observedSuccessRate": 0.6042,
+        "absoluteCalibrationGap": 0.0341,
+        "expectedCalibrationError": 0.1094,
+        "maximumCalibrationError": 0.3186,
+        "logLoss": 0.6851,
+        "referenceBrierScore": 0.2405,
+        "brierSkillScore": -0.0196,
+        "status": "READY_FOR_REVIEW",
+        "trainingObservations": 187,
+        "calibrationMethod": {
+          "intercept": 0.325779,
+          "slope": 0.01,
+          "method": "regularized_monotonic_platt"
+        },
+        "calibratedHoldout": {
+          "observations": 144,
+          "brierScore": 0.2396,
+          "meanPredictedProbability": 0.5815,
+          "observedSuccessRate": 0.6042,
+          "absoluteCalibrationGap": 0.0227,
+          "expectedCalibrationError": 0.0227,
+          "maximumCalibrationError": 0.0227,
+          "logLoss": 0.6722,
+          "referenceBrierScore": 0.2405,
+          "brierSkillScore": 0.0039
         },
         "calibrationReview": {
           "status": "PASS_FOR_MANUAL_REVIEW",
@@ -1103,6 +1078,8 @@
           "referenceBrierScore": 0.2444,
           "brierSkillScore": -0.151,
           "trainingObservations": 3,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
@@ -1114,57 +1091,45 @@
               "maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 5,
-            "brierScore": 0.2404,
-            "meanPredictedProbability": 0.5823,
-            "observedSuccessRate": 0.6,
-            "absoluteCalibrationGap": 0.0177,
-            "expectedCalibrationError": 0.0177,
-            "maximumCalibrationError": 0.0177,
-            "logLoss": 0.6738,
-            "referenceBrierScore": 0.2444,
-            "brierSkillScore": 0.0165
           }
         }
       },
       "straight_win": {
-        "observations": 131,
-        "brierScore": 0.2615,
-        "meanPredictedProbability": 0.5291,
-        "observedSuccessRate": 0.4351,
-        "absoluteCalibrationGap": 0.094,
-        "expectedCalibrationError": 0.1402,
-        "maximumCalibrationError": 0.5884,
-        "logLoss": 0.7221,
-        "referenceBrierScore": 0.2462,
-        "brierSkillScore": -0.062,
+        "observations": 144,
+        "brierScore": 0.2562,
+        "meanPredictedProbability": 0.5338,
+        "observedSuccessRate": 0.4444,
+        "absoluteCalibrationGap": 0.0893,
+        "expectedCalibrationError": 0.1279,
+        "maximumCalibrationError": 0.4422,
+        "logLoss": 0.7107,
+        "referenceBrierScore": 0.2484,
+        "brierSkillScore": -0.0318,
         "status": "READY_FOR_REVIEW",
-        "trainingObservations": 200,
+        "trainingObservations": 187,
         "calibrationMethod": {
-          "intercept": -0.364594,
-          "slope": 0.410325,
+          "intercept": -0.384533,
+          "slope": 0.212385,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
-          "observations": 131,
-          "brierScore": 0.2465,
-          "meanPredictedProbability": 0.4236,
-          "observedSuccessRate": 0.4351,
-          "absoluteCalibrationGap": 0.0116,
-          "expectedCalibrationError": 0.0414,
-          "maximumCalibrationError": 0.1774,
-          "logLoss": 0.6861,
-          "referenceBrierScore": 0.2462,
-          "brierSkillScore": -0.0012
+          "observations": 144,
+          "brierScore": 0.2462,
+          "meanPredictedProbability": 0.4131,
+          "observedSuccessRate": 0.4444,
+          "absoluteCalibrationGap": 0.0313,
+          "expectedCalibrationError": 0.0383,
+          "maximumCalibrationError": 0.5029,
+          "logLoss": 0.6854,
+          "referenceBrierScore": 0.2484,
+          "brierSkillScore": 0.0088
         },
         "calibrationReview": {
           "status": "NOT_READY",
           "checks": {
             "holdout_sample": true,
             "training_sample": true,
-            "positive_brier_skill": false,
+            "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
             "maximum_calibration_error": false
@@ -1172,17 +1137,19 @@
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 8,
-          "brierScore": 0.4296,
-          "meanPredictedProbability": 0.8042,
-          "observedSuccessRate": 0.375,
-          "absoluteCalibrationGap": 0.4292,
-          "expectedCalibrationError": 0.4292,
-          "maximumCalibrationError": 0.5884,
-          "logLoss": 1.1464,
-          "referenceBrierScore": 0.3194,
-          "brierSkillScore": -0.3448,
-          "trainingObservations": 6,
+          "observations": 10,
+          "brierScore": 0.4026,
+          "meanPredictedProbability": 0.8045,
+          "observedSuccessRate": 0.4,
+          "absoluteCalibrationGap": 0.4045,
+          "expectedCalibrationError": 0.4045,
+          "maximumCalibrationError": 0.4422,
+          "logLoss": 1.0728,
+          "referenceBrierScore": 0.3625,
+          "brierSkillScore": -0.1106,
+          "trainingObservations": 4,
+          "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+          "calibrated": null,
           "calibrationReview": {
             "status": "NOT_READY",
             "checks": {
@@ -1194,18 +1161,6 @@
               "maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
-          },
-          "calibrated": {
-            "observations": 8,
-            "brierScore": 0.2741,
-            "meanPredictedProbability": 0.5553,
-            "observedSuccessRate": 0.375,
-            "absoluteCalibrationGap": 0.1803,
-            "expectedCalibrationError": 0.1803,
-            "maximumCalibrationError": 0.1803,
-            "logLoss": 0.7419,
-            "referenceBrierScore": 0.3194,
-            "brierSkillScore": 0.1419
           }
         }
       }
