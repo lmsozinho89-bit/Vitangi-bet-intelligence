@@ -1,55 +1,64 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T17:54:45.496108+00:00",
-  "source": "Sportmonks Football API v3 /my/leagues",
-  "availableLeagueCount": 9,
+  "updatedAt": "2026-12-13T17:55:31.213276+00:00",
+  "source": "Sportmonks Football API v3 /football/leagues",
+  "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
   "availableLeagues": [
     {
-      "id": 2155,
-      "name": "Big Bash League",
-      "country": null
-    },
-    {
       "id": 82,
       "name": "Bundesliga",
-      "country": null
-    },
-    {
-      "id": 2160,
-      "name": "CSA T20 Challenge",
-      "country": null
-    },
-    {
-      "id": 8,
-      "name": "Premier League",
-      "country": null
-    },
-    {
-      "id": 501,
-      "name": "Premiership",
-      "country": null
-    },
-    {
-      "id": 513,
-      "name": "Premiership Play-Offs",
-      "country": null
+      "countryId": 11,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "domestic"
     },
     {
       "id": 271,
       "name": "Superliga",
-      "country": null
+      "countryId": 320,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "domestic"
     },
     {
       "id": 1659,
       "name": "Superliga Play-offs",
-      "country": null
+      "countryId": 320,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "play-offs"
     },
     {
-      "id": 2153,
-      "name": "Twenty20 International",
-      "country": null
+      "id": 8,
+      "name": "Premier League",
+      "countryId": 462,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "domestic"
+    },
+    {
+      "id": 501,
+      "name": "Premiership",
+      "countryId": 1161,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "domestic"
+    },
+    {
+      "id": 513,
+      "name": "Premiership Play-Offs",
+      "countryId": 1161,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "play-offs"
     }
   ],
   "leaguesWithFixtures": [
@@ -60,29 +69,22 @@
   ],
   "availableLeaguesWithoutFixturesInWindow": [
     {
-      "id": 2155,
-      "name": "Big Bash League",
-      "country": null
-    },
-    {
-      "id": 2160,
-      "name": "CSA T20 Challenge",
-      "country": null
+      "id": 1659,
+      "name": "Superliga Play-offs",
+      "countryId": 320,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "play-offs"
     },
     {
       "id": 513,
       "name": "Premiership Play-Offs",
-      "country": null
-    },
-    {
-      "id": 1659,
-      "name": "Superliga Play-offs",
-      "country": null
-    },
-    {
-      "id": 2153,
-      "name": "Twenty20 International",
-      "country": null
+      "countryId": 1161,
+      "sportId": 1,
+      "active": true,
+      "type": "league",
+      "subType": "play-offs"
     }
   ],
   "lookbackDays": 90,
