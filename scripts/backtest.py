@@ -215,6 +215,8 @@ def evaluate(history):
     samples = defaultdict(list)
     threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
+    league_threshold_samples = defaultdict(lambda: defaultdict(list))
+    league_metadata = {}
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
     skipped = 0
@@ -245,7 +247,11 @@ def evaluate(history):
             if probability >= minimum:
                 threshold_samples[market].append(pair)
                 dated_threshold_samples[market].append((when, probability, result))
-            league_samples[actual.get("league") or "Unknown"][market].append(pair)
+            league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
+            league_samples[league_key][market].append(pair)
+            league_metadata[league_key] = {"leagueId": actual.get("leagueId"), "league": actual.get("league") or "Unknown"}
+            if probability >= minimum:
+                league_threshold_samples[league_key][market].append(pair)
 
     report = {}
     for market in MARKET_NAMES:
@@ -350,14 +356,30 @@ def evaluate(history):
         holdout_report[market] = diagnostics
 
     league_report = {}
-    for league, markets in sorted(league_samples.items()):
-        league_report[league] = {}
+    for league_key, markets in sorted(
+        league_samples.items(),
+        key=lambda item: (str(item[0][0] or ""), str(item[0][1])),
+    ):
+        metadata = league_metadata.get(league_key, {"leagueId": league_key[0], "league": league_key[1]})
+        league_entry = {
+            "leagueId": metadata["leagueId"],
+            "league": metadata["league"],
+            "markets": {},
+        }
         for market, rows in markets.items():
-            league_report[league][market] = {
+            mean_probability = sum(p for p, _ in rows) / len(rows)
+            observed_rate = sum(y for _, y in rows) / len(rows)
+            threshold_summary = _summarize_threshold(league_threshold_samples[league_key][market])
+            league_entry["markets"][market] = {
                 "observations": len(rows),
                 "brierScore": round(sum((p - y) ** 2 for p, y in rows) / len(rows), 4),
-                "observedSuccessRate": round(sum(y for _, y in rows) / len(rows), 4),
+                "meanPredictedProbability": round(mean_probability, 4),
+                "observedSuccessRate": round(observed_rate, 4),
+                "absoluteCalibrationGap": round(abs(mean_probability - observed_rate), 4),
+                "status": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
+                "thresholdPerformance": threshold_summary,
             }
+        league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
     return {
         "method": "Chronological walk-forward; each prediction uses only prior 90-day results",
