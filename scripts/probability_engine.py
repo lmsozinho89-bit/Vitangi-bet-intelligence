@@ -15,6 +15,8 @@ THRESHOLDS = {
     "straight_win": 0.75,
 }
 MIN_MATCHES = 5
+# Keep every market NO BET until an out-of-sample backtest and calibration review pass.
+MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
 MAX_GOALS = 10
 
@@ -98,6 +100,7 @@ def estimate_fixture(fixture, history):
     away_win = sum(hp[i] * ap[j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i < j)
     p_home_blank = hp[0]
     p_away_blank = ap[0]
+    # Either Team to Score: at least one of the two teams scores one or more goals.
     team_to_score = 1 - (p_home_blank * p_away_blank)
     btts = (1 - p_home_blank) * (1 - p_away_blank)
     p_total_0 = hp[0] * ap[0]
@@ -115,10 +118,13 @@ def estimate_fixture(fixture, history):
     markets = {}
     for market, probability in values.items():
         threshold = THRESHOLDS[market]
-        qualified = probability >= threshold
+        threshold_met = probability >= threshold
+        qualified = threshold_met and MODEL_VALIDATED
         entry = {
             "probability": round(probability, 4),
             "minimum": threshold,
+            "thresholdMet": threshold_met,
+            "modelValidated": MODEL_VALIDATED,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
         if market == "straight_win":
@@ -164,7 +170,7 @@ def main():
     output = {
         "source": "VBI experimental Poisson model",
         "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
-        "warning": "Experimental, uncalibrated estimates; not guarantees. No bookmaker odds are supplied.",
+        "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
         "fixtureCount": len(results),
         "historyCount": len(history),
         "predictions": results,
