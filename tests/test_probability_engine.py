@@ -24,6 +24,9 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["markets"]["team_to_score"]["minimum"], 0.80)
         self.assertEqual(result["markets"]["btts"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.75)
+        for market in result["markets"].values():
+            self.assertFalse(market["modelValidated"])
+            self.assertEqual(market["decision"], "NO BET")
         self.assertIn(result["markets"]["straight_win"]["selection"], {"HOME","AWAY"})
         self.assertGreater(result["expectedGoals"]["home"], 0)
         self.assertGreater(result["expectedGoals"]["away"], 0)
