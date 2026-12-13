@@ -31,7 +31,7 @@ VENUE_WINDOW = 5
 MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
 PREMATCH_STATUSES = {"NS", "TBD"}
-MAX_GOALS = 10
+POISSON_TAIL_TOLERANCE = 1e-12
 
 
 def valid_result(match):
@@ -81,9 +81,25 @@ def _scoring_probability(poisson_probability, matches, league_rate, prior_matche
 
 
 def poisson_probabilities(lam):
+    """Return a Poisson distribution with its omitted tail below tolerance.
+
+    A fixed ten-goal cutoff can discard meaningful probability mass for
+    high-scoring fixtures and then distort every remaining score probability
+    when the truncated values are renormalized.
+    """
+    if not math.isfinite(lam) or lam < 0:
+        raise ValueError("Poisson lambda must be a finite non-negative number.")
+    if lam == 0:
+        return [1.0]
     probs = [math.exp(-lam)]
-    for goals in range(1, MAX_GOALS + 1):
+    cumulative = probs[0]
+    goals = 0
+    while 1.0 - cumulative > POISSON_TAIL_TOLERANCE:
+        goals += 1
         probs.append(probs[-1] * lam / goals)
+        cumulative += probs[-1]
+        if goals >= 1000:
+            raise ValueError("Poisson tail did not converge within the safety limit.")
     total = sum(probs)
     return [p / total for p in probs]
 
@@ -121,8 +137,8 @@ def estimate_fixture(fixture, history, enrichment=None):
     hp = poisson_probabilities(home_lambda)
     ap = poisson_probabilities(away_lambda)
 
-    home_win = sum(hp[i] * ap[j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i > j)
-    away_win = sum(hp[i] * ap[j] for i in range(MAX_GOALS + 1) for j in range(MAX_GOALS + 1) if i < j)
+    home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
+    away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
     league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"))
     # Score probabilities combine the Poisson goal estimate with each side's
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
@@ -144,9 +160,10 @@ def estimate_fixture(fixture, history, enrichment=None):
     total_probs = [
         sum(
             hp[i] * ap[total - i]
-            for i in range(max(0, total - MAX_GOALS), min(MAX_GOALS, total) + 1)
+            for i in range(max(0, total - len(ap) + 1), min(len(hp) - 1, total) + 1)
+            if 0 <= total - i < len(ap)
         )
-        for total in range(MAX_GOALS * 2 + 1)
+        for total in range(len(hp) + len(ap) - 1)
     ]
     under15 = total_probs[0] + total_probs[1]
     under25 = sum(total_probs[:3])
