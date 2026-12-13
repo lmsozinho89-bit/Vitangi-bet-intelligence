@@ -32,6 +32,8 @@ def team_profile(history, team, team_id=None, venue=None, window=8):
             rows.append((row, row["homeGoals"], row["awayGoals"]))
         elif venue in (None, "away") and _is_team(row, team, team_id, "away"):
             rows.append((row, row["awayGoals"], row["homeGoals"]))
+    rows.sort(key=lambda item: str(item[0].get('date') or item[0].get('timestamp') or ''))
+    rows.sort(key=lambda item: str(item[0].get('date') or item[0].get('timestamp') or ''))
     rows = rows[-window:]
     n = len(rows)
     if not n:
