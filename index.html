@@ -170,7 +170,13 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
  auditBacktestHtml=report;renderAudit();
  document.getElementById('audit-status').textContent='Audit report loaded · NOT APPROVED';
 }).catch(()=>{document.getElementById('audit-status').textContent='Backtest pending';});
-fetch('./data/predictions.json',{cache:'no-store'})
+fetch('./data/fixtures.json',{cache:'no-store'})
+.then(r=>{if(!r.ok)throw new Error('Cannot verify live fixture feed');return r.json();})
+.then(feed=>{
+ const blocked=(feed.errors||[]).some(e=>/\\b(access|suspend|ratelimit|rate limit)\\b/i.test(String(e.error||'')));
+ if(blocked)throw new Error('Sportmonks access is blocked; suppressing stale predictions');
+ return fetch('./data/predictions.json',{cache:'no-store'});
+})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
  const predictions=Array.isArray(data.predictions)?data.predictions:[];
