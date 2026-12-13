@@ -31,6 +31,12 @@
         "home": 0.934,
         "away": 1.087
       },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3075,
+        "draw": 0.3053,
+        "awayWin": 0.3871,
+        "sum": 1.0
+      },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
         "leaguePriorSource": "competition",
@@ -195,7 +201,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3075,
+          "drawProbability": 0.3053,
+          "awayWinProbability": 0.3871,
+          "selectionProbability": 0.3871
         }
       }
     },
@@ -216,6 +226,12 @@
       "expectedGoals": {
         "home": 2.472,
         "away": 1.068
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.6808,
+        "draw": 0.1737,
+        "awayWin": 0.1454,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -381,7 +397,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.6808,
+          "drawProbability": 0.1737,
+          "awayWinProbability": 0.1454,
+          "selectionProbability": 0.6808
         }
       }
     },
@@ -402,6 +422,12 @@
       "expectedGoals": {
         "home": 1.355,
         "away": 1.156
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4132,
+        "draw": 0.2678,
+        "awayWin": 0.319,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -567,7 +593,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4132,
+          "drawProbability": 0.2678,
+          "awayWinProbability": 0.319,
+          "selectionProbability": 0.4132
         }
       }
     },
@@ -588,6 +618,12 @@
       "expectedGoals": {
         "home": 2.583,
         "away": 1.489
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.6116,
+        "draw": 0.1801,
+        "awayWin": 0.2083,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -753,7 +789,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.6116,
+          "drawProbability": 0.1801,
+          "awayWinProbability": 0.2083,
+          "selectionProbability": 0.6116
         }
       }
     },
@@ -774,6 +814,12 @@
       "expectedGoals": {
         "home": 1.574,
         "away": 1.484
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3995,
+        "draw": 0.2401,
+        "awayWin": 0.3604,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -939,7 +985,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3995,
+          "drawProbability": 0.2401,
+          "awayWinProbability": 0.3604,
+          "selectionProbability": 0.3995
         }
       }
     },
@@ -960,6 +1010,12 @@
       "expectedGoals": {
         "home": 1.89,
         "away": 0.782
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.6359,
+        "draw": 0.2158,
+        "awayWin": 0.1483,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -1125,7 +1181,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.6359,
+          "drawProbability": 0.2158,
+          "awayWinProbability": 0.1483,
+          "selectionProbability": 0.6359
         }
       }
     },
@@ -1146,6 +1206,12 @@
       "expectedGoals": {
         "home": 2.726,
         "away": 1.186
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.6982,
+        "draw": 0.16,
+        "awayWin": 0.1418,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -1311,7 +1377,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.6982,
+          "drawProbability": 0.16,
+          "awayWinProbability": 0.1418,
+          "selectionProbability": 0.6982
         }
       }
     },
@@ -1332,6 +1402,12 @@
       "expectedGoals": {
         "home": 1.473,
         "away": 1.305
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4117,
+        "draw": 0.2529,
+        "awayWin": 0.3354,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -1497,7 +1573,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4117,
+          "drawProbability": 0.2529,
+          "awayWinProbability": 0.3354,
+          "selectionProbability": 0.4117
         }
       }
     },
@@ -1518,6 +1598,12 @@
       "expectedGoals": {
         "home": 1.179,
         "away": 0.759
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.458,
+        "draw": 0.3047,
+        "awayWin": 0.2373,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -1683,7 +1769,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.458,
+          "drawProbability": 0.3047,
+          "awayWinProbability": 0.2373,
+          "selectionProbability": 0.458
         }
       }
     },
@@ -1704,6 +1794,12 @@
       "expectedGoals": {
         "home": 1.76,
         "away": 0.621
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.6493,
+        "draw": 0.2248,
+        "awayWin": 0.1259,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -1869,7 +1965,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.6493,
+          "drawProbability": 0.2248,
+          "awayWinProbability": 0.1259,
+          "selectionProbability": 0.6493
         }
       }
     },
@@ -1890,6 +1990,12 @@
       "expectedGoals": {
         "home": 0.994,
         "away": 2.343
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.1448,
+        "draw": 0.181,
+        "awayWin": 0.6742,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -2061,7 +2167,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.1448,
+          "drawProbability": 0.181,
+          "awayWinProbability": 0.6742,
+          "selectionProbability": 0.6742
         }
       }
     },
@@ -2082,6 +2192,12 @@
       "expectedGoals": {
         "home": 1.531,
         "away": 0.906
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.5191,
+        "draw": 0.2578,
+        "awayWin": 0.2231,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -2253,7 +2369,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.5191,
+          "drawProbability": 0.2578,
+          "awayWinProbability": 0.2231,
+          "selectionProbability": 0.5191
         }
       }
     },
@@ -2274,6 +2394,12 @@
       "expectedGoals": {
         "home": 1.884,
         "away": 2.375
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.311,
+        "draw": 0.1951,
+        "awayWin": 0.4939,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -2445,7 +2571,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.311,
+          "drawProbability": 0.1951,
+          "awayWinProbability": 0.4939,
+          "selectionProbability": 0.4939
         }
       }
     },
@@ -2466,6 +2596,12 @@
       "expectedGoals": {
         "home": 1.489,
         "away": 1.776
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3248,
+        "draw": 0.2292,
+        "awayWin": 0.446,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -2637,7 +2773,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3248,
+          "drawProbability": 0.2292,
+          "awayWinProbability": 0.446,
+          "selectionProbability": 0.446
         }
       }
     },
@@ -2658,6 +2798,12 @@
       "expectedGoals": {
         "home": 0.934,
         "away": 0.69
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3961,
+        "draw": 0.3461,
+        "awayWin": 0.2577,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -2823,7 +2969,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3961,
+          "drawProbability": 0.3461,
+          "awayWinProbability": 0.2577,
+          "selectionProbability": 0.3961
         }
       }
     },
@@ -2844,6 +2994,12 @@
       "expectedGoals": {
         "home": 1.789,
         "away": 0.992
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.5609,
+        "draw": 0.2315,
+        "awayWin": 0.2076,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3009,7 +3165,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.5609,
+          "drawProbability": 0.2315,
+          "awayWinProbability": 0.2076,
+          "selectionProbability": 0.5609
         }
       }
     },
@@ -3030,6 +3190,12 @@
       "expectedGoals": {
         "home": 1.282,
         "away": 1.612
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3044,
+        "draw": 0.2443,
+        "awayWin": 0.4513,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3201,7 +3367,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3044,
+          "drawProbability": 0.2443,
+          "awayWinProbability": 0.4513,
+          "selectionProbability": 0.4513
         }
       }
     },
@@ -3222,6 +3392,12 @@
       "expectedGoals": {
         "home": 1.552,
         "away": 1.196
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4555,
+        "draw": 0.2509,
+        "awayWin": 0.2936,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3387,7 +3563,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4555,
+          "drawProbability": 0.2509,
+          "awayWinProbability": 0.2936,
+          "selectionProbability": 0.4555
         }
       }
     },
@@ -3408,6 +3588,12 @@
       "expectedGoals": {
         "home": 1.569,
         "away": 0.789
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.5586,
+        "draw": 0.2534,
+        "awayWin": 0.1879,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3573,7 +3759,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.5586,
+          "drawProbability": 0.2534,
+          "awayWinProbability": 0.1879,
+          "selectionProbability": 0.5586
         }
       }
     },
@@ -3594,6 +3784,12 @@
       "expectedGoals": {
         "home": 2.468,
         "away": 0.69
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.7639,
+        "draw": 0.1522,
+        "awayWin": 0.0839,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3759,7 +3955,11 @@
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.7639,
+          "drawProbability": 0.1522,
+          "awayWinProbability": 0.0839,
+          "selectionProbability": 0.7639
         }
       }
     },
@@ -3780,6 +3980,12 @@
       "expectedGoals": {
         "home": 2.38,
         "away": 1.892
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4933,
+        "draw": 0.1949,
+        "awayWin": 0.3118,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -3951,7 +4157,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4933,
+          "drawProbability": 0.1949,
+          "awayWinProbability": 0.3118,
+          "selectionProbability": 0.4933
         }
       }
     },
@@ -3972,6 +4182,12 @@
       "expectedGoals": {
         "home": 1.58,
         "away": 1.506
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3966,
+        "draw": 0.2389,
+        "awayWin": 0.3644,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -4137,7 +4353,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3966,
+          "drawProbability": 0.2389,
+          "awayWinProbability": 0.3644,
+          "selectionProbability": 0.3966
         }
       }
     },
@@ -4158,6 +4378,12 @@
       "expectedGoals": {
         "home": 2.334,
         "away": 0.71
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.738,
+        "draw": 0.166,
+        "awayWin": 0.096,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -4323,7 +4549,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.738,
+          "drawProbability": 0.166,
+          "awayWinProbability": 0.096,
+          "selectionProbability": 0.738
         }
       }
     },
@@ -4344,6 +4574,12 @@
       "expectedGoals": {
         "home": 1.184,
         "away": 1.151
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3675,
+        "draw": 0.2811,
+        "awayWin": 0.3514,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -4509,7 +4745,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3675,
+          "drawProbability": 0.2811,
+          "awayWinProbability": 0.3514,
+          "selectionProbability": 0.3675
         }
       }
     },
@@ -4530,6 +4770,12 @@
       "expectedGoals": {
         "home": 1.035,
         "away": 1.235
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3083,
+        "draw": 0.2841,
+        "awayWin": 0.4076,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -4695,7 +4941,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3083,
+          "drawProbability": 0.2841,
+          "awayWinProbability": 0.4076,
+          "selectionProbability": 0.4076
         }
       }
     },
@@ -4716,6 +4966,12 @@
       "expectedGoals": {
         "home": 1.599,
         "away": 2.497
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.2394,
+        "draw": 0.1875,
+        "awayWin": 0.5732,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -4881,7 +5137,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.2394,
+          "drawProbability": 0.1875,
+          "awayWinProbability": 0.5732,
+          "selectionProbability": 0.5732
         }
       }
     },
@@ -4902,6 +5162,12 @@
       "expectedGoals": {
         "home": 1.267,
         "away": 0.978
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4299,
+        "draw": 0.2839,
+        "awayWin": 0.2862,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -5067,7 +5333,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4299,
+          "drawProbability": 0.2839,
+          "awayWinProbability": 0.2862,
+          "selectionProbability": 0.4299
         }
       }
     },
@@ -5088,6 +5358,12 @@
       "expectedGoals": {
         "home": 2.066,
         "away": 1.106
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.5946,
+        "draw": 0.2085,
+        "awayWin": 0.1969,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -5253,7 +5529,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.5946,
+          "drawProbability": 0.2085,
+          "awayWinProbability": 0.1969,
+          "selectionProbability": 0.5946
         }
       }
     },
@@ -5274,6 +5554,12 @@
       "expectedGoals": {
         "home": 1.091,
         "away": 1.941
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.2096,
+        "draw": 0.219,
+        "awayWin": 0.5714,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -5439,7 +5725,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.2096,
+          "drawProbability": 0.219,
+          "awayWinProbability": 0.5714,
+          "selectionProbability": 0.5714
         }
       }
     },
@@ -5460,6 +5750,12 @@
       "expectedGoals": {
         "home": 0.835,
         "away": 0.65
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3708,
+        "draw": 0.3671,
+        "awayWin": 0.2621,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -5625,7 +5921,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3708,
+          "drawProbability": 0.3671,
+          "awayWinProbability": 0.2621,
+          "selectionProbability": 0.3708
         }
       }
     },
@@ -5646,6 +5946,12 @@
       "expectedGoals": {
         "home": 1.385,
         "away": 0.869
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4898,
+        "draw": 0.2748,
+        "awayWin": 0.2354,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -5817,7 +6123,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4898,
+          "drawProbability": 0.2748,
+          "awayWinProbability": 0.2354,
+          "selectionProbability": 0.4898
         }
       }
     },
@@ -5838,6 +6148,12 @@
       "expectedGoals": {
         "home": 1.904,
         "away": 1.85
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.4036,
+        "draw": 0.2143,
+        "awayWin": 0.3822,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6009,7 +6325,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.4036,
+          "drawProbability": 0.2143,
+          "awayWinProbability": 0.3822,
+          "selectionProbability": 0.4036
         }
       }
     },
@@ -6030,6 +6350,12 @@
       "expectedGoals": {
         "home": 1.489,
         "away": 0.988
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.488,
+        "draw": 0.2611,
+        "awayWin": 0.2509,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6201,7 +6527,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.488,
+          "drawProbability": 0.2611,
+          "awayWinProbability": 0.2509,
+          "selectionProbability": 0.488
         }
       }
     },
@@ -6222,6 +6552,12 @@
       "expectedGoals": {
         "home": 1.593,
         "away": 2.302
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.2645,
+        "draw": 0.1987,
+        "awayWin": 0.5368,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6393,7 +6729,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.2645,
+          "drawProbability": 0.1987,
+          "awayWinProbability": 0.5368,
+          "selectionProbability": 0.5368
         }
       }
     },
@@ -6414,6 +6754,12 @@
       "expectedGoals": {
         "home": 3.219,
         "away": 1.087
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.7867,
+        "draw": 0.122,
+        "awayWin": 0.0912,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6585,7 +6931,11 @@
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.7867,
+          "drawProbability": 0.122,
+          "awayWinProbability": 0.0912,
+          "selectionProbability": 0.7867
         }
       }
     },
@@ -6606,6 +6956,12 @@
       "expectedGoals": {
         "home": 1.378,
         "away": 1.305
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3872,
+        "draw": 0.2589,
+        "awayWin": 0.3538,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6771,7 +7127,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3872,
+          "drawProbability": 0.2589,
+          "awayWinProbability": 0.3538,
+          "selectionProbability": 0.3872
         }
       }
     },
@@ -6792,6 +7152,12 @@
       "expectedGoals": {
         "home": 1.666,
         "away": 2.236
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.2887,
+        "draw": 0.2024,
+        "awayWin": 0.5089,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -6963,7 +7329,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.2887,
+          "drawProbability": 0.2024,
+          "awayWinProbability": 0.5089,
+          "selectionProbability": 0.5089
         }
       }
     },
@@ -6984,6 +7354,12 @@
       "expectedGoals": {
         "home": 1.156,
         "away": 1.414
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3078,
+        "draw": 0.263,
+        "awayWin": 0.4292,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -7149,7 +7525,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3078,
+          "drawProbability": 0.263,
+          "awayWinProbability": 0.4292,
+          "selectionProbability": 0.4292
         }
       }
     },
@@ -7170,6 +7550,12 @@
       "expectedGoals": {
         "home": 1.953,
         "away": 1.604
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.462,
+        "draw": 0.2176,
+        "awayWin": 0.3204,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -7341,7 +7727,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.462,
+          "drawProbability": 0.2176,
+          "awayWinProbability": 0.3204,
+          "selectionProbability": 0.462
         }
       }
     },
@@ -7362,6 +7752,12 @@
       "expectedGoals": {
         "home": 1.821,
         "away": 1.782
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3984,
+        "draw": 0.2192,
+        "awayWin": 0.3824,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -7527,7 +7923,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "HOME"
+          "selection": "HOME",
+          "homeWinProbability": 0.3984,
+          "drawProbability": 0.2192,
+          "awayWinProbability": 0.3824,
+          "selectionProbability": 0.3984
         }
       }
     },
@@ -7548,6 +7948,12 @@
       "expectedGoals": {
         "home": 1.599,
         "away": 1.602
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.3823,
+        "draw": 0.2342,
+        "awayWin": 0.3836,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -7719,7 +8125,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.3823,
+          "drawProbability": 0.2342,
+          "awayWinProbability": 0.3836,
+          "selectionProbability": 0.3836
         }
       }
     },
@@ -7740,6 +8150,12 @@
       "expectedGoals": {
         "home": 1.156,
         "away": 1.633
+      },
+      "matchOutcomeProbabilities": {
+        "homeWin": 0.27,
+        "draw": 0.2453,
+        "awayWin": 0.4847,
+        "sum": 1.0
       },
       "teamScoringModel": {
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
@@ -7911,7 +8327,11 @@
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY"
+          "selection": "AWAY",
+          "homeWinProbability": 0.27,
+          "drawProbability": 0.2453,
+          "awayWinProbability": 0.4847,
+          "selectionProbability": 0.4847
         }
       }
     }
