@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T20:51:43.209345+00:00",
+  "updatedAt": "2026-12-13T20:55:33.040957+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -20,22 +20,22 @@
       "xG": {
         "availableFixtures": 0,
         "coverageRate": 0.0,
-        "providerErrors": 4
+        "providerErrors": 3
       },
       "expectedLineups": {
         "availableFixtures": 0,
         "coverageRate": 0.0,
-        "providerErrors": 4
+        "providerErrors": 3
       },
       "sidelined": {
-        "availableFixtures": 4,
-        "coverageRate": 1.0,
+        "availableFixtures": 3,
+        "coverageRate": 0.75,
         "providerErrors": 0
       },
       "prematchNews": {
         "availableFixtures": 0,
         "coverageRate": 0.0,
-        "providerErrors": 4
+        "providerErrors": 3
       },
       "lineups": {
         "availableFixtures": 1,
@@ -48,7 +48,7 @@
   "fixtures": [
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-13T20:51:35.238455+00:00",
+      "fetchedAt": "2026-12-13T20:55:25.515799+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -416,7 +416,7 @@
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-13T20:51:38.564848+00:00",
+      "fetchedAt": "2026-12-13T20:55:29.176991+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -545,7 +545,7 @@
     },
     {
       "fixtureId": 19722051,
-      "fetchedAt": "2026-12-13T20:51:40.050363+00:00",
+      "fetchedAt": "2026-12-13T20:55:30.717601+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -586,83 +586,16 @@
     },
     {
       "fixtureId": 19735072,
-      "fetchedAt": "2026-12-13T20:51:41.639638+00:00",
-      "status": "available",
+      "fetchedAt": "2026-12-13T20:55:32.489383+00:00",
+      "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [
-        {
-          "id": 10338633,
-          "fixture_id": 19735072,
-          "sideline_id": 830317,
-          "participant_id": 2708,
-          "player_id": 21762194,
-          "type_id": 1918
-        },
-        {
-          "id": 10338631,
-          "fixture_id": 19735072,
-          "sideline_id": 834361,
-          "participant_id": 2708,
-          "player_id": 37541144,
-          "type_id": 2079
-        },
-        {
-          "id": 10338630,
-          "fixture_id": 19735072,
-          "sideline_id": 840988,
-          "participant_id": 2708,
-          "player_id": 32587,
-          "type_id": 532
-        },
-        {
-          "id": 10338629,
-          "fixture_id": 19735072,
-          "sideline_id": 841207,
-          "participant_id": 2708,
-          "player_id": 538907,
-          "type_id": 532
-        },
-        {
-          "id": 10338632,
-          "fixture_id": 19735072,
-          "sideline_id": 843818,
-          "participant_id": 2708,
-          "player_id": 200872,
-          "type_id": 532
-        },
-        {
-          "id": 10338634,
-          "fixture_id": 19735072,
-          "sideline_id": 845646,
-          "participant_id": 2708,
-          "player_id": 37596210,
-          "type_id": 531
-        },
-        {
-          "id": 10338635,
-          "fixture_id": 19735072,
-          "sideline_id": 846722,
-          "participant_id": 3588,
-          "player_id": 37586025,
-          "type_id": 537
-        },
-        {
-          "id": 10338628,
-          "fixture_id": 19735072,
-          "sideline_id": 847943,
-          "participant_id": 2708,
-          "player_id": 8932826,
-          "type_id": 621
-        }
-      ],
+      "sidelined": [],
       "prematchNews": [],
       "lineups": [],
       "errors": {
-        "xG": "Previously denied by provider; skipped to protect API quota.",
-        "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
-        "prematchNews": "Previously denied by provider; skipped to protect API quota."
+        "statisticsLineups": "HTTP 429: optional statisticsLineups data unavailable"
       }
     }
   ]

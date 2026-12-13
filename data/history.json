@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T20:51:43.209345+00:00",
+  "updatedAt": "2026-12-13T20:55:33.040957+00:00",
   "source": "Sportmonks Football API v3",
   "leagueCount": 5,
   "lookbackDays": 240,
-  "fixtureCount": 651,
+  "fixtureCount": 652,
   "fixtures": [
     {
       "id": 19686636,
@@ -13024,6 +13024,26 @@
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/25/3321.png",
       "homeGoals": 0,
       "awayGoals": 3
+    },
+    {
+      "id": 19722060,
+      "date": "2026-12-13 19:00:00",
+      "timestamp": 1797188400,
+      "status": "FT",
+      "statusLong": "Full Time",
+      "leagueId": 8,
+      "league": "Premier League",
+      "country": null,
+      "season": null,
+      "type": "men",
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "homeId": 51,
+      "awayId": 14,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/19/51.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/14/14.png",
+      "homeGoals": 2,
+      "awayGoals": 1
     }
   ]
 }

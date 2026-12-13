@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T20:51:43.209345+00:00",
+  "updatedAt": "2026-12-13T20:55:33.040957+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
-  "fixtureCount": 43,
-  "historyCount": 651,
+  "fixtureCount": 42,
+  "historyCount": 652,
   "historyLeagueCount": 5,
   "datesRequested": [
     "2026-04-17",
@@ -11,26 +11,6 @@
   ],
   "errors": [],
   "fixtures": [
-    {
-      "id": 19722060,
-      "date": "2026-12-13 19:00:00",
-      "timestamp": 1797188400,
-      "status": "2ND",
-      "statusLong": "2nd Half",
-      "leagueId": 8,
-      "league": "Premier League",
-      "country": null,
-      "season": null,
-      "type": "men",
-      "home": "Crystal Palace",
-      "away": "Manchester United",
-      "homeId": 51,
-      "awayId": 14,
-      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/19/51.png",
-      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/14/14.png",
-      "homeGoals": 2,
-      "awayGoals": 1
-    },
     {
       "id": 19722058,
       "date": "2026-12-14 20:00:00",
