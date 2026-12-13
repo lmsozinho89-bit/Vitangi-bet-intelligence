@@ -190,9 +190,9 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
  ];
  const fmt=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+'%':'—';
- // Rank qualifying markets per fixture and keep at most the two
- // strongest selections. A fixture may appear in two sections, never more.
- const MAX_SELECTIONS_PER_FIXTURE=2;
+ // Assign each fixture to exactly one market: its highest-probability
+ // qualifying selection. Never repeat a fixture across market sections.
+ const MAX_SELECTIONS_PER_FIXTURE=1;
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
  const candidates=[];
  predictions.forEach(p=>{
@@ -246,7 +246,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   const host=document.getElementById(item.id),rows=rowsFor(item);
   if(!rows.length){
    host.className='empty';
-   host.innerHTML='<strong>No qualifying selections</strong>No fixture currently meets this market’s minimum probability after the one-match, one-market ranking.';
+   host.innerHTML='<strong>No qualifying selections</strong>No fixture currently meets this market’s minimum probability after exclusive market assignment.';
    return;
   }
   host.className='tablewrap';
