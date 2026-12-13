@@ -10,6 +10,15 @@ class MatchIntelligenceTests(unittest.TestCase):
             {"status":"FT","home":"Alpha","away":"Gamma","homeId":1,"awayId":3,"homeGoals":0,"awayGoals":0,"leagueId":8,"league":"Premier League"},
         ]
 
+    def test_invalid_scores_are_excluded_from_profiles_and_league_rates(self):
+        dirty = self.history + [
+            {"status":"FT","home":"Alpha","away":"Bad","homeGoals":True,"awayGoals":0,"leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Negative","homeGoals":-1,"awayGoals":0,"leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Alpha","homeGoals":4,"awayGoals":0,"leagueId":8},
+        ]
+        self.assertEqual(team_profile(dirty, "Alpha", 1)["matches"], 3)
+        self.assertEqual(league_baseline(dirty, 8)["matches"], 3)
+
     def test_team_profile_goal_patterns(self):
         result = team_profile(self.history, "Alpha", 1)
         self.assertEqual(result["matches"], 3)
