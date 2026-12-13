@@ -20,6 +20,8 @@ THRESHOLDS = {
     "straight_win": 0.75,
 }
 MIN_MATCHES = 5
+FORM_WINDOW = 8
+VENUE_WINDOW = 5
 # Keep every market NO BET until an out-of-sample backtest and calibration review pass.
 MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
@@ -77,10 +79,12 @@ def estimate_fixture(fixture, history):
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
 
     home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
-    home_form = team_matches(history, home, team_id=home_id)
-    away_form = team_matches(history, away, team_id=away_id)
-    home_at_home = team_matches(history, home, "home", home_id)
-    away_away = team_matches(history, away, "away", away_id)
+    # Use the most recent eight matches overall and the most recent five
+    # relevant venue matches, preventing older results from dominating form.
+    home_form = team_matches(history, home, team_id=home_id)[-FORM_WINDOW:]
+    away_form = team_matches(history, away, team_id=away_id)[-FORM_WINDOW:]
+    home_at_home = team_matches(history, home, "home", home_id)[-VENUE_WINDOW:]
+    away_away = team_matches(history, away, "away", away_id)[-VENUE_WINDOW:]
     if min(len(home_form), len(away_form)) < MIN_MATCHES:
         return {
             "status": "INSUFFICIENT_DATA",
