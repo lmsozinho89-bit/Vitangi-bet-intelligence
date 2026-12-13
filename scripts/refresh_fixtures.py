@@ -45,6 +45,33 @@ def get_page(page):
         raise RuntimeError("Unexpected Sportmonks response; existing data preserved.")
     return payload
 
+def get_my_leagues():
+    """Return the competitions enabled for this Sportmonks token."""
+    leagues, page = [], 1
+    while page <= 100:
+        query = urllib.parse.urlencode({"include":"country", "per_page":50, "page":page})
+        req = urllib.request.Request("https://api.sportmonks.com/v3/my/leagues?" + query, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=45) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            raise RuntimeError("Unexpected Sportmonks /my/leagues response; existing data preserved.")
+        leagues.extend(payload["data"])
+        pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+        total_pages = pagination.get("total_pages")
+        has_more = pagination.get("has_more")
+        if has_more is False or (total_pages is not None and page >= int(total_pages)): break
+        if has_more is None and total_pages is None and len(payload["data"]) < 50: break
+        page += 1
+        time.sleep(0.5)
+    else:
+        raise RuntimeError("Sportmonks league-list pagination safety limit reached; existing data preserved.")
+    result = []
+    for league in leagues:
+        country = league.get("country")
+        if isinstance(country, dict): country = country.get("name")
+        result.append({"id":league.get("id"), "name":league.get("name"), "country":country})
+    return sorted({x["id"]:x for x in result if x.get("id") is not None}.values(), key=lambda x:(x.get("country") or "", x.get("name") or ""))
+
 def normalize(item):
     participants = item.get("participants") or []
     sides = {}
@@ -112,6 +139,7 @@ except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError,
     print(f"Sportmonks refresh failed: {exc}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
 
+available_leagues = get_my_leagues()
 items = [m for raw in all_items if (m := normalize(raw)) and m.get("id") is not None]
 items = sorted({m["id"]:m for m in items}.values(), key=lambda m:m.get("timestamp") or 0)
 history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get("homeGoals"),int) and isinstance(m.get("awayGoals"),int)]
@@ -120,5 +148,19 @@ league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
 Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":90,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
+available_ids = {x["id"] for x in available_leagues}
+coverage = {
+    "updatedAt": updated,
+    "source": "Sportmonks Football API v3 /my/leagues",
+    "availableLeagueCount": len(available_leagues),
+    "fixtureLeagueCount": len(fixture_league_ids),
+    "availableLeagues": available_leagues,
+    "leaguesWithFixtures": sorted(fixture_league_ids),
+    "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids],
+    "lookbackDays": 90,
+    "upcomingDays": 1
+}
+Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(f"Sportmonks saved {len(upcoming)} upcoming fixtures and {len(history)} completed results across {league_count} leagues.")
+print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
