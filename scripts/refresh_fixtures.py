@@ -43,7 +43,7 @@ def competition_type(name):
         return "amateur"
     return "men"
 
-for offset in range(3):
+for offset in range(2):
     day = (today + timedelta(days=offset)).isoformat()
     query = urllib.parse.urlencode({"date": day, "timezone": TZ})
     req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
@@ -85,33 +85,18 @@ for offset in range(3):
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         errors.append({"date": day, "error": str(exc)})
 
-# Fetch a bounded sample of recent completed results for teams in upcoming games.
-# A hard cap keeps API usage predictable on the provider's free plan.
-team_ids = []
-for match in fixtures:
-    for key in ("homeId", "awayId"):
-        team_id = match.get(key)
-        if team_id and team_id not in team_ids:
-            team_ids.append(team_id)
-        if len(team_ids) >= HISTORY_TEAM_LIMIT:
-            break
-    if len(team_ids) >= HISTORY_TEAM_LIMIT:
-        break
-
-for team_id in team_ids:
-    query = urllib.parse.urlencode({
-        "team": team_id,
-        "last": 10,
-        "status": "FT",
-        "timezone": TZ,
-    })
-    req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        if payload.get("errors"):
-            errors.append({"teamId": team_id, "error": str(payload["errors"])})
-            continue
+# The free provider plan blocks the "last" parameter. Collect yesterday's
+# completed fixtures by date instead; this uses one request and avoids
+# silently treating an unavailable history endpoint as valid data.
+history_day = (today - timedelta(days=1)).isoformat()
+history_query = urllib.parse.urlencode({"date": history_day, "timezone": TZ})
+history_req = urllib.request.Request(f"{BASE}?{history_query}", headers=HEADERS)
+try:
+    with urllib.request.urlopen(history_req, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("errors"):
+        errors.append({"historyDate": history_day, "error": str(payload["errors"])})
+    else:
         for item in payload.get("response", []):
             league = item.get("league") or {}
             name = league.get("name") or "Unknown competition"
@@ -123,7 +108,7 @@ for team_id in team_ids:
             goals = item.get("goals") or {}
             home, away = teams.get("home") or {}, teams.get("away") or {}
             hg, ag = goals.get("home"), goals.get("away")
-            if status != "FT" or not isinstance(hg, int) or not isinstance(ag, int):
+            if status not in {"FT", "AET", "PEN"} or not isinstance(hg, int) or not isinstance(ag, int):
                 continue
             history.append({
                 "id": fixture.get("id"),
@@ -139,10 +124,9 @@ for team_id in team_ids:
                 "homeGoals": hg,
                 "awayGoals": ag,
             })
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        errors.append({"teamId": team_id, "error": str(exc)})
+except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+    errors.append({"historyDate": history_day, "error": str(exc)})
 
-# Deduplicate results because each team's history can include the same match.
 unique_history = {item["id"]: item for item in history if item.get("id") is not None}
 history = sorted(unique_history.values(), key=lambda x: x.get("timestamp") or 0)
 Path("data").mkdir(exist_ok=True)
@@ -150,9 +134,10 @@ Path("data/history.json").write_text(
     json.dumps({
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "API-Football",
+        "historyDateRequested": history_day,
         "fixtureCount": len(history),
         "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\n",
+    }, ensure_ascii=False, indent=2) + "\\n",
     encoding="utf-8",
 )
 
@@ -163,7 +148,7 @@ out = {
     "source": "API-Football",
     "fixtureCount": len(fixtures),
     "historyCount": len(history),
-    "historyTeamLimit": HISTORY_TEAM_LIMIT,
+    "historyDateRequested": history_day,
     "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(3)],
     "errors": errors,
     "fixtures": fixtures
