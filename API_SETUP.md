@@ -1,0 +1,22 @@
+# VBI live data setup
+
+The dashboard is connected to a scheduled API-Football fixture importer.
+
+## One-time setup
+
+1. Create a free API-Football account at https://www.api-football.com/ and copy the API key from your dashboard.
+2. In this GitHub repository, open **Settings → Secrets and variables → Actions**.
+3. Select **New repository secret**.
+4. Set the name to exactly `API_FOOTBALL_KEY`.
+5. Paste the API key into the Secret field and save. Do not put the key in a source file or send it in chat.
+6. Open **Actions → Refresh VBI football fixtures → Run workflow** to start the first import.
+
+The scheduled workflow checks today and the next two days every six hours. It uses three fixture requests per run, well below the provider's published free allowance of 100 requests per day.
+
+## Data and safety notes
+
+- The importer stores fixture metadata only; it does not invent odds or probabilities.
+- Under-18 and Under-19 competitions are excluded when their competition names identify those age groups.
+- Competition type labels are best-effort labels based on competition names. Confirm each competition's actual coverage before relying on it.
+- Provider coverage and statistics vary by league, season and fixture. A listed competition does not guarantee every data field is available.
+- The 80% VBI rule is a selection threshold, not a guarantee. Probability modelling and validation are a separate development milestone.
