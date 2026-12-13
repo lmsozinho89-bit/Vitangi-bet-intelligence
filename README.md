@@ -4,9 +4,10 @@ Green-and-gold football analysis dashboard for disciplined football research.
 
 ## Agreed selection rules
 
-- Daily Safe Bet target: 3–4 combined odds, never forced.
+- Daily Safe Bet target: 4–5 combined odds, never forced.
 - Over 1.5 Goals: minimum estimated probability 80%.
 - Either Team to Score (at least one goal by either side): minimum estimated probability 80%.
+- Team to Score (selected home or away team scores at least once): minimum estimated probability 80%.
 - Both Teams to Score: minimum estimated probability 75%.
 - Straight Win: minimum estimated probability 75%.
 - Other markets remain NO BET until their individual thresholds are agreed.
@@ -23,11 +24,11 @@ VBI is intended to research fixtures from **all around the world**, not only Sou
 - Historical-form probability engine: experimental estimates are generated into `data/predictions.json`.
 - Dashboard: now includes a Market Probability Analysis section that reads generated estimates; it keeps NO BET when data is missing.
 - Automated unit tests: added and run in GitHub Actions before fixture refresh.
-- Daily accumulator: not enabled. The model still needs independent back-testing, calibration, better market-specific modelling and a bookmaker-odds source before it can produce a responsible 3–4 total-odds selection.
+- Daily accumulator: not enabled. The model still needs independent back-testing, calibration, better market-specific modelling and a bookmaker-odds source before it can produce a responsible 4–5 total-odds selection.
 
 ## Probability engine safeguards
 
-The initial engine estimates expected goals from venue-aware attack/defence averages, then applies independent Poisson score probabilities. It requires at least five completed matches for each team. The Either Team to Score market means at least one goal is scored by either side. Straight Win selects the more likely home or away win and excludes the draw. These are experimental model outputs, not calibrated forecasts. Insufficient history returns NO BET. These estimates are experimental, not calibrated forecasts or guarantees. Odds are never invented.
+The initial engine estimates expected goals from venue-aware attack/defence averages, then applies independent Poisson score probabilities. It requires at least five completed matches for each team. The Either Team to Score market means at least one goal is scored by either side. Team to Score is separately estimated for the home team and away team (each must score at least once). Straight Win selects the more likely home or away win and excludes the draw. These are experimental model outputs, not calibrated forecasts. Insufficient history returns NO BET. These estimates are experimental, not calibrated forecasts or guarantees. Odds are never invented.
 
 See [API_SETUP.md](API_SETUP.md) for the fixture feed setup.
 
