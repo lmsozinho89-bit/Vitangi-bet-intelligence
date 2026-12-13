@@ -20,6 +20,10 @@ class ProbabilityEngineTests(unittest.TestCase):
     def test_venue_samples_and_market_thresholds(self):
         result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history)
         self.assertEqual(result["status"], "ESTIMATED")
+        self.assertLessEqual(result["sample"]["home_all"], 8)
+        self.assertLessEqual(result["sample"]["away_all"], 8)
+        self.assertLessEqual(result["sample"]["home_at_home"], 5)
+        self.assertLessEqual(result["sample"]["away_away"], 5)
         self.assertEqual(result["markets"]["over_1_5"]["minimum"], 0.80)
         self.assertEqual(result["markets"]["over_2_5"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["under_2_5"]["minimum"], 0.75)
