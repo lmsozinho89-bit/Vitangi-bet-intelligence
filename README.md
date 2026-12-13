@@ -21,7 +21,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 
 - Sportmonks v3 fixture and recent-results importer implemented.
 - Importer requests participants, league, state and scores and follows pagination.
-- Fixture horizon is 14 days ahead; historical form uses the latest 90 days.
+- Fixture horizon is 14 days ahead; historical form uses the latest 85 days.
 - A separate, non-blocking enrichment pass samples up to eight upcoming fixtures for statistics, xG, expected lineups, sidelined players, pre-match news and confirmed lineups.
 - Match analysis now reports recent scoring patterns, clean-sheet/failed-to-score rates, league goal baselines and head-to-head context when the history contains enough matches.
 - League expansion watchlist covers England, Switzerland, Norway, Denmark, Netherlands, Turkey, Serbia, Sweden, Singapore, Cyprus, Croatia, Azerbaijan and Bolivia.
