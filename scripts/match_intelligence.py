@@ -8,9 +8,10 @@ FINISHED = {"FT", "AET", "PEN"}
 def _valid(row):
     return (
         row.get("status") in FINISHED
-        and isinstance(row.get("homeGoals"), int)
-        and isinstance(row.get("awayGoals"), int)
-        and row.get("home") and row.get("away")
+        and isinstance(row.get("homeGoals"), int) and not isinstance(row.get("homeGoals"), bool)
+        and isinstance(row.get("awayGoals"), int) and not isinstance(row.get("awayGoals"), bool)
+        and row.get("home") and row.get("away") and row.get("home") != row.get("away")
+        and row["homeGoals"] >= 0 and row["awayGoals"] >= 0
     )
 
 
