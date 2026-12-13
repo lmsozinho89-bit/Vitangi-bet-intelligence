@@ -18,7 +18,8 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-start_date, end_date = today - timedelta(days=85), today + timedelta(days=14)
+HISTORY_LOOKBACK_DAYS = 180
+start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + timedelta(days=14)
 BASE = f"https://api.sportmonks.com/v3/football/fixtures/between/{start_date}/{end_date}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
 FINISHED = {"FT", "AET", "PEN"}
@@ -254,7 +255,7 @@ coverage = {
     "availableLeagues": available_leagues,
     "leaguesWithFixtures": sorted(fixture_league_ids),
     "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
-    "lookbackDays": 85,
+    "lookbackDays": HISTORY_LOOKBACK_DAYS,
     "upcomingDays": 14,
     "coverageTargetMinimum": 15,
     "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
