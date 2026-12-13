@@ -183,7 +183,8 @@ fetch('./data/predictions.json',{cache:'no-store'})
    if(!market)return;
    const probability=Number(market.probability);
    if(!Number.isFinite(probability))return;
-   const minimum=Number.isFinite(Number(market.minimum))?Number(market.minimum):thresholds[item.key];
+   const configuredMinimum=Number.isFinite(Number(market.minimum))?Number(market.minimum):0;
+   const minimum=Math.max(thresholds[item.key],configuredMinimum);
    if(probability<minimum)return;
    candidates.push({
     fixtureKey,item,home:p.home,away:p.away,league:p.league,date:p.date,
