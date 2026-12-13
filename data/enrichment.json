@@ -1,22 +1,120 @@
 {
-  "updatedAt": "2026-12-13T18:17:33.410128+00:00",
+  "updatedAt": "2026-12-13T18:18:18.911950+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
     "xG": "xGFixture",
     "expectedLineups": "expectedLineups",
-    "teamNews": "sidelined;prematchNews"
+    "sidelined": "sidelined",
+    "prematchNews": "prematchNews"
   },
   "fixtureCount": 4,
   "fixtures": [
     {
       "fixtureId": 19735082,
-      "fetchedAt": "2026-12-13T18:17:28.206044+00:00",
+      "fetchedAt": "2026-12-13T18:18:12.052045+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [],
+      "sidelined": [
+        {
+          "id": 10331293,
+          "fixture_id": 19735082,
+          "sideline_id": 810077,
+          "participant_id": 82,
+          "player_id": 84658,
+          "type_id": 593
+        },
+        {
+          "id": 10331292,
+          "fixture_id": 19735082,
+          "sideline_id": 821358,
+          "participant_id": 82,
+          "player_id": 30446976,
+          "type_id": 339
+        },
+        {
+          "id": 10331290,
+          "fixture_id": 19735082,
+          "sideline_id": 826506,
+          "participant_id": 82,
+          "player_id": 37650873,
+          "type_id": 593
+        },
+        {
+          "id": 10331286,
+          "fixture_id": 19735082,
+          "sideline_id": 831640,
+          "participant_id": 3321,
+          "player_id": 97292,
+          "type_id": 535
+        },
+        {
+          "id": 10331288,
+          "fixture_id": 19735082,
+          "sideline_id": 845151,
+          "participant_id": 3321,
+          "player_id": 34880,
+          "type_id": 532
+        },
+        {
+          "id": 10331289,
+          "fixture_id": 19735082,
+          "sideline_id": 845777,
+          "participant_id": 3321,
+          "player_id": 37748959,
+          "type_id": 547
+        },
+        {
+          "id": 10331285,
+          "fixture_id": 19735082,
+          "sideline_id": 847008,
+          "participant_id": 3321,
+          "player_id": 335521,
+          "type_id": 1608
+        },
+        {
+          "id": 10331296,
+          "fixture_id": 19735082,
+          "sideline_id": 847338,
+          "participant_id": 82,
+          "player_id": 31636,
+          "type_id": 554
+        },
+        {
+          "id": 10331287,
+          "fixture_id": 19735082,
+          "sideline_id": 847966,
+          "participant_id": 3321,
+          "player_id": 31991374,
+          "type_id": 336
+        },
+        {
+          "id": 10331294,
+          "fixture_id": 19735082,
+          "sideline_id": 848405,
+          "participant_id": 82,
+          "player_id": 3861479,
+          "type_id": 532
+        },
+        {
+          "id": 10331295,
+          "fixture_id": 19735082,
+          "sideline_id": 848406,
+          "participant_id": 82,
+          "player_id": 37588260,
+          "type_id": 547
+        },
+        {
+          "id": 10331291,
+          "fixture_id": 19735082,
+          "sideline_id": 848408,
+          "participant_id": 82,
+          "player_id": 23660720,
+          "type_id": 549
+        }
+      ],
       "prematchNews": [],
       "lineups": [
         {
@@ -543,17 +641,50 @@
       "errors": {
         "xG": "HTTP 403: optional xG data unavailable",
         "expectedLineups": "HTTP 403: optional expectedLineups data unavailable",
-        "teamNews": "HTTP 403: optional teamNews data unavailable"
+        "prematchNews": "HTTP 403: optional prematchNews data unavailable"
       }
     },
     {
       "fixtureId": 19722060,
-      "fetchedAt": "2026-12-13T18:17:30.671316+00:00",
+      "fetchedAt": "2026-12-13T18:18:14.762954+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [],
+      "sidelined": [
+        {
+          "id": 10330701,
+          "fixture_id": 19722060,
+          "sideline_id": 797905,
+          "participant_id": 14,
+          "player_id": 893705,
+          "type_id": 557
+        },
+        {
+          "id": 10330704,
+          "fixture_id": 19722060,
+          "sideline_id": 828943,
+          "participant_id": 51,
+          "player_id": 37537937,
+          "type_id": 536
+        },
+        {
+          "id": 10330702,
+          "fixture_id": 19722060,
+          "sideline_id": 835201,
+          "participant_id": 14,
+          "player_id": 24818280,
+          "type_id": 552
+        },
+        {
+          "id": 10330699,
+          "fixture_id": 19722060,
+          "sideline_id": 848409,
+          "participant_id": 14,
+          "player_id": 37588823,
+          "type_id": 535
+        }
+      ],
       "prematchNews": [],
       "lineups": [
         {
@@ -1080,17 +1211,82 @@
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
         "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
-        "teamNews": "Previously denied by provider; skipped to protect API quota."
+        "prematchNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-13T18:17:31.828209+00:00",
+      "fetchedAt": "2026-12-13T18:18:16.209857+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [],
+      "sidelined": [
+        {
+          "id": 10330800,
+          "fixture_id": 19722058,
+          "sideline_id": 768717,
+          "participant_id": 6,
+          "player_id": 37593240,
+          "type_id": 1918
+        },
+        {
+          "id": 10330806,
+          "fixture_id": 19722058,
+          "sideline_id": 787489,
+          "participant_id": 22,
+          "player_id": 21412837,
+          "type_id": 1918
+        },
+        {
+          "id": 10330802,
+          "fixture_id": 19722058,
+          "sideline_id": 787504,
+          "participant_id": 6,
+          "player_id": 37317392,
+          "type_id": 1918
+        },
+        {
+          "id": 10330801,
+          "fixture_id": 19722058,
+          "sideline_id": 813211,
+          "participant_id": 6,
+          "player_id": 9938919,
+          "type_id": 537
+        },
+        {
+          "id": 10330804,
+          "fixture_id": 19722058,
+          "sideline_id": 830133,
+          "participant_id": 22,
+          "player_id": 1387,
+          "type_id": 672
+        },
+        {
+          "id": 10330807,
+          "fixture_id": 19722058,
+          "sideline_id": 830720,
+          "participant_id": 22,
+          "player_id": 4892,
+          "type_id": 1612
+        },
+        {
+          "id": 10330805,
+          "fixture_id": 19722058,
+          "sideline_id": 830804,
+          "participant_id": 22,
+          "player_id": 37595365,
+          "type_id": 1612
+        },
+        {
+          "id": 10330803,
+          "fixture_id": 19722058,
+          "sideline_id": 848411,
+          "participant_id": 6,
+          "player_id": 37527169,
+          "type_id": 532
+        }
+      ],
       "prematchNews": [],
       "lineups": [
         {
@@ -1383,23 +1579,136 @@
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
         "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
-        "teamNews": "Previously denied by provider; skipped to protect API quota."
+        "prematchNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-13T18:17:32.658228+00:00",
-      "status": "unavailable",
+      "fetchedAt": "2026-12-13T18:18:17.567437+00:00",
+      "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [],
+      "sidelined": [
+        {
+          "id": 10331499,
+          "fixture_id": 19735080,
+          "sideline_id": 810077,
+          "participant_id": 82,
+          "player_id": 84658,
+          "type_id": 2036
+        },
+        {
+          "id": 10331498,
+          "fixture_id": 19735080,
+          "sideline_id": 821358,
+          "participant_id": 82,
+          "player_id": 30446976,
+          "type_id": 1911
+        },
+        {
+          "id": 10331496,
+          "fixture_id": 19735080,
+          "sideline_id": 826506,
+          "participant_id": 82,
+          "player_id": 37650873,
+          "type_id": 535
+        },
+        {
+          "id": 10331505,
+          "fixture_id": 19735080,
+          "sideline_id": 835900,
+          "participant_id": 503,
+          "player_id": 37317434,
+          "type_id": 621
+        },
+        {
+          "id": 10331510,
+          "fixture_id": 19735080,
+          "sideline_id": 838501,
+          "participant_id": 503,
+          "player_id": 30642,
+          "type_id": 549
+        },
+        {
+          "id": 10331506,
+          "fixture_id": 19735080,
+          "sideline_id": 843097,
+          "participant_id": 503,
+          "player_id": 997,
+          "type_id": 621
+        },
+        {
+          "id": 10331503,
+          "fixture_id": 19735080,
+          "sideline_id": 844934,
+          "participant_id": 503,
+          "player_id": 33186829,
+          "type_id": 554
+        },
+        {
+          "id": 10331508,
+          "fixture_id": 19735080,
+          "sideline_id": 845109,
+          "participant_id": 503,
+          "player_id": 52585,
+          "type_id": 537
+        },
+        {
+          "id": 10331504,
+          "fixture_id": 19735080,
+          "sideline_id": 845222,
+          "participant_id": 503,
+          "player_id": 32362,
+          "type_id": 1608
+        },
+        {
+          "id": 10331502,
+          "fixture_id": 19735080,
+          "sideline_id": 847338,
+          "participant_id": 82,
+          "player_id": 31636,
+          "type_id": 554
+        },
+        {
+          "id": 10331507,
+          "fixture_id": 19735080,
+          "sideline_id": 848367,
+          "participant_id": 503,
+          "player_id": 24799984,
+          "type_id": 1996
+        },
+        {
+          "id": 10331500,
+          "fixture_id": 19735080,
+          "sideline_id": 848405,
+          "participant_id": 82,
+          "player_id": 3861479,
+          "type_id": 547
+        },
+        {
+          "id": 10331501,
+          "fixture_id": 19735080,
+          "sideline_id": 848406,
+          "participant_id": 82,
+          "player_id": 37588260,
+          "type_id": 547
+        },
+        {
+          "id": 10331497,
+          "fixture_id": 19735080,
+          "sideline_id": 848408,
+          "participant_id": 82,
+          "player_id": 23660720,
+          "type_id": 690
+        }
+      ],
       "prematchNews": [],
       "lineups": [],
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
         "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
-        "teamNews": "Previously denied by provider; skipped to protect API quota."
+        "prematchNews": "Previously denied by provider; skipped to protect API quota."
       }
     }
   ]
