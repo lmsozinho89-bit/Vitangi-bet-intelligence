@@ -28,14 +28,35 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.markets{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}.wrap{padding:16px 12px 36px}}
 @media(max-width:390px){.markets{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:19px}}
 </style>
-</head>
+<style>
+:root{--green:#a7ff4f;--green2:#173d25;--gold:#e2c15d;--gold2:#ffe69a;--ink:#edf6ef;--muted:#9aada0;--paper:#070c09;--white:#101a14;--line:#263c2d;--red:#ff756c}
+body{background:radial-gradient(ellipse at 50% -18%,#21452b 0%,#0b140e 42%,#060907 78%);color:var(--ink)}
+header{background:linear-gradient(115deg,#050906 0%,#10251a 55%,#07100b 100%);border-bottom:3px solid var(--gold);box-shadow:0 10px 38px #0009}
+.logo{background:#a7ff4f12;color:var(--gold2);box-shadow:0 0 24px #a7ff4f18}
+.tag{color:#c3d4c6}
+.wrap{max-width:1200px}
+.stat,.section{background:linear-gradient(145deg,#121e16,#0c140f);border:1px solid #294332;box-shadow:0 8px 26px #0005}
+.stat strong{color:var(--green)}
+.stat small,.date,th{color:#9aada0}
+.notice{background:#1b1a10;border:1px solid #655629;border-left:4px solid var(--gold);color:#eee3bb}
+.pill{background:#1b3020;color:var(--green);border:1px solid #315b36}
+.controls input,.controls select{background:#0b130e;border:1px solid #34503a;color:var(--ink)}
+.controls input::placeholder{color:#819286}
+.market{background:#0d1711;border:1px solid #294332;color:#e9f3eb}
+.market b{color:var(--gold)}
+table{color:var(--ink)}th{border-bottom:1px solid #34503a}td{border-bottom:1px solid #203329}
+.empty{color:#9aada0}.empty strong{color:var(--green)}
+.rule{background:#142219;border:1px solid #294332}.rule strong{color:var(--green)}.rule span{color:#a8b9ac}
+footer{color:#84988a}
+@media(hover:hover){.stat,.section,.market{transition:border-color .18s ease,transform .18s ease}.stat:hover,.section:hover{border-color:#5e8c4c}.market:hover{border-color:var(--gold);transform:translateY(-2px)}}
+</style></head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
 <div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
 <div class="notice"><strong>Verified data required:</strong> Fixtures will load from the connected football data feed once its private API key is configured. VBI will never invent odds or winning probabilities.</div>
 <section class="stats" aria-label="VBI strategy overview">
-<div class="stat"><small>Daily Safe Bet target</small><strong>3–4 Odds</strong><em>Target only — never forced</em></div>
+<div class="stat"><small>Daily Safe Bet target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75–80%</strong><em>Each market has its own minimum</em></div>
 <div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
 <div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
@@ -46,11 +67,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
 <div id="fixtures" class="empty"><strong>Waiting for the first verified fixture update</strong>Worldwide competitions are being prepared. Under-18 and Under-19 competitions are excluded.</div>
 </section>
 <section class="section"><div class="sectionhead"><h2>12 Betting Markets</h2><span class="pill">Analysis framework</span></div><div class="markets">
-<div class="market"><b>01</b><span>Over 1.5 Goals</span></div><div class="market"><b>02</b><span>Over 2.5 Goals</span></div><div class="market"><b>03</b><span>Under 2.5 Goals</span></div><div class="market"><b>04</b><span>Under 3.5 Goals</span></div><div class="market"><b>05</b><span>Both Teams to Score</span></div><div class="market"><b>06</b><span>Either Team to Score (1+ goal)</span></div><div class="market"><b>07</b><span>Straight Win</span></div><div class="market"><b>08</b><span>Double Chance</span></div><div class="market"><b>09</b><span>Draw No Bet</span></div><div class="market"><b>10</b><span>First-Half Goals</span></div><div class="market"><b>11</b><span>Half Time / Full Time</span></div><div class="market"><b>12</b><span>Team Total Goals</span></div>
+<div class="market"><b>01</b><span>Over 1.5 Goals</span></div><div class="market"><b>02</b><span>Over 2.5 Goals</span></div><div class="market"><b>03</b><span>Under 2.5 Goals</span></div><div class="market"><b>04</b><span>Under 3.5 Goals</span></div><div class="market"><b>05</b><span>Both Teams to Score</span></div><div class="market"><b>06</b><span>Either Team to Score (1+ goal)</span></div><div class="market"><b>07</b><span>Straight Win</span></div><div class="market"><b>08</b><span>Double Chance</span></div><div class="market"><b>09</b><span>Draw No Bet</span></div><div class="market"><b>10</b><span>First-Half Goals</span></div><div class="market"><b>11</b><span>Half Time / Full Time</span></div><div class="market"><b>12</b><span>Team to Score (selected team 0.5+)</span></div>
+</div></section>
+<section class="section"><div class="sectionhead"><h2>Seven-Layer Match Analysis</h2><span class="pill">VITANGI framework</span></div><div class="rulegrid">
+<div class="rule"><strong>01 · Recent Form</strong><span>Last 5–8 matches, goals for and against, home/away split.</span></div>
+<div class="rule"><strong>02 · Goal Patterns</strong><span>Over 1.5/2.5, BTTS, clean sheets and failed-to-score rates.</span></div>
+<div class="rule"><strong>03 · Advanced Statistics</strong><span>xG/xGA, shots on target and big chances when reliable data is available.</span></div>
+<div class="rule"><strong>04 · Matchup</strong><span>Head-to-head context and tactical matchup, never reputation alone.</span></div>
+<div class="rule"><strong>05 · Team News</strong><span>Injuries, suspensions, rotation and expected lineups when verified.</span></div>
+<div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
+<div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
 <section class="section"><div class="sectionhead"><h2>Market Probability Analysis</h2><span class="pill" id="model-status">Waiting for model data</span></div><div id="predictions" class="empty"><strong>NO BET — waiting for historical data</strong>Probabilities appear only when verified results provide enough history.</div></section>
-<section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">3–4 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own agreed probability threshold. The 3–4 odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
-<section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Either Team to Score · 80%+</strong><span>At least one of the two teams must score; qualify only at 80% or higher.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
+<section class="section"><div class="sectionhead"><h2>Daily Safe Bet</h2><span class="pill">4–5 total odds target</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own agreed probability threshold. The 3–4 odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Either Team to Score · 80%+</strong><span>At least one of the two teams must score; qualify only at 80% or higher.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 4–5 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
 <script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
@@ -84,7 +114,7 @@ fetch('./data/predictions.json',{cache:'no-store'})
  modelStatus.textContent='Experimental estimates';
  if(!rows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO BET — insufficient verified history</strong>No market has enough evidence to display a probability yet.';return;}
  predictionHost.className='tablewrap';
- predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((x.key==='team_to_score'?'either team to score (1+ goal)':x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
+ predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
 }).catch(()=>{modelStatus.textContent='Waiting for data';});
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
