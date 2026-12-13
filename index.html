@@ -141,18 +141,21 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
 fetch('./data/predictions.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
- const qualifyingRows=[];
+ const topRows=[];
  (data.predictions||[]).forEach(p=>{
-  const candidates=Object.entries(p.markets||{}).map(([key,m])=>({home:p.home,away:p.away,key,prob:Number(m.probability),min:Number(m.minimum),decision:m.decision}))
-   .filter(x=>Number.isFinite(x.prob)&&x.prob>=Math.max(0.75,Number.isFinite(x.min)?x.min:0.75))
+  const candidates=Object.entries(p.markets||{}).map(([key,m])=>({
+   home:p.home,away:p.away,key,prob:Number(m.probability),min:Number(m.minimum),
+   decision:m.decision||'NO BET',modelValidated:Boolean(m.modelValidated)
+  }))
+   .filter(x=>Number.isFinite(x.prob))
    .sort((a,b)=>b.prob-a.prob)
    .slice(0,2);
-  qualifyingRows.push(...candidates);
+  topRows.push(...candidates);
  });
- modelStatus.textContent='Top 2 qualifying markets per match · 75%+';
- if(!qualifyingRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO QUALIFYING MARKETS — NO BET</strong>No match currently has two or more markets meeting the 75% display floor and each market’s own minimum. Lower estimates are hidden.';return;}
+ modelStatus.textContent='Two highest-probability markets per match · ranked';
+ if(!topRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO BET — NO MODEL ESTIMATES</strong>Verified match history is not yet sufficient to calculate market probabilities.';return;}
  predictionHost.className='tablewrap';
- predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+qualifyingRows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
+ predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Rank</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+topRows.map((x,i)=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+(i%2+1)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+(x.modelValidated?'':' · unvalidated')+'</td></tr>').join('')+'</tbody></table>';
 }).catch(()=>{modelStatus.textContent='Waiting for data';});
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
