@@ -134,6 +134,8 @@ for team_id in team_ids:
                 "country": league.get("country"),
                 "home": home.get("name"),
                 "away": away.get("name"),
+                "homeId": home.get("id"),
+                "awayId": away.get("id"),
                 "homeGoals": hg,
                 "awayGoals": ag,
             })
