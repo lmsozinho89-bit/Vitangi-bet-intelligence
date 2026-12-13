@@ -259,6 +259,30 @@ for fixture in sorted(
     record["status"] = "available" if has_data else "unavailable"
     enrichment_rows.append(record)
 
+FEATURE_KEYS = {
+    "statistics": ("statistics",),
+    "xG": ("xGFixture", "xgfixture"),
+    "expectedLineups": ("expectedLineups", "expected_lineups"),
+    "sidelined": ("sidelined",),
+    "prematchNews": ("prematchNews", "prematch_news"),
+    "lineups": ("lineups",),
+}
+def feature_present(record, keys):
+    return any(bool(record.get(key)) for key in keys)
+
+enrichment_coverage = {
+    "requestedFixtures": len(enrichment_rows),
+    "features": {
+        name: {
+            "availableFixtures": sum(feature_present(row, keys) for row in enrichment_rows),
+            "coverageRate": round(sum(feature_present(row, keys) for row in enrichment_rows) / len(enrichment_rows), 3) if enrichment_rows else None,
+            "providerErrors": sum(name in row.get("errors", {}) for row in enrichment_rows),
+        }
+        for name, keys in FEATURE_KEYS.items()
+    },
+    "note": "Feature availability is measured from returned non-empty data; unavailable optional fields are not treated as zero."
+}
+
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
 Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":HISTORY_LOOKBACK_DAYS,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -280,9 +304,10 @@ coverage = {
     "enrichmentAuditStatus": ("partial" if enrichment_errors and any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else ("available" if any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else "unavailable")),
     "enrichmentFixtureCount": sum(x.get("status") == "available" and any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows),
     "enrichmentRequestedFixtureCount": len(enrichment_rows),
+    "enrichmentFeatureCoverage": enrichment_coverage,
     "enrichmentErrors": enrichment_errors[:8]
 }
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"coverage":enrichment_coverage,"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
