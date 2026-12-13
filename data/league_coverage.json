@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T18:14:54.275958+00:00",
+  "updatedAt": "2026-12-13T18:16:28.224559+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
@@ -91,13 +91,49 @@
   "upcomingDays": 14,
   "coverageTargetMinimum": 15,
   "coverageGap": 9,
-  "enrichmentAuditStatus": "unavailable",
-  "enrichmentFixtureCount": 0,
-  "enrichmentRequestedFixtureCount": 1,
+  "enrichmentAuditStatus": "partial",
+  "enrichmentFixtureCount": 3,
+  "enrichmentRequestedFixtureCount": 4,
   "enrichmentErrors": [
     {
       "fixtureId": 19735082,
-      "error": "HTTP 403: optional enrichment unavailable"
+      "group": "xG",
+      "error": "HTTP 403: optional xG data unavailable"
+    },
+    {
+      "fixtureId": 19735082,
+      "group": "teamNews",
+      "error": "HTTP 403: optional teamNews data unavailable"
+    },
+    {
+      "fixtureId": 19722060,
+      "group": "xG",
+      "error": "HTTP 403: optional xG data unavailable"
+    },
+    {
+      "fixtureId": 19722060,
+      "group": "teamNews",
+      "error": "HTTP 403: optional teamNews data unavailable"
+    },
+    {
+      "fixtureId": 19722058,
+      "group": "xG",
+      "error": "HTTP 403: optional xG data unavailable"
+    },
+    {
+      "fixtureId": 19722058,
+      "group": "teamNews",
+      "error": "HTTP 403: optional teamNews data unavailable"
+    },
+    {
+      "fixtureId": 19735080,
+      "group": "xG",
+      "error": "HTTP 403: optional xG data unavailable"
+    },
+    {
+      "fixtureId": 19735080,
+      "group": "teamNews",
+      "error": "HTTP 403: optional teamNews data unavailable"
     }
   ]
 }
