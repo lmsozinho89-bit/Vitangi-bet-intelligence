@@ -2,12 +2,14 @@
 """Refresh a small, verified fixture feed for the VBI static dashboard."""
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 API_KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
 if not API_KEY:
@@ -17,22 +19,25 @@ if not API_KEY:
 BASE = "https://v3.football.api-sports.io/fixtures"
 HEADERS = {"x-apisports-key": API_KEY}
 TZ = "Africa/Johannesburg"
-today = datetime.now(timezone.utc).date()
+today = datetime.now(ZoneInfo(TZ)).date()
 fixtures = []
 errors = []
 
+def normalized_name(name):
+    return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
+
 def is_excluded(name):
-    n = name.lower().replace("-", " ").replace("_", " ")
-    tokens = ("under 18", "u18", "under 19", "u19", "youth u18", "youth u19")
-    return any(token in n for token in tokens)
+    # Match common spellings such as U18, U-18, U 18, Under-19 and Under 19.
+    n = normalized_name(name)
+    return bool(re.search(r"\\b(?:u\\s*18|under\\s*18|u\\s*19|under\\s*19)\\b", n))
 
 def competition_type(name):
-    n = name.lower()
+    n = normalized_name(name)
     if any(x in n for x in ("women", "woman", "feminine", "femenina", "femminile", "ladies")):
         return "women"
-    if any(x in n for x in ("u21", "under 21", "under-21")):
+    if re.search(r"\\b(?:u\\s*21|under\\s*21)\\b", n):
         return "u21"
-    if any(x in n for x in ("amateur", "regional", "county", "district", "non league", "non-league")):
+    if any(x in n for x in ("amateur", "regional", "county", "district", "non league")):
         return "amateur"
     return "men"
 
