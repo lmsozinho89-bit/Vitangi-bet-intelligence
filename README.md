@@ -26,7 +26,9 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Match analysis now reports recent scoring patterns, clean-sheet/failed-to-score rates, league goal baselines and head-to-head context when the history contains enough matches.
 - League expansion watchlist covers England, Switzerland, Norway, Denmark, Netherlands, Turkey, Serbia, Sweden, Singapore, Cyprus, Croatia, Azerbaijan and Bolivia.
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
-- Historical-form probability engine remains experimental and unvalidated; the two highest estimated markets are displayed per match, but remain NO BET until approved.
+- Historical-form probability engine remains experimental and unvalidated; all selections remain NO BET until approved.
+- Dashboard market sections are exclusive: each fixture is assigned once to the highest-probability qualifying selection across Over 1.5, selected Team to Score, Straight Win and BTTS. Fixtures are never repeated in another section.
+- Section thresholds remain Over 1.5 80%, selected Team to Score 80%, Straight Win 75% and BTTS 75%; ranking happens after market-specific qualification.
 - Dashboard retains NO BET when data is missing or model validation is incomplete.
 - Daily accumulator is not enabled until independent back-testing, calibration and bookmaker-odds integration are complete.
 
