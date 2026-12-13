@@ -249,6 +249,16 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         sum(y for _, y in threshold_training) / len(threshold_training)
         if threshold_training else None
     )
+    # Fit a separate calibrator using only earlier threshold-qualified picks.
+    # Reusing the all-predictions scaler can misrepresent the selected market
+    # population, even though it does not expose the holdout labels.
+    threshold_scaler = _fit_platt_scaler(threshold_training)
+    calibrated_threshold = (
+        _calibration_diagnostics(
+            _apply_platt_scaler(threshold_holdout, threshold_scaler),
+            reference_rate=threshold_reference,
+        ) if threshold_scaler is not None else None
+    )
     threshold_diagnostics = _calibration_diagnostics(
         threshold_holdout, reference_rate=threshold_reference
     )
@@ -256,17 +266,13 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         "cutoff": threshold_cutoff.isoformat() if threshold_cutoff else None,
         "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
         "trainingObservations": len(threshold_training),
+        "calibrationMethod": threshold_scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+        "calibrated": calibrated_threshold,
         "calibrationReview": _calibration_review({
             "observations": len(threshold_holdout),
             "trainingObservations": len(threshold_training),
-            "calibratedHoldout": threshold_diagnostics,
+            "calibratedHoldout": calibrated_threshold or {},
         }),
-        "calibrated": (
-            _calibration_diagnostics(
-                _apply_platt_scaler(threshold_holdout, scaler),
-                reference_rate=threshold_reference,
-            ) if scaler is not None else None
-        ),
     })
     diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
     return diagnostics
