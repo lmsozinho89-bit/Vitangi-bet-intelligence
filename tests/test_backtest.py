@@ -1,5 +1,5 @@
 import unittest
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval
+from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics
 
 
 class BacktestTests(unittest.TestCase):
@@ -33,6 +33,20 @@ class BacktestTests(unittest.TestCase):
         self.assertGreater(interval[1], 0.8)
         self.assertGreater(interval[1] - interval[0], 0.25)
         self.assertIsNone(_wilson_interval(0, 0))
+
+    def test_calibration_diagnostics_reports_error_and_skill(self):
+        rows = [(0.8, 1), (0.8, 0), (0.6, 1), (0.6, 1)]
+        result = _calibration_diagnostics(rows, reference_rate=0.5, bins=5)
+        self.assertEqual(result["observations"], 4)
+        self.assertAlmostEqual(result["brierScore"], 0.21, places=4)
+        self.assertIsNotNone(result["expectedCalibrationError"])
+        self.assertIsNotNone(result["brierSkillScore"])
+
+    def test_empty_calibration_diagnostics_is_explicit(self):
+        result = _calibration_diagnostics([])
+        self.assertEqual(result["observations"], 0)
+        self.assertIsNone(result["brierScore"])
+        self.assertIsNone(result["expectedCalibrationError"])
 
     def test_empty_threshold_summary_is_explicit(self):
         result = _summarize_threshold([])
