@@ -1,141 +1,15 @@
 {
-  "updatedAt": "2026-12-13T09:40:49.827851+00:00",
+  "updatedAt": "2026-12-13T09:42:27.381428+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "API-Football",
   "fixtureCount": 964,
-  "historyCount": 0,
-  "historyTeamLimit": 30,
+  "historyCount": 801,
+  "historyDateRequested": "2026-12-12",
   "datesRequested": [
     "2026-12-13",
-    "2026-12-14",
-    "2026-12-15"
+    "2026-12-14"
   ],
-  "errors": [
-    {
-      "date": "2026-12-15",
-      "error": "{'plan': 'Free plans do not have access to this date, try from 2026-12-12 to 2026-12-14.'}"
-    },
-    {
-      "teamId": 437,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 435,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 8242,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 26895,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 1609,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 18310,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 4303,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 26154,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 3665,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 3645,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 8232,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 8238,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 14879,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 14876,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 2537,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 20646,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 1051,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 1058,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 4645,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 4644,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 4304,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 4302,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 816,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 822,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 1603,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 20787,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 314,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 300,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 296,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    },
-    {
-      "teamId": 285,
-      "error": "{'plan': 'Free plans do not have access to the Last parameter.'}"
-    }
-  ],
+  "errors": [],
   "fixtures": [
     {
       "id": 1654478,
@@ -794,7 +668,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 77,
+      "elapsed": 78,
       "leagueId": 188,
       "league": "A-League",
       "country": "Australia",
@@ -815,7 +689,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 84,
+      "elapsed": 85,
       "leagueId": 589,
       "league": "Taiwan Football Premier League",
       "country": "Chinese-Taipei",
@@ -857,7 +731,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 82,
+      "elapsed": 83,
       "leagueId": 647,
       "league": "Lao League",
       "country": "Laos",
@@ -878,7 +752,7 @@
       "timestamp": 1797148800,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 82,
+      "elapsed": 83,
       "leagueId": 647,
       "league": "Lao League",
       "country": "Laos",
@@ -899,7 +773,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 53,
+      "elapsed": 55,
       "leagueId": 380,
       "league": "Premier League",
       "country": "Hong-Kong",
@@ -911,7 +785,7 @@
       "awayId": 20392,
       "homeLogo": "https://media.api-sports.io/football/teams/4462.png",
       "awayLogo": "https://media.api-sports.io/football/teams/20392.png",
-      "homeGoals": 1,
+      "homeGoals": 2,
       "awayGoals": 0
     },
     {
@@ -920,7 +794,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 51,
+      "elapsed": 52,
       "leagueId": 410,
       "league": "C-League",
       "country": "Cambodia",
@@ -941,7 +815,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 50,
+      "elapsed": 52,
       "leagueId": 274,
       "league": "Liga 1",
       "country": "Indonesia",
@@ -962,7 +836,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 52,
+      "elapsed": 54,
       "leagueId": 275,
       "league": "Liga 2",
       "country": "Indonesia",
@@ -1004,7 +878,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 48,
+      "elapsed": 50,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -1046,7 +920,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 53,
+      "elapsed": 55,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -1088,7 +962,7 @@
       "timestamp": 1797150600,
       "status": "2H",
       "statusLong": "Second Half",
-      "elapsed": 50,
+      "elapsed": 52,
       "leagueId": 1253,
       "league": "Liga Nusantara",
       "country": "Indonesia",
@@ -1109,7 +983,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 39,
+      "elapsed": 41,
       "leagueId": 284,
       "league": "Liga II",
       "country": "Romania",
@@ -1130,7 +1004,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 41,
+      "elapsed": 43,
       "leagueId": 588,
       "league": "National League",
       "country": "Myanmar",
@@ -1151,7 +1025,7 @@
       "timestamp": 1797152400,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 41,
+      "elapsed": 42,
       "leagueId": 588,
       "league": "National League",
       "country": "Myanmar",
@@ -1214,7 +1088,7 @@
       "timestamp": 1797154200,
       "status": "1H",
       "statusLong": "First Half",
-      "elapsed": 10,
+      "elapsed": 12,
       "leagueId": 219,
       "league": "2. Liga",
       "country": "Austria",
