@@ -167,55 +167,68 @@ league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not
 
 # Optional match enrichment is deliberately isolated from the core fixture feed.
 # If a data include is unavailable on the account, base fixtures still refresh normally.
-ENRICHMENT_INCLUDES = "statistics;xGFixture;expectedLineups;sidelined;prematchNews;lineups"
+ENRICHMENT_GROUPS = {
+    "statisticsLineups": "statistics;lineups",
+    "xG": "xGFixture",
+    "teamNews": "expectedLineups;sidelined;prematchNews"
+}
 enrichment_rows = []
 enrichment_errors = []
 for fixture in sorted(
     (x for x in upcoming if x.get("status") in {"NS", "TBD"} and x.get("id") is not None),
     key=lambda x:x.get("timestamp") or 0
-)[:8]:
-    try:
-        query = urllib.parse.urlencode({"include": ENRICHMENT_INCLUDES})
-        req = urllib.request.Request(
-            f"https://api.sportmonks.com/v3/football/fixtures/{fixture['id']}?{query}",
-            headers=HEADERS
-        )
-        with urllib.request.urlopen(req, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
-            raise RuntimeError("Unexpected optional enrichment response.")
-        raw = payload["data"]
-        enrichment_rows.append({
-            "fixtureId": fixture["id"],
-            "fetchedAt": datetime.now(timezone.utc).isoformat(),
-            "status": "available",
-            "statistics": raw.get("statistics") or [],
-            "xGFixture": raw.get("xGFixture") or raw.get("xgfixture") or [],
-            "expectedLineups": raw.get("expectedLineups") or raw.get("expected_lineups") or [],
-            "sidelined": raw.get("sidelined") or [],
-            "prematchNews": raw.get("prematchNews") or raw.get("prematch_news") or [],
-            "lineups": raw.get("lineups") or []
-        })
-        time.sleep(0.25)
-    except urllib.error.HTTPError as exc:
-        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"HTTP {exc.code}: optional enrichment unavailable"})
-        enrichment_rows.append({
-            "fixtureId": fixture["id"],
-            "fetchedAt": datetime.now(timezone.utc).isoformat(),
-            "status": "unavailable",
-            "error": f"HTTP {exc.code}: optional enrichment unavailable"
-        })
-        if exc.code in {400, 401, 403, 429}:
-            print(f"Optional enrichment stopped after HTTP {exc.code}; core Sportmonks fixture data remains available.")
+)[:4]:
+    record = {
+        "fixtureId": fixture["id"],
+        "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "status": "unavailable",
+        "statistics": [],
+        "xGFixture": [],
+        "expectedLineups": [],
+        "sidelined": [],
+        "prematchNews": [],
+        "lineups": [],
+        "errors": {}
+    }
+    stop_optional_calls = False
+    for group, includes in ENRICHMENT_GROUPS.items():
+        if stop_optional_calls:
             break
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
-        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"{type(exc).__name__}: optional enrichment unavailable"})
-        enrichment_rows.append({
-            "fixtureId": fixture["id"],
-            "fetchedAt": datetime.now(timezone.utc).isoformat(),
-            "status": "unavailable",
-            "error": f"{type(exc).__name__}: optional enrichment unavailable"
-        })
+        try:
+            query = urllib.parse.urlencode({"include": includes})
+            req = urllib.request.Request(
+                f"https://api.sportmonks.com/v3/football/fixtures/{fixture['id']}?{query}",
+                headers=HEADERS
+            )
+            with urllib.request.urlopen(req, timeout=30) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+                raise RuntimeError("Unexpected optional enrichment response.")
+            raw = payload["data"]
+            if group == "statisticsLineups":
+                record["statistics"] = raw.get("statistics") or []
+                record["lineups"] = raw.get("lineups") or []
+            elif group == "xG":
+                record["xGFixture"] = raw.get("xgfixture") or raw.get("xGFixture") or []
+            elif group == "teamNews":
+                record["expectedLineups"] = raw.get("expectedLineups") or raw.get("expected_lineups") or []
+                record["sidelined"] = raw.get("sidelined") or []
+                record["prematchNews"] = raw.get("prematchNews") or raw.get("prematch_news") or []
+            time.sleep(0.2)
+        except urllib.error.HTTPError as exc:
+            message = f"HTTP {exc.code}: optional {group} data unavailable"
+            record["errors"][group] = message
+            enrichment_errors.append({"fixtureId": fixture["id"], "group": group, "error": message})
+            # A rate limit or authentication error applies across all optional groups.
+            if exc.code in {401, 429}:
+                stop_optional_calls = True
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+            message = f"{type(exc).__name__}: optional {group} data unavailable"
+            record["errors"][group] = message
+            enrichment_errors.append({"fixtureId": fixture["id"], "group": group, "error": message})
+    has_data = any(record.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups"))
+    record["status"] = "available" if has_data else "unavailable"
+    enrichment_rows.append(record)
 
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
@@ -241,6 +254,6 @@ coverage = {
     "enrichmentErrors": enrichment_errors[:8]
 }
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includesRequested":ENRICHMENT_INCLUDES,"fixtureCount":len(enrichment_rows),"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
