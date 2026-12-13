@@ -28,6 +28,16 @@ jobs:
           python-version: "3.x"
       - name: Test probability engine
         run: python -m unittest discover -s tests -v
+      - name: Verify Sportmonks secret is available
+        env:
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+        run: |
+          if [ -z "\$SPORTMONKS_API_TOKEN" ]; then
+            echo "SPORTMONKS_API_TOKEN is missing or empty in repository Actions secrets."
+            exit 2
+          fi
+          echo "Sportmonks API secret is present (value hidden)."
+
       - name: Fetch fixtures and recent results from Sportmonks
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
