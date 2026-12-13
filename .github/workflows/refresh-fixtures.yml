@@ -47,6 +47,6 @@ jobs:
             echo "No fixture changes."
           else
             git commit -m "Refresh VBI fixture feed"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi
