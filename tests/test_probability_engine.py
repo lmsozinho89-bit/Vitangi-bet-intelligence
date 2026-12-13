@@ -21,7 +21,9 @@ class ProbabilityEngineTests(unittest.TestCase):
         result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history)
         self.assertEqual(result["status"], "ESTIMATED")
         self.assertEqual(result["markets"]["over_1_5"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["team_to_score"]["minimum"], 0.80)
+        self.assertEqual(result["markets"]["either_team_to_score"]["minimum"], 0.80)
+        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.80)
+        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.80)
         self.assertEqual(result["markets"]["btts"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.75)
         for market in result["markets"].values():
