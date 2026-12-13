@@ -18,7 +18,7 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-start_date, end_date = today - timedelta(days=90), today + timedelta(days=14)
+start_date, end_date = today - timedelta(days=85), today + timedelta(days=14)
 BASE = f"https://api.sportmonks.com/v3/football/fixtures/between/{start_date}/{end_date}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
 FINISHED = {"FT", "AET", "PEN"}
@@ -219,7 +219,7 @@ for fixture in sorted(
 
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
-Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":90,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":85,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
 coverage = {
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
@@ -231,7 +231,7 @@ coverage = {
     "availableLeagues": available_leagues,
     "leaguesWithFixtures": sorted(fixture_league_ids),
     "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
-    "lookbackDays": 90,
+    "lookbackDays": 85,
     "upcomingDays": 14,
     "coverageTargetMinimum": 15,
     "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
