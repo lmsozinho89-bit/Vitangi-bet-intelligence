@@ -44,6 +44,18 @@ def fetch_payload(request):
         return json.loads(response.read().decode("utf-8"))
 
 
+def is_blocking_provider_error(errors):
+    """Stop refreshes on account or rate-limit blocks before replacing good data."""
+    if isinstance(errors, dict):
+        keys = {str(key).lower() for key in errors}
+    elif isinstance(errors, list):
+        keys = {str(key).lower() for item in errors
+                for key in (item.keys() if isinstance(item, dict) else [item])}
+    else:
+        keys = set()
+    return bool(keys & {"access", "ratelimit", "rate_limit", "apikey", "api_key"})
+
+
 def normalized_name(name):
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
 
@@ -69,6 +81,9 @@ for offset in range(2):
     try:
         payload = fetch_payload(req)
         if payload.get("errors"):
+            if is_blocking_provider_error(payload["errors"]):
+                print(f"Provider blocked fixture refresh for {day}: {payload['errors']}", file=sys.stderr)
+                sys.exit(3)
             errors.append({"date": day, "error": str(payload["errors"])})
             continue
         for item in payload.get("response", []):
@@ -126,6 +141,9 @@ for league_id in league_ids:
         try:
             payload = fetch_payload(req)
             if payload.get("errors"):
+                if is_blocking_provider_error(payload["errors"]):
+                    print(f"Provider blocked historical refresh for league {league_id}, season {season}: {payload['errors']}", file=sys.stderr)
+                    sys.exit(3)
                 errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
                 continue
             for item in payload.get("response", []):
