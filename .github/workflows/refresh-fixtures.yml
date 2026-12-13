@@ -24,11 +24,11 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python scripts/refresh_fixtures.py
-      - name: Commit refreshed fixture feed
+      - name: Generate experimental VBI estimates\n        run: python scripts/probability_engine.py\n      - name: Commit refreshed data\n
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fixtures.json
+          git add data/fixtures.json data/history.json data/predictions.json
           if git diff --cached --quiet; then
             echo "No fixture changes."
           else
