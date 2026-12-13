@@ -174,6 +174,7 @@ ENRICHMENT_GROUPS = {
 }
 enrichment_rows = []
 enrichment_errors = []
+denied_enrichment_groups = set()
 for fixture in sorted(
     (x for x in upcoming if x.get("status") in {"NS", "TBD"} and x.get("id") is not None),
     key=lambda x:x.get("timestamp") or 0
@@ -194,13 +195,16 @@ for fixture in sorted(
     for group, includes in ENRICHMENT_GROUPS.items():
         if stop_optional_calls:
             break
+        if group in denied_enrichment_groups:
+            record["errors"][group] = "Previously denied by provider; skipped to protect API quota."
+            continue
         try:
             query = urllib.parse.urlencode({"include": includes})
             req = urllib.request.Request(
                 f"https://api.sportmonks.com/v3/football/fixtures/{fixture['id']}?{query}",
                 headers=HEADERS
             )
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with urllib.request.urlopen(req, timeout=12) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
                 raise RuntimeError("Unexpected optional enrichment response.")
@@ -219,6 +223,8 @@ for fixture in sorted(
             message = f"HTTP {exc.code}: optional {group} data unavailable"
             record["errors"][group] = message
             enrichment_errors.append({"fixtureId": fixture["id"], "group": group, "error": message})
+            if exc.code == 403:
+                denied_enrichment_groups.add(group)
             # A rate limit or authentication error applies across all optional groups.
             if exc.code in {401, 429}:
                 stop_optional_calls = True
