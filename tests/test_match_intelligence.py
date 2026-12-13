@@ -21,6 +21,8 @@ class MatchIntelligenceTests(unittest.TestCase):
         result = league_baseline(self.history, 8)
         self.assertEqual(result["matches"], 3)
         self.assertEqual(result["status"], "AVAILABLE")
+        self.assertAlmostEqual(result["homeScoringRate"], 2 / 3, places=3)
+        self.assertAlmostEqual(result["awayScoringRate"], 2 / 3, places=3)
         self.assertEqual(league_baseline(self.history, 999)["matches"], 0)
 
     def test_head_to_head_respects_home_away_identity(self):
