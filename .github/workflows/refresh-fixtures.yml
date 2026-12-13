@@ -3,7 +3,7 @@ name: Refresh VBI football fixtures
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 3 * * *"
 
 permissions:
   contents: write
@@ -27,7 +27,6 @@ jobs:
       - name: Generate experimental VBI estimates
         run: python scripts/probability_engine.py
       - name: Commit refreshed data
-
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
