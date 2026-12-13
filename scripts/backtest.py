@@ -88,6 +88,49 @@ def _summarize_threshold(rows):
     }
 
 
+def _calibration_diagnostics(rows, reference_rate=None, bins=10):
+    """Return reliability and Brier diagnostics for a chronological test slice."""
+    if not rows:
+        return {
+            "observations": 0, "brierScore": None, "meanPredictedProbability": None,
+            "observedSuccessRate": None, "absoluteCalibrationGap": None,
+            "expectedCalibrationError": None, "maximumCalibrationError": None,
+            "logLoss": None, "referenceBrierScore": None, "brierSkillScore": None,
+        }
+    probabilities = [max(1e-9, min(1 - 1e-9, float(p))) for p, _ in rows]
+    outcomes_ = [int(y) for _, y in rows]
+    count = len(rows)
+    mean_predicted = sum(probabilities) / count
+    observed = sum(outcomes_) / count
+    brier = sum((p - y) ** 2 for p, y in zip(probabilities, outcomes_)) / count
+    reference = observed if reference_rate is None else max(0.0, min(1.0, reference_rate))
+    reference_brier = sum((reference - y) ** 2 for y in outcomes_) / count
+    bucket_gaps = []
+    for index in range(bins):
+        bucket = [(p, y) for p, y in zip(probabilities, outcomes_)
+                  if min(int(p * bins), bins - 1) == index]
+        if bucket:
+            predicted = sum(p for p, _ in bucket) / len(bucket)
+            actual = sum(y for _, y in bucket) / len(bucket)
+            bucket_gaps.append((len(bucket) / count, abs(predicted - actual)))
+    ece = sum(weight * gap for weight, gap in bucket_gaps)
+    mce = max(gap for _, gap in bucket_gaps)
+    log_loss = -sum(y * math.log(p) + (1 - y) * math.log(1 - p)
+                    for p, y in zip(probabilities, outcomes_)) / count
+    return {
+        "observations": count,
+        "brierScore": round(brier, 4),
+        "meanPredictedProbability": round(mean_predicted, 4),
+        "observedSuccessRate": round(observed, 4),
+        "absoluteCalibrationGap": round(abs(mean_predicted - observed), 4),
+        "expectedCalibrationError": round(ece, 4),
+        "maximumCalibrationError": round(mce, 4),
+        "logLoss": round(log_loss, 4),
+        "referenceBrierScore": round(reference_brier, 4),
+        "brierSkillScore": round(1 - brier / reference_brier, 4) if reference_brier > 0 else None,
+    }
+
+
 def evaluate(history):
     ordered = sorted(
         (m for m in history if valid_result(m) and parse_date(m)),
@@ -96,6 +139,7 @@ def evaluate(history):
     samples = defaultdict(list)
     threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
+    dated_samples = defaultdict(list)
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -119,6 +163,7 @@ def evaluate(history):
             probability = float(entry["probability"])
             pair = (probability, result)
             samples[market].append(pair)
+            dated_samples[market].append((when, probability, result))
             minimum = float(entry.get("minimum", 0.0))
             if probability >= minimum:
                 threshold_samples[market].append(pair)
@@ -161,6 +206,23 @@ def evaluate(history):
                 })
         report[market]["calibrationBins"] = bins
 
+    # A final chronological 20% slice is reported separately as a recent
+    # holdout. Its reference rate is learned only from the earlier 80%.
+    holdout_cutoff = parse_date(ordered[int(len(ordered) * 0.8)]) if len(ordered) >= 5 else None
+    holdout_report = {}
+    for market in MARKET_NAMES:
+        dated = dated_samples[market]
+        if holdout_cutoff is None:
+            train_rows, holdout_rows = [], []
+        else:
+            train_rows = [(p, y) for date, p, y in dated if date < holdout_cutoff]
+            holdout_rows = [(p, y) for date, p, y in dated if date >= holdout_cutoff]
+        training_rate = (sum(y for _, y in train_rows) / len(train_rows)) if train_rows else None
+        diagnostics = _calibration_diagnostics(holdout_rows, reference_rate=training_rate)
+        diagnostics["status"] = "READY_FOR_REVIEW" if len(holdout_rows) >= 50 else "INSUFFICIENT_SAMPLE"
+        diagnostics["trainingObservations"] = len(train_rows)
+        holdout_report[market] = diagnostics
+
     league_report = {}
     for league, markets in sorted(league_samples.items()):
         league_report[league] = {}
@@ -177,6 +239,11 @@ def evaluate(history):
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
+        "recentChronologicalHoldout": {
+            "method": "Final 20% of dated history; benchmark event rates come only from the earlier 80%",
+            "cutoff": holdout_cutoff.isoformat() if holdout_cutoff else None,
+            "markets": holdout_report,
+        },
         "leagueBreakdown": league_report,
         "modelValidation": "NOT_APPROVED",
         "note": "This diagnostic report does not validate or enable the model. Review sample size, calibration, league coverage and market-specific performance before any approval.",
