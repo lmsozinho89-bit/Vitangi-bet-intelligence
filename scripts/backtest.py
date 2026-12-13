@@ -365,9 +365,14 @@ def evaluate(history):
                 })
         report[market]["calibrationBins"] = bins
 
-    # A final chronological 20% slice is reported separately as a recent
-    # holdout. Its reference rate is learned only from the earlier 80%.
-    holdout_cutoff = parse_date(ordered[int(len(ordered) * 0.8)]) if len(ordered) >= 5 else None
+    # A final chronological 20% of DISTINCT match dates is reported as a
+    # recent holdout. Keeping each calendar date intact prevents simultaneous
+    # fixtures from leaking across the train/holdout boundary.
+    distinct_dates = sorted({parse_date(row) for row in ordered})
+    holdout_cutoff = (
+        distinct_dates[max(1, min(len(distinct_dates) - 1, int(len(distinct_dates) * 0.8)))]
+        if len(distinct_dates) >= 5 else None
+    )
     holdout_report = {}
     for market in MARKET_NAMES:
         dated = dated_samples[market]
@@ -406,27 +411,33 @@ def evaluate(history):
             threshold_holdout = [
                 (p, y) for date, p, y in threshold_dated if date >= holdout_cutoff
             ]
+        threshold_reference = (
+            sum(y for _, y in threshold_train) / len(threshold_train)
+            if threshold_train else None
+        )
         threshold_diagnostics = _calibration_diagnostics(
-            threshold_holdout,
-            reference_rate=(sum(y for _, y in threshold_train) / len(threshold_train))
-                if threshold_train else None,
+            threshold_holdout, reference_rate=threshold_reference
         )
         threshold_diagnostics["trainingObservations"] = len(threshold_train)
+        # Fit on earlier threshold-qualified picks only; never reuse a scaler
+        # trained on the broader population for the selected-pick holdout.
+        threshold_scaler = _fit_platt_scaler(threshold_train)
+        threshold_diagnostics["calibrationMethod"] = (
+            threshold_scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
+        )
+        threshold_diagnostics["calibrated"] = (
+            _calibration_diagnostics(
+                _apply_platt_scaler(threshold_holdout, threshold_scaler),
+                reference_rate=threshold_reference,
+            ) if threshold_scaler is not None else None
+        )
         threshold_diagnostics["calibrationReview"] = _calibration_review(
             {
                 "observations": len(threshold_holdout),
                 "trainingObservations": len(threshold_train),
-                "calibratedHoldout": threshold_diagnostics,
+                "calibratedHoldout": threshold_diagnostics["calibrated"] or {},
             }
         )
-        if scaler is not None:
-            threshold_diagnostics["calibrated"] = _calibration_diagnostics(
-                _apply_platt_scaler(threshold_holdout, scaler),
-                reference_rate=(sum(y for _, y in threshold_train) / len(threshold_train))
-                    if threshold_train else None,
-            )
-        else:
-            threshold_diagnostics["calibrated"] = None
         diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
         holdout_report[market] = diagnostics
 
