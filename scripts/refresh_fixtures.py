@@ -155,6 +155,15 @@ except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1200]
     except Exception:
         detail = "No response details supplied."
+    if exc.code == 429:
+        # A provider quota reset is temporary, not a code failure. Tell the
+        # workflow to skip downstream generation and keep all existing data.
+        output_path = os.environ.get("GITHUB_OUTPUT")
+        if output_path:
+            with open(output_path, "a", encoding="utf-8") as output:
+                output.write("rate_limited=true\\n")
+        print(f"::warning::Sportmonks rate limit reached. Existing fixture, history and prediction data preserved; refresh will retry on the next scheduled run. Provider detail: {detail}")
+        sys.exit(0)
     print(f"Sportmonks refresh failed: HTTP {exc.code}. Provider response: {detail}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
 except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
