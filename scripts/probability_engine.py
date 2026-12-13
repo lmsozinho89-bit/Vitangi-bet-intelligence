@@ -37,8 +37,8 @@ MAX_GOALS = 10
 def valid_result(match):
     return (
         match.get("status") in FINISHED_STATUSES
-        and isinstance(match.get("homeGoals"), int)
-        and isinstance(match.get("awayGoals"), int)
+        and isinstance(match.get("homeGoals"), int) and not isinstance(match.get("homeGoals"), bool)
+        and isinstance(match.get("awayGoals"), int) and not isinstance(match.get("awayGoals"), bool)
         and isinstance(match.get("home"), str)
         and isinstance(match.get("away"), str)
         and match["home"] != match["away"]
