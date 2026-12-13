@@ -518,6 +518,18 @@
           "logLoss": 0.4217,
           "referenceBrierScore": 0.1273,
           "brierSkillScore": 0.0053
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": true,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "over_2_5": {
@@ -549,6 +561,18 @@
           "logLoss": 0.6545,
           "referenceBrierScore": 0.2339,
           "brierSkillScore": 0.0135
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "under_2_5": {
@@ -580,6 +604,18 @@
           "logLoss": 0.6545,
           "referenceBrierScore": 0.2339,
           "brierSkillScore": 0.0135
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "under_3_5": {
@@ -611,6 +647,18 @@
           "logLoss": 0.6873,
           "referenceBrierScore": 0.2454,
           "brierSkillScore": -0.0062
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": true
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "either_team_to_score": {
@@ -642,6 +690,18 @@
           "logLoss": 0.2704,
           "referenceBrierScore": 0.0693,
           "brierSkillScore": 0.0045
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": true,
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "home_team_to_score": {
@@ -673,6 +733,18 @@
           "logLoss": 0.5184,
           "referenceBrierScore": 0.1722,
           "brierSkillScore": 0.0233
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": true,
+            "expected_calibration_error": true,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "away_team_to_score": {
@@ -704,6 +776,18 @@
           "logLoss": 0.5354,
           "referenceBrierScore": 0.1742,
           "brierSkillScore": -0.0039
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": false,
+            "calibration_gap": true,
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "btts": {
@@ -735,6 +819,18 @@
           "logLoss": 0.6655,
           "referenceBrierScore": 0.2379,
           "brierSkillScore": 0.0068
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": true,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": true
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       },
       "straight_win": {
@@ -766,6 +862,18 @@
           "logLoss": 0.6802,
           "referenceBrierScore": 0.2416,
           "brierSkillScore": -0.008
+        },
+        "calibrationReview": {
+          "status": "NOT_READY",
+          "checks": {
+            "holdout_sample": false,
+            "training_sample": true,
+            "positive_brier_skill": false,
+            "calibration_gap": true,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "note": "A pass permits manual review only; it does not approve or activate the model."
         }
       }
     }
