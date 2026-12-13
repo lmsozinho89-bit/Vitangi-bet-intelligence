@@ -158,26 +158,61 @@ fetch('./data/predictions.json',{cache:'no-store'})
   {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
  ];
  const fmt=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+'%':'—';
- function rowsFor(item){
-  const out=[];
-  predictions.forEach(p=>{
-   const markets=p.markets||{};
+ // Assign each fixture to exactly one market: its highest-probability
+ // qualifying selection. A fixture can never appear in two sections.
+ const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
+ const candidates=[];
+ predictions.forEach(p=>{
+  const markets=p.markets||{};
+  const fixtureKey=String(p.fixture_id??p.id??[p.date,p.home,p.away].join('|'));
+  config.forEach(item=>{
+   let market=null,selection='';
    if(item.key==='team_score'){
     const h=markets.home_team_to_score,a=markets.away_team_to_score;
-    const best=[h&&{...h,team:p.home,side:'HOME'},a&&{...a,team:p.away,side:'AWAY'}].filter(Boolean).sort((x,y)=>Number(y.probability)-Number(x.probability))[0];
-    if(best)out.push({...best,home:p.home,away:p.away,league:p.league,date:p.date});
+    const choices=[
+     h&&{...h,team:p.home,side:'HOME'},
+     a&&{...a,team:p.away,side:'AWAY'}
+    ].filter(Boolean);
+    choices.sort((x,y)=>Number(y.probability)-Number(x.probability));
+    market=choices[0]||null;
+    if(market)selection=market.team+' to score';
    }else{
-    const m=markets[item.key];
-    if(m)out.push({...m,home:p.home,away:p.away,league:p.league,date:p.date});
+    market=markets[item.key]||null;
+    if(market)selection=item.label({...market,home:p.home,away:p.away});
    }
+   if(!market)return;
+   const probability=Number(market.probability);
+   if(!Number.isFinite(probability))return;
+   const minimum=Number.isFinite(Number(market.minimum))?Number(market.minimum):thresholds[item.key];
+   if(probability<minimum)return;
+   candidates.push({
+    fixtureKey,item,home:p.home,away:p.away,league:p.league,date:p.date,
+    probability,minimum,selection,decision:market.decision||'NO BET',
+    modelValidated:!!market.modelValidated
+   });
   });
-  return out.filter(x=>Number.isFinite(Number(x.probability))).sort((a,b)=>Number(b.probability)-Number(a.probability));
+ });
+ const winners=new Map();
+ candidates.forEach(candidate=>{
+  const previous=winners.get(candidate.fixtureKey);
+  if(!previous||candidate.probability>previous.probability){
+   winners.set(candidate.fixtureKey,candidate);
+  }
+ });
+ function rowsFor(item){
+  return Array.from(winners.values())
+   .filter(x=>x.item.key===item.key)
+   .sort((a,b)=>b.probability-a.probability);
  }
  function render(item){
   const host=document.getElementById(item.id),rows=rowsFor(item);
-  if(!rows.length){host.className='empty';host.innerHTML='<strong>No estimates available</strong>There is not enough verified historical data for this market yet.';return;}
+  if(!rows.length){
+   host.className='empty';
+   host.innerHTML='<strong>No qualifying selections</strong>No fixture currently meets this market’s minimum probability after the one-match, one-market ranking.';
+   return;
+  }
   host.className='tablewrap';
-  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(item.label(x))+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(x.decision||'NO BET')+(x.modelValidated?'':' · unvalidated')+'</td></tr>').join('')+'</tbody></table>';
+  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(x.selection)+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(x.modelValidated?x.decision:'NO BET · model unvalidated')+'</td></tr>').join('')+'</tbody></table>';
  }
  config.forEach(render);
  document.getElementById('model-status')?.remove();
