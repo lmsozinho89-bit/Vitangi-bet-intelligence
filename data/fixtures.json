@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T17:09:21.911780+00:00",
+  "updatedAt": "2026-12-13T17:37:01.824013+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
   "fixtureCount": 5,
@@ -15,8 +15,8 @@
       "id": 19722061,
       "date": "2026-12-13 16:30:00",
       "timestamp": 1797179400,
-      "status": "1ST",
-      "statusLong": "1st Half",
+      "status": "HT",
+      "statusLong": "Half Time",
       "leagueId": 8,
       "league": "Premier League",
       "country": null,
@@ -35,8 +35,8 @@
       "id": 19735087,
       "date": "2026-12-13 16:30:00",
       "timestamp": 1797179400,
-      "status": "1ST",
-      "statusLong": "1st Half",
+      "status": "2ND",
+      "statusLong": "2nd Half",
       "leagueId": 82,
       "league": "Bundesliga",
       "country": null,
@@ -68,8 +68,8 @@
       "awayId": 3321,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/18/82.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/25/3321.png",
-      "homeGoals": null,
-      "awayGoals": null
+      "homeGoals": 0,
+      "awayGoals": 0
     },
     {
       "id": 19722060,
