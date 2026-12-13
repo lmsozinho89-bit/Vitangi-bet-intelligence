@@ -1,10 +1,10 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T20:31:54.213743+00:00",
+  "updatedAt": "2026-12-13T20:40:08.648580+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
-  "fixtureLeagueCount": 4,
+  "fixtureLeagueCount": 5,
   "availableLeagues": [
     {
       "id": 82,
@@ -65,7 +65,8 @@
     8,
     82,
     271,
-    501
+    501,
+    513
   ],
   "availableLeaguesWithoutFixturesInWindow": [
     {
@@ -76,18 +77,9 @@
       "active": true,
       "type": "league",
       "subType": "play-offs"
-    },
-    {
-      "id": 513,
-      "name": "Premiership Play-Offs",
-      "countryId": 1161,
-      "sportId": 1,
-      "active": true,
-      "type": "league",
-      "subType": "play-offs"
     }
   ],
-  "lookbackDays": 180,
+  "lookbackDays": 240,
   "upcomingDays": 14,
   "coverageTargetMinimum": 15,
   "coverageGap": 9,
