@@ -1,18 +1,90 @@
 {
-  "availabilityAuditStatus": "unavailable",
-  "availabilityAuditError": "HTTPError: HTTP Error 400: Bad Request",
-  "updatedAt": "2026-12-13T17:50:02.805180+00:00",
+  "availabilityAuditStatus": "available",
+  "availabilityAuditError": null,
+  "updatedAt": "2026-12-13T17:54:45.496108+00:00",
   "source": "Sportmonks Football API v3 /my/leagues",
-  "availableLeagueCount": null,
+  "availableLeagueCount": 9,
   "fixtureLeagueCount": 4,
-  "availableLeagues": [],
+  "availableLeagues": [
+    {
+      "id": 2155,
+      "name": "Big Bash League",
+      "country": null
+    },
+    {
+      "id": 82,
+      "name": "Bundesliga",
+      "country": null
+    },
+    {
+      "id": 2160,
+      "name": "CSA T20 Challenge",
+      "country": null
+    },
+    {
+      "id": 8,
+      "name": "Premier League",
+      "country": null
+    },
+    {
+      "id": 501,
+      "name": "Premiership",
+      "country": null
+    },
+    {
+      "id": 513,
+      "name": "Premiership Play-Offs",
+      "country": null
+    },
+    {
+      "id": 271,
+      "name": "Superliga",
+      "country": null
+    },
+    {
+      "id": 1659,
+      "name": "Superliga Play-offs",
+      "country": null
+    },
+    {
+      "id": 2153,
+      "name": "Twenty20 International",
+      "country": null
+    }
+  ],
   "leaguesWithFixtures": [
     8,
     82,
     271,
     501
   ],
-  "availableLeaguesWithoutFixturesInWindow": [],
+  "availableLeaguesWithoutFixturesInWindow": [
+    {
+      "id": 2155,
+      "name": "Big Bash League",
+      "country": null
+    },
+    {
+      "id": 2160,
+      "name": "CSA T20 Challenge",
+      "country": null
+    },
+    {
+      "id": 513,
+      "name": "Premiership Play-Offs",
+      "country": null
+    },
+    {
+      "id": 1659,
+      "name": "Superliga Play-offs",
+      "country": null
+    },
+    {
+      "id": 2153,
+      "name": "Twenty20 International",
+      "country": null
+    }
+  ],
   "lookbackDays": 90,
   "upcomingDays": 1
 }
