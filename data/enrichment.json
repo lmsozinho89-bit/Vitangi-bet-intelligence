@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:16:28.224559+00:00",
+  "updatedAt": "2026-12-13T18:17:01.785950+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -10,7 +10,7 @@
   "fixtures": [
     {
       "fixtureId": 19735082,
-      "fetchedAt": "2026-12-13T18:16:20.620844+00:00",
+      "fetchedAt": "2026-12-13T18:16:57.486046+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -546,7 +546,7 @@
     },
     {
       "fixtureId": 19722060,
-      "fetchedAt": "2026-12-13T18:16:22.608692+00:00",
+      "fetchedAt": "2026-12-13T18:16:59.401006+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1076,13 +1076,13 @@
         }
       ],
       "errors": {
-        "xG": "HTTP 403: optional xG data unavailable",
-        "teamNews": "HTTP 403: optional teamNews data unavailable"
+        "xG": "Previously denied by provider; skipped to protect API quota.",
+        "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-13T18:16:24.686754+00:00",
+      "fetchedAt": "2026-12-13T18:17:00.191574+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1378,13 +1378,13 @@
         }
       ],
       "errors": {
-        "xG": "HTTP 403: optional xG data unavailable",
-        "teamNews": "HTTP 403: optional teamNews data unavailable"
+        "xG": "Previously denied by provider; skipped to protect API quota.",
+        "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-13T18:16:26.623817+00:00",
+      "fetchedAt": "2026-12-13T18:17:01.028832+00:00",
       "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
@@ -1393,8 +1393,8 @@
       "prematchNews": [],
       "lineups": [],
       "errors": {
-        "xG": "HTTP 403: optional xG data unavailable",
-        "teamNews": "HTTP 403: optional teamNews data unavailable"
+        "xG": "Previously denied by provider; skipped to protect API quota.",
+        "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     }
   ]
