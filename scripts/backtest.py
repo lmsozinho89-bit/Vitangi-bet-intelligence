@@ -54,6 +54,7 @@ def evaluate(history):
         key=parse_date,
     )
     samples = defaultdict(list)
+    league_samples = defaultdict(lambda: defaultdict(list))
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -74,7 +75,9 @@ def evaluate(history):
             result = actual_outcomes[market]
             if market == "straight_win" and entry.get("selection") == "AWAY":
                 result = int(actual["awayGoals"] > actual["homeGoals"])
-            samples[market].append((float(entry["probability"]), result))
+            pair = (float(entry["probability"]), result)
+            samples[market].append(pair)
+            league_samples[actual.get("league") or "Unknown"][market].append(pair)
 
     report = {}
     for market in MARKET_NAMES:
@@ -95,12 +98,37 @@ def evaluate(history):
             "status": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
         }
 
+    for market, rows in samples.items():
+        bins = []
+        bounds = (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 1.000001)
+        for low, high in zip(bounds, bounds[1:]):
+            bucket = [(p, y) for p, y in rows if low <= p < high]
+            if bucket:
+                bins.append({
+                    "range": f"{low:.1f}-{min(high, 1.0):.1f}",
+                    "observations": len(bucket),
+                    "meanPredicted": round(sum(p for p, _ in bucket) / len(bucket), 4),
+                    "observedRate": round(sum(y for _, y in bucket) / len(bucket), 4),
+                })
+        report[market]["calibrationBins"] = bins
+
+    league_report = {}
+    for league, markets in sorted(league_samples.items()):
+        league_report[league] = {}
+        for market, rows in markets.items():
+            league_report[league][market] = {
+                "observations": len(rows),
+                "brierScore": round(sum((p - y) ** 2 for p, y in rows) / len(rows), 4),
+                "observedSuccessRate": round(sum(y for _, y in rows) / len(rows), 4),
+            }
+
     return {
         "method": "Chronological walk-forward; each prediction uses only prior 90-day results",
         "historyFixtures": len(ordered),
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
+        "leagueBreakdown": league_report,
         "modelValidation": "NOT_APPROVED",
         "note": "This diagnostic report does not validate or enable the model. Review sample size, calibration, league coverage and market-specific performance before any approval.",
     }
