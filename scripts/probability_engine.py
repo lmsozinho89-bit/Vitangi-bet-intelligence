@@ -8,7 +8,10 @@ import json
 import math
 from pathlib import Path
 
-from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
+try:
+    from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
+except ImportError:
+    from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability
 
 THRESHOLDS = {
     "over_1_5": 0.80,
