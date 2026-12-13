@@ -11,7 +11,7 @@ The dashboard is connected to a scheduled API-Football fixture importer.
 5. Paste the API key into the Secret field and save. Do not put the key in a source file or send it in chat.
 6. Open **Actions → Refresh VBI football fixtures → Run workflow** to start the first import.
 
-The scheduled workflow checks today's and tomorrow's fixtures (two requests) and requests historical completed fixtures for up to 25 leagues across seasons 2022, 2023 and 2024 (up to 77 requests total). The provider's free-plan error message explicitly identified 2022–2024 as accessible historical seasons. The free plan blocks the `last` parameter and current-season history queries, so VBI uses these older league-season requests. Unsupported leagues or seasons are recorded as errors; missing history results in NO BET rather than fabricated estimates.
+The scheduled workflow checks today's and tomorrow's fixtures (two requests) and requests historical completed fixtures for up to 10 leagues across seasons 2022, 2023 and 2024 (up to 32 requests total). The provider's free-plan error message explicitly identified 2022–2024 as accessible historical seasons. Requests are spaced to respect the provider's 10-requests-per-minute limit, with a cooldown at the start of each run. The free plan blocks the `last` parameter and current-season history queries, so VBI uses these older league-season requests. Unsupported leagues or seasons are recorded as errors; missing history results in NO BET rather than fabricated estimates.
 
 ## Worldwide coverage
 
