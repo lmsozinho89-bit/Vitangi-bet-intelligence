@@ -139,7 +139,14 @@ except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError,
     print(f"Sportmonks refresh failed: {exc}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
 
-available_leagues = get_my_leagues()
+league_audit_error = None
+try:
+    available_leagues = get_my_leagues()
+except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
+    # The optional account-league endpoint must never block the main fixture feed.
+    available_leagues = []
+    league_audit_error = f"{type(exc).__name__}: {exc}"
+    print(f"League availability audit unavailable ({league_audit_error}); continuing with leagues returned by fixtures.")
 items = [m for raw in all_items if (m := normalize(raw)) and m.get("id") is not None]
 items = sorted({m["id"]:m for m in items}.values(), key=lambda m:m.get("timestamp") or 0)
 history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get("homeGoals"),int) and isinstance(m.get("awayGoals"),int)]
@@ -149,15 +156,16 @@ updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
 Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":90,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
-available_ids = {x["id"] for x in available_leagues}
 coverage = {
+    "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
+    "availabilityAuditError": league_audit_error,
     "updatedAt": updated,
     "source": "Sportmonks Football API v3 /my/leagues",
-    "availableLeagueCount": len(available_leagues),
+    "availableLeagueCount": len(available_leagues) if league_audit_error is None else None,
     "fixtureLeagueCount": len(fixture_league_ids),
     "availableLeagues": available_leagues,
     "leaguesWithFixtures": sorted(fixture_league_ids),
-    "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids],
+    "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
     "lookbackDays": 90,
     "upcomingDays": 1
 }
