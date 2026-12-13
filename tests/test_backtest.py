@@ -22,6 +22,11 @@ class BacktestTests(unittest.TestCase):
         self.assertAlmostEqual(result["hitRate"], 2 / 3, places=4)
         self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
 
+    def test_manual_review_requires_one_hundred_qualifying_selections(self):
+        result = _summarize_threshold([(0.85, 1)] * 100)
+        self.assertEqual(result["observations"], 100)
+        self.assertEqual(result["status"], "READY_FOR_MANUAL_REVIEW")
+
     def test_empty_threshold_summary_is_explicit(self):
         result = _summarize_threshold([])
         self.assertEqual(result["observations"], 0)
