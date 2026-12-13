@@ -164,7 +164,7 @@ fetch('./data/predictions.json',{cache:'no-store'})
  const candidates=[];
  predictions.forEach(p=>{
   const markets=p.markets||{};
-  const fixtureKey=String(p.fixture_id??p.id??[p.date,p.home,p.away].join('|'));
+  const fixtureKey=String(p.fixtureId??p.fixture_id??p.id??[p.date,p.home,p.away].join('|'));
   config.forEach(item=>{
    let market=null,selection='';
    if(item.key==='team_score'){
