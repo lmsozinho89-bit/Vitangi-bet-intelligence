@@ -1,209 +1,110 @@
 #!/usr/bin/env python3
-"""Refresh a small, verified fixture feed for the VBI static dashboard."""
-import json
-import os
-import re
-import sys
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
+"""Import verified fixtures and recent results from Sportmonks Football API v3."""
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-API_KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
-if not API_KEY:
-    print("Missing API_FOOTBALL_KEY secret; no fixture data was changed.")
+TOKEN = os.environ.get("SPORTMONKS_API_TOKEN", "").strip()
+if not TOKEN:
+    print("Missing SPORTMONKS_API_TOKEN GitHub Actions secret; no data was changed.")
     sys.exit(2)
 
-BASE = "https://v3.football.api-sports.io/fixtures"
-HEADERS = {"x-apisports-key": API_KEY}
-TZ = "Africa/Johannesburg"
-today = datetime.now(ZoneInfo(TZ)).date()
-fixtures = []
-history = []
-errors = []
-HISTORY_LEAGUE_LIMIT = 10
-REQUEST_INTERVAL_SECONDS = 6.5
-INITIAL_COOLDOWN_SECONDS = 65
-_last_request_at = None
+TZ = ZoneInfo("Africa/Johannesburg")
+today = datetime.now(TZ).date()
+start_date, end_date = today - timedelta(days=90), today + timedelta(days=1)
+BASE = f"https://api.sportmonks.com/v3/football/fixtures/between/{start_date}/{end_date}"
+HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
+FINISHED = {"FT", "AET", "PEN"}
 
-def fetch_payload(request):
-    """Respect the provider's 10-requests-per-minute limit."""
-    global _last_request_at
-    now = time.monotonic()
-    if _last_request_at is None:
-        time.sleep(INITIAL_COOLDOWN_SECONDS)
-    else:
-        wait = REQUEST_INTERVAL_SECONDS - (now - _last_request_at)
-        if wait > 0:
-            time.sleep(wait)
-    _last_request_at = time.monotonic()
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
+def excluded(name):
+    return bool(re.search(r"\b(?:u\s*18|under\s*18|u\s*19|under\s*19)\b", norm(name)))
 
-def is_blocking_provider_error(errors):
-    """Stop refreshes on account or rate-limit blocks before replacing good data."""
-    if isinstance(errors, dict):
-        keys = {str(key).lower() for key in errors}
-    elif isinstance(errors, list):
-        keys = {str(key).lower() for item in errors
-                for key in (item.keys() if isinstance(item, dict) else [item])}
-    else:
-        keys = set()
-    return bool(keys & {"access", "ratelimit", "rate_limit", "apikey", "api_key"})
-
-
-def normalized_name(name):
-    return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
-
-def is_excluded(name):
-    # Match common spellings such as U18, U-18, U 18, Under-19 and Under 19.
-    n = normalized_name(name)
-    return bool(re.search(r"\b(?:u\s*18|under\s*18|u\s*19|under\s*19)\b", n))
-
-def competition_type(name):
-    n = normalized_name(name)
-    if any(x in n for x in ("women", "woman", "feminine", "femenina", "femminile", "ladies")):
-        return "women"
-    if re.search(r"\b(?:u\s*21|under\s*21)\b", n):
-        return "u21"
-    if any(x in n for x in ("amateur", "regional", "county", "district", "non league")):
-        return "amateur"
+def comp_type(name):
+    n = norm(name)
+    if any(x in n for x in ("women", "woman", "feminine", "femenina", "femminile", "ladies")): return "women"
+    if re.search(r"\b(?:u\s*21|under\s*21)\b", n): return "u21"
+    if any(x in n for x in ("amateur", "regional", "county", "district", "non league")): return "amateur"
     return "men"
 
-for offset in range(2):
-    day = (today + timedelta(days=offset)).isoformat()
-    query = urllib.parse.urlencode({"date": day, "timezone": TZ})
+def get_page(page):
+    query = urllib.parse.urlencode({"include":"participants;league;state;scores", "per_page":50, "page":page})
     req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
-    try:
-        payload = fetch_payload(req)
-        if payload.get("errors"):
-            if is_blocking_provider_error(payload["errors"]):
-                print(f"Provider blocked fixture refresh for {day}: {payload['errors']}", file=sys.stderr)
-                sys.exit(3)
-            errors.append({"date": day, "error": str(payload["errors"])})
-            continue
-        for item in payload.get("response", []):
-            league = item.get("league") or {}
-            name = league.get("name") or "Unknown competition"
-            if is_excluded(name):
-                continue
-            fixture = item.get("fixture") or {}
-            teams = item.get("teams") or {}
-            goals = item.get("goals") or {}
-            fixtures.append({
-                "id": fixture.get("id"),
-                "date": fixture.get("date"),
-                "timestamp": fixture.get("timestamp"),
-                "status": (fixture.get("status") or {}).get("short"),
-                "statusLong": (fixture.get("status") or {}).get("long"),
-                "elapsed": (fixture.get("status") or {}).get("elapsed"),
-                "leagueId": league.get("id"),
-                "league": name,
-                "country": league.get("country"),
-                "season": league.get("season"),
-                "type": competition_type(name),
-                "home": (teams.get("home") or {}).get("name"),
-                "away": (teams.get("away") or {}).get("name"),
-                "homeId": (teams.get("home") or {}).get("id"),
-                "awayId": (teams.get("away") or {}).get("id"),
-                "homeLogo": (teams.get("home") or {}).get("logo"),
-                "awayLogo": (teams.get("away") or {}).get("logo"),
-                "homeGoals": goals.get("home"),
-                "awayGoals": goals.get("away")
-            })
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        errors.append({"date": day, "error": str(exc)})
+    with urllib.request.urlopen(req, timeout=45) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise RuntimeError("Unexpected Sportmonks response; existing data preserved.")
+    return payload
 
-# The free provider plan blocks "last" and current-season history queries,
-# but reports access to historical seasons 2022-2024. Request a bounded
-# worldwide sample of leagues across those seasons (no country whitelist).
-league_ids = []
-for match in fixtures:
-    league_id = match.get("leagueId")
-    if league_id and league_id not in league_ids:
-        league_ids.append(league_id)
-    if len(league_ids) >= HISTORY_LEAGUE_LIMIT:
-        break
+def normalize(item):
+    participants = item.get("participants") or []
+    sides = {}
+    for p in participants:
+        side = str((p.get("meta") or {}).get("location") or "").lower()
+        if side in ("home", "away"): sides[side] = p
+    home, away = sides.get("home") or {}, sides.get("away") or {}
+    if not home.get("name") or not away.get("name"): return None
+    league = item.get("league") or {}
+    league_name = league.get("name") or "Unknown competition"
+    if excluded(league_name): return None
+    state = item.get("state") or {}
+    raw = str(state.get("short_name") or state.get("developer_name") or state.get("name") or "").upper()
+    if raw in ("FINISHED", "FULL TIME", "FULLTIME"): raw = "FT"
+    if "AFTER EXTRA TIME" in raw: raw = "AET"
+    if "PENALT" in raw: raw = "PEN"
+    scores = item.get("scores") or []
+    def goals(side):
+        for desc in ("CURRENT", "FULLTIME", "FT", "2ND_HALF"):
+            for row in scores:
+                sc = row.get("score") or {}
+                if str(row.get("description") or "").upper() == desc and str(sc.get("participant") or "").lower() == side:
+                    if isinstance(sc.get("goals"), int): return sc["goals"]
+        vals = [ (r.get("score") or {}).get("goals") for r in scores
+                 if str(((r.get("score") or {}).get("participant") or "")).lower() == side
+                 and isinstance((r.get("score") or {}).get("goals"), int)]
+        return vals[-1] if vals else None
+    country = league.get("country")
+    if isinstance(country, dict): country = country.get("name")
+    season = item.get("season")
+    if isinstance(season, dict): season = season.get("name")
+    return {
+        "id":item.get("id"), "date":item.get("starting_at"),
+        "timestamp":item.get("starting_at_timestamp"), "status":raw,
+        "statusLong":state.get("name"), "leagueId":league.get("id"),
+        "league":league_name, "country":country, "season":season,
+        "type":comp_type(league_name), "home":home.get("name"), "away":away.get("name"),
+        "homeId":home.get("id"), "awayId":away.get("id"),
+        "homeLogo":home.get("image_path"), "awayLogo":away.get("image_path"),
+        "homeGoals":goals("home"), "awayGoals":goals("away")
+    }
 
-seasons_requested = [2024, 2023, 2022]
-for league_id in league_ids:
-    for season in seasons_requested:
-        query = urllib.parse.urlencode({
-            "league": league_id,
-            "season": season,
-            "timezone": TZ,
-        })
-        req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
-        try:
-            payload = fetch_payload(req)
-            if payload.get("errors"):
-                if is_blocking_provider_error(payload["errors"]):
-                    print(f"Provider blocked historical refresh for league {league_id}, season {season}: {payload['errors']}", file=sys.stderr)
-                    sys.exit(3)
-                errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
-                continue
-            for item in payload.get("response", []):
-                league = item.get("league") or {}
-                name = league.get("name") or "Unknown competition"
-                if is_excluded(name):
-                    continue
-                fixture = item.get("fixture") or {}
-                status = (fixture.get("status") or {}).get("short")
-                teams = item.get("teams") or {}
-                goals = item.get("goals") or {}
-                home, away = teams.get("home") or {}, teams.get("away") or {}
-                hg, ag = goals.get("home"), goals.get("away")
-                if status not in {"FT", "AET", "PEN"} or not isinstance(hg, int) or not isinstance(ag, int):
-                    continue
-                history.append({
-                    "id": fixture.get("id"),
-                    "date": fixture.get("date"),
-                    "timestamp": fixture.get("timestamp"),
-                    "status": status,
-                    "league": name,
-                    "country": league.get("country"),
-                    "home": home.get("name"),
-                    "away": away.get("name"),
-                    "homeId": home.get("id"),
-                    "awayId": away.get("id"),
-                    "homeGoals": hg,
-                    "awayGoals": ag,
-                })
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            errors.append({"leagueId": league_id, "season": season, "error": str(exc)})
+try:
+    all_items, page = [], 1
+    while page <= 100:
+        payload = get_page(page)
+        all_items.extend(payload["data"])
+        pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+        total_pages = pagination.get("total_pages")
+        has_more = pagination.get("has_more")
+        if has_more is False or (total_pages is not None and page >= int(total_pages)): break
+        if has_more is None and total_pages is None and len(payload["data"]) < 50: break
+        page += 1
+        time.sleep(1.2)
+    else: raise RuntimeError("Pagination safety limit reached; existing data preserved.")
+except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
+    print(f"Sportmonks refresh failed: {exc}. Existing data preserved.", file=sys.stderr)
+    sys.exit(3)
 
-unique_history = {item["id"]: item for item in history if item.get("id") is not None}
-history = sorted(unique_history.values(), key=lambda x: x.get("timestamp") or 0)
+items = [m for raw in all_items if (m := normalize(raw)) and m.get("id") is not None]
+items = sorted({m["id"]:m for m in items}.values(), key=lambda m:m.get("timestamp") or 0)
+history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get("homeGoals"),int) and isinstance(m.get("awayGoals"),int)]
+upcoming = [m for m in items if m.get("date") and start_date.isoformat() <= m["date"][:10] <= end_date.isoformat() and m.get("status") not in FINISHED]
+league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not None})
+updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
-Path("data/history.json").write_text(
-    json.dumps({
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "source": "API-Football",
-        "leagueCount": len(league_ids),
-        "seasonsRequested": seasons_requested,
-        "fixtureCount": len(history),
-        "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\n",
-    encoding="utf-8",
-)
-
-fixtures.sort(key=lambda x: x.get("timestamp") or 0)
-out = {
-    "updatedAt": datetime.now(timezone.utc).isoformat(),
-    "timezone": TZ,
-    "source": "API-Football",
-    "fixtureCount": len(fixtures),
-    "historyCount": len(history),
-    "historyLeagueCount": len(league_ids),
-    "historySeasonsRequested": seasons_requested,
-    "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(2)],
-    "errors": errors,
-    "fixtures": fixtures
-}
-Path("data").mkdir(exist_ok=True)
-Path("data/fixtures.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Saved {len(fixtures)} upcoming fixtures and {len(history)} historical results; {len(errors)} request errors.")
+Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":90,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+print(f"Sportmonks saved {len(upcoming)} upcoming fixtures and {len(history)} completed results across {league_count} leagues.")
