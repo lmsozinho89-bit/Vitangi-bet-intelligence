@@ -2,8 +2,15 @@
   "source": "VBI experimental Poisson model",
   "method": "Venue-aware attack/defence goal averages with independent Poisson score probabilities",
   "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
-  "fixtureCount": 27,
-  "historyCount": 323,
+  "analysisLayers": [
+    "recent_form",
+    "goal_patterns",
+    "league_baseline",
+    "head_to_head_context",
+    "provider_data_availability"
+  ],
+  "fixtureCount": 44,
+  "historyCount": 315,
   "predictions": [
     {
       "fixtureId": 19735082,
@@ -22,6 +29,68 @@
       "expectedGoals": {
         "home": 2.4,
         "away": 1.7
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.125,
+          "goalsAgainstAvg": 1.5,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 2.375,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.8,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 2.0,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.25
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -108,6 +177,68 @@
         "home": 1.75,
         "away": 1.425
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.875,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.625,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.5
+        },
+        "homeAtHome": {
+          "matches": 4,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.25
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8255,
@@ -193,6 +324,68 @@
         "home": 1.05,
         "away": 1.225
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.25,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 0.5,
+          "over15Rate": 0.875,
+          "over25Rate": 0.125,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 0.5,
+          "over15Rate": 0.75,
+          "over25Rate": 0.0,
+          "bttsRate": 0.25,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.25
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.6633,
@@ -271,72 +464,134 @@
       "sample": {
         "home_all": 8,
         "away_all": 8,
-        "home_at_home": 5,
+        "home_at_home": 4,
         "away_away": 4
       },
       "expectedGoals": {
-        "home": 2.575,
-        "away": 1.15
+        "home": 2.125,
+        "away": 1.25
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.125,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.625,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 2.125,
+          "goalsAgainstAvg": 1.5,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 4,
+          "goalsForAvg": 2.5,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.25
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.8861,
+          "probability": 0.8503,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.7188,
+          "probability": 0.6554,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.2812,
+          "probability": 0.3446,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.489,
+          "probability": 0.5638,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9759,
+          "probability": 0.9658,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.9238,
+          "probability": 0.8806,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6834,
+          "probability": 0.7135,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6313,
+          "probability": 0.6283,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6808,
+          "probability": 0.5742,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -362,6 +617,68 @@
       "expectedGoals": {
         "home": 1.4,
         "away": 1.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.875,
+          "goalsAgainstAvg": 0.625,
+          "over15Rate": 1.0,
+          "over25Rate": 0.25,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -448,6 +765,68 @@
         "home": 2.725,
         "away": 1.475
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.25,
+          "goalsAgainstAvg": 2.375,
+          "over15Rate": 0.875,
+          "over25Rate": 0.875,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 1.625,
+          "over15Rate": 0.625,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 4,
+          "goalsForAvg": 3.25,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.25
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.922,
@@ -532,6 +911,68 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 1.7
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.875,
+          "bttsRate": 0.875,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.375,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 2.8,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 1.0,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.2,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -618,6 +1059,68 @@
         "home": 1.775,
         "away": 0.85
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.25,
+          "goalsAgainstAvg": 2.125,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 0.5,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.5,
+          "over25Rate": 0.5,
+          "bttsRate": 0.25,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.75
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.7374,
@@ -702,6 +1205,68 @@
       "expectedGoals": {
         "home": 2.6,
         "away": 1.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.375,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 1.125,
+          "over15Rate": 0.625,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.6,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 2.6,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -788,6 +1353,68 @@
         "home": 1.5,
         "away": 1.3
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.625,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.25,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.7689,
@@ -872,6 +1499,68 @@
       "expectedGoals": {
         "home": 1.2,
         "away": 0.8
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.25,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.5
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.25,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.8,
+          "over25Rate": 0.2,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -958,6 +1647,68 @@
         "home": 1.8,
         "away": 0.6
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.0,
+          "bttsRate": 0.0,
+          "cleanSheetRate": 0.8,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 2.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.6916,
@@ -1042,6 +1793,68 @@
       "expectedGoals": {
         "home": 1.0,
         "away": 2.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 2.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.6,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1128,6 +1941,74 @@
         "home": 1.6,
         "away": 0.9
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 2.625,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 1,
+        "bttsRate": 1.0,
+        "over15Rate": 1.0,
+        "avgGoals": 3.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.7127,
@@ -1212,6 +2093,68 @@
       "expectedGoals": {
         "home": 2.0,
         "away": 2.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 2.0,
+          "goalsAgainstAvg": 2.75,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.875,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 2.2,
+          "goalsAgainstAvg": 3.0,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1298,6 +2241,68 @@
         "home": 1.5,
         "away": 1.8
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 2.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 0.6,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8414,
@@ -1382,6 +2387,68 @@
       "expectedGoals": {
         "home": 1.05,
         "away": 0.825
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 0.5,
+          "over15Rate": 0.875,
+          "over25Rate": 0.125,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 0.5,
+          "over15Rate": 0.75,
+          "over25Rate": 0.0,
+          "bttsRate": 0.25,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.25
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1468,6 +2535,68 @@
         "home": 2.2,
         "away": 1.125
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.625,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.5,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 4,
+          "goalsForAvg": 4.0,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.2,
+          "over25Rate": 0.2,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.8,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8444,
@@ -1552,6 +2681,68 @@
       "expectedGoals": {
         "home": 1.3,
         "away": 1.6
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 2.25,
+          "goalsAgainstAvg": 1.375,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1638,6 +2829,68 @@
         "home": 1.8,
         "away": 1.2
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 0.75,
+          "goalsAgainstAvg": 1.125,
+          "over15Rate": 0.5,
+          "over25Rate": 0.375,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.875,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.6,
+          "over25Rate": 0.2,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.6
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 3.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8009,
@@ -1722,6 +2975,68 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 0.8
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 1.375,
+          "over15Rate": 0.875,
+          "over25Rate": 0.375,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.4,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.6
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1808,6 +3123,68 @@
         "home": 2.3,
         "away": 0.7
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 0.625,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.5,
+          "over25Rate": 0.125,
+          "bttsRate": 0.125,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.625
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 0.875,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.4,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8008,
@@ -1892,6 +3269,74 @@
       "expectedGoals": {
         "home": 2.3,
         "away": 2.1
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 3.625,
+          "goalsAgainstAvg": 1.125,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.0
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 3.0,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 3.4,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 0,
+        "draws": 1,
+        "awayWins": 0,
+        "bttsRate": 1.0,
+        "over15Rate": 1.0,
+        "avgGoals": 4.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -1978,6 +3423,68 @@
         "home": 1.6,
         "away": 1.5
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.8153,
@@ -2062,6 +3569,68 @@
       "expectedGoals": {
         "home": 2.1,
         "away": 0.7
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.75,
+          "over25Rate": 0.375,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.625,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.5
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.2,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
       },
       "markets": {
         "over_1_5": {
@@ -2148,6 +3717,68 @@
         "home": 1.2,
         "away": 1.2
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 0.75,
+          "goalsAgainstAvg": 1.875,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 1.625,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.6916,
@@ -2233,6 +3864,68 @@
         "home": 1.3,
         "away": 1.3
       },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 0.625,
+          "goalsAgainstAvg": 1.875,
+          "over15Rate": 0.5,
+          "over25Rate": 0.375,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.625
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.0,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 0.2,
+          "over25Rate": 0.0,
+          "bttsRate": 0.0,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 1.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 2.6,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 1.0,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 87,
+        "goalsPerMatch": 3.345,
+        "over15Rate": 0.782,
+        "over25Rate": 0.667,
+        "bttsRate": 0.632,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
       "markets": {
         "over_1_5": {
           "probability": 0.7326,
@@ -2297,6 +3990,2529 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722049,
+      "date": "2026-12-21 20:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 1.8,
+        "away": 1.95
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.875,
+          "goalsAgainstAvg": 1.5,
+          "over15Rate": 0.75,
+          "over25Rate": 0.625,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 2.5,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8883,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.7229,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2771,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4838,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9765,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8347,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8577,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7159,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4228,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722043,
+      "date": "2026-12-26 12:30:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.3,
+        "away": 1.0
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.875,
+          "goalsAgainstAvg": 1.5,
+          "over15Rate": 0.75,
+          "over25Rate": 0.625,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.25,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.5
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.6,
+          "over25Rate": 0.2,
+          "bttsRate": 0.2,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.8
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.6691,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.404,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.596,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7993,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.8997,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7275,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.6321,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.4598,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.434,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722034,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 2.0,
+        "away": 1.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 0.5,
+          "over15Rate": 0.875,
+          "over25Rate": 0.125,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 0.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.2,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8288,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6201,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3799,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6025,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9592,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8647,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.6988,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6042,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5591,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722037,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.1,
+        "away": 1.8
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 0.875,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.875,
+          "goalsAgainstAvg": 0.625,
+          "over15Rate": 1.0,
+          "over25Rate": 0.25,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 1.8,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7854,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.554,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.446,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6696,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.945,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.6671,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8347,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5569,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5376,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722039,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 0.8,
+        "away": 0.7
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.25,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 0.625,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.5,
+          "over25Rate": 0.125,
+          "bttsRate": 0.125,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.625
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.2,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.2,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 0.4,
+          "over25Rate": 0.0,
+          "bttsRate": 0.0,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.8
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.4422,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.1912,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.8088,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.9344,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.7769,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.5507,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.5034,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.2772,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.346,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722040,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Everton",
+      "away": "Sunderland",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.4,
+        "away": 0.9
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 0.75,
+          "goalsAgainstAvg": 1.125,
+          "over15Rate": 0.5,
+          "over25Rate": 0.375,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.6,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 0.6,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.6691,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.404,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.596,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7993,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.8997,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7534,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.5934,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.4471,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4859,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722704,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "St. Johnstone",
+      "away": "Aberdeen",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.9,
+        "away": 1.8
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.0,
+          "goalsAgainstAvg": 2.75,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.875,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 1.8,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 1.0,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 2.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 1,
+        "draws": 0,
+        "awayWins": 0,
+        "bttsRate": 0.0,
+        "over15Rate": 0.0,
+        "avgGoals": 1.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8838,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.7146,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2854,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4942,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9753,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8504,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8347,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7099,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4121,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722707,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.5,
+        "away": 1.1
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 0.4,
+          "over15Rate": 0.8,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.6,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.8,
+          "goalsAgainstAvg": 1.4,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7326,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4816,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5184,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.736,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9257,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7769,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.6671,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5183,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4642,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722708,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "Dundee",
+      "away": "St. Mirren",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.6,
+        "away": 2.2
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.0,
+          "goalsAgainstAvg": 2.625,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 2.8,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.8,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 1,
+        "bttsRate": 1.0,
+        "over15Rate": 1.0,
+        "avgGoals": 3.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8926,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.7311,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2689,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4735,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9776,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7981,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8892,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7097,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5149,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722709,
+      "date": "2026-12-26 15:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "Celtic",
+      "away": "Motherwell",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 2.9,
+        "away": 1.1
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 2.25,
+          "goalsAgainstAvg": 1.375,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 1.25,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 3.8,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.8,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 1.0,
+          "over25Rate": 0.6,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 1,
+        "draws": 0,
+        "awayWins": 0,
+        "bttsRate": 0.0,
+        "over15Rate": 1.0,
+        "avgGoals": 2.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.9084,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.7618,
+          "minimum": 0.75,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2382,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4336,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9817,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.945,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.6671,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6304,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.7418,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722038,
+      "date": "2026-12-26 17:30:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Hull City",
+      "away": "Liverpool",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.4,
+        "away": 1.3
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.75,
+          "over25Rate": 0.25,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.4,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7513,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5064,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4936,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.7141,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9328,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7534,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7275,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5481,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.3941,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722705,
+      "date": "2026-12-26 17:45:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.7,
+        "away": 2.1
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.75,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 2.5,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.0
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.2,
+          "goalsAgainstAvg": 2.2,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 1.0,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 2.0,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 1,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 1,
+        "bttsRate": 1.0,
+        "over15Rate": 1.0,
+        "avgGoals": 4.0,
+        "status": "CONTEXT_ONLY"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8926,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.7311,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.2689,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.4735,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9776,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8173,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8775,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.7172,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.474,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722035,
+      "date": "2026-12-26 20:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.2,
+        "away": 1.4
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 0.75,
+          "over15Rate": 0.625,
+          "over25Rate": 0.375,
+          "bttsRate": 0.375,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.625,
+          "over15Rate": 0.875,
+          "over25Rate": 0.5,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.125
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.4,
+          "over25Rate": 0.4,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.6
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7326,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.4816,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.5184,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.736,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9257,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.6988,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7534,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5265,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4156,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722706,
+      "date": "2026-12-27 12:00:00",
+      "league": "Premiership",
+      "country": null,
+      "home": "Hearts",
+      "away": "Hibernian",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 2.0,
+        "away": 1.6
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 3.625,
+          "goalsAgainstAvg": 1.125,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.5,
+          "failedToScoreRate": 0.0
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 1.0,
+          "over25Rate": 0.875,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.8,
+          "goalsAgainstAvg": 1.8,
+          "over15Rate": 1.0,
+          "over25Rate": 1.0,
+          "bttsRate": 0.8,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.0
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.4,
+          "goalsAgainstAvg": 1.2,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.4,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 69,
+        "goalsPerMatch": 3.377,
+        "over15Rate": 0.87,
+        "over25Rate": 0.681,
+        "bttsRate": 0.623,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8743,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6973,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3027,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5152,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9727,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8647,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7981,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6901,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4729,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722042,
+      "date": "2026-12-27 14:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 4
+      },
+      "expectedGoals": {
+        "home": 2.075,
+        "away": 1.375
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.375,
+          "goalsAgainstAvg": 2.0,
+          "over15Rate": 0.875,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.25
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.625,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.875,
+          "over25Rate": 0.625,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 2.4,
+          "goalsAgainstAvg": 1.0,
+          "over15Rate": 0.8,
+          "over25Rate": 0.6,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.2,
+          "failedToScoreRate": 0.2
+        },
+        "awayAway": {
+          "matches": 4,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 1.75,
+          "over15Rate": 0.75,
+          "over25Rate": 0.5,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.25,
+          "failedToScoreRate": 0.25
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8587,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6698,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3302,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5475,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9683,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.8744,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.7472,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6533,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5363,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "HOME"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722036,
+      "date": "2026-12-27 16:30:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 5,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.6,
+        "away": 1.7
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.625,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.5,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.5
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.25,
+          "goalsAgainstAvg": 1.375,
+          "over15Rate": 0.875,
+          "over25Rate": 0.375,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.125,
+          "failedToScoreRate": 0.375
+        },
+        "homeAtHome": {
+          "matches": 5,
+          "goalsForAvg": 1.6,
+          "goalsAgainstAvg": 2.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.8,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 0.8,
+          "goalsAgainstAvg": 1.6,
+          "over15Rate": 1.0,
+          "over25Rate": 0.2,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.4
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.8414,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.6406,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.3594,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.5803,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9631,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.7981,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8173,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.6523,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.4061,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
+        }
+      }
+    },
+    {
+      "fixtureId": 19722041,
+      "date": "2026-12-27 19:00:00",
+      "league": "Premier League",
+      "country": null,
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "status": "ESTIMATED",
+      "sample": {
+        "home_all": 8,
+        "away_all": 8,
+        "home_at_home": 4,
+        "away_away": 5
+      },
+      "expectedGoals": {
+        "home": 1.15,
+        "away": 1.725
+      },
+      "form": {
+        "home": {
+          "matches": 8,
+          "goalsForAvg": 1.125,
+          "goalsAgainstAvg": 2.875,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.375
+        },
+        "away": {
+          "matches": 8,
+          "goalsForAvg": 1.75,
+          "goalsAgainstAvg": 0.875,
+          "over15Rate": 0.75,
+          "over25Rate": 0.375,
+          "bttsRate": 0.625,
+          "cleanSheetRate": 0.375,
+          "failedToScoreRate": 0.0
+        },
+        "homeAtHome": {
+          "matches": 4,
+          "goalsForAvg": 1.5,
+          "goalsAgainstAvg": 2.25,
+          "over15Rate": 1.0,
+          "over25Rate": 0.75,
+          "bttsRate": 0.75,
+          "cleanSheetRate": 0.0,
+          "failedToScoreRate": 0.25
+        },
+        "awayAway": {
+          "matches": 5,
+          "goalsForAvg": 1.2,
+          "goalsAgainstAvg": 0.8,
+          "over15Rate": 0.6,
+          "over25Rate": 0.2,
+          "bttsRate": 0.6,
+          "cleanSheetRate": 0.4,
+          "failedToScoreRate": 0.0
+        }
+      },
+      "leagueBaseline": {
+        "matches": 106,
+        "goalsPerMatch": 2.745,
+        "over15Rate": 0.802,
+        "over25Rate": 0.481,
+        "bttsRate": 0.519,
+        "status": "AVAILABLE"
+      },
+      "headToHead": {
+        "matches": 0,
+        "status": "NO_RECENT_H2H"
+      },
+      "dataAvailability": {
+        "statistics": false,
+        "xg": false,
+        "expectedLineups": false,
+        "teamNews": false,
+        "sidelined": false,
+        "lineups": false
+      },
+      "markets": {
+        "over_1_5": {
+          "probability": 0.7814,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "over_2_5": {
+          "probability": 0.5482,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_2_5": {
+          "probability": 0.4518,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "under_3_5": {
+          "probability": 0.6752,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "either_team_to_score": {
+          "probability": 0.9436,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "home_team_to_score": {
+          "probability": 0.6834,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "away_team_to_score": {
+          "probability": 0.8218,
+          "minimum": 0.8,
+          "thresholdMet": true,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "btts": {
+          "probability": 0.5616,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
+        "straight_win": {
+          "probability": 0.5083,
+          "minimum": 0.75,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET",
+          "selection": "AWAY"
         }
       }
     }

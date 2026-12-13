@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T18:01:23.954359+00:00",
+  "updatedAt": "2026-12-13T18:14:26.363794+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
@@ -87,6 +87,17 @@
       "subType": "play-offs"
     }
   ],
-  "lookbackDays": 90,
-  "upcomingDays": 7
+  "lookbackDays": 85,
+  "upcomingDays": 14,
+  "coverageTargetMinimum": 15,
+  "coverageGap": 9,
+  "enrichmentAuditStatus": "unavailable",
+  "enrichmentFixtureCount": 0,
+  "enrichmentRequestedFixtureCount": 1,
+  "enrichmentErrors": [
+    {
+      "fixtureId": 19735082,
+      "error": "HTTP 403: optional enrichment unavailable"
+    }
+  ]
 }
