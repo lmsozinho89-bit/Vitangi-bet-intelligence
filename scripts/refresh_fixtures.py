@@ -85,18 +85,31 @@ for offset in range(2):
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         errors.append({"date": day, "error": str(exc)})
 
-# The free provider plan blocks the "last" parameter. Collect yesterday's
-# completed fixtures by date instead; this uses one request and avoids
-# silently treating an unavailable history endpoint as valid data.
-history_day = (today - timedelta(days=1)).isoformat()
-history_query = urllib.parse.urlencode({"date": history_day, "timezone": TZ})
-history_req = urllib.request.Request(f"{BASE}?{history_query}", headers=HEADERS)
-try:
-    with urllib.request.urlopen(history_req, timeout=30) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if payload.get("errors"):
-        errors.append({"historyDate": history_day, "error": str(payload["errors"])})
-    else:
+# The free provider plan blocks the "last" parameter. Instead, request
+# season fixtures by league (no country whitelist), then retain completed
+# results. A cap keeps the daily request budget predictable.
+league_seasons = []
+for match in fixtures:
+    league_id, season = match.get("leagueId"), match.get("season")
+    pair = (league_id, season)
+    if league_id and season and pair not in league_seasons:
+        league_seasons.append(pair)
+    if len(league_seasons) >= 30:
+        break
+
+for league_id, season in league_seasons:
+    query = urllib.parse.urlencode({
+        "league": league_id,
+        "season": season,
+        "timezone": TZ,
+    })
+    req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        if payload.get("errors"):
+            errors.append({"leagueId": league_id, "season": season, "error": str(payload["errors"])})
+            continue
         for item in payload.get("response", []):
             league = item.get("league") or {}
             name = league.get("name") or "Unknown competition"
@@ -124,8 +137,8 @@ try:
                 "homeGoals": hg,
                 "awayGoals": ag,
             })
-except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-    errors.append({"historyDate": history_day, "error": str(exc)})
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        errors.append({"leagueId": league_id, "season": season, "error": str(exc)})
 
 unique_history = {item["id"]: item for item in history if item.get("id") is not None}
 history = sorted(unique_history.values(), key=lambda x: x.get("timestamp") or 0)
@@ -134,10 +147,10 @@ Path("data/history.json").write_text(
     json.dumps({
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": "API-Football",
-        "historyDateRequested": history_day,
+        "leagueSeasonsRequested": len(league_seasons),
         "fixtureCount": len(history),
         "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\n",
+    }, ensure_ascii=False, indent=2) + "\\n",
     encoding="utf-8",
 )
 
@@ -148,7 +161,7 @@ out = {
     "source": "API-Football",
     "fixtureCount": len(fixtures),
     "historyCount": len(history),
-    "historyDateRequested": history_day,
+    "historyLeagueSeasonsRequested": len(league_seasons),
     "datesRequested": [(today + timedelta(days=i)).isoformat() for i in range(2)],
     "errors": errors,
     "fixtures": fixtures
