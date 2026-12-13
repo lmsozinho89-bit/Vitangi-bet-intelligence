@@ -1,8 +1,36 @@
 import unittest
-from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review
+from datetime import datetime\nfrom scripts.backtest import outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_split, _league_market_holdout
 
 
 class BacktestTests(unittest.TestCase):
+    def test_chronological_split_keeps_same_date_fixtures_together(self):
+        dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 6, 7, 8, 9)]
+        rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
+        training, holdout, cutoff = _chronological_split(rows)
+        self.assertIsNotNone(cutoff)
+        self.assertTrue(all(date < cutoff for date, _, _ in rows if (0.8, dates.index(date) % 2) in training))
+        self.assertFalse(any(date < cutoff for date, _, _ in rows if (0.8, dates.index(date) % 2) in holdout))
+        self.assertEqual(len(training) + len(holdout), len(rows))
+        self.assertEqual(sum(date == cutoff for date, _, _ in rows), 1)
+
+    def test_league_holdout_is_explicitly_insufficient_without_enough_dates(self):
+        rows = [(datetime(2026, 1, day), 0.82, 1) for day in (1, 2, 3, 4)]
+        result = _league_market_holdout(rows, rows)
+        self.assertEqual(result["observations"], 4)
+        self.assertEqual(result["trainingObservations"], 3)
+        self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
+        self.assertEqual(result["calibrationReview"]["status"], "NOT_READY")
+        self.assertIsNotNone(result["cutoff"])
+
+    def test_league_holdout_uses_only_earlier_dates_for_reference(self):
+        rows = [(datetime(2026, 1, day), 0.7, int(day < 9)) for day in range(1, 11)]
+        result = _league_market_holdout(rows, rows)
+        self.assertEqual(result["cutoff"], "2026-01-09T00:00:00")
+        self.assertEqual(result["trainingObservations"], 8)
+        self.assertEqual(result["observations"], 2)
+        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
+        self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
+
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)

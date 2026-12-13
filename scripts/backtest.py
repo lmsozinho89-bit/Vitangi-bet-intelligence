@@ -207,6 +207,71 @@ def _apply_platt_scaler(rows, scaler):
     ]
 
 
+def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
+    """Split whole calendar dates so simultaneous fixtures cannot cross the boundary."""
+    ordered = sorted(dated_rows, key=lambda row: row[0])
+    dates = sorted({row[0] for row in ordered})
+    if len(dates) < minimum_dates:
+        return [], ordered, None
+    split_index = max(1, min(len(dates) - 1, int(len(dates) * train_fraction)))
+    cutoff = dates[split_index]
+    training = [(p, y) for date, p, y in ordered if date < cutoff]
+    holdout = [(p, y) for date, p, y in ordered if date >= cutoff]
+    return training, holdout, cutoff
+
+
+def _league_market_holdout(dated_rows, threshold_dated_rows):
+    """Evaluate each league/market on a date-disjoint final holdout.
+
+    Calibration parameters and the reference event rate are learned exclusively
+    from that league's earlier observations. All fixtures sharing a date remain
+    together on one side of the split.
+    """
+    training, holdout, cutoff = _chronological_split(dated_rows)
+    reference_rate = (sum(y for _, y in training) / len(training)) if training else None
+    diagnostics = _calibration_diagnostics(holdout, reference_rate=reference_rate)
+    diagnostics.update({
+        "cutoff": cutoff.isoformat() if cutoff else None,
+        "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+        "trainingObservations": len(training),
+        "status": "READY_FOR_REVIEW" if len(holdout) >= 50 else "INSUFFICIENT_SAMPLE",
+    })
+    scaler = _fit_platt_scaler(training)
+    diagnostics["calibrationMethod"] = scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
+    diagnostics["calibratedHoldout"] = (
+        _calibration_diagnostics(_apply_platt_scaler(holdout, scaler), reference_rate=reference_rate)
+        if scaler is not None else None
+    )
+    diagnostics["calibrationReview"] = _calibration_review(diagnostics)
+
+    threshold_training, threshold_holdout, threshold_cutoff = _chronological_split(threshold_dated_rows)
+    threshold_reference = (
+        sum(y for _, y in threshold_training) / len(threshold_training)
+        if threshold_training else None
+    )
+    threshold_diagnostics = _calibration_diagnostics(
+        threshold_holdout, reference_rate=threshold_reference
+    )
+    threshold_diagnostics.update({
+        "cutoff": threshold_cutoff.isoformat() if threshold_cutoff else None,
+        "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+        "trainingObservations": len(threshold_training),
+        "calibrationReview": _calibration_review({
+            "observations": len(threshold_holdout),
+            "trainingObservations": len(threshold_training),
+            "calibratedHoldout": threshold_diagnostics,
+        }),
+        "calibrated": (
+            _calibration_diagnostics(
+                _apply_platt_scaler(threshold_holdout, scaler),
+                reference_rate=threshold_reference,
+            ) if scaler is not None else None
+        ),
+    })
+    diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
+    return diagnostics
+
+
 def evaluate(history):
     ordered = sorted(
         (m for m in history if valid_result(m) and parse_date(m)),
@@ -216,6 +281,8 @@ def evaluate(history):
     threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
+    league_dated_samples = defaultdict(lambda: defaultdict(list))
+    league_dated_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_metadata = {}
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
@@ -249,9 +316,11 @@ def evaluate(history):
                 dated_threshold_samples[market].append((when, probability, result))
             league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
             league_samples[league_key][market].append(pair)
+            league_dated_samples[league_key][market].append((when, probability, result))
             league_metadata[league_key] = {"leagueId": actual.get("leagueId"), "league": actual.get("league") or "Unknown"}
             if probability >= minimum:
                 league_threshold_samples[league_key][market].append(pair)
+                league_dated_threshold_samples[league_key][market].append((when, probability, result))
 
     report = {}
     for market in MARKET_NAMES:
@@ -380,6 +449,10 @@ def evaluate(history):
                 # selections, not the larger pool of all evaluated predictions.
                 "status": threshold_summary["status"],
                 "thresholdPerformance": threshold_summary,
+                "chronologicalHoldout": _league_market_holdout(
+                    league_dated_samples[league_key][market],
+                    league_dated_threshold_samples[league_key][market],
+                ),
             }
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
