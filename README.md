@@ -12,6 +12,10 @@ Green-and-gold football analysis dashboard for disciplined football research.
 - Other markets remain NO BET until their individual thresholds are agreed.
 - Under-18 and Under-19 competitions are excluded; worldwide men's, women's, amateur and Under-21 competitions are intended.
 
+## Worldwide competition coverage
+
+VBI is intended to research fixtures from **all around the world**, not only South African or major European leagues. The fixture importer requests all competitions returned by the provider for each date and does not apply a country whitelist. Coverage depends on the data provider's league, season and subscription availability. The intended scope includes men's, women's, amateur and Under-21 football; Under-18 and Under-19 competitions are excluded. A competition missing from the provider feed cannot be analysed, and competition labels are best-effort until verified.
+
 ## Current development status
 
 - Verified upcoming fixture importer: implemented; requires the private `API_FOOTBALL_KEY` GitHub Actions secret.
