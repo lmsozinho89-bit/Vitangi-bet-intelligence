@@ -13,6 +13,10 @@ The dashboard is connected to a scheduled API-Football fixture importer.
 
 The scheduled workflow checks today and the next two days every six hours. It uses three fixture requests per run, well below the provider's published free allowance of 100 requests per day.
 
+## Worldwide coverage
+
+The importer requests fixtures by date without restricting the country or league, so it can include competitions worldwide when API-Football provides them on the account's plan. It is not limited to South Africa. Provider coverage varies by country, competition, season and subscription; worldwide intent does not guarantee complete coverage. The dashboard's competition-type labels are best-effort classifications.
+
 ## Data and safety notes
 
 - The importer stores fixture metadata only; it does not invent odds or probabilities.
