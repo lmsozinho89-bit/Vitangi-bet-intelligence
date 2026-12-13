@@ -49,6 +49,23 @@ def outcomes(match):
 
 
 
+def _wilson_interval(successes, observations, z=1.96):
+    """Return a 95% Wilson score interval for a binomial success rate."""
+    if observations <= 0:
+        return None
+    rate = successes / observations
+    z2 = z * z
+    denominator = 1 + z2 / observations
+    center = (rate + z2 / (2 * observations)) / denominator
+    margin = (
+        z * math.sqrt(
+            rate * (1 - rate) / observations
+            + z2 / (4 * observations * observations)
+        ) / denominator
+    )
+    return [round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4)]
+
+
 def _summarize_threshold(rows):
     """Summarize only historical predictions that met their market threshold."""
     count = len(rows)
@@ -56,6 +73,7 @@ def _summarize_threshold(rows):
         return {
             "observations": 0,
             "hitRate": None,
+            "hitRateCI95": None,
             "brierScore": None,
             "meanPredictedProbability": None,
             "status": "INSUFFICIENT_SAMPLE",
@@ -63,6 +81,7 @@ def _summarize_threshold(rows):
     return {
         "observations": count,
         "hitRate": round(sum(y for _, y in rows) / count, 4),
+        "hitRateCI95": _wilson_interval(sum(y for _, y in rows), count),
         "brierScore": round(sum((p - y) ** 2 for p, y in rows) / count, 4),
         "meanPredictedProbability": round(sum(p for p, _ in rows) / count, 4),
         "status": "READY_FOR_MANUAL_REVIEW" if count >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
