@@ -16,7 +16,8 @@ except ImportError:
     from probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
 
 MARKET_NAMES = (
-    "over_1_5", "either_team_to_score", "home_team_to_score",
+    "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+    "either_team_to_score", "home_team_to_score",
     "away_team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
@@ -36,6 +37,9 @@ def outcomes(match):
     hg, ag = match["homeGoals"], match["awayGoals"]
     return {
         "over_1_5": int(hg + ag >= 2),
+        "over_2_5": int(hg + ag >= 3),
+        "under_2_5": int(hg + ag <= 2),
+        "under_3_5": int(hg + ag <= 3),
         "either_team_to_score": int(hg + ag >= 1),
         "home_team_to_score": int(hg >= 1),
         "away_team_to_score": int(ag >= 1),
