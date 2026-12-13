@@ -1,5 +1,5 @@
 import unittest
-from scripts.backtest import outcomes, _summarize_threshold
+from scripts.backtest import outcomes, _summarize_threshold, _wilson_interval
 
 
 class BacktestTests(unittest.TestCase):
@@ -26,6 +26,13 @@ class BacktestTests(unittest.TestCase):
         result = _summarize_threshold([(0.85, 1)] * 100)
         self.assertEqual(result["observations"], 100)
         self.assertEqual(result["status"], "READY_FOR_MANUAL_REVIEW")
+
+    def test_wilson_interval_reflects_uncertainty_at_small_samples(self):
+        interval = _wilson_interval(8, 10)
+        self.assertLess(interval[0], 0.8)
+        self.assertGreater(interval[1], 0.8)
+        self.assertGreater(interval[1] - interval[0], 0.25)
+        self.assertIsNone(_wilson_interval(0, 0))
 
     def test_empty_threshold_summary_is_explicit(self):
         result = _summarize_threshold([])
