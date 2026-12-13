@@ -38,7 +38,7 @@ class BacktestTests(unittest.TestCase):
         rows = [(0.8, 1), (0.8, 0), (0.6, 1), (0.6, 1)]
         result = _calibration_diagnostics(rows, reference_rate=0.5, bins=5)
         self.assertEqual(result["observations"], 4)
-        self.assertAlmostEqual(result["brierScore"], 0.21, places=4)
+        self.assertAlmostEqual(result["brierScore"], 0.25, places=4)
         self.assertIsNotNone(result["expectedCalibrationError"])
         self.assertIsNotNone(result["brierSkillScore"])
 
