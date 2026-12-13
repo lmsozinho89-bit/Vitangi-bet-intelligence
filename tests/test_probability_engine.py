@@ -43,6 +43,19 @@ class ProbabilityEngineTests(unittest.TestCase):
             self.assertFalse(market["modelValidated"])
             self.assertEqual(market["decision"], "NO BET")
         self.assertIn(result["markets"]["straight_win"]["selection"], {"HOME","AWAY"})
+        outcome_probs = result["matchOutcomeProbabilities"]
+        self.assertAlmostEqual(
+            outcome_probs["homeWin"] + outcome_probs["draw"] + outcome_probs["awayWin"],
+            1.0, places=4
+        )
+        straight = result["markets"]["straight_win"]
+        self.assertEqual(straight["selectionProbability"], straight["probability"])
+        self.assertEqual(
+            straight["probability"],
+            straight["homeWinProbability"] if straight["selection"] == "HOME"
+            else straight["awayWinProbability"]
+        )
+        self.assertGreaterEqual(straight["drawProbability"], 0.0)
         self.assertGreater(result["expectedGoals"]["home"], 0)
         self.assertGreater(result["expectedGoals"]["away"], 0)
         self.assertIn("venue rates", result["teamScoringModel"]["method"])
