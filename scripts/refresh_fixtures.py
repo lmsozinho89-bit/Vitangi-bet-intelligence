@@ -150,7 +150,7 @@ Path("data/history.json").write_text(
         "source": "API-Football",
         "fixtureCount": len(history),
         "fixtures": history,
-    }, ensure_ascii=False, indent=2) + "\\n",
+    }, ensure_ascii=False, indent=2) + "\n",
     encoding="utf-8",
 )
 
