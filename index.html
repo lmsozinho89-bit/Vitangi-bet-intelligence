@@ -137,7 +137,7 @@ Promise.all([
  enrichmentLine+
  (targetCountries?'<p><strong>Expansion watchlist (not yet confirmed as subscribed):</strong> '+targetCountries+'.</p>':'')+
  '<p><strong>Important:</strong> Sportmonks only returns competitions enabled for this token. Add more leagues in MySportmonks to expand beyond the current subscription; VITANGI will discover them automatically.</p>';
- document.getElementById('audit-status').textContent=auditState==='available'?'Coverage report loaded':'Fixture feed active · league audit limited';
+ document.getElementById('audit-status').textContent=auditState==='available'?(Number(coverage?.availableLeagueCount||0)<15?'Coverage '+Number(coverage?.availableLeagueCount||0)+'/15 · add leagues':'Coverage target met'):'Fixture feed active · league audit limited';
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
