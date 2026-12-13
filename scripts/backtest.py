@@ -121,7 +121,10 @@ def evaluate(history):
             "meanPredictedProbability": round(mean_probability, 4),
             "observedSuccessRate": round(observed_rate, 4),
             "absoluteCalibrationGap": round(calibration_gap, 4),
-            "status": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
+            # Review readiness must reflect the number of selections that
+            # actually passed the market threshold, not every evaluated match.
+            "status": _summarize_threshold(threshold_samples[market])["status"],
+            "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW" if len(rows) >= MIN_OBSERVATIONS_FOR_REVIEW else "INSUFFICIENT_SAMPLE",
             "thresholdPerformance": _summarize_threshold(threshold_samples[market]),
         }
 
