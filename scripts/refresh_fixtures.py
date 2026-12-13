@@ -197,13 +197,24 @@ for fixture in sorted(
             "lineups": raw.get("lineups") or []
         })
         time.sleep(0.25)
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
-        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"{type(exc).__name__}: {exc}"})
+    except urllib.error.HTTPError as exc:
+        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"HTTP {exc.code}: optional enrichment unavailable"})
         enrichment_rows.append({
             "fixtureId": fixture["id"],
             "fetchedAt": datetime.now(timezone.utc).isoformat(),
             "status": "unavailable",
-            "error": f"{type(exc).__name__}: {exc}"
+            "error": f"HTTP {exc.code}: optional enrichment unavailable"
+        })
+        if exc.code in {400, 401, 403, 429}:
+            print(f"Optional enrichment stopped after HTTP {exc.code}; core Sportmonks fixture data remains available.")
+            break
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+        enrichment_errors.append({"fixtureId": fixture["id"], "error": f"{type(exc).__name__}: optional enrichment unavailable"})
+        enrichment_rows.append({
+            "fixtureId": fixture["id"],
+            "fetchedAt": datetime.now(timezone.utc).isoformat(),
+            "status": "unavailable",
+            "error": f"{type(exc).__name__}: optional enrichment unavailable"
         })
 
 updated = datetime.now(timezone.utc).isoformat()
