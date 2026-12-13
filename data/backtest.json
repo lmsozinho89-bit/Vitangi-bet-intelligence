@@ -6,462 +6,444 @@
   "markets": {
     "over_1_5": {
       "observations": 313,
-      "brierScore": 0.1529,
-      "meanPredictedProbability": 0.7825,
+      "brierScore": 0.1514,
+      "meanPredictedProbability": 0.7844,
       "observedSuccessRate": 0.8243,
-      "absoluteCalibrationGap": 0.0418,
+      "absoluteCalibrationGap": 0.0399,
       "status": "READY_FOR_MANUAL_REVIEW",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 167,
-        "hitRate": 0.8204,
-        "brierScore": 0.1537,
-        "meanPredictedProbability": 0.8619,
+        "observations": 161,
+        "hitRate": 0.8137,
+        "brierScore": 0.1582,
+        "meanPredictedProbability": 0.8618,
         "status": "READY_FOR_MANUAL_REVIEW"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 7,
-          "meanPredicted": 0.381,
-          "observedRate": 0.5714
+          "observations": 2,
+          "meanPredicted": 0.4446,
+          "observedRate": 0.5
         },
         {
           "range": "0.5-0.6",
-          "observations": 16,
-          "meanPredicted": 0.5659,
-          "observedRate": 0.6875
+          "observations": 17,
+          "meanPredicted": 0.5617,
+          "observedRate": 0.7647
         },
         {
           "range": "0.6-0.7",
-          "observations": 30,
-          "meanPredicted": 0.648,
-          "observedRate": 0.7667
+          "observations": 40,
+          "meanPredicted": 0.653,
+          "observedRate": 0.7
         },
         {
           "range": "0.7-0.8",
           "observations": 93,
-          "meanPredicted": 0.7509,
-          "observedRate": 0.8925
+          "meanPredicted": 0.7551,
+          "observedRate": 0.914
         },
         {
           "range": "0.8-0.9",
-          "observations": 129,
-          "meanPredicted": 0.8424,
-          "observedRate": 0.8217
+          "observations": 124,
+          "meanPredicted": 0.8429,
+          "observedRate": 0.8145
         },
         {
           "range": "0.9-1.0",
-          "observations": 38,
-          "meanPredicted": 0.9279,
-          "observedRate": 0.8158
+          "observations": 37,
+          "meanPredicted": 0.9251,
+          "observedRate": 0.8108
         }
       ]
     },
     "over_2_5": {
       "observations": 313,
-      "brierScore": 0.2595,
-      "meanPredictedProbability": 0.5687,
+      "brierScore": 0.2563,
+      "meanPredictedProbability": 0.5686,
       "observedSuccessRate": 0.5911,
-      "absoluteCalibrationGap": 0.0224,
+      "absoluteCalibrationGap": 0.0225,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 36,
-        "hitRate": 0.6389,
-        "brierScore": 0.2507,
-        "meanPredictedProbability": 0.8071,
+        "hitRate": 0.6111,
+        "brierScore": 0.2594,
+        "meanPredictedProbability": 0.7989,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 96,
-          "meanPredicted": 0.3895,
-          "observedRate": 0.5417
+          "observations": 94,
+          "meanPredicted": 0.3962,
+          "observedRate": 0.5426
         },
         {
           "range": "0.5-0.6",
-          "observations": 79,
-          "meanPredicted": 0.5546,
-          "observedRate": 0.6329
+          "observations": 87,
+          "meanPredicted": 0.5545,
+          "observedRate": 0.6552
         },
         {
           "range": "0.6-0.7",
-          "observations": 80,
-          "meanPredicted": 0.6472,
-          "observedRate": 0.6375
+          "observations": 75,
+          "meanPredicted": 0.6458,
+          "observedRate": 0.5733
         },
         {
           "range": "0.7-0.8",
           "observations": 42,
-          "meanPredicted": 0.7507,
-          "observedRate": 0.5
+          "meanPredicted": 0.75,
+          "observedRate": 0.5238
         },
         {
           "range": "0.8-0.9",
           "observations": 15,
-          "meanPredicted": 0.8377,
-          "observedRate": 0.6667
-        },
-        {
-          "range": "0.9-1.0",
-          "observations": 1,
-          "meanPredicted": 0.9259,
-          "observedRate": 1.0
+          "meanPredicted": 0.8363,
+          "observedRate": 0.8
         }
       ]
     },
     "under_2_5": {
       "observations": 313,
-      "brierScore": 0.2595,
-      "meanPredictedProbability": 0.4313,
+      "brierScore": 0.2563,
+      "meanPredictedProbability": 0.4314,
       "observedSuccessRate": 0.4089,
-      "absoluteCalibrationGap": 0.0224,
+      "absoluteCalibrationGap": 0.0225,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 7,
-        "hitRate": 0.5714,
-        "brierScore": 0.3277,
-        "meanPredictedProbability": 0.8482,
+        "observations": 3,
+        "hitRate": 1.0,
+        "brierScore": 0.0444,
+        "meanPredictedProbability": 0.7905,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 217,
-          "meanPredicted": 0.352,
-          "observedRate": 0.3871
+          "observations": 219,
+          "meanPredicted": 0.3574,
+          "observedRate": 0.3881
         },
         {
           "range": "0.5-0.6",
-          "observations": 51,
-          "meanPredicted": 0.5398,
-          "observedRate": 0.4706
+          "observations": 50,
+          "meanPredicted": 0.5444,
+          "observedRate": 0.42
         },
         {
           "range": "0.6-0.7",
-          "observations": 29,
-          "meanPredicted": 0.6431,
-          "observedRate": 0.4138
-        },
-        {
-          "range": "0.7-0.8",
-          "observations": 10,
-          "meanPredicted": 0.7259,
+          "observations": 34,
+          "meanPredicted": 0.6492,
           "observedRate": 0.5
         },
         {
-          "range": "0.8-0.9",
-          "observations": 5,
-          "meanPredicted": 0.8503,
-          "observedRate": 0.6
+          "range": "0.7-0.8",
+          "observations": 8,
+          "meanPredicted": 0.7314,
+          "observedRate": 0.375
         },
         {
-          "range": "0.9-1.0",
-          "observations": 1,
-          "meanPredicted": 0.9197,
-          "observedRate": 0.0
+          "range": "0.8-0.9",
+          "observations": 2,
+          "meanPredicted": 0.807,
+          "observedRate": 1.0
         }
       ]
     },
     "under_3_5": {
       "observations": 313,
-      "brierScore": 0.2524,
-      "meanPredictedProbability": 0.6379,
+      "brierScore": 0.2506,
+      "meanPredictedProbability": 0.6399,
       "observedSuccessRate": 0.607,
-      "absoluteCalibrationGap": 0.0309,
+      "absoluteCalibrationGap": 0.0329,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 78,
-        "hitRate": 0.641,
-        "brierScore": 0.2744,
-        "meanPredictedProbability": 0.8218,
+        "observations": 76,
+        "hitRate": 0.6184,
+        "brierScore": 0.2819,
+        "meanPredictedProbability": 0.8178,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 52,
-          "meanPredicted": 0.3998,
-          "observedRate": 0.5769
+          "observations": 54,
+          "meanPredicted": 0.4113,
+          "observedRate": 0.5556
         },
         {
           "range": "0.5-0.6",
-          "observations": 68,
-          "meanPredicted": 0.5563,
-          "observedRate": 0.5588
+          "observations": 59,
+          "meanPredicted": 0.5582,
+          "observedRate": 0.5593
         },
         {
           "range": "0.6-0.7",
-          "observations": 85,
-          "meanPredicted": 0.6509,
-          "observedRate": 0.6235
+          "observations": 88,
+          "meanPredicted": 0.6477,
+          "observedRate": 0.6477
         },
         {
           "range": "0.7-0.8",
-          "observations": 63,
-          "meanPredicted": 0.7449,
-          "observedRate": 0.6984
+          "observations": 68,
+          "meanPredicted": 0.7452,
+          "observedRate": 0.6618
         },
         {
           "range": "0.8-0.9",
-          "observations": 38,
-          "meanPredicted": 0.8459,
-          "observedRate": 0.5263
+          "observations": 41,
+          "meanPredicted": 0.8466,
+          "observedRate": 0.5366
         },
         {
           "range": "0.9-1.0",
-          "observations": 7,
-          "meanPredicted": 0.9513,
-          "observedRate": 0.7143
+          "observations": 3,
+          "meanPredicted": 0.9246,
+          "observedRate": 1.0
         }
       ]
     },
     "either_team_to_score": {
       "observations": 313,
-      "brierScore": 0.0495,
-      "meanPredictedProbability": 0.9387,
+      "brierScore": 0.049,
+      "meanPredictedProbability": 0.9399,
       "observedSuccessRate": 0.9489,
-      "absoluteCalibrationGap": 0.0102,
+      "absoluteCalibrationGap": 0.009,
       "status": "READY_FOR_MANUAL_REVIEW",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 307,
-        "hitRate": 0.9479,
-        "brierScore": 0.0493,
-        "meanPredictedProbability": 0.9422,
+        "observations": 312,
+        "hitRate": 0.9487,
+        "brierScore": 0.049,
+        "meanPredictedProbability": 0.9404,
         "status": "READY_FOR_MANUAL_REVIEW"
       },
       "calibrationBins": [
         {
           "range": "0.7-0.8",
-          "observations": 6,
-          "meanPredicted": 0.7595,
+          "observations": 1,
+          "meanPredicted": 0.7789,
           "observedRate": 1.0
         },
         {
           "range": "0.8-0.9",
-          "observations": 32,
-          "meanPredicted": 0.8704,
-          "observedRate": 0.875
+          "observations": 38,
+          "meanPredicted": 0.8682,
+          "observedRate": 0.8684
         },
         {
           "range": "0.9-1.0",
-          "observations": 275,
+          "observations": 274,
           "meanPredicted": 0.9505,
-          "observedRate": 0.9564
+          "observedRate": 0.9599
         }
       ]
     },
     "home_team_to_score": {
       "observations": 313,
-      "brierScore": 0.1685,
-      "meanPredictedProbability": 0.7796,
+      "brierScore": 0.1692,
+      "meanPredictedProbability": 0.7821,
       "observedSuccessRate": 0.7827,
-      "absoluteCalibrationGap": 0.0031,
+      "absoluteCalibrationGap": 0.0006,
       "status": "READY_FOR_MANUAL_REVIEW",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 146,
-        "hitRate": 0.8219,
-        "brierScore": 0.1492,
-        "meanPredictedProbability": 0.8663,
+        "observations": 147,
+        "hitRate": 0.8095,
+        "brierScore": 0.157,
+        "meanPredictedProbability": 0.865,
         "status": "READY_FOR_MANUAL_REVIEW"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
           "observations": 4,
-          "meanPredicted": 0.3479,
+          "meanPredicted": 0.4518,
           "observedRate": 0.25
         },
         {
           "range": "0.5-0.6",
-          "observations": 20,
-          "meanPredicted": 0.5654,
-          "observedRate": 0.65
+          "observations": 12,
+          "meanPredicted": 0.5732,
+          "observedRate": 0.6667
         },
         {
           "range": "0.6-0.7",
-          "observations": 34,
-          "meanPredicted": 0.6514,
-          "observedRate": 0.8235
+          "observations": 44,
+          "meanPredicted": 0.6564,
+          "observedRate": 0.75
         },
         {
           "range": "0.7-0.8",
-          "observations": 109,
-          "meanPredicted": 0.7587,
-          "observedRate": 0.7615
+          "observations": 106,
+          "meanPredicted": 0.7556,
+          "observedRate": 0.7925
         },
         {
           "range": "0.8-0.9",
-          "observations": 119,
-          "meanPredicted": 0.8523,
-          "observedRate": 0.7983
+          "observations": 117,
+          "meanPredicted": 0.8495,
+          "observedRate": 0.8034
         },
         {
           "range": "0.9-1.0",
-          "observations": 27,
-          "meanPredicted": 0.9283,
-          "observedRate": 0.9259
+          "observations": 30,
+          "meanPredicted": 0.9251,
+          "observedRate": 0.8333
         }
       ]
     },
     "away_team_to_score": {
       "observations": 313,
-      "brierScore": 0.2032,
-      "meanPredictedProbability": 0.7183,
+      "brierScore": 0.1996,
+      "meanPredictedProbability": 0.7209,
       "observedSuccessRate": 0.7476,
-      "absoluteCalibrationGap": 0.0293,
+      "absoluteCalibrationGap": 0.0267,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 89,
-        "hitRate": 0.7303,
-        "brierScore": 0.2073,
-        "meanPredictedProbability": 0.8421,
+        "observations": 83,
+        "hitRate": 0.7108,
+        "brierScore": 0.2178,
+        "meanPredictedProbability": 0.8416,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 11,
-          "meanPredicted": 0.4395,
+          "observations": 3,
+          "meanPredicted": 0.4649,
           "observedRate": 1.0
         },
         {
           "range": "0.5-0.6",
-          "observations": 33,
-          "meanPredicted": 0.5521,
-          "observedRate": 0.5758
+          "observations": 38,
+          "meanPredicted": 0.5612,
+          "observedRate": 0.6579
         },
         {
           "range": "0.6-0.7",
-          "observations": 88,
-          "meanPredicted": 0.6569,
-          "observedRate": 0.8068
+          "observations": 94,
+          "meanPredicted": 0.6578,
+          "observedRate": 0.8085
         },
         {
           "range": "0.7-0.8",
-          "observations": 92,
-          "meanPredicted": 0.7502,
-          "observedRate": 0.7391
+          "observations": 95,
+          "meanPredicted": 0.7499,
+          "observedRate": 0.7474
         },
         {
           "range": "0.8-0.9",
-          "observations": 87,
-          "meanPredicted": 0.8404,
-          "observedRate": 0.7356
+          "observations": 79,
+          "meanPredicted": 0.8378,
+          "observedRate": 0.7089
         },
         {
           "range": "0.9-1.0",
-          "observations": 2,
-          "meanPredicted": 0.9168,
-          "observedRate": 0.5
+          "observations": 4,
+          "meanPredicted": 0.9159,
+          "observedRate": 0.75
         }
       ]
     },
     "btts": {
       "observations": 313,
-      "brierScore": 0.2548,
-      "meanPredictedProbability": 0.5593,
+      "brierScore": 0.2539,
+      "meanPredictedProbability": 0.5631,
       "observedSuccessRate": 0.5815,
-      "absoluteCalibrationGap": 0.0222,
+      "absoluteCalibrationGap": 0.0184,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 12,
-        "hitRate": 0.5,
-        "brierScore": 0.3237,
-        "meanPredictedProbability": 0.7778,
+        "observations": 9,
+        "hitRate": 0.6667,
+        "brierScore": 0.2435,
+        "meanPredictedProbability": 0.783,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 92,
-          "meanPredicted": 0.4249,
-          "observedRate": 0.5435
+          "observations": 81,
+          "meanPredicted": 0.4337,
+          "observedRate": 0.5432
         },
         {
           "range": "0.5-0.6",
-          "observations": 102,
-          "meanPredicted": 0.5537,
-          "observedRate": 0.6373
+          "observations": 119,
+          "meanPredicted": 0.5527,
+          "observedRate": 0.6218
         },
         {
           "range": "0.6-0.7",
-          "observations": 88,
-          "meanPredicted": 0.6412,
-          "observedRate": 0.6023
+          "observations": 87,
+          "meanPredicted": 0.6435,
+          "observedRate": 0.6092
         },
         {
           "range": "0.7-0.8",
-          "observations": 28,
-          "meanPredicted": 0.7362,
-          "observedRate": 0.4286
+          "observations": 24,
+          "meanPredicted": 0.7387,
+          "observedRate": 0.4167
         },
         {
           "range": "0.8-0.9",
-          "observations": 3,
-          "meanPredicted": 0.8133,
-          "observedRate": 0.6667
+          "observations": 2,
+          "meanPredicted": 0.8199,
+          "observedRate": 0.5
         }
       ]
     },
     "straight_win": {
       "observations": 313,
-      "brierScore": 0.2622,
-      "meanPredictedProbability": 0.5243,
-      "observedSuccessRate": 0.4377,
-      "absoluteCalibrationGap": 0.0866,
+      "brierScore": 0.2551,
+      "meanPredictedProbability": 0.517,
+      "observedSuccessRate": 0.4281,
+      "absoluteCalibrationGap": 0.0889,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
         "observations": 15,
         "hitRate": 0.4667,
-        "brierScore": 0.3808,
-        "meanPredictedProbability": 0.8251,
+        "brierScore": 0.3572,
+        "meanPredictedProbability": 0.8072,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 163,
-          "meanPredicted": 0.4385,
-          "observedRate": 0.4049
+          "observations": 162,
+          "meanPredicted": 0.4339,
+          "observedRate": 0.4136
         },
         {
           "range": "0.5-0.6",
-          "observations": 75,
-          "meanPredicted": 0.5437,
-          "observedRate": 0.52
+          "observations": 89,
+          "meanPredicted": 0.5457,
+          "observedRate": 0.427
         },
         {
           "range": "0.6-0.7",
-          "observations": 45,
-          "meanPredicted": 0.6378,
-          "observedRate": 0.4444
+          "observations": 38,
+          "meanPredicted": 0.6412,
+          "observedRate": 0.4737
         },
         {
           "range": "0.7-0.8",
-          "observations": 21,
-          "meanPredicted": 0.7333,
-          "observedRate": 0.381
+          "observations": 16,
+          "meanPredicted": 0.7402,
+          "observedRate": 0.4375
         },
         {
           "range": "0.8-0.9",
-          "observations": 7,
-          "meanPredicted": 0.8422,
-          "observedRate": 0.4286
-        },
-        {
-          "range": "0.9-1.0",
-          "observations": 2,
-          "meanPredicted": 0.9302,
+          "observations": 8,
+          "meanPredicted": 0.8421,
           "observedRate": 0.5
         }
       ]
@@ -471,189 +453,189 @@
     "Bundesliga": {
       "over_1_5": {
         "observations": 71,
-        "brierScore": 0.1765,
+        "brierScore": 0.1784,
         "observedSuccessRate": 0.7746
       },
       "over_2_5": {
         "observations": 71,
-        "brierScore": 0.2263,
+        "brierScore": 0.2274,
         "observedSuccessRate": 0.662
       },
       "under_2_5": {
         "observations": 71,
-        "brierScore": 0.2263,
+        "brierScore": 0.2274,
         "observedSuccessRate": 0.338
       },
       "under_3_5": {
         "observations": 71,
-        "brierScore": 0.2542,
+        "brierScore": 0.2525,
         "observedSuccessRate": 0.5211
       },
       "either_team_to_score": {
         "observations": 71,
-        "brierScore": 0.0658,
+        "brierScore": 0.0656,
         "observedSuccessRate": 0.9296
       },
       "home_team_to_score": {
         "observations": 71,
-        "brierScore": 0.1038,
+        "brierScore": 0.109,
         "observedSuccessRate": 0.8451
       },
       "away_team_to_score": {
         "observations": 71,
-        "brierScore": 0.2205,
+        "brierScore": 0.215,
         "observedSuccessRate": 0.7183
       },
       "btts": {
         "observations": 71,
-        "brierScore": 0.2402,
+        "brierScore": 0.2403,
         "observedSuccessRate": 0.6338
       },
       "straight_win": {
         "observations": 71,
-        "brierScore": 0.2832,
-        "observedSuccessRate": 0.4648
+        "brierScore": 0.2717,
+        "observedSuccessRate": 0.4507
       }
     },
     "Premier League": {
       "over_1_5": {
         "observations": 98,
-        "brierScore": 0.1542,
+        "brierScore": 0.1494,
         "observedSuccessRate": 0.8265
       },
       "over_2_5": {
         "observations": 98,
-        "brierScore": 0.2721,
+        "brierScore": 0.2634,
         "observedSuccessRate": 0.4898
       },
       "under_2_5": {
         "observations": 98,
-        "brierScore": 0.2721,
+        "brierScore": 0.2634,
         "observedSuccessRate": 0.5102
       },
       "under_3_5": {
         "observations": 98,
-        "brierScore": 0.2291,
+        "brierScore": 0.2281,
         "observedSuccessRate": 0.6837
       },
       "either_team_to_score": {
         "observations": 98,
-        "brierScore": 0.0492,
+        "brierScore": 0.0481,
         "observedSuccessRate": 0.949
       },
       "home_team_to_score": {
         "observations": 98,
-        "brierScore": 0.1972,
+        "brierScore": 0.1975,
         "observedSuccessRate": 0.7449
       },
       "away_team_to_score": {
         "observations": 98,
-        "brierScore": 0.2101,
+        "brierScore": 0.2088,
         "observedSuccessRate": 0.7245
       },
       "btts": {
         "observations": 98,
-        "brierScore": 0.2715,
+        "brierScore": 0.2682,
         "observedSuccessRate": 0.5204
       },
       "straight_win": {
         "observations": 98,
-        "brierScore": 0.2567,
+        "brierScore": 0.2543,
         "observedSuccessRate": 0.4184
       }
     },
     "Premiership": {
       "over_1_5": {
         "observations": 74,
-        "brierScore": 0.1397,
+        "brierScore": 0.1405,
         "observedSuccessRate": 0.8378
       },
       "over_2_5": {
         "observations": 74,
-        "brierScore": 0.2596,
+        "brierScore": 0.2587,
         "observedSuccessRate": 0.6622
       },
       "under_2_5": {
         "observations": 74,
-        "brierScore": 0.2596,
+        "brierScore": 0.2587,
         "observedSuccessRate": 0.3378
       },
       "under_3_5": {
         "observations": 74,
-        "brierScore": 0.2651,
+        "brierScore": 0.2629,
         "observedSuccessRate": 0.5946
       },
       "either_team_to_score": {
         "observations": 74,
-        "brierScore": 0.0181,
+        "brierScore": 0.0179,
         "observedSuccessRate": 0.9865
       },
       "home_team_to_score": {
         "observations": 74,
-        "brierScore": 0.1862,
+        "brierScore": 0.1844,
         "observedSuccessRate": 0.7703
       },
       "away_team_to_score": {
         "observations": 74,
-        "brierScore": 0.1743,
+        "brierScore": 0.17,
         "observedSuccessRate": 0.8108
       },
       "btts": {
         "observations": 74,
-        "brierScore": 0.2462,
+        "brierScore": 0.2481,
         "observedSuccessRate": 0.5946
       },
       "straight_win": {
         "observations": 74,
-        "brierScore": 0.2573,
-        "observedSuccessRate": 0.473
+        "brierScore": 0.2424,
+        "observedSuccessRate": 0.4324
       }
     },
     "Superliga": {
       "over_1_5": {
         "observations": 70,
-        "brierScore": 0.141,
+        "brierScore": 0.1381,
         "observedSuccessRate": 0.8571
       },
       "over_2_5": {
         "observations": 70,
-        "brierScore": 0.2756,
+        "brierScore": 0.2729,
         "observedSuccessRate": 0.5857
       },
       "under_2_5": {
         "observations": 70,
-        "brierScore": 0.2756,
+        "brierScore": 0.2729,
         "observedSuccessRate": 0.4143
       },
       "under_3_5": {
         "observations": 70,
-        "brierScore": 0.2697,
+        "brierScore": 0.267,
         "observedSuccessRate": 0.6
       },
       "either_team_to_score": {
         "observations": 70,
-        "brierScore": 0.0665,
+        "brierScore": 0.0661,
         "observedSuccessRate": 0.9286
       },
       "home_team_to_score": {
         "observations": 70,
-        "brierScore": 0.1753,
+        "brierScore": 0.1746,
         "observedSuccessRate": 0.7857
       },
       "away_team_to_score": {
         "observations": 70,
-        "brierScore": 0.2066,
+        "brierScore": 0.2026,
         "observedSuccessRate": 0.7429
       },
       "btts": {
         "observations": 70,
-        "brierScore": 0.2552,
+        "brierScore": 0.2539,
         "observedSuccessRate": 0.6
       },
       "straight_win": {
         "observations": 70,
-        "brierScore": 0.2538,
-        "observedSuccessRate": 0.4
+        "brierScore": 0.2529,
+        "observedSuccessRate": 0.4143
       }
     }
   },
