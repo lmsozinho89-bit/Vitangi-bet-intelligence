@@ -1,0 +1,96 @@
+{
+  "title": "VITANGI worldwide league expansion watchlist",
+  "purpose": "Requested competition targets to compare against the leagues enabled in the current Sportmonks subscription. These are targets, not claims of current API access.",
+  "minimumEnabledLeagues": 15,
+  "targets": [
+    {
+      "country": "England",
+      "competitions": [
+        "Premier League",
+        "Championship",
+        "League One",
+        "League Two",
+        "Premier League 2 / U21",
+        "Premier League Cup"
+      ]
+    },
+    {
+      "country": "Switzerland",
+      "competitions": [
+        "Swiss Super League",
+        "Swiss Challenge League"
+      ]
+    },
+    {
+      "country": "Norway",
+      "competitions": [
+        "Eliteserien",
+        "OBOS-ligaen"
+      ]
+    },
+    {
+      "country": "Denmark",
+      "competitions": [
+        "Danish Superliga"
+      ]
+    },
+    {
+      "country": "Netherlands",
+      "competitions": [
+        "Eredivisie",
+        "Eerste Divisie"
+      ]
+    },
+    {
+      "country": "Turkey",
+      "competitions": [
+        "Süper Lig"
+      ]
+    },
+    {
+      "country": "Serbia",
+      "competitions": [
+        "Serbian SuperLiga"
+      ]
+    },
+    {
+      "country": "Sweden",
+      "competitions": [
+        "Allsvenskan",
+        "Superettan",
+        "Division 1"
+      ]
+    },
+    {
+      "country": "Singapore",
+      "competitions": [
+        "Singapore Premier League"
+      ]
+    },
+    {
+      "country": "Cyprus",
+      "competitions": [
+        "Cyprus First Division"
+      ]
+    },
+    {
+      "country": "Croatia",
+      "competitions": [
+        "Croatian HNL"
+      ]
+    },
+    {
+      "country": "Azerbaijan",
+      "competitions": [
+        "Azerbaijan Premier League"
+      ]
+    },
+    {
+      "country": "Bolivia",
+      "competitions": [
+        "Bolivian Primera División"
+      ]
+    }
+  ],
+  "activationNote": "Additional competitions must be selected in MySportmonks or added to the subscription. The importer automatically discovers all competitions enabled by the token on each successful refresh."
+}
