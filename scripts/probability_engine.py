@@ -70,6 +70,13 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def _shrunk_average(values, prior_mean, prior_matches=4):
+    """Shrink small samples toward a competition scoring baseline."""
+    if not values:
+        return float(prior_mean)
+    return (sum(values) + prior_matches * prior_mean) / (len(values) + prior_matches)
+
+
 def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4):
     """Blend goal-model probability with a venue-specific, league-shrunk scoring rate."""
     if not matches:
@@ -123,23 +130,41 @@ def estimate_fixture(fixture, history, enrichment=None):
             "markets": {},
         }
 
-    # Expected goals blend each side's attack with its opponent's defence.
-    home_attack = mean([x[0] for x in (home_at_home or home_form)])
-    away_defence = mean([x[1] for x in (away_away or away_form)])
-    away_attack = mean([x[0] for x in (away_away or away_form)])
-    home_defence = mean([x[1] for x in (home_at_home or home_form)])
-    league_goal_mean = mean([x[0] + x[1] for x in home_form + away_form]) / 2
-    if league_goal_mean <= 0:
+    # Model attack and defensive weakness relative to league venue averages.
+    # Small venue samples are shrunk toward the relevant league baseline.
+    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"))
+    valid_history = [row for row in history if valid_result(row)]
+    if league.get("matches", 0):
+        league_home_avg = league["homeGoalsPerMatch"]
+        league_away_avg = league["awayGoalsPerMatch"]
+        league_prior_source = "competition"
+    elif valid_history:
+        league_home_avg = mean([row["homeGoals"] for row in valid_history])
+        league_away_avg = mean([row["awayGoals"] for row in valid_history])
+        league_prior_source = "global_history_fallback"
+    else:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
 
-    home_lambda = max(0.05, min(5.0, (home_attack + away_defence) / 2))
-    away_lambda = max(0.05, min(5.0, (away_attack + home_defence) / 2))
+    if league_home_avg <= 0 or league_away_avg <= 0:
+        return {"status": "INSUFFICIENT_DATA", "markets": {}}
+
+    home_attack_sample = [x[0] for x in (home_at_home or home_form)]
+    away_defence_sample = [x[1] for x in (away_away or away_form)]
+    away_attack_sample = [x[0] for x in (away_away or away_form)]
+    home_defence_sample = [x[1] for x in (home_at_home or home_form)]
+
+    home_attack = _shrunk_average(home_attack_sample, league_home_avg)
+    away_defence = _shrunk_average(away_defence_sample, league_home_avg)
+    away_attack = _shrunk_average(away_attack_sample, league_away_avg)
+    home_defence = _shrunk_average(home_defence_sample, league_away_avg)
+
+    home_lambda = max(0.05, min(5.0, home_attack * away_defence / league_home_avg))
+    away_lambda = max(0.05, min(5.0, away_attack * home_defence / league_away_avg))
     hp = poisson_probabilities(home_lambda)
     ap = poisson_probabilities(away_lambda)
 
     home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
     away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
-    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"))
     # Score probabilities combine the Poisson goal estimate with each side's
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
     home_scoring_sample = home_at_home or home_form
@@ -213,7 +238,10 @@ def estimate_fixture(fixture, history, enrichment=None):
             "away": round(away_lambda, 3),
         },
         "teamScoringModel": {
-            "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+            "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
+            "leaguePriorSource": league_prior_source,
+            "leagueHomeGoalsAverage": round(league_home_avg, 3),
+            "leagueAwayGoalsAverage": round(league_away_avg, 3),
             "homePoissonProbability": round(poisson_home_score, 4),
             "awayPoissonProbability": round(poisson_away_score, 4),
             "homeVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in home_scoring_sample]), 4) if home_scoring_sample else None,
