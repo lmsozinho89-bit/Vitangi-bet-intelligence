@@ -11,7 +11,7 @@ The dashboard is connected to a scheduled API-Football fixture importer.
 5. Paste the API key into the Secret field and save. Do not put the key in a source file or send it in chat.
 6. Open **Actions → Refresh VBI football fixtures → Run workflow** to start the first import.
 
-The scheduled workflow checks today and the next two days every six hours. It uses three fixture requests per run, well below the provider's published free allowance of 100 requests per day.
+The scheduled workflow checks today and the next two days once daily (05:17 South African time). It makes up to three date requests plus up to 30 recent-history requests for teams in upcoming fixtures. This bounded daily workload is designed to stay below a 100-request daily allowance; actual provider limits and usage must still be checked in the account.
 
 ## Worldwide coverage
 
