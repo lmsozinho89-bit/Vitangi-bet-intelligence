@@ -15,6 +15,10 @@
       "thresholdPerformance": {
         "observations": 161,
         "hitRate": 0.8137,
+        "hitRateCI95": [
+          0.7465,
+          0.8662
+        ],
         "brierScore": 0.1582,
         "meanPredictedProbability": 0.8618,
         "status": "READY_FOR_MANUAL_REVIEW"
@@ -69,6 +73,10 @@
       "thresholdPerformance": {
         "observations": 36,
         "hitRate": 0.6111,
+        "hitRateCI95": [
+          0.4486,
+          0.7522
+        ],
         "brierScore": 0.2594,
         "meanPredictedProbability": 0.7989,
         "status": "INSUFFICIENT_SAMPLE"
@@ -117,6 +125,10 @@
       "thresholdPerformance": {
         "observations": 3,
         "hitRate": 1.0,
+        "hitRateCI95": [
+          0.4385,
+          1.0
+        ],
         "brierScore": 0.0444,
         "meanPredictedProbability": 0.7905,
         "status": "INSUFFICIENT_SAMPLE"
@@ -165,6 +177,10 @@
       "thresholdPerformance": {
         "observations": 76,
         "hitRate": 0.6184,
+        "hitRateCI95": [
+          0.506,
+          0.7194
+        ],
         "brierScore": 0.2819,
         "meanPredictedProbability": 0.8178,
         "status": "INSUFFICIENT_SAMPLE"
@@ -219,6 +235,10 @@
       "thresholdPerformance": {
         "observations": 312,
         "hitRate": 0.9487,
+        "hitRateCI95": [
+          0.9183,
+          0.9682
+        ],
         "brierScore": 0.049,
         "meanPredictedProbability": 0.9404,
         "status": "READY_FOR_MANUAL_REVIEW"
@@ -255,6 +275,10 @@
       "thresholdPerformance": {
         "observations": 147,
         "hitRate": 0.8095,
+        "hitRateCI95": [
+          0.7385,
+          0.8648
+        ],
         "brierScore": 0.157,
         "meanPredictedProbability": 0.865,
         "status": "READY_FOR_MANUAL_REVIEW"
@@ -309,6 +333,10 @@
       "thresholdPerformance": {
         "observations": 83,
         "hitRate": 0.7108,
+        "hitRateCI95": [
+          0.6057,
+          0.7973
+        ],
         "brierScore": 0.2178,
         "meanPredictedProbability": 0.8416,
         "status": "INSUFFICIENT_SAMPLE"
@@ -363,6 +391,10 @@
       "thresholdPerformance": {
         "observations": 9,
         "hitRate": 0.6667,
+        "hitRateCI95": [
+          0.3542,
+          0.8794
+        ],
         "brierScore": 0.2435,
         "meanPredictedProbability": 0.783,
         "status": "INSUFFICIENT_SAMPLE"
@@ -411,6 +443,10 @@
       "thresholdPerformance": {
         "observations": 15,
         "hitRate": 0.4667,
+        "hitRateCI95": [
+          0.2481,
+          0.6988
+        ],
         "brierScore": 0.3572,
         "meanPredictedProbability": 0.8072,
         "status": "INSUFFICIENT_SAMPLE"
