@@ -105,15 +105,16 @@ fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
 fetch('./data/predictions.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
- const rows=[];
+ const qualifyingRows=[];
  (data.predictions||[]).forEach(p=>{
-  Object.entries(p.markets||{}).forEach(([key,m])=>{
-   if(m.probability!==null&&m.probability!==undefined)rows.push({home:p.home,away:p.away,key,prob:m.probability,min:m.minimum,decision:m.decision});
-  });
+  const candidates=Object.entries(p.markets||{}).map(([key,m])=>({home:p.home,away:p.away,key,prob:Number(m.probability),min:Number(m.minimum),decision:m.decision}))
+   .filter(x=>Number.isFinite(x.prob)&&x.prob>=Math.max(0.75,Number.isFinite(x.min)?x.min:0.75))
+   .sort((a,b)=>b.prob-a.prob)
+   .slice(0,2);
+  qualifyingRows.push(...candidates);
  });
- modelStatus.textContent='Experimental estimates · 75% display floor';
- const qualifyingRows=rows.filter(x=>Number.isFinite(Number(x.prob))&&Number(x.prob)>=0.75);
- if(!qualifyingRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO QUALIFYING MARKETS — NO BET</strong>Only markets at 75% probability or higher are displayed. Lower estimates are hidden to keep the dashboard focused.';return;}
+ modelStatus.textContent='Top 2 qualifying markets per match · 75%+';
+ if(!qualifyingRows.length){predictionHost.className='empty';predictionHost.innerHTML='<strong>NO QUALIFYING MARKETS — NO BET</strong>No match currently has two or more markets meeting the 75% display floor and each market’s own minimum. Lower estimates are hidden.';return;}
  predictionHost.className='tablewrap';
  predictionHost.innerHTML='<table><thead><tr><th>Match</th><th>Market</th><th>Estimated probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+qualifyingRows.map(x=>'<tr><td>'+escapeHtml(x.home)+' vs '+escapeHtml(x.away)+'</td><td>'+escapeHtml((({either_team_to_score:'either team to score (1+ goal)',home_team_to_score:'home team to score (0.5+)',away_team_to_score:'away team to score (0.5+)'})[x.key]||x.key.replace(/_/g,' ')))+'</td><td>'+(x.prob*100).toFixed(1)+'%</td><td>'+(x.min*100).toFixed(0)+'%</td><td>'+escapeHtml(x.decision)+'</td></tr>').join('')+'</tbody></table>';
 }).catch(()=>{modelStatus.textContent='Waiting for data';});
