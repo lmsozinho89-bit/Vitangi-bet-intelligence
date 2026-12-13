@@ -1233,6 +1233,90 @@
             "brierScore": 0.156,
             "meanPredictedProbability": 0.8569,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.163,
+            "meanPredictedProbability": 0.8104,
+            "observedSuccessRate": 0.8,
+            "absoluteCalibrationGap": 0.0104,
+            "expectedCalibrationError": 0.184,
+            "maximumCalibrationError": 0.6293,
+            "logLoss": 0.5227,
+            "referenceBrierScore": 0.1653,
+            "brierSkillScore": 0.0137,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 3.947515,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.1929,
+              "meanPredictedProbability": 0.9814,
+              "observedSuccessRate": 0.8,
+              "absoluteCalibrationGap": 0.1814,
+              "expectedCalibrationError": 0.1814,
+              "maximumCalibrationError": 0.1814,
+              "logLoss": 0.8114,
+              "referenceBrierScore": 0.1653,
+              "brierSkillScore": -0.167
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 8,
+              "brierScore": 0.2103,
+              "meanPredictedProbability": 0.8739,
+              "observedSuccessRate": 0.75,
+              "absoluteCalibrationGap": 0.1239,
+              "expectedCalibrationError": 0.1796,
+              "maximumCalibrationError": 0.2428,
+              "logLoss": 0.6452,
+              "referenceBrierScore": 0.1956,
+              "brierSkillScore": -0.0753,
+              "cutoff": "2026-11-27T18:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 25,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 8,
+                "brierScore": 0.2411,
+                "meanPredictedProbability": 0.9814,
+                "observedSuccessRate": 0.75,
+                "absoluteCalibrationGap": 0.2314,
+                "expectedCalibrationError": 0.2314,
+                "maximumCalibrationError": 0.2314,
+                "logLoss": 1.0107,
+                "referenceBrierScore": 0.1956,
+                "brierSkillScore": -0.2324
+              }
+            }
           }
         },
         "over_2_5": {
@@ -1252,6 +1336,90 @@
             "brierScore": 0.2191,
             "meanPredictedProbability": 0.7825,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2681,
+            "meanPredictedProbability": 0.6047,
+            "observedSuccessRate": 0.6,
+            "absoluteCalibrationGap": 0.0047,
+            "expectedCalibrationError": 0.2764,
+            "maximumCalibrationError": 0.7479,
+            "logLoss": 0.7315,
+            "referenceBrierScore": 0.2403,
+            "brierSkillScore": -0.1154,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.515112,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2408,
+              "meanPredictedProbability": 0.6271,
+              "observedSuccessRate": 0.6,
+              "absoluteCalibrationGap": 0.0271,
+              "expectedCalibrationError": 0.0271,
+              "maximumCalibrationError": 0.0271,
+              "logLoss": 0.6747,
+              "referenceBrierScore": 0.2403,
+              "brierSkillScore": -0.002
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": true,
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.033,
+              "meanPredictedProbability": 0.8183,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1817,
+              "expectedCalibrationError": 0.1817,
+              "maximumCalibrationError": 0.1817,
+              "logLoss": 0.2005,
+              "referenceBrierScore": 0.25,
+              "brierSkillScore": 0.8679,
+              "cutoff": "2026-11-30T18:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 4,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.1373,
+                "meanPredictedProbability": 0.6295,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.3705,
+                "expectedCalibrationError": 0.3705,
+                "maximumCalibrationError": 0.3705,
+                "logLoss": 0.4628,
+                "referenceBrierScore": 0.25,
+                "brierSkillScore": 0.451
+              }
+            }
           }
         },
         "under_2_5": {
@@ -1268,6 +1436,90 @@
             "brierScore": null,
             "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2681,
+            "meanPredictedProbability": 0.3953,
+            "observedSuccessRate": 0.4,
+            "absoluteCalibrationGap": 0.0047,
+            "expectedCalibrationError": 0.2764,
+            "maximumCalibrationError": 0.7479,
+            "logLoss": 0.7315,
+            "referenceBrierScore": 0.2403,
+            "brierSkillScore": -0.1154,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.515112,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2408,
+              "meanPredictedProbability": 0.3729,
+              "observedSuccessRate": 0.4,
+              "absoluteCalibrationGap": 0.0271,
+              "expectedCalibrationError": 0.0271,
+              "maximumCalibrationError": 0.0271,
+              "logLoss": 0.6747,
+              "referenceBrierScore": 0.2403,
+              "brierSkillScore": -0.002
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": true,
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 0,
+                "brierScore": null,
+                "meanPredictedProbability": null,
+                "observedSuccessRate": null,
+                "absoluteCalibrationGap": null,
+                "expectedCalibrationError": null,
+                "maximumCalibrationError": null,
+                "logLoss": null,
+                "referenceBrierScore": null,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "under_3_5": {
@@ -1287,6 +1539,90 @@
             "brierScore": 0.3004,
             "meanPredictedProbability": 0.7967,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.285,
+            "meanPredictedProbability": 0.6043,
+            "observedSuccessRate": 0.6,
+            "absoluteCalibrationGap": 0.0043,
+            "expectedCalibrationError": 0.2758,
+            "maximumCalibrationError": 0.5482,
+            "logLoss": 0.7695,
+            "referenceBrierScore": 0.24,
+            "brierSkillScore": -0.1875,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.617614,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2428,
+              "meanPredictedProbability": 0.6507,
+              "observedSuccessRate": 0.6,
+              "absoluteCalibrationGap": 0.0507,
+              "expectedCalibrationError": 0.0507,
+              "maximumCalibrationError": 0.0507,
+              "logLoss": 0.6791,
+              "referenceBrierScore": 0.24,
+              "brierSkillScore": -0.0117
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 3,
+              "brierScore": 0.3896,
+              "meanPredictedProbability": 0.7808,
+              "observedSuccessRate": 0.3333,
+              "absoluteCalibrationGap": 0.4474,
+              "expectedCalibrationError": 0.5594,
+              "maximumCalibrationError": 0.7551,
+              "logLoss": 0.9994,
+              "referenceBrierScore": 0.314,
+              "brierSkillScore": -0.2405,
+              "cutoff": "2026-11-29T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 11,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 3,
+                "brierScore": 0.3237,
+                "meanPredictedProbability": 0.6526,
+                "observedSuccessRate": 0.3333,
+                "absoluteCalibrationGap": 0.3193,
+                "expectedCalibrationError": 0.3193,
+                "maximumCalibrationError": 0.3193,
+                "logLoss": 0.8461,
+                "referenceBrierScore": 0.314,
+                "brierSkillScore": -0.0306
+              }
+            }
           }
         },
         "either_team_to_score": {
@@ -1306,6 +1642,90 @@
             "brierScore": 0.0661,
             "meanPredictedProbability": 0.9464,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.1215,
+            "meanPredictedProbability": 0.9521,
+            "observedSuccessRate": 0.8667,
+            "absoluteCalibrationGap": 0.0855,
+            "expectedCalibrationError": 0.0855,
+            "maximumCalibrationError": 0.0855,
+            "logLoss": 0.4341,
+            "referenceBrierScore": 0.1218,
+            "brierSkillScore": 0.0024,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -1.009894,
+              "slope": 1.375959,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.122,
+              "meanPredictedProbability": 0.9554,
+              "observedSuccessRate": 0.8667,
+              "absoluteCalibrationGap": 0.0887,
+              "expectedCalibrationError": 0.0887,
+              "maximumCalibrationError": 0.0887,
+              "logLoss": 0.4407,
+              "referenceBrierScore": 0.1218,
+              "brierSkillScore": -0.0017
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 15,
+              "brierScore": 0.1215,
+              "meanPredictedProbability": 0.9521,
+              "observedSuccessRate": 0.8667,
+              "absoluteCalibrationGap": 0.0855,
+              "expectedCalibrationError": 0.0855,
+              "maximumCalibrationError": 0.0855,
+              "logLoss": 0.4341,
+              "referenceBrierScore": 0.1218,
+              "brierSkillScore": 0.0024,
+              "cutoff": "2026-11-22T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 55,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": true
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 15,
+                "brierScore": 0.122,
+                "meanPredictedProbability": 0.9554,
+                "observedSuccessRate": 0.8667,
+                "absoluteCalibrationGap": 0.0887,
+                "expectedCalibrationError": 0.0887,
+                "maximumCalibrationError": 0.0887,
+                "logLoss": 0.4407,
+                "referenceBrierScore": 0.1218,
+                "brierSkillScore": -0.0017
+              }
+            }
           }
         },
         "home_team_to_score": {
@@ -1325,6 +1745,90 @@
             "brierScore": 0.1727,
             "meanPredictedProbability": 0.852,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2003,
+            "meanPredictedProbability": 0.7991,
+            "observedSuccessRate": 0.7333,
+            "absoluteCalibrationGap": 0.0658,
+            "expectedCalibrationError": 0.1158,
+            "maximumCalibrationError": 0.3082,
+            "logLoss": 0.596,
+            "referenceBrierScore": 0.2,
+            "brierSkillScore": -0.0014,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 1.576837,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.205,
+              "meanPredictedProbability": 0.8308,
+              "observedSuccessRate": 0.7333,
+              "absoluteCalibrationGap": 0.0975,
+              "expectedCalibrationError": 0.0975,
+              "maximumCalibrationError": 0.0975,
+              "logLoss": 0.6095,
+              "referenceBrierScore": 0.2,
+              "brierSkillScore": -0.025
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 7,
+              "brierScore": 0.2238,
+              "meanPredictedProbability": 0.8568,
+              "observedSuccessRate": 0.7143,
+              "absoluteCalibrationGap": 0.1425,
+              "expectedCalibrationError": 0.1616,
+              "maximumCalibrationError": 0.1774,
+              "logLoss": 0.6621,
+              "referenceBrierScore": 0.2114,
+              "brierSkillScore": -0.0586,
+              "cutoff": "2026-11-29T17:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 25,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 7,
+                "brierScore": 0.2177,
+                "meanPredictedProbability": 0.8313,
+                "observedSuccessRate": 0.7143,
+                "absoluteCalibrationGap": 0.117,
+                "expectedCalibrationError": 0.117,
+                "maximumCalibrationError": 0.117,
+                "logLoss": 0.6403,
+                "referenceBrierScore": 0.2114,
+                "brierSkillScore": -0.0298
+              }
+            }
           }
         },
         "away_team_to_score": {
@@ -1344,6 +1848,90 @@
             "brierScore": 0.173,
             "meanPredictedProbability": 0.8357,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2251,
+            "meanPredictedProbability": 0.7511,
+            "observedSuccessRate": 0.6667,
+            "absoluteCalibrationGap": 0.0844,
+            "expectedCalibrationError": 0.0969,
+            "maximumCalibrationError": 0.1597,
+            "logLoss": 0.6401,
+            "referenceBrierScore": 0.2316,
+            "brierSkillScore": 0.0282,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 1.909966,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2644,
+              "meanPredictedProbability": 0.8723,
+              "observedSuccessRate": 0.6667,
+              "absoluteCalibrationGap": 0.2057,
+              "expectedCalibrationError": 0.2057,
+              "maximumCalibrationError": 0.2057,
+              "logLoss": 0.7767,
+              "referenceBrierScore": 0.2316,
+              "brierSkillScore": -0.1416
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 4,
+              "brierScore": 0.0233,
+              "meanPredictedProbability": 0.8518,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1482,
+              "expectedCalibrationError": 0.1482,
+              "maximumCalibrationError": 0.1662,
+              "logLoss": 0.1613,
+              "referenceBrierScore": 0.0816,
+              "brierSkillScore": 0.7146,
+              "cutoff": "2026-11-23T18:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 14,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 4,
+                "brierScore": 0.0161,
+                "meanPredictedProbability": 0.873,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.127,
+                "expectedCalibrationError": 0.127,
+                "maximumCalibrationError": 0.127,
+                "logLoss": 0.1358,
+                "referenceBrierScore": 0.0816,
+                "brierSkillScore": 0.8024
+              }
+            }
           }
         },
         "btts": {
@@ -1363,6 +1951,90 @@
             "brierScore": 0.0615,
             "meanPredictedProbability": 0.7521,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2311,
+            "meanPredictedProbability": 0.5981,
+            "observedSuccessRate": 0.5333,
+            "absoluteCalibrationGap": 0.0648,
+            "expectedCalibrationError": 0.3437,
+            "maximumCalibrationError": 0.5003,
+            "logLoss": 0.6508,
+            "referenceBrierScore": 0.2561,
+            "brierSkillScore": 0.0978,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.997314,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2879,
+              "meanPredictedProbability": 0.7313,
+              "observedSuccessRate": 0.5333,
+              "absoluteCalibrationGap": 0.198,
+              "expectedCalibrationError": 0.198,
+              "maximumCalibrationError": 0.198,
+              "logLoss": 0.7796,
+              "referenceBrierScore": 0.2561,
+              "brierSkillScore": -0.124
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 1,
+              "brierScore": 0.0615,
+              "meanPredictedProbability": 0.7521,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.2479,
+              "expectedCalibrationError": 0.2479,
+              "maximumCalibrationError": 0.2479,
+              "logLoss": 0.2849,
+              "referenceBrierScore": 0.0,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 1,
+                "brierScore": 0.0714,
+                "meanPredictedProbability": 0.7327,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.2673,
+                "expectedCalibrationError": 0.2673,
+                "maximumCalibrationError": 0.2673,
+                "logLoss": 0.311,
+                "referenceBrierScore": 0.0,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "straight_win": {
@@ -1382,6 +2054,90 @@
             "brierScore": 0.5687,
             "meanPredictedProbability": 0.7541,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 15,
+            "brierScore": 0.2689,
+            "meanPredictedProbability": 0.5271,
+            "observedSuccessRate": 0.3333,
+            "absoluteCalibrationGap": 0.1938,
+            "expectedCalibrationError": 0.2032,
+            "maximumCalibrationError": 0.7093,
+            "logLoss": 0.733,
+            "referenceBrierScore": 0.2328,
+            "brierSkillScore": -0.155,
+            "cutoff": "2026-11-22T15:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 55,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.234835,
+              "slope": 0.390127,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 15,
+              "brierScore": 0.2376,
+              "meanPredictedProbability": 0.4528,
+              "observedSuccessRate": 0.3333,
+              "absoluteCalibrationGap": 0.1195,
+              "expectedCalibrationError": 0.1195,
+              "maximumCalibrationError": 0.5283,
+              "logLoss": 0.6681,
+              "referenceBrierScore": 0.2328,
+              "brierSkillScore": -0.0204
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 1,
+              "brierScore": 0.5687,
+              "meanPredictedProbability": 0.7541,
+              "observedSuccessRate": 0.0,
+              "absoluteCalibrationGap": 0.7541,
+              "expectedCalibrationError": 0.7541,
+              "maximumCalibrationError": 0.7541,
+              "logLoss": 1.4028,
+              "referenceBrierScore": 0.0,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 1,
+                "brierScore": 0.303,
+                "meanPredictedProbability": 0.5504,
+                "observedSuccessRate": 0.0,
+                "absoluteCalibrationGap": 0.5504,
+                "expectedCalibrationError": 0.5504,
+                "maximumCalibrationError": 0.5504,
+                "logLoss": 0.7994,
+                "referenceBrierScore": 0.0,
+                "brierSkillScore": null
+              }
+            }
           }
         }
       }
@@ -1407,6 +2163,90 @@
             "brierScore": 0.1476,
             "meanPredictedProbability": 0.8559,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.1448,
+            "meanPredictedProbability": 0.843,
+            "observedSuccessRate": 0.8333,
+            "absoluteCalibrationGap": 0.0096,
+            "expectedCalibrationError": 0.0559,
+            "maximumCalibrationError": 0.0869,
+            "logLoss": 0.4751,
+            "referenceBrierScore": 0.1389,
+            "brierSkillScore": -0.0426,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.879625,
+              "slope": 0.714616,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.1442,
+              "meanPredictedProbability": 0.8903,
+              "observedSuccessRate": 0.8333,
+              "absoluteCalibrationGap": 0.0569,
+              "expectedCalibrationError": 0.11,
+              "maximumCalibrationError": 0.2146,
+              "logLoss": 0.4788,
+              "referenceBrierScore": 0.1389,
+              "brierSkillScore": -0.0377
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 7,
+              "brierScore": 0.2361,
+              "meanPredictedProbability": 0.8987,
+              "observedSuccessRate": 0.7143,
+              "absoluteCalibrationGap": 0.1844,
+              "expectedCalibrationError": 0.1844,
+              "maximumCalibrationError": 0.3598,
+              "logLoss": 0.7219,
+              "referenceBrierScore": 0.2282,
+              "brierSkillScore": -0.0345,
+              "cutoff": "2026-12-05T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 23,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 7,
+                "brierScore": 0.2451,
+                "meanPredictedProbability": 0.9202,
+                "observedSuccessRate": 0.7143,
+                "absoluteCalibrationGap": 0.2059,
+                "expectedCalibrationError": 0.2371,
+                "maximumCalibrationError": 0.2584,
+                "logLoss": 0.7739,
+                "referenceBrierScore": 0.2282,
+                "brierSkillScore": -0.0739
+              }
+            }
           }
         },
         "over_2_5": {
@@ -1426,6 +2266,90 @@
             "brierScore": 0.2856,
             "meanPredictedProbability": 0.7866,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2239,
+            "meanPredictedProbability": 0.6527,
+            "observedSuccessRate": 0.7222,
+            "absoluteCalibrationGap": 0.0695,
+            "expectedCalibrationError": 0.1661,
+            "maximumCalibrationError": 0.5352,
+            "logLoss": 0.6411,
+            "referenceBrierScore": 0.2069,
+            "brierSkillScore": -0.0822,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.604205,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2062,
+              "meanPredictedProbability": 0.6482,
+              "observedSuccessRate": 0.7222,
+              "absoluteCalibrationGap": 0.0741,
+              "expectedCalibrationError": 0.0741,
+              "maximumCalibrationError": 0.0741,
+              "logLoss": 0.6035,
+              "referenceBrierScore": 0.2069,
+              "brierSkillScore": 0.0037
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.3237,
+              "meanPredictedProbability": 0.7846,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.2846,
+              "expectedCalibrationError": 0.2846,
+              "maximumCalibrationError": 0.2846,
+              "logLoss": 0.8674,
+              "referenceBrierScore": 0.26,
+              "brierSkillScore": -0.2449,
+              "cutoff": "2026-12-12T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 5,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.2723,
+                "meanPredictedProbability": 0.6496,
+                "observedSuccessRate": 0.5,
+                "absoluteCalibrationGap": 0.1496,
+                "expectedCalibrationError": 0.1496,
+                "maximumCalibrationError": 0.1496,
+                "logLoss": 0.7398,
+                "referenceBrierScore": 0.26,
+                "brierSkillScore": -0.0472
+              }
+            }
           }
         },
         "under_2_5": {
@@ -1442,6 +2366,90 @@
             "brierScore": null,
             "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2239,
+            "meanPredictedProbability": 0.3473,
+            "observedSuccessRate": 0.2778,
+            "absoluteCalibrationGap": 0.0695,
+            "expectedCalibrationError": 0.1661,
+            "maximumCalibrationError": 0.5352,
+            "logLoss": 0.6411,
+            "referenceBrierScore": 0.2069,
+            "brierSkillScore": -0.0822,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.604205,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2062,
+              "meanPredictedProbability": 0.3518,
+              "observedSuccessRate": 0.2778,
+              "absoluteCalibrationGap": 0.0741,
+              "expectedCalibrationError": 0.0741,
+              "maximumCalibrationError": 0.0741,
+              "logLoss": 0.6035,
+              "referenceBrierScore": 0.2069,
+              "brierSkillScore": 0.0037
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 0,
+                "brierScore": null,
+                "meanPredictedProbability": null,
+                "observedSuccessRate": null,
+                "absoluteCalibrationGap": null,
+                "expectedCalibrationError": null,
+                "maximumCalibrationError": null,
+                "logLoss": null,
+                "referenceBrierScore": null,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "under_3_5": {
@@ -1461,6 +2469,90 @@
             "brierScore": 0.3558,
             "meanPredictedProbability": 0.8144,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2232,
+            "meanPredictedProbability": 0.5559,
+            "observedSuccessRate": 0.6111,
+            "absoluteCalibrationGap": 0.0553,
+            "expectedCalibrationError": 0.1631,
+            "maximumCalibrationError": 0.3386,
+            "logLoss": 0.6362,
+            "referenceBrierScore": 0.2381,
+            "brierSkillScore": 0.0626,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.790012,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2433,
+              "meanPredictedProbability": 0.6883,
+              "observedSuccessRate": 0.6111,
+              "absoluteCalibrationGap": 0.0772,
+              "expectedCalibrationError": 0.0772,
+              "maximumCalibrationError": 0.0772,
+              "logLoss": 0.6809,
+              "referenceBrierScore": 0.2381,
+              "brierSkillScore": -0.0217
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 4,
+              "brierScore": 0.3737,
+              "meanPredictedProbability": 0.797,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.297,
+              "expectedCalibrationError": 0.297,
+              "maximumCalibrationError": 0.886,
+              "logLoss": 1.0487,
+              "referenceBrierScore": 0.25,
+              "brierSkillScore": -0.4949,
+              "cutoff": "2026-11-07T17:45:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 16,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 4,
+                "brierScore": 0.2869,
+                "meanPredictedProbability": 0.6908,
+                "observedSuccessRate": 0.5,
+                "absoluteCalibrationGap": 0.1908,
+                "expectedCalibrationError": 0.1908,
+                "maximumCalibrationError": 0.1908,
+                "logLoss": 0.773,
+                "referenceBrierScore": 0.25,
+                "brierSkillScore": -0.1477
+              }
+            }
           }
         },
         "either_team_to_score": {
@@ -1480,6 +2572,90 @@
             "brierScore": 0.0178,
             "meanPredictedProbability": 0.9392,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.0553,
+            "meanPredictedProbability": 0.962,
+            "observedSuccessRate": 0.9444,
+            "absoluteCalibrationGap": 0.0175,
+            "expectedCalibrationError": 0.0175,
+            "maximumCalibrationError": 0.0175,
+            "logLoss": 0.2547,
+            "referenceBrierScore": 0.0556,
+            "brierSkillScore": 0.0051,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 24.27199,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.0556,
+              "meanPredictedProbability": 1.0,
+              "observedSuccessRate": 0.9444,
+              "absoluteCalibrationGap": 0.0556,
+              "expectedCalibrationError": 0.0556,
+              "maximumCalibrationError": 0.0556,
+              "logLoss": 1.1513,
+              "referenceBrierScore": 0.0556,
+              "brierSkillScore": 0.0
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 18,
+              "brierScore": 0.0553,
+              "meanPredictedProbability": 0.962,
+              "observedSuccessRate": 0.9444,
+              "absoluteCalibrationGap": 0.0175,
+              "expectedCalibrationError": 0.0175,
+              "maximumCalibrationError": 0.0175,
+              "logLoss": 0.2547,
+              "referenceBrierScore": 0.0556,
+              "brierSkillScore": 0.0051,
+              "cutoff": "2026-11-28T17:45:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 56,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": true,
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 18,
+                "brierScore": 0.0556,
+                "meanPredictedProbability": 1.0,
+                "observedSuccessRate": 0.9444,
+                "absoluteCalibrationGap": 0.0556,
+                "expectedCalibrationError": 0.0556,
+                "maximumCalibrationError": 0.0556,
+                "logLoss": 1.1513,
+                "referenceBrierScore": 0.0556,
+                "brierSkillScore": 0.0
+              }
+            }
           }
         },
         "home_team_to_score": {
@@ -1499,6 +2675,90 @@
             "brierScore": 0.1656,
             "meanPredictedProbability": 0.8579,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.1902,
+            "meanPredictedProbability": 0.8021,
+            "observedSuccessRate": 0.7778,
+            "absoluteCalibrationGap": 0.0243,
+            "expectedCalibrationError": 0.2672,
+            "maximumCalibrationError": 0.4553,
+            "logLoss": 0.5874,
+            "referenceBrierScore": 0.1729,
+            "brierSkillScore": -0.0999,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.925855,
+              "slope": 0.254713,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.1755,
+              "meanPredictedProbability": 0.7865,
+              "observedSuccessRate": 0.7778,
+              "absoluteCalibrationGap": 0.0087,
+              "expectedCalibrationError": 0.0676,
+              "maximumCalibrationError": 0.0981,
+              "logLoss": 0.5378,
+              "referenceBrierScore": 0.1729,
+              "brierSkillScore": -0.0151
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": true,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 5,
+              "brierScore": 0.3331,
+              "meanPredictedProbability": 0.8923,
+              "observedSuccessRate": 0.6,
+              "absoluteCalibrationGap": 0.2923,
+              "expectedCalibrationError": 0.3962,
+              "maximumCalibrationError": 0.5738,
+              "logLoss": 0.9993,
+              "referenceBrierScore": 0.3061,
+              "brierSkillScore": -0.0882,
+              "cutoff": "2026-12-05T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 21,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 5,
+                "brierScore": 0.2879,
+                "meanPredictedProbability": 0.8127,
+                "observedSuccessRate": 0.6,
+                "absoluteCalibrationGap": 0.2127,
+                "expectedCalibrationError": 0.2127,
+                "maximumCalibrationError": 0.2127,
+                "logLoss": 0.8032,
+                "referenceBrierScore": 0.3061,
+                "brierSkillScore": 0.0594
+              }
+            }
           }
         },
         "away_team_to_score": {
@@ -1518,6 +2778,90 @@
             "brierScore": 0.1879,
             "meanPredictedProbability": 0.8493,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2344,
+            "meanPredictedProbability": 0.8,
+            "observedSuccessRate": 0.7222,
+            "absoluteCalibrationGap": 0.0778,
+            "expectedCalibrationError": 0.2047,
+            "maximumCalibrationError": 0.4434,
+            "logLoss": 0.6984,
+            "referenceBrierScore": 0.2143,
+            "brierSkillScore": -0.0937,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 1.21755,
+              "slope": 0.417391,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2266,
+              "meanPredictedProbability": 0.8598,
+              "observedSuccessRate": 0.7222,
+              "absoluteCalibrationGap": 0.1376,
+              "expectedCalibrationError": 0.1612,
+              "maximumCalibrationError": 0.4052,
+              "logLoss": 0.6854,
+              "referenceBrierScore": 0.2143,
+              "brierSkillScore": -0.0573
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 8,
+              "brierScore": 0.2892,
+              "meanPredictedProbability": 0.8661,
+              "observedSuccessRate": 0.625,
+              "absoluteCalibrationGap": 0.2411,
+              "expectedCalibrationError": 0.2411,
+              "maximumCalibrationError": 0.2501,
+              "logLoss": 0.8498,
+              "referenceBrierScore": 0.2738,
+              "brierSkillScore": -0.0565,
+              "cutoff": "2026-12-02T19:45:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 17,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 8,
+                "brierScore": 0.2989,
+                "meanPredictedProbability": 0.8819,
+                "observedSuccessRate": 0.625,
+                "absoluteCalibrationGap": 0.2569,
+                "expectedCalibrationError": 0.2569,
+                "maximumCalibrationError": 0.4052,
+                "logLoss": 0.8766,
+                "referenceBrierScore": 0.2738,
+                "brierSkillScore": -0.0919
+              }
+            }
           }
         },
         "btts": {
@@ -1537,6 +2881,90 @@
             "brierScore": 0.3121,
             "meanPredictedProbability": 0.7945,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2721,
+            "meanPredictedProbability": 0.6401,
+            "observedSuccessRate": 0.5556,
+            "absoluteCalibrationGap": 0.0846,
+            "expectedCalibrationError": 0.2375,
+            "maximumCalibrationError": 0.7247,
+            "logLoss": 0.744,
+            "referenceBrierScore": 0.2496,
+            "brierSkillScore": -0.0902,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.338874,
+              "slope": 0.634367,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2687,
+              "meanPredictedProbability": 0.6698,
+              "observedSuccessRate": 0.5556,
+              "absoluteCalibrationGap": 0.1143,
+              "expectedCalibrationError": 0.1825,
+              "maximumCalibrationError": 0.3959,
+              "logLoss": 0.7365,
+              "referenceBrierScore": 0.2496,
+              "brierSkillScore": -0.0765
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.3121,
+              "meanPredictedProbability": 0.7945,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.2945,
+              "expectedCalibrationError": 0.4747,
+              "maximumCalibrationError": 0.7692,
+              "logLoss": 0.8324,
+              "referenceBrierScore": 0.25,
+              "brierSkillScore": -0.2482,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.3047,
+                "meanPredictedProbability": 0.7683,
+                "observedSuccessRate": 0.5,
+                "absoluteCalibrationGap": 0.2683,
+                "expectedCalibrationError": 0.2683,
+                "maximumCalibrationError": 0.2683,
+                "logLoss": 0.8151,
+                "referenceBrierScore": 0.25,
+                "brierSkillScore": -0.2189
+              }
+            }
           }
         },
         "straight_win": {
@@ -1556,6 +2984,90 @@
             "brierScore": 0.0503,
             "meanPredictedProbability": 0.7758,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 18,
+            "brierScore": 0.2668,
+            "meanPredictedProbability": 0.5326,
+            "observedSuccessRate": 0.5,
+            "absoluteCalibrationGap": 0.0326,
+            "expectedCalibrationError": 0.1851,
+            "maximumCalibrationError": 0.3929,
+            "logLoss": 0.7278,
+            "referenceBrierScore": 0.258,
+            "brierSkillScore": -0.0343,
+            "cutoff": "2026-11-28T17:45:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 56,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.349331,
+              "slope": 1.314117,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 18,
+              "brierScore": 0.2756,
+              "meanPredictedProbability": 0.4597,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.0403,
+              "expectedCalibrationError": 0.1632,
+              "maximumCalibrationError": 0.2833,
+              "logLoss": 0.7462,
+              "referenceBrierScore": 0.258,
+              "brierSkillScore": -0.0684
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": true,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 1,
+              "brierScore": 0.0503,
+              "meanPredictedProbability": 0.7758,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.2242,
+              "expectedCalibrationError": 0.2242,
+              "maximumCalibrationError": 0.2242,
+              "logLoss": 0.2539,
+              "referenceBrierScore": 0.0,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 1,
+                "brierScore": 0.0472,
+                "meanPredictedProbability": 0.7828,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.2172,
+                "expectedCalibrationError": 0.2172,
+                "maximumCalibrationError": 0.2172,
+                "logLoss": 0.2449,
+                "referenceBrierScore": 0.0,
+                "brierSkillScore": null
+              }
+            }
           }
         }
       }
@@ -1581,6 +3093,90 @@
             "brierScore": 0.1173,
             "meanPredictedProbability": 0.8505,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.1424,
+            "meanPredictedProbability": 0.7316,
+            "observedSuccessRate": 0.8421,
+            "absoluteCalibrationGap": 0.1105,
+            "expectedCalibrationError": 0.1242,
+            "maximumCalibrationError": 0.3898,
+            "logLoss": 0.4544,
+            "referenceBrierScore": 0.1333,
+            "brierSkillScore": -0.0681,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.89838,
+              "slope": 0.566311,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.1301,
+              "meanPredictedProbability": 0.8136,
+              "observedSuccessRate": 0.8421,
+              "absoluteCalibrationGap": 0.0285,
+              "expectedCalibrationError": 0.0285,
+              "maximumCalibrationError": 0.0481,
+              "logLoss": 0.4247,
+              "referenceBrierScore": 0.1333,
+              "brierSkillScore": 0.0239
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": true,
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 6,
+              "brierScore": 0.0302,
+              "meanPredictedProbability": 0.8299,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1701,
+              "expectedCalibrationError": 0.1701,
+              "maximumCalibrationError": 0.1853,
+              "logLoss": 0.1874,
+              "referenceBrierScore": 0.0244,
+              "brierSkillScore": -0.2363,
+              "cutoff": "2026-12-05T12:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 32,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 6,
+                "brierScore": 0.0204,
+                "meanPredictedProbability": 0.8584,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.1416,
+                "expectedCalibrationError": 0.1416,
+                "maximumCalibrationError": 0.1416,
+                "logLoss": 0.153,
+                "referenceBrierScore": 0.0244,
+                "brierSkillScore": 0.1642
+              }
+            }
           }
         },
         "over_2_5": {
@@ -1600,6 +3196,90 @@
             "brierScore": 0.2436,
             "meanPredictedProbability": 0.771,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.2148,
+            "meanPredictedProbability": 0.4922,
+            "observedSuccessRate": 0.5789,
+            "absoluteCalibrationGap": 0.0867,
+            "expectedCalibrationError": 0.2129,
+            "maximumCalibrationError": 0.7338,
+            "logLoss": 0.6221,
+            "referenceBrierScore": 0.256,
+            "brierSkillScore": 0.1608,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.124111,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2553,
+              "meanPredictedProbability": 0.4689,
+              "observedSuccessRate": 0.5789,
+              "absoluteCalibrationGap": 0.11,
+              "expectedCalibrationError": 0.11,
+              "maximumCalibrationError": 0.11,
+              "logLoss": 0.7038,
+              "referenceBrierScore": 0.256,
+              "brierSkillScore": 0.0026
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.3379,
+              "meanPredictedProbability": 0.7709,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.2709,
+              "expectedCalibrationError": 0.2709,
+              "maximumCalibrationError": 0.2709,
+              "logLoss": 0.9086,
+              "referenceBrierScore": 0.3125,
+              "brierSkillScore": -0.0813,
+              "cutoff": "2026-10-31T15:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 4,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.251,
+                "meanPredictedProbability": 0.472,
+                "observedSuccessRate": 0.5,
+                "absoluteCalibrationGap": 0.028,
+                "expectedCalibrationError": 0.028,
+                "maximumCalibrationError": 0.028,
+                "logLoss": 0.6951,
+                "referenceBrierScore": 0.3125,
+                "brierSkillScore": 0.1968
+              }
+            }
           }
         },
         "under_2_5": {
@@ -1619,6 +3299,90 @@
             "brierScore": 0.0486,
             "meanPredictedProbability": 0.7812,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.2148,
+            "meanPredictedProbability": 0.5078,
+            "observedSuccessRate": 0.4211,
+            "absoluteCalibrationGap": 0.0867,
+            "expectedCalibrationError": 0.2129,
+            "maximumCalibrationError": 0.7338,
+            "logLoss": 0.6221,
+            "referenceBrierScore": 0.256,
+            "brierSkillScore": 0.1608,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.124111,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2553,
+              "meanPredictedProbability": 0.5311,
+              "observedSuccessRate": 0.4211,
+              "absoluteCalibrationGap": 0.11,
+              "expectedCalibrationError": 0.11,
+              "maximumCalibrationError": 0.11,
+              "logLoss": 0.7038,
+              "referenceBrierScore": 0.256,
+              "brierSkillScore": 0.0026
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.0486,
+              "meanPredictedProbability": 0.7812,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.2188,
+              "expectedCalibrationError": 0.2188,
+              "maximumCalibrationError": 0.2468,
+              "logLoss": 0.2475,
+              "referenceBrierScore": 0.0,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.217,
+                "meanPredictedProbability": 0.5342,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.4658,
+                "expectedCalibrationError": 0.4658,
+                "maximumCalibrationError": 0.4658,
+                "logLoss": 0.627,
+                "referenceBrierScore": 0.0,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "under_3_5": {
@@ -1638,6 +3402,90 @@
             "brierScore": 0.2423,
             "meanPredictedProbability": 0.8256,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.2226,
+            "meanPredictedProbability": 0.7163,
+            "observedSuccessRate": 0.6316,
+            "absoluteCalibrationGap": 0.0847,
+            "expectedCalibrationError": 0.1599,
+            "maximumCalibrationError": 0.5971,
+            "logLoss": 0.6548,
+            "referenceBrierScore": 0.2369,
+            "brierSkillScore": 0.06,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.840953,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2372,
+              "meanPredictedProbability": 0.7008,
+              "observedSuccessRate": 0.6316,
+              "absoluteCalibrationGap": 0.0692,
+              "expectedCalibrationError": 0.1621,
+              "maximumCalibrationError": 0.3661,
+              "logLoss": 0.6685,
+              "referenceBrierScore": 0.2369,
+              "brierSkillScore": -0.0015
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 10,
+              "brierScore": 0.1791,
+              "meanPredictedProbability": 0.8214,
+              "observedSuccessRate": 0.8,
+              "absoluteCalibrationGap": 0.0214,
+              "expectedCalibrationError": 0.1624,
+              "maximumCalibrationError": 0.2349,
+              "logLoss": 0.5715,
+              "referenceBrierScore": 0.1814,
+              "brierSkillScore": 0.0127,
+              "cutoff": "2026-12-02T20:15:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 26,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": true,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 10,
+                "brierScore": 0.1699,
+                "meanPredictedProbability": 0.7019,
+                "observedSuccessRate": 0.8,
+                "absoluteCalibrationGap": 0.0981,
+                "expectedCalibrationError": 0.0981,
+                "maximumCalibrationError": 0.0981,
+                "logLoss": 0.5259,
+                "referenceBrierScore": 0.1814,
+                "brierSkillScore": 0.0633
+              }
+            }
           }
         },
         "either_team_to_score": {
@@ -1657,6 +3505,90 @@
             "brierScore": 0.048,
             "meanPredictedProbability": 0.9258,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.0863,
+            "meanPredictedProbability": 0.9223,
+            "observedSuccessRate": 0.8947,
+            "absoluteCalibrationGap": 0.0276,
+            "expectedCalibrationError": 0.114,
+            "maximumCalibrationError": 0.2689,
+            "logLoss": 0.287,
+            "referenceBrierScore": 0.0987,
+            "brierSkillScore": 0.1262,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 1.564131,
+              "slope": 0.65448,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.0953,
+              "meanPredictedProbability": 0.961,
+              "observedSuccessRate": 0.8947,
+              "absoluteCalibrationGap": 0.0663,
+              "expectedCalibrationError": 0.0663,
+              "maximumCalibrationError": 0.0663,
+              "logLoss": 0.3388,
+              "referenceBrierScore": 0.0987,
+              "brierSkillScore": 0.0349
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 19,
+              "brierScore": 0.0863,
+              "meanPredictedProbability": 0.9223,
+              "observedSuccessRate": 0.8947,
+              "absoluteCalibrationGap": 0.0276,
+              "expectedCalibrationError": 0.114,
+              "maximumCalibrationError": 0.2689,
+              "logLoss": 0.287,
+              "referenceBrierScore": 0.0986,
+              "brierSkillScore": 0.1257,
+              "cutoff": "2026-12-03T20:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 78,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": true,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 19,
+                "brierScore": 0.0953,
+                "meanPredictedProbability": 0.961,
+                "observedSuccessRate": 0.8947,
+                "absoluteCalibrationGap": 0.0663,
+                "expectedCalibrationError": 0.0663,
+                "maximumCalibrationError": 0.0663,
+                "logLoss": 0.3388,
+                "referenceBrierScore": 0.0986,
+                "brierSkillScore": 0.0343
+              }
+            }
           }
         },
         "home_team_to_score": {
@@ -1676,6 +3608,90 @@
             "brierScore": 0.2368,
             "meanPredictedProbability": 0.8434,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.2507,
+            "meanPredictedProbability": 0.7726,
+            "observedSuccessRate": 0.6316,
+            "absoluteCalibrationGap": 0.141,
+            "expectedCalibrationError": 0.1847,
+            "maximumCalibrationError": 0.658,
+            "logLoss": 0.7052,
+            "referenceBrierScore": 0.2524,
+            "brierSkillScore": 0.0071,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 1.370831,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2608,
+              "meanPredictedProbability": 0.7996,
+              "observedSuccessRate": 0.6316,
+              "absoluteCalibrationGap": 0.168,
+              "expectedCalibrationError": 0.168,
+              "maximumCalibrationError": 0.299,
+              "logLoss": 0.7332,
+              "referenceBrierScore": 0.2524,
+              "brierSkillScore": -0.0332
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 6,
+              "brierScore": 0.2561,
+              "meanPredictedProbability": 0.8413,
+              "observedSuccessRate": 0.6667,
+              "absoluteCalibrationGap": 0.1746,
+              "expectedCalibrationError": 0.1746,
+              "maximumCalibrationError": 0.1746,
+              "logLoss": 0.742,
+              "referenceBrierScore": 0.2245,
+              "brierSkillScore": -0.1407,
+              "cutoff": "2026-12-06T16:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 28,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 6,
+                "brierScore": 0.2401,
+                "meanPredictedProbability": 0.8002,
+                "observedSuccessRate": 0.6667,
+                "absoluteCalibrationGap": 0.1335,
+                "expectedCalibrationError": 0.1335,
+                "maximumCalibrationError": 0.1335,
+                "logLoss": 0.6855,
+                "referenceBrierScore": 0.2245,
+                "brierSkillScore": -0.0695
+              }
+            }
           }
         },
         "away_team_to_score": {
@@ -1695,6 +3711,90 @@
             "brierScore": 0.2032,
             "meanPredictedProbability": 0.8375,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.1767,
+            "meanPredictedProbability": 0.6646,
+            "observedSuccessRate": 0.8421,
+            "absoluteCalibrationGap": 0.1775,
+            "expectedCalibrationError": 0.2475,
+            "maximumCalibrationError": 0.5135,
+            "logLoss": 0.5427,
+            "referenceBrierScore": 0.1543,
+            "brierSkillScore": -0.1453,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.590793,
+              "slope": 0.261001,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.159,
+              "meanPredictedProbability": 0.685,
+              "observedSuccessRate": 0.8421,
+              "absoluteCalibrationGap": 0.1571,
+              "expectedCalibrationError": 0.1571,
+              "maximumCalibrationError": 0.1767,
+              "logLoss": 0.504,
+              "referenceBrierScore": 0.1543,
+              "brierSkillScore": -0.031
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 4,
+              "brierScore": 0.1981,
+              "meanPredictedProbability": 0.8256,
+              "observedSuccessRate": 0.75,
+              "absoluteCalibrationGap": 0.0756,
+              "expectedCalibrationError": 0.0756,
+              "maximumCalibrationError": 0.0756,
+              "logLoss": 0.5974,
+              "referenceBrierScore": 0.1878,
+              "brierSkillScore": -0.0548,
+              "cutoff": "2026-11-29T12:00:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 15,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": true
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 4,
+                "brierScore": 0.1896,
+                "meanPredictedProbability": 0.7304,
+                "observedSuccessRate": 0.75,
+                "absoluteCalibrationGap": 0.0196,
+                "expectedCalibrationError": 0.0196,
+                "maximumCalibrationError": 0.0196,
+                "logLoss": 0.5677,
+                "referenceBrierScore": 0.1878,
+                "brierSkillScore": -0.0098
+              }
+            }
           }
         },
         "btts": {
@@ -1711,6 +3811,90 @@
             "brierScore": null,
             "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.274,
+            "meanPredictedProbability": 0.5149,
+            "observedSuccessRate": 0.5789,
+            "absoluteCalibrationGap": 0.0641,
+            "expectedCalibrationError": 0.2081,
+            "maximumCalibrationError": 0.7112,
+            "logLoss": 0.7441,
+            "referenceBrierScore": 0.249,
+            "brierSkillScore": -0.1003,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.054072,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2482,
+              "meanPredictedProbability": 0.5137,
+              "observedSuccessRate": 0.5789,
+              "absoluteCalibrationGap": 0.0653,
+              "expectedCalibrationError": 0.0653,
+              "maximumCalibrationError": 0.0653,
+              "logLoss": 0.6895,
+              "referenceBrierScore": 0.249,
+              "brierSkillScore": 0.0034
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": true
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 0,
+                "brierScore": null,
+                "meanPredictedProbability": null,
+                "observedSuccessRate": null,
+                "absoluteCalibrationGap": null,
+                "expectedCalibrationError": null,
+                "maximumCalibrationError": null,
+                "logLoss": null,
+                "referenceBrierScore": null,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "straight_win": {
@@ -1730,6 +3914,90 @@
             "brierScore": 0.328,
             "meanPredictedProbability": 0.7699,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 19,
+            "brierScore": 0.2317,
+            "meanPredictedProbability": 0.5081,
+            "observedSuccessRate": 0.2105,
+            "absoluteCalibrationGap": 0.2976,
+            "expectedCalibrationError": 0.3224,
+            "maximumCalibrationError": 0.5368,
+            "logLoss": 0.654,
+            "referenceBrierScore": 0.2327,
+            "brierSkillScore": 0.0041,
+            "cutoff": "2026-12-03T20:00:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 79,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.128247,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 19,
+              "brierScore": 0.2322,
+              "meanPredictedProbability": 0.4681,
+              "observedSuccessRate": 0.2105,
+              "absoluteCalibrationGap": 0.2576,
+              "expectedCalibrationError": 0.2576,
+              "maximumCalibrationError": 0.2576,
+              "logLoss": 0.6575,
+              "referenceBrierScore": 0.2327,
+              "brierSkillScore": 0.0022
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.328,
+              "meanPredictedProbability": 0.7699,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.2699,
+              "expectedCalibrationError": 0.2699,
+              "maximumCalibrationError": 0.2699,
+              "logLoss": 0.88,
+              "referenceBrierScore": 0.25,
+              "brierSkillScore": -0.312,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.2509,
+                "meanPredictedProbability": 0.471,
+                "observedSuccessRate": 0.5,
+                "absoluteCalibrationGap": 0.029,
+                "expectedCalibrationError": 0.029,
+                "maximumCalibrationError": 0.029,
+                "logLoss": 0.695,
+                "referenceBrierScore": 0.25,
+                "brierSkillScore": -0.0037
+              }
+            }
           }
         }
       }
@@ -1755,6 +4023,90 @@
             "brierScore": 0.1842,
             "meanPredictedProbability": 0.8777,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.042,
+            "meanPredictedProbability": 0.8088,
+            "observedSuccessRate": 0.9167,
+            "absoluteCalibrationGap": 0.1078,
+            "expectedCalibrationError": 0.1826,
+            "maximumCalibrationError": 0.4483,
+            "logLoss": 0.2092,
+            "referenceBrierScore": 0.1042,
+            "brierSkillScore": 0.597,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.468738,
+              "slope": 0.335615,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.0927,
+              "meanPredictedProbability": 0.7277,
+              "observedSuccessRate": 0.9167,
+              "absoluteCalibrationGap": 0.189,
+              "expectedCalibrationError": 0.2887,
+              "maximumCalibrationError": 0.5985,
+              "logLoss": 0.3533,
+              "referenceBrierScore": 0.1042,
+              "brierSkillScore": 0.1102
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 13,
+              "brierScore": 0.0822,
+              "meanPredictedProbability": 0.8711,
+              "observedSuccessRate": 0.9231,
+              "absoluteCalibrationGap": 0.052,
+              "expectedCalibrationError": 0.1503,
+              "maximumCalibrationError": 0.1643,
+              "logLoss": 0.3175,
+              "referenceBrierScore": 0.107,
+              "brierSkillScore": 0.2318,
+              "cutoff": "2026-12-04T19:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 45,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 13,
+                "brierScore": 0.1028,
+                "meanPredictedProbability": 0.7565,
+                "observedSuccessRate": 0.9231,
+                "absoluteCalibrationGap": 0.1666,
+                "expectedCalibrationError": 0.1666,
+                "maximumCalibrationError": 0.1767,
+                "logLoss": 0.3756,
+                "referenceBrierScore": 0.107,
+                "brierSkillScore": 0.0395
+              }
+            }
           }
         },
         "over_2_5": {
@@ -1774,6 +4126,90 @@
             "brierScore": 0.2463,
             "meanPredictedProbability": 0.8143,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.1243,
+            "meanPredictedProbability": 0.6086,
+            "observedSuccessRate": 0.9167,
+            "absoluteCalibrationGap": 0.3081,
+            "expectedCalibrationError": 0.3407,
+            "maximumCalibrationError": 0.4505,
+            "logLoss": 0.426,
+            "referenceBrierScore": 0.1664,
+            "brierSkillScore": 0.2527,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.183412,
+              "slope": 0.37535,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.1602,
+              "meanPredictedProbability": 0.5868,
+              "observedSuccessRate": 0.9167,
+              "absoluteCalibrationGap": 0.3299,
+              "expectedCalibrationError": 0.3989,
+              "maximumCalibrationError": 0.4231,
+              "logLoss": 0.5105,
+              "referenceBrierScore": 0.1664,
+              "brierSkillScore": 0.0371
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 5,
+              "brierScore": 0.1461,
+              "meanPredictedProbability": 0.8036,
+              "observedSuccessRate": 0.8,
+              "absoluteCalibrationGap": 0.0036,
+              "expectedCalibrationError": 0.1302,
+              "maximumCalibrationError": 0.1583,
+              "logLoss": 0.4557,
+              "referenceBrierScore": 0.2122,
+              "brierSkillScore": 0.3118,
+              "cutoff": "2026-12-04T19:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 14,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": true,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 5,
+                "brierScore": 0.1685,
+                "meanPredictedProbability": 0.6724,
+                "observedSuccessRate": 0.8,
+                "absoluteCalibrationGap": 0.1276,
+                "expectedCalibrationError": 0.1276,
+                "maximumCalibrationError": 0.2845,
+                "logLoss": 0.5227,
+                "referenceBrierScore": 0.2122,
+                "brierSkillScore": 0.2061
+              }
+            }
           }
         },
         "under_2_5": {
@@ -1793,6 +4229,90 @@
             "brierScore": 0.0383,
             "meanPredictedProbability": 0.8043,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.1243,
+            "meanPredictedProbability": 0.3914,
+            "observedSuccessRate": 0.0833,
+            "absoluteCalibrationGap": 0.3081,
+            "expectedCalibrationError": 0.3407,
+            "maximumCalibrationError": 0.4505,
+            "logLoss": 0.426,
+            "referenceBrierScore": 0.1664,
+            "brierSkillScore": 0.2527,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.183412,
+              "slope": 0.37535,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.1602,
+              "meanPredictedProbability": 0.4132,
+              "observedSuccessRate": 0.0833,
+              "absoluteCalibrationGap": 0.3299,
+              "expectedCalibrationError": 0.3989,
+              "maximumCalibrationError": 0.4231,
+              "logLoss": 0.5105,
+              "referenceBrierScore": 0.1664,
+              "brierSkillScore": 0.0371
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 1,
+              "brierScore": 0.0383,
+              "meanPredictedProbability": 0.8043,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1957,
+              "expectedCalibrationError": 0.1957,
+              "maximumCalibrationError": 0.1957,
+              "logLoss": 0.2178,
+              "referenceBrierScore": 0.0,
+              "brierSkillScore": null,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 1,
+                "brierScore": 0.1715,
+                "meanPredictedProbability": 0.5859,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.4141,
+                "expectedCalibrationError": 0.4141,
+                "maximumCalibrationError": 0.4141,
+                "logLoss": 0.5346,
+                "referenceBrierScore": 0.0,
+                "brierSkillScore": null
+              }
+            }
           }
         },
         "under_3_5": {
@@ -1812,6 +4332,90 @@
             "brierScore": 0.2465,
             "meanPredictedProbability": 0.8171,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.2622,
+            "meanPredictedProbability": 0.5985,
+            "observedSuccessRate": 0.3333,
+            "absoluteCalibrationGap": 0.2651,
+            "expectedCalibrationError": 0.3582,
+            "maximumCalibrationError": 0.5462,
+            "logLoss": 0.7071,
+            "referenceBrierScore": 0.2767,
+            "brierSkillScore": 0.0523,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.22614,
+              "slope": 0.383629,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.2718,
+              "meanPredictedProbability": 0.5984,
+              "observedSuccessRate": 0.3333,
+              "absoluteCalibrationGap": 0.2651,
+              "expectedCalibrationError": 0.3027,
+              "maximumCalibrationError": 0.3887,
+              "logLoss": 0.7343,
+              "referenceBrierScore": 0.2767,
+              "brierSkillScore": 0.0175
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 5,
+              "brierScore": 0.2465,
+              "meanPredictedProbability": 0.8171,
+              "observedSuccessRate": 0.6,
+              "absoluteCalibrationGap": 0.2171,
+              "expectedCalibrationError": 0.392,
+              "maximumCalibrationError": 0.7614,
+              "logLoss": 0.669,
+              "referenceBrierScore": 0.24,
+              "brierSkillScore": -0.0272,
+              "cutoff": null,
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 0,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 5,
+                "brierScore": 0.2241,
+                "meanPredictedProbability": 0.6952,
+                "observedSuccessRate": 0.6,
+                "absoluteCalibrationGap": 0.0952,
+                "expectedCalibrationError": 0.1856,
+                "maximumCalibrationError": 0.2261,
+                "logLoss": 0.6338,
+                "referenceBrierScore": 0.24,
+                "brierSkillScore": 0.0664
+              }
+            }
           }
         },
         "either_team_to_score": {
@@ -1831,6 +4435,90 @@
             "brierScore": 0.0649,
             "meanPredictedProbability": 0.9586,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.0055,
+            "meanPredictedProbability": 0.9424,
+            "observedSuccessRate": 1.0,
+            "absoluteCalibrationGap": 0.0576,
+            "expectedCalibrationError": 0.0576,
+            "maximumCalibrationError": 0.2001,
+            "logLoss": 0.0607,
+            "referenceBrierScore": 0.0069,
+            "brierSkillScore": 0.2114,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.583748,
+              "slope": 0.935337,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.0178,
+              "meanPredictedProbability": 0.8887,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1113,
+              "expectedCalibrationError": 0.1113,
+              "maximumCalibrationError": 0.3291,
+              "logLoss": 0.1219,
+              "referenceBrierScore": 0.0069,
+              "brierSkillScore": -1.5642
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 16,
+              "brierScore": 0.0022,
+              "meanPredictedProbability": 0.9578,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.0422,
+              "expectedCalibrationError": 0.0422,
+              "maximumCalibrationError": 0.0422,
+              "logLoss": 0.0434,
+              "referenceBrierScore": 0.0083,
+              "brierSkillScore": 0.7389,
+              "cutoff": "2026-12-05T14:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 55,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": true,
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 16,
+                "brierScore": 0.0089,
+                "meanPredictedProbability": 0.9132,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.0868,
+                "expectedCalibrationError": 0.0868,
+                "maximumCalibrationError": 0.1206,
+                "logLoss": 0.0916,
+                "referenceBrierScore": 0.0083,
+                "brierSkillScore": -0.0754
+              }
+            }
           }
         },
         "home_team_to_score": {
@@ -1850,6 +4538,90 @@
             "brierScore": 0.0964,
             "meanPredictedProbability": 0.8836,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.1112,
+            "meanPredictedProbability": 0.808,
+            "observedSuccessRate": 0.8333,
+            "absoluteCalibrationGap": 0.0253,
+            "expectedCalibrationError": 0.2521,
+            "maximumCalibrationError": 0.9175,
+            "logLoss": 0.4096,
+            "referenceBrierScore": 0.1389,
+            "brierSkillScore": 0.1995,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -1.580135,
+              "slope": 1.856093,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.117,
+              "meanPredictedProbability": 0.7535,
+              "observedSuccessRate": 0.8333,
+              "absoluteCalibrationGap": 0.0799,
+              "expectedCalibrationError": 0.2292,
+              "maximumCalibrationError": 0.3301,
+              "logLoss": 0.4501,
+              "referenceBrierScore": 0.1389,
+              "brierSkillScore": 0.1576
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 15,
+              "brierScore": 0.072,
+              "meanPredictedProbability": 0.8797,
+              "observedSuccessRate": 0.9333,
+              "absoluteCalibrationGap": 0.0537,
+              "expectedCalibrationError": 0.1539,
+              "maximumCalibrationError": 0.188,
+              "logLoss": 0.29,
+              "referenceBrierScore": 0.065,
+              "brierSkillScore": -0.1079,
+              "cutoff": "2026-11-29T18:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 42,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 15,
+                "brierScore": 0.0782,
+                "meanPredictedProbability": 0.8818,
+                "observedSuccessRate": 0.9333,
+                "absoluteCalibrationGap": 0.0515,
+                "expectedCalibrationError": 0.1212,
+                "maximumCalibrationError": 0.2336,
+                "logLoss": 0.3215,
+                "referenceBrierScore": 0.065,
+                "brierSkillScore": -0.2044
+              }
+            }
           }
         },
         "away_team_to_score": {
@@ -1869,6 +4641,90 @@
             "brierScore": 0.258,
             "meanPredictedProbability": 0.8421,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.0981,
+            "meanPredictedProbability": 0.7083,
+            "observedSuccessRate": 1.0,
+            "absoluteCalibrationGap": 0.2917,
+            "expectedCalibrationError": 0.2917,
+            "maximumCalibrationError": 0.5355,
+            "logLoss": 0.3591,
+            "referenceBrierScore": 0.1111,
+            "brierSkillScore": 0.117,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.747941,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.1019,
+              "meanPredictedProbability": 0.6808,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.3192,
+              "expectedCalibrationError": 0.3192,
+              "maximumCalibrationError": 0.3192,
+              "logLoss": 0.3845,
+              "referenceBrierScore": 0.1111,
+              "brierSkillScore": 0.083
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 4,
+              "brierScore": 0.022,
+              "meanPredictedProbability": 0.8537,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.1463,
+              "expectedCalibrationError": 0.1463,
+              "maximumCalibrationError": 0.1463,
+              "logLoss": 0.1586,
+              "referenceBrierScore": 0.1914,
+              "brierSkillScore": 0.8849,
+              "cutoff": "2026-11-29T16:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 16,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 4,
+                "brierScore": 0.1007,
+                "meanPredictedProbability": 0.6826,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.3174,
+                "expectedCalibrationError": 0.3174,
+                "maximumCalibrationError": 0.3174,
+                "logLoss": 0.3819,
+                "referenceBrierScore": 0.1914,
+                "brierSkillScore": 0.4736
+              }
+            }
           }
         },
         "btts": {
@@ -1888,6 +4744,90 @@
             "brierScore": 0.289,
             "meanPredictedProbability": 0.788,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.2006,
+            "meanPredictedProbability": 0.5739,
+            "observedSuccessRate": 0.8333,
+            "absoluteCalibrationGap": 0.2595,
+            "expectedCalibrationError": 0.3438,
+            "maximumCalibrationError": 0.5439,
+            "logLoss": 0.5905,
+            "referenceBrierScore": 0.2014,
+            "brierSkillScore": 0.0042,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": 0.336782,
+              "slope": 0.01,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.2007,
+              "meanPredictedProbability": 0.5842,
+              "observedSuccessRate": 0.8333,
+              "absoluteCalibrationGap": 0.2492,
+              "expectedCalibrationError": 0.2492,
+              "maximumCalibrationError": 0.2492,
+              "logLoss": 0.5937,
+              "referenceBrierScore": 0.2014,
+              "brierSkillScore": 0.0033
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 1,
+              "brierScore": 0.053,
+              "meanPredictedProbability": 0.7697,
+              "observedSuccessRate": 1.0,
+              "absoluteCalibrationGap": 0.2303,
+              "expectedCalibrationError": 0.2303,
+              "maximumCalibrationError": 0.2303,
+              "logLoss": 0.2618,
+              "referenceBrierScore": 0.25,
+              "brierSkillScore": 0.7878,
+              "cutoff": "2026-12-12T14:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 4,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": true,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 1,
+                "brierScore": 0.1711,
+                "meanPredictedProbability": 0.5863,
+                "observedSuccessRate": 1.0,
+                "absoluteCalibrationGap": 0.4137,
+                "expectedCalibrationError": 0.4137,
+                "maximumCalibrationError": 0.4137,
+                "logLoss": 0.5339,
+                "referenceBrierScore": 0.25,
+                "brierSkillScore": 0.3155
+              }
+            }
           }
         },
         "straight_win": {
@@ -1907,6 +4847,90 @@
             "brierScore": 0.3539,
             "meanPredictedProbability": 0.8299,
             "status": "INSUFFICIENT_SAMPLE"
+          },
+          "chronologicalHoldout": {
+            "observations": 12,
+            "brierScore": 0.3019,
+            "meanPredictedProbability": 0.5354,
+            "observedSuccessRate": 0.5,
+            "absoluteCalibrationGap": 0.0354,
+            "expectedCalibrationError": 0.3003,
+            "maximumCalibrationError": 0.8084,
+            "logLoss": 0.8126,
+            "referenceBrierScore": 0.2544,
+            "brierSkillScore": -0.1866,
+            "cutoff": "2026-12-05T17:30:00",
+            "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
+            "trainingObservations": 60,
+            "status": "INSUFFICIENT_SAMPLE",
+            "calibrationMethod": {
+              "intercept": -0.455293,
+              "slope": 0.473189,
+              "method": "regularized_monotonic_platt"
+            },
+            "calibratedHoldout": {
+              "observations": 12,
+              "brierScore": 0.2817,
+              "meanPredictedProbability": 0.4077,
+              "observedSuccessRate": 0.5,
+              "absoluteCalibrationGap": 0.0923,
+              "expectedCalibrationError": 0.185,
+              "maximumCalibrationError": 0.5562,
+              "logLoss": 0.758,
+              "referenceBrierScore": 0.2544,
+              "brierSkillScore": -0.1071
+            },
+            "calibrationReview": {
+              "status": "NOT_READY",
+              "checks": {
+                "holdout_sample": false,
+                "training_sample": false,
+                "positive_brier_skill": false,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
+                "maximum_calibration_error": false
+              },
+              "note": "A pass permits manual review only; it does not approve or activate the model."
+            },
+            "thresholdSelectionHoldout": {
+              "observations": 2,
+              "brierScore": 0.7016,
+              "meanPredictedProbability": 0.8372,
+              "observedSuccessRate": 0.0,
+              "absoluteCalibrationGap": 0.8372,
+              "expectedCalibrationError": 0.8372,
+              "maximumCalibrationError": 0.8372,
+              "logLoss": 1.8308,
+              "referenceBrierScore": 0.3906,
+              "brierSkillScore": -0.7962,
+              "cutoff": "2026-12-05T14:30:00",
+              "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+              "trainingObservations": 8,
+              "calibrationReview": {
+                "status": "NOT_READY",
+                "checks": {
+                  "holdout_sample": false,
+                  "training_sample": false,
+                  "positive_brier_skill": false,
+                  "calibration_gap": false,
+                  "expected_calibration_error": false,
+                  "maximum_calibration_error": false
+                },
+                "note": "A pass permits manual review only; it does not approve or activate the model."
+              },
+              "calibrated": {
+                "observations": 2,
+                "brierScore": 0.3379,
+                "meanPredictedProbability": 0.5807,
+                "observedSuccessRate": 0.0,
+                "absoluteCalibrationGap": 0.5807,
+                "expectedCalibrationError": 0.5807,
+                "maximumCalibrationError": 0.6052,
+                "logLoss": 0.871,
+                "referenceBrierScore": 0.3906,
+                "brierSkillScore": 0.1351
+              }
+            }
           }
         }
       }
