@@ -10,7 +10,7 @@ VITANGI uses Sportmonks Football API v3. API-Football is retired from the live-d
 4. Open Actions → Refresh VBI football fixtures → Run workflow.
 5. If the run reports "HTTP 401" or "Invalid token provided", the secret exists but Sportmonks rejects its value. Sign in to MySportmonks, open API → Tokens, create/copy a current Football API token, then replace the value of the existing SPORTMONKS_API_TOKEN secret. Do not create a differently named secret.
 
-If SPORTMONKS_API_TOKEN already exists, do not create it again. The importer requests fixtures from the previous 90 days through 14 days ahead, including participants, league, state and scores, and follows pagination. The core fixture request is unchanged so optional analysis features cannot interrupt the working feed. Completed results and upcoming fixtures are stored separately.
+If SPORTMONKS_API_TOKEN already exists, do not create it again. The importer requests fixtures from the previous 85 days through 14 days ahead, including participants, league, state and scores, and follows pagination. The core fixture request is unchanged so optional analysis features cannot interrupt the working feed. Completed results and upcoming fixtures are stored separately.
 
 ## Coverage and safeguards
 
