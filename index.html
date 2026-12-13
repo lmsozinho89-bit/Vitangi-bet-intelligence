@@ -222,6 +222,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
    candidates.push({
     fixtureKey,item,home:p.home,away:p.away,league:p.league,date:p.date,
     probability,minimum,selection,decision:market.decision||'NO BET',
+    sample:p.sample||{},dataAvailability:p.dataAvailability||{},
     modelValidated:!!market.modelValidated
    });
   });
@@ -249,7 +250,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
    return;
   }
   host.className='tablewrap';
-  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(x.selection)+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(x.modelValidated?x.decision:'NO BET · model unvalidated')+'</td></tr>').join('')+'</tbody></table>';
+  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Data coverage</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>{const s=x.sample||{},d=x.dataAvailability||{};const coverage='Form '+(s.home_all??'—')+'/'+(s.away_all??'—')+' · venue '+(s.home_at_home??'—')+'/'+(s.away_away??'—')+' · xG '+(d.xg?'available':'not supplied');return '<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(x.selection)+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(coverage)+'</td><td>'+escapeHtml(x.modelValidated?x.decision:'NO BET · model unvalidated')+'</td></tr>';}).join('')+'</tbody></table>';
  }
  config.forEach(render);
  document.getElementById('model-status')?.remove();
