@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-13T18:17:01.785950+00:00",
+  "updatedAt": "2026-12-13T18:17:33.410128+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
     "xG": "xGFixture",
-    "teamNews": "expectedLineups;sidelined;prematchNews"
+    "expectedLineups": "expectedLineups",
+    "teamNews": "sidelined;prematchNews"
   },
   "fixtureCount": 4,
   "fixtures": [
     {
       "fixtureId": 19735082,
-      "fetchedAt": "2026-12-13T18:16:57.486046+00:00",
+      "fetchedAt": "2026-12-13T18:17:28.206044+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -541,12 +542,13 @@
       ],
       "errors": {
         "xG": "HTTP 403: optional xG data unavailable",
+        "expectedLineups": "HTTP 403: optional expectedLineups data unavailable",
         "teamNews": "HTTP 403: optional teamNews data unavailable"
       }
     },
     {
       "fixtureId": 19722060,
-      "fetchedAt": "2026-12-13T18:16:59.401006+00:00",
+      "fetchedAt": "2026-12-13T18:17:30.671316+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1077,12 +1079,13 @@
       ],
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
+        "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
         "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-13T18:17:00.191574+00:00",
+      "fetchedAt": "2026-12-13T18:17:31.828209+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1379,12 +1382,13 @@
       ],
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
+        "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
         "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-13T18:17:01.028832+00:00",
+      "fetchedAt": "2026-12-13T18:17:32.658228+00:00",
       "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
@@ -1394,6 +1398,7 @@
       "lineups": [],
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
+        "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
         "teamNews": "Previously denied by provider; skipped to protect API quota."
       }
     }
