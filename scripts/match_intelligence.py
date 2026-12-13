@@ -89,8 +89,9 @@ def head_to_head(history, fixture, window=5):
         if direct or reverse:
             hg, ag = row["homeGoals"], row["awayGoals"]
             home_goals, away_goals = (hg, ag) if direct else (ag, hg)
-            rows.append((home_goals, away_goals))
-    rows = rows[-window:]
+            rows.append((str(row.get("date") or row.get("timestamp") or ""), home_goals, away_goals))
+    rows.sort(key=lambda item: item[0])
+    rows = [(home_goals, away_goals) for _, home_goals, away_goals in rows[-window:]]
     n = len(rows)
     if not n:
         return {"matches": 0, "status": "NO_RECENT_H2H"}
