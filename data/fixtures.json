@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T17:37:49.134281+00:00",
+  "updatedAt": "2026-12-13T17:50:02.805180+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
   "fixtureCount": 5,
@@ -29,7 +29,7 @@
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/21/117.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/15/15.png",
       "homeGoals": 0,
-      "awayGoals": 2
+      "awayGoals": 3
     },
     {
       "id": 19735087,
@@ -88,8 +88,8 @@
       "awayId": 14,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/19/51.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/14/14.png",
-      "homeGoals": null,
-      "awayGoals": null
+      "homeGoals": 0,
+      "awayGoals": 0
     },
     {
       "id": 19722058,

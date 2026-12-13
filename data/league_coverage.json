@@ -1,0 +1,18 @@
+{
+  "availabilityAuditStatus": "unavailable",
+  "availabilityAuditError": "HTTPError: HTTP Error 400: Bad Request",
+  "updatedAt": "2026-12-13T17:50:02.805180+00:00",
+  "source": "Sportmonks Football API v3 /my/leagues",
+  "availableLeagueCount": null,
+  "fixtureLeagueCount": 4,
+  "availableLeagues": [],
+  "leaguesWithFixtures": [
+    8,
+    82,
+    271,
+    501
+  ],
+  "availableLeaguesWithoutFixturesInWindow": [],
+  "lookbackDays": 90,
+  "upcomingDays": 1
+}
