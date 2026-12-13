@@ -30,6 +30,14 @@
         "home": 1.0,
         "away": 1.1
       },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6321,
+        "awayPoissonProbability": 0.6671,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
+      },
       "form": {
         "home": {
           "matches": 8,
@@ -78,6 +86,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -132,28 +142,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8775,
+          "probability": 0.9049,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6321,
+          "probability": 0.7189,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.6617,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4217,
+          "probability": 0.4757,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -186,6 +196,14 @@
       "expectedGoals": {
         "home": 2.5,
         "away": 1.1
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.9179,
+        "awayPoissonProbability": 0.6671,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -235,6 +253,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -248,8 +268,8 @@
         "expectedLineups": false,
         "expectedLineupsCount": 0,
         "teamNews": false,
-        "sidelined": false,
-        "sidelinedCount": 0,
+        "sidelined": true,
+        "sidelinedCount": 14,
         "lineups": false,
         "lineupsCount": 0
       },
@@ -289,28 +309,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9727,
+          "probability": 0.9767,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.9179,
+          "probability": 0.9225,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.6992,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6124,
+          "probability": 0.645,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -343,6 +363,14 @@
       "expectedGoals": {
         "home": 1.4,
         "away": 1.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7534,
+        "awayPoissonProbability": 0.6988,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -392,6 +420,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -405,8 +435,8 @@
         "expectedLineups": false,
         "expectedLineupsCount": 0,
         "teamNews": false,
-        "sidelined": false,
-        "sidelinedCount": 0,
+        "sidelined": true,
+        "sidelinedCount": 3,
         "lineups": false,
         "lineupsCount": 0
       },
@@ -446,28 +476,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9257,
+          "probability": 0.9515,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7534,
+          "probability": 0.7977,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.76,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5265,
+          "probability": 0.6063,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -500,6 +530,14 @@
       "expectedGoals": {
         "home": 2.5,
         "away": 1.5
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.9179,
+        "awayPoissonProbability": 0.7769,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -549,6 +587,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -562,8 +602,8 @@
         "expectedLineups": false,
         "expectedLineupsCount": 0,
         "teamNews": false,
-        "sidelined": false,
-        "sidelinedCount": 0,
+        "sidelined": true,
+        "sidelinedCount": 8,
         "lineups": false,
         "lineupsCount": 0
       },
@@ -603,28 +643,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9817,
+          "probability": 0.9688,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.9179,
+          "probability": 0.8836,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.7316,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7131,
+          "probability": 0.6465,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -657,6 +697,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 1.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.8173,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -706,6 +754,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -760,28 +810,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9631,
+          "probability": 0.9624,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.8173,
+          "probability": 0.8447,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
+        "away_team_to_score": {
+          "probability": 0.7579,
+          "minimum": 0.8,
+          "thresholdMet": false,
+          "modelValidated": false,
+          "decision": "NO BET"
+        },
         "btts": {
-          "probability": 0.6523,
+          "probability": 0.6402,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -814,6 +864,14 @@
       "expectedGoals": {
         "home": 1.9,
         "away": 0.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8504,
+        "awayPoissonProbability": 0.5507,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.2,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -863,6 +921,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -917,28 +977,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9328,
+          "probability": 0.9402,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8504,
+          "probability": 0.8787,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5507,
+          "probability": 0.5068,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4683,
+          "probability": 0.4453,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -971,6 +1031,14 @@
       "expectedGoals": {
         "home": 2.6,
         "away": 1.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.9257,
+        "awayPoissonProbability": 0.6988,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1020,6 +1088,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1074,28 +1144,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9776,
+          "probability": 0.9769,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.9257,
+          "probability": 0.9276,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.6809,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6469,
+          "probability": 0.6316,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1128,6 +1198,14 @@
       "expectedGoals": {
         "home": 1.5,
         "away": 1.3
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7769,
+        "awayPoissonProbability": 0.7275,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1177,6 +1255,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1231,28 +1311,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9392,
+          "probability": 0.9324,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.7741,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.7009,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5651,
+          "probability": 0.5425,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1285,6 +1365,14 @@
       "expectedGoals": {
         "home": 1.2,
         "away": 0.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6988,
+        "awayPoissonProbability": 0.5507,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1334,6 +1422,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1388,28 +1478,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8647,
+          "probability": 0.907,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.7233,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5507,
+          "probability": 0.6638,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.3848,
+          "probability": 0.4801,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1442,6 +1532,14 @@
       "expectedGoals": {
         "home": 1.8,
         "away": 0.6
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8347,
+        "awayPoissonProbability": 0.4512,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1491,6 +1589,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1545,28 +1645,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9093,
+          "probability": 0.9001,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.7728,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.4512,
+          "probability": 0.5602,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.3766,
+          "probability": 0.4329,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1599,6 +1699,14 @@
       "expectedGoals": {
         "home": 1.0,
         "away": 2.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6321,
+        "awayPoissonProbability": 0.8892,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1648,6 +1756,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1708,28 +1818,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9592,
+          "probability": 0.9489,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6321,
+          "probability": 0.6475,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8892,
+          "probability": 0.855,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5621,
+          "probability": 0.5536,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1762,6 +1872,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 0.9
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.5934,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1811,6 +1929,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -1871,28 +1991,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9179,
+          "probability": 0.9175,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7554,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5934,
+          "probability": 0.6628,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4736,
+          "probability": 0.5006,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -1925,6 +2045,14 @@
       "expectedGoals": {
         "home": 2.0,
         "away": 2.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8647,
+        "awayPoissonProbability": 0.8892,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -1974,6 +2102,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2034,30 +2164,30 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.985,
+          "probability": 0.9764,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8647,
+          "probability": 0.8375,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8892,
+          "probability": 0.855,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7689,
+          "probability": 0.7161,
           "minimum": 0.75,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -2088,6 +2218,14 @@
       "expectedGoals": {
         "home": 1.5,
         "away": 1.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7769,
+        "awayPoissonProbability": 0.8347,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2137,6 +2275,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2197,28 +2337,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9631,
+          "probability": 0.9519,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.7805,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.7807,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6485,
+          "probability": 0.6093,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -2251,6 +2391,14 @@
       "expectedGoals": {
         "home": 1.0,
         "away": 0.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6321,
+        "awayPoissonProbability": 0.5034,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2300,6 +2448,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2354,28 +2504,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8173,
+          "probability": 0.8404,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6321,
+          "probability": 0.6411,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5034,
+          "probability": 0.5553,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.3182,
+          "probability": 0.356,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -2408,6 +2558,14 @@
       "expectedGoals": {
         "home": 2.3,
         "away": 1.0
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8997,
+        "awayPoissonProbability": 0.6321,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2457,6 +2615,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2511,28 +2671,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9631,
+          "probability": 0.9711,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.9107,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6321,
+          "probability": 0.6764,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5687,
+          "probability": 0.616,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -2565,6 +2725,14 @@
       "expectedGoals": {
         "home": 1.3,
         "away": 1.6
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7275,
+        "awayPoissonProbability": 0.7981,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2614,6 +2782,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2674,28 +2844,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.945,
+          "probability": 0.9407,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.7095,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7958,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5806,
+          "probability": 0.5646,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -2728,6 +2898,14 @@
       "expectedGoals": {
         "home": 1.8,
         "away": 1.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8347,
+        "awayPoissonProbability": 0.6988,
+        "homeVenueScoringRate": 0.4,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2777,6 +2955,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2831,28 +3011,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9502,
+          "probability": 0.9154,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.7339,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.6823,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5833,
+          "probability": 0.5007,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -2885,6 +3065,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 0.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.5507,
+        "homeVenueScoringRate": 0.4,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -2934,6 +3122,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -2988,28 +3178,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9093,
+          "probability": 0.88,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7101,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5507,
+          "probability": 0.586,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4395,
+          "probability": 0.4161,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3042,6 +3232,14 @@
       "expectedGoals": {
         "home": 2.3,
         "away": 0.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8997,
+        "awayPoissonProbability": 0.5034,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3091,6 +3289,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3145,28 +3345,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9502,
+          "probability": 0.935,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.8539,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5034,
+          "probability": 0.5553,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4529,
+          "probability": 0.4742,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3199,6 +3399,14 @@
       "expectedGoals": {
         "home": 2.3,
         "away": 2.1
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8997,
+        "awayPoissonProbability": 0.8775,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3248,6 +3456,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3308,28 +3518,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9877,
+          "probability": 0.9885,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.8992,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8775,
+          "probability": 0.8863,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7896,
+          "probability": 0.797,
           "minimum": 0.75,
           "thresholdMet": true,
           "modelValidated": false,
@@ -3362,6 +3572,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 1.5
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.7769,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3411,6 +3629,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3465,28 +3685,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.955,
+          "probability": 0.9583,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.8447,
           "minimum": 0.8,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.7316,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.62,
+          "probability": 0.618,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3519,6 +3739,14 @@
       "expectedGoals": {
         "home": 2.1,
         "away": 0.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8775,
+        "awayPoissonProbability": 0.5034,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3568,6 +3796,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3622,28 +3852,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9392,
+          "probability": 0.9459,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8775,
+          "probability": 0.8784,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5034,
+          "probability": 0.5553,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4418,
+          "probability": 0.4877,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3676,6 +3906,14 @@
       "expectedGoals": {
         "home": 1.2,
         "away": 1.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6988,
+        "awayPoissonProbability": 0.6988,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3725,6 +3963,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3779,28 +4019,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9093,
+          "probability": 0.9174,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.7412,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.6809,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4883,
+          "probability": 0.5047,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3833,6 +4073,14 @@
       "expectedGoals": {
         "home": 1.3,
         "away": 1.3
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7275,
+        "awayPoissonProbability": 0.7275,
+        "homeVenueScoringRate": 0.0,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -3882,6 +4130,8 @@
         "over15Rate": 0.81,
         "over25Rate": 0.707,
         "bttsRate": 0.621,
+        "homeScoringRate": 0.845,
+        "awayScoringRate": 0.707,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -3936,28 +4186,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9257,
+          "probability": 0.9119,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.6043,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.7773,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5292,
+          "probability": 0.4697,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -3990,6 +4240,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 2.3
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.8997,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4039,6 +4297,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4093,28 +4353,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9798,
+          "probability": 0.9768,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7879,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.8907,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7181,
+          "probability": 0.7017,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4147,6 +4407,14 @@
       "expectedGoals": {
         "home": 1.3,
         "away": 1.0
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7275,
+        "awayPoissonProbability": 0.6321,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.2,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4196,6 +4464,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4250,28 +4520,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.8868,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.742,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6321,
+          "probability": 0.5611,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4598,
+          "probability": 0.4164,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4304,6 +4574,14 @@
       "expectedGoals": {
         "home": 2.0,
         "away": 1.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8647,
+        "awayPoissonProbability": 0.6988,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4353,6 +4631,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4407,28 +4687,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9592,
+          "probability": 0.9688,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8647,
+          "probability": 0.87,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.76,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6042,
+          "probability": 0.6613,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4461,6 +4741,14 @@
       "expectedGoals": {
         "home": 1.1,
         "away": 1.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6671,
+        "awayPoissonProbability": 0.8347,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4510,6 +4798,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4564,28 +4854,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.945,
+          "probability": 0.9434,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.7027,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.8095,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5569,
+          "probability": 0.5689,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4618,6 +4908,14 @@
       "expectedGoals": {
         "home": 0.8,
         "away": 0.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.5507,
+        "awayPoissonProbability": 0.5034,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.2,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4667,6 +4965,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4721,28 +5021,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.8051,
           "minimum": 0.8,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.5507,
+          "probability": 0.627,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5034,
+          "probability": 0.4775,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.2772,
+          "probability": 0.2994,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4775,6 +5075,14 @@
       "expectedGoals": {
         "home": 1.4,
         "away": 0.9
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7534,
+        "awayPoissonProbability": 0.5934,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4824,6 +5132,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -4878,28 +5188,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.8997,
+          "probability": 0.9069,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7534,
+          "probability": 0.7588,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.5934,
+          "probability": 0.6138,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.4471,
+          "probability": 0.4657,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -4932,6 +5242,14 @@
       "expectedGoals": {
         "home": 1.9,
         "away": 1.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8504,
+        "awayPoissonProbability": 0.8347,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -4981,6 +5299,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5041,28 +5361,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9753,
+          "probability": 0.976,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8504,
+          "probability": 0.8672,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.8196,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7099,
+          "probability": 0.7107,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5095,6 +5415,14 @@
       "expectedGoals": {
         "home": 1.5,
         "away": 1.1
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7769,
+        "awayPoissonProbability": 0.6671,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5144,6 +5472,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5204,28 +5534,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9257,
+          "probability": 0.9365,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7769,
+          "probability": 0.7805,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.7107,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5183,
+          "probability": 0.5547,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5258,6 +5588,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 2.2
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.8892,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5307,6 +5645,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5367,28 +5707,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9776,
+          "probability": 0.9702,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7943,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8892,
+          "probability": 0.855,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7097,
+          "probability": 0.6791,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5421,6 +5761,14 @@
       "expectedGoals": {
         "home": 2.9,
         "away": 1.1
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.945,
+        "awayPoissonProbability": 0.6671,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5470,6 +5818,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5530,28 +5880,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9817,
+          "probability": 0.9793,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.945,
+          "probability": 0.9286,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6671,
+          "probability": 0.7107,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6304,
+          "probability": 0.6599,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5584,6 +5934,14 @@
       "expectedGoals": {
         "home": 1.4,
         "away": 1.3
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7534,
+        "awayPoissonProbability": 0.7275,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.8,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5633,6 +5991,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5687,28 +6047,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9328,
+          "probability": 0.9474,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7534,
+          "probability": 0.7977,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7275,
+          "probability": 0.7398,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5481,
+          "probability": 0.5901,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5741,6 +6101,14 @@
       "expectedGoals": {
         "home": 1.7,
         "away": 2.1
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8173,
+        "awayPoissonProbability": 0.8775,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5790,6 +6158,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -5850,28 +6220,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9776,
+          "probability": 0.9825,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8173,
+          "probability": 0.8456,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8775,
+          "probability": 0.8863,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.7172,
+          "probability": 0.7495,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -5904,6 +6274,14 @@
       "expectedGoals": {
         "home": 1.2,
         "away": 1.4
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6988,
+        "awayPoissonProbability": 0.7534,
+        "homeVenueScoringRate": 0.4,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -5953,6 +6331,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -6007,28 +6387,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9257,
+          "probability": 0.9275,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.6456,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7534,
+          "probability": 0.7955,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5265,
+          "probability": 0.5136,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -6061,6 +6441,14 @@
       "expectedGoals": {
         "home": 2.0,
         "away": 1.6
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8647,
+        "awayPoissonProbability": 0.7981,
+        "homeVenueScoringRate": 1.0,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -6110,6 +6498,8 @@
         "over15Rate": 0.819,
         "over25Rate": 0.638,
         "bttsRate": 0.581,
+        "homeScoringRate": 0.771,
+        "awayScoringRate": 0.781,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -6170,28 +6560,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9727,
+          "probability": 0.97,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8647,
+          "probability": 0.8764,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.7569,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6901,
+          "probability": 0.6634,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -6224,6 +6614,14 @@
       "expectedGoals": {
         "home": 1.8,
         "away": 1.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.8347,
+        "awayPoissonProbability": 0.8173,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -6273,6 +6671,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -6327,28 +6727,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9698,
+          "probability": 0.9453,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.7728,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8173,
+          "probability": 0.7593,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6822,
+          "probability": 0.5868,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -6381,6 +6781,14 @@
       "expectedGoals": {
         "home": 1.6,
         "away": 1.7
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.7981,
+        "awayPoissonProbability": 0.8173,
+        "homeVenueScoringRate": 0.6,
+        "awayVenueScoringRate": 0.6,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -6430,6 +6838,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -6484,28 +6894,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9631,
+          "probability": 0.9396,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.7981,
+          "probability": 0.749,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8173,
+          "probability": 0.7593,
           "minimum": 0.8,
-          "thresholdMet": true,
+          "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6523,
+          "probability": 0.5687,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
@@ -6538,6 +6948,14 @@
       "expectedGoals": {
         "home": 1.2,
         "away": 1.8
+      },
+      "teamScoringModel": {
+        "method": "65% Poisson + 35% venue scoring rate shrunk toward league baseline",
+        "homePoissonProbability": 0.6988,
+        "awayPoissonProbability": 0.8347,
+        "homeVenueScoringRate": 0.8,
+        "awayVenueScoringRate": 1.0,
+        "priorMatches": 4
       },
       "form": {
         "home": {
@@ -6587,6 +7005,8 @@
         "over15Rate": 0.791,
         "over25Rate": 0.5,
         "bttsRate": 0.514,
+        "homeScoringRate": 0.73,
+        "awayScoringRate": 0.716,
         "status": "AVAILABLE"
       },
       "headToHead": {
@@ -6641,28 +7061,28 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9502,
+          "probability": 0.9581,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "home_team_to_score": {
-          "probability": 0.6988,
+          "probability": 0.7233,
           "minimum": 0.8,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.8347,
+          "probability": 0.8484,
           "minimum": 0.8,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5833,
+          "probability": 0.6137,
           "minimum": 0.75,
           "thresholdMet": false,
           "modelValidated": false,
