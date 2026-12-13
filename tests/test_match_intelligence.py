@@ -15,7 +15,7 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["matches"], 3)
         self.assertAlmostEqual(result["goalsForAvg"], 1.0)
         self.assertAlmostEqual(result["cleanSheetRate"], 0.667)
-        self.assertAlmostEqual(result["failedToScoreRate"], 1/3)
+        self.assertAlmostEqual(result["failedToScoreRate"], 0.333)
 
     def test_league_baseline_uses_only_selected_league(self):
         result = league_baseline(self.history, 8)
