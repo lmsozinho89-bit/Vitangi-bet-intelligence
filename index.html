@@ -107,12 +107,23 @@ document.getElementById('competition').addEventListener('change',renderFixtures)
 fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];const blocked=(data.errors||[]).some(e=>/\b(access|suspend|ratelimit|rate limit)\b/i.test(String(e.error||'')));if(blocked){statusHost.textContent='Provider access blocked';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Football data access is suspended</strong>VBI is keeping the existing data safe. No new fixtures or predictions will be shown until the data provider restores access.';return;}statusHost.textContent=data.updatedAt?'Updated '+new Date(data.updatedAt).toLocaleString():'Waiting for API key';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Fixture feed not available yet</strong>Add the API key in GitHub Actions secrets, then run the refresh workflow.';});
 
 let auditCoverageHtml='',auditBacktestHtml='';function renderAudit(){document.getElementById('audit-summary').innerHTML=auditCoverageHtml+auditBacktestHtml;}
-fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('No coverage data');return r.json();}).then(data=>{
+Promise.all([
+ fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture report unavailable');return r.json();}),
+ fetch('./data/league_coverage.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('League audit unavailable');return r.json();}).catch(()=>null)
+]).then(([data,coverage])=>{
  const leagues=Number(data.historyLeagueCount)||0;
  const summary=document.getElementById('audit-summary');
- document.getElementById('audit-status').textContent='Live feed coverage';
  summary.className='tablewrap';
- auditCoverageHtml='<p><strong>Historical results:</strong> '+(Number(data.historyCount)||0)+' matches across '+leagues+' leagues.</p><p><strong>Upcoming fixtures:</strong> '+(Number(data.fixtureCount)||0)+'.</p><p><strong>Coverage target:</strong> 10–15+ leagues. Current feed is below target; coverage depends on competitions available in the Sportmonks account.</p>';renderAudit();
+ const auditState=coverage?.availabilityAuditStatus||'unavailable';
+ const availability= auditState==='available'
+  ? '<p><strong>Sportmonks enabled leagues:</strong> '+(coverage.availableLeagueCount??0)+'.</p>'
+  : '<p><strong>Sportmonks enabled-league list:</strong> Not available from the provider endpoint; this does not stop fixture updates.</p>';
+ auditCoverageHtml=availability+
+ '<p><strong>Leagues with historical fixtures:</strong> '+leagues+'.</p>'+
+ '<p><strong>Upcoming fixtures in feed:</strong> '+(Number(data.fixtureCount)||0)+'.</p>'+
+ '<p><strong>Coverage target:</strong> 10–15+ leagues. We are starting with the competitions currently returned by Sportmonks and can expand later.</p>';
+ document.getElementById('audit-status').textContent=auditState==='available'?'Coverage report loaded':'Fixture feed active · league audit limited';
+ renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
  const host=document.getElementById('audit-summary');
