@@ -207,14 +207,25 @@ def _apply_platt_scaler(rows, scaler):
     ]
 
 
+def _chronological_cutoff(dates, train_fraction=0.8, minimum_dates=5):
+    """Choose a cutoff from distinct dates, never from an individual fixture."""
+    distinct_dates = sorted(set(dates))
+    if len(distinct_dates) < minimum_dates:
+        return None
+    split_index = max(1, min(
+        len(distinct_dates) - 1, int(len(distinct_dates) * train_fraction)
+    ))
+    return distinct_dates[split_index]
+
+
 def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
     """Split whole calendar dates so simultaneous fixtures cannot cross the boundary."""
     ordered = sorted(dated_rows, key=lambda row: row[0])
-    dates = sorted({row[0] for row in ordered})
-    if len(dates) < minimum_dates:
+    cutoff = _chronological_cutoff(
+        (row[0] for row in ordered), train_fraction, minimum_dates
+    )
+    if cutoff is None:
         return [], [(p, y) for _, p, y in ordered], None
-    split_index = max(1, min(len(dates) - 1, int(len(dates) * train_fraction)))
-    cutoff = dates[split_index]
     training = [(p, y) for date, p, y in ordered if date < cutoff]
     holdout = [(p, y) for date, p, y in ordered if date >= cutoff]
     return training, holdout, cutoff
@@ -368,11 +379,7 @@ def evaluate(history):
     # A final chronological 20% of DISTINCT match dates is reported as a
     # recent holdout. Keeping each calendar date intact prevents simultaneous
     # fixtures from leaking across the train/holdout boundary.
-    distinct_dates = sorted({parse_date(row) for row in ordered})
-    holdout_cutoff = (
-        distinct_dates[max(1, min(len(distinct_dates) - 1, int(len(distinct_dates) * 0.8)))]
-        if len(distinct_dates) >= 5 else None
-    )
+    holdout_cutoff = _chronological_cutoff(parse_date(row) for row in ordered)
     holdout_report = {}
     for market in MARKET_NAMES:
         dated = dated_samples[market]
