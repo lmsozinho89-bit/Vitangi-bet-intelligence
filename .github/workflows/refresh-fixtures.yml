@@ -14,12 +14,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: vbi-data-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,10 +42,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add data/fixtures.json data/history.json data/predictions.json
           if git diff --cached --quiet; then
             echo "No fixture changes."
           else
             git commit -m "Refresh VBI fixture feed"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
