@@ -20,7 +20,7 @@ TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
 HISTORY_LOOKBACK_DAYS = 180
 start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + timedelta(days=14)
-BASE = f"https://api.sportmonks.com/v3/football/fixtures/between/{start_date}/{end_date}"
+BASE = "https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
 FINISHED = {"FT", "AET", "PEN"}
 
@@ -37,9 +37,10 @@ def comp_type(name):
     if any(x in n for x in ("amateur", "regional", "county", "district", "non league")): return "amateur"
     return "men"
 
-def get_page(page):
+def get_page(page, range_start, range_end):
     query = urllib.parse.urlencode({"include":"participants;league;state;scores", "per_page":50, "page":page})
-    req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
+    url = BASE.format(start=range_start, end=range_end)
+    req = urllib.request.Request(f"{url}?{query}", headers=HEADERS)
     with urllib.request.urlopen(req, timeout=45) as response:
         payload = json.loads(response.read().decode("utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
@@ -128,18 +129,26 @@ def normalize(item):
     }
 
 try:
-    all_items, page = [], 1
-    while page <= 100:
-        payload = get_page(page)
-        all_items.extend(payload["data"])
-        pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
-        total_pages = pagination.get("total_pages")
-        has_more = pagination.get("has_more")
-        if has_more is False or (total_pages is not None and page >= int(total_pages)): break
-        if has_more is None and total_pages is None and len(payload["data"]) < 50: break
-        page += 1
-        time.sleep(1.2)
-    else: raise RuntimeError("Pagination safety limit reached; existing data preserved.")
+    all_items = []
+    # Sportmonks limits each fixture date-range request to 100 days.
+    # Split the full history + upcoming window into non-overlapping chunks.
+    range_start = start_date
+    while range_start <= end_date:
+        range_end = min(range_start + timedelta(days=99), end_date)
+        page = 1
+        while page <= 100:
+            payload = get_page(page, range_start, range_end)
+            all_items.extend(payload["data"])
+            pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+            total_pages = pagination.get("total_pages")
+            has_more = pagination.get("has_more")
+            if has_more is False or (total_pages is not None and page >= int(total_pages)): break
+            if has_more is None and total_pages is None and len(payload["data"]) < 50: break
+            page += 1
+            time.sleep(1.2)
+        else:
+            raise RuntimeError("Pagination safety limit reached; existing data preserved.")
+        range_start = range_end + timedelta(days=1)
 except urllib.error.HTTPError as exc:
     # Report provider details without printing request headers or the token.
     try:
