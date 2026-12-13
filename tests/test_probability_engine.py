@@ -1,5 +1,5 @@
 import unittest
-from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability
+from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -47,6 +47,19 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreater(result["expectedGoals"]["away"], 0)
         self.assertIn("venue scoring rate", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
+
+    def test_poisson_distribution_captures_tail_without_fixed_ten_goal_cutoff(self):
+        probabilities = poisson_probabilities(5.0)
+        self.assertGreater(len(probabilities), 11)
+        self.assertAlmostEqual(sum(probabilities), 1.0, places=10)
+        self.assertGreater(probabilities[11], 0.0)
+
+    def test_poisson_distribution_handles_zero_and_rejects_invalid_lambda(self):
+        self.assertEqual(poisson_probabilities(0.0), [1.0])
+        with self.assertRaises(ValueError):
+            poisson_probabilities(-0.1)
+        with self.assertRaises(ValueError):
+            poisson_probabilities(float("nan"))
 
     def test_team_scoring_probability_blends_poisson_with_venue_rate(self):
         high_scoring = [(2, 0, "home")] * 5
