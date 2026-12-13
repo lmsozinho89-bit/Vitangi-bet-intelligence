@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-13T17:55:51.337763+00:00",
+  "updatedAt": "2026-12-13T17:58:31.601604+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 4,
@@ -88,5 +88,5 @@
     }
   ],
   "lookbackDays": 90,
-  "upcomingDays": 1
+  "upcomingDays": 7
 }
