@@ -1,5 +1,5 @@
 import unittest
-from scripts.probability_engine import estimate_fixture, team_matches, valid_result
+from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -43,6 +43,18 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIn(result["markets"]["straight_win"]["selection"], {"HOME","AWAY"})
         self.assertGreater(result["expectedGoals"]["home"], 0)
         self.assertGreater(result["expectedGoals"]["away"], 0)
+        self.assertIn("venue scoring rate", result["teamScoringModel"]["method"])
+        self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
+
+    def test_team_scoring_probability_blends_poisson_with_venue_rate(self):
+        high_scoring = [(2, 0, "home")] * 5
+        low_scoring = [(0, 1, "home")] * 5
+        high = _scoring_probability(0.5, high_scoring, 0.55)
+        low = _scoring_probability(0.5, low_scoring, 0.55)
+        self.assertGreater(high, 0.5)
+        self.assertLess(low, 0.5)
+        self.assertGreaterEqual(high, 0)
+        self.assertLessEqual(high, 1)
 
     def test_insufficient_history_is_no_bet(self):
         result = estimate_fixture({"home":"New","away":"Team"}, self.history)
