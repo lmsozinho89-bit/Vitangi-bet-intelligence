@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13T18:14:26.363794+00:00",
+  "updatedAt": "2026-12-13T18:14:54.275958+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includesRequested": "statistics;xGFixture;expectedLineups;sidelined;prematchNews;lineups",
   "fixtureCount": 1,
   "fixtures": [
     {
       "fixtureId": 19735082,
-      "fetchedAt": "2026-12-13T18:14:26.363610+00:00",
+      "fetchedAt": "2026-12-13T18:14:54.275769+00:00",
       "status": "unavailable",
       "error": "HTTP 403: optional enrichment unavailable"
     }
