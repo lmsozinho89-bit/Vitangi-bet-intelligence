@@ -212,7 +212,7 @@ def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
     ordered = sorted(dated_rows, key=lambda row: row[0])
     dates = sorted({row[0] for row in ordered})
     if len(dates) < minimum_dates:
-        return [], ordered, None
+        return [], [(p, y) for _, p, y in ordered], None
     split_index = max(1, min(len(dates) - 1, int(len(dates) * train_fraction)))
     cutoff = dates[split_index]
     training = [(p, y) for date, p, y in ordered if date < cutoff]
