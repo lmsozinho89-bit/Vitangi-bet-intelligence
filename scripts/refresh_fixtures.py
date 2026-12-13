@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,7 +24,25 @@ today = datetime.now(ZoneInfo(TZ)).date()
 fixtures = []
 history = []
 errors = []
-HISTORY_TEAM_LIMIT = 30
+HISTORY_LEAGUE_LIMIT = 10
+REQUEST_INTERVAL_SECONDS = 6.5
+INITIAL_COOLDOWN_SECONDS = 65
+_last_request_at = None
+
+def fetch_payload(request):
+    """Respect the provider's 10-requests-per-minute limit."""
+    global _last_request_at
+    now = time.monotonic()
+    if _last_request_at is None:
+        time.sleep(INITIAL_COOLDOWN_SECONDS)
+    else:
+        wait = REQUEST_INTERVAL_SECONDS - (now - _last_request_at)
+        if wait > 0:
+            time.sleep(wait)
+    _last_request_at = time.monotonic()
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
 
 def normalized_name(name):
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
@@ -48,8 +67,7 @@ for offset in range(2):
     query = urllib.parse.urlencode({"date": day, "timezone": TZ})
     req = urllib.request.Request(f"{BASE}?{query}", headers=HEADERS)
     try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        payload = fetch_payload(req)
         if payload.get("errors"):
             errors.append({"date": day, "error": str(payload["errors"])})
             continue
@@ -93,7 +111,7 @@ for match in fixtures:
     league_id = match.get("leagueId")
     if league_id and league_id not in league_ids:
         league_ids.append(league_id)
-    if len(league_ids) >= 25:
+    if len(league_ids) >= HISTORY_LEAGUE_LIMIT:
         break
 
 seasons_requested = [2024, 2023, 2022]
