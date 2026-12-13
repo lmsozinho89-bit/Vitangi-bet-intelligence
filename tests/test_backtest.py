@@ -7,6 +7,9 @@ class BacktestTests(unittest.TestCase):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)
         self.assertEqual(result["over_1_5"], 1)
+        self.assertEqual(result["over_2_5"], 1)
+        self.assertEqual(result["under_2_5"], 0)
+        self.assertEqual(result["under_3_5"], 1)
         self.assertEqual(result["either_team_to_score"], 1)
         self.assertEqual(result["home_team_to_score"], 1)
         self.assertEqual(result["away_team_to_score"], 1)
