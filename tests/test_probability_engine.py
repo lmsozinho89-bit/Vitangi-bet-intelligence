@@ -106,6 +106,31 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=4,
         )
 
+    def test_outcome_priors_are_separate_from_btts_market_priors(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        default_model = estimate_fixture(fixture, self.history, use_market_priors=True, use_elo=False)
+        outcome_prior_model = estimate_fixture(
+            fixture, self.history, use_market_priors=True, use_elo=False,
+            use_outcome_priors=True,
+        )
+        self.assertFalse(default_model["marketPriorModel"]["outcomePriorApplied"])
+        self.assertTrue(outcome_prior_model["marketPriorModel"]["outcomePriorApplied"])
+        # Enabling W/D/L priors must not alter goal-derived markets or BTTS.
+        for market in (
+            "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+            "either_team_to_score", "home_team_to_score",
+            "away_team_to_score", "btts",
+        ):
+            self.assertEqual(
+                default_model["markets"][market]["probability"],
+                outcome_prior_model["markets"][market]["probability"],
+                market,
+            )
+        self.assertNotEqual(
+            default_model["markets"]["straight_win"]["probability"],
+            outcome_prior_model["markets"]["straight_win"]["probability"],
+        )
+
     def test_elo_component_is_isolated_to_straight_win_market(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         without_elo = estimate_fixture(
