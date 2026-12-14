@@ -35,6 +35,21 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("refresh_status.json", dashboard)
         self.assertIn("refresh.status!=='HEALTHY'", dashboard)
 
+    def test_refresh_workflow_fits_calibration_before_generating_predictions(self):
+        workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
+        self.assertLess(
+            workflow.index("Run chronological model backtest and fit calibration"),
+            workflow.index("Generate experimental VBI estimates using current calibration"),
+        )
+
+    def test_backtest_report_regenerates_predictions_after_calibration(self):
+        workflow = Path(".github/workflows/backtest-report.yml").read_text(encoding="utf-8")
+        self.assertLess(
+            workflow.index("Rebuild chronological reports from stored history"),
+            workflow.index("Regenerate upcoming predictions using the current calibration"),
+        )
+        self.assertIn("data/predictions.json", workflow)
+
     def test_workflow_persists_provider_status_even_after_refresh_failure(self):
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
         self.assertIn("if: always()", workflow)
