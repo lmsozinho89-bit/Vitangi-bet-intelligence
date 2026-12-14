@@ -143,6 +143,47 @@ class BacktestTests(unittest.TestCase):
             "markets": {key: value["observations"] for key, value in report["markets"].items()},
         }, sort_keys=True))
 
+
+    def test_market_prior_ablation_reports_both_variants_on_real_history(self):
+        history_path = Path("data/history.json")
+        if not history_path.exists():
+            self.skipTest("Repository historical dataset is unavailable.")
+        history = json.loads(history_path.read_text(encoding="utf-8")).get("fixtures", [])
+        baseline = evaluate(history, use_market_priors=False)
+        prior = evaluate(history, use_market_priors=True)
+        self.assertEqual(baseline["historyFixtures"], prior["historyFixtures"])
+        self.assertEqual(baseline["modelValidation"], "NOT_APPROVED")
+        self.assertEqual(prior["modelValidation"], "NOT_APPROVED")
+        comparison = {}
+        for market in baseline["markets"]:
+            base = baseline["markets"][market]
+            adjusted = prior["markets"][market]
+            base_holdout = baseline["recentChronologicalHoldout"]["markets"][market]["thresholdSelectionHoldout"]
+            prior_holdout = prior["recentChronologicalHoldout"]["markets"][market]["thresholdSelectionHoldout"]
+            comparison[market] = {
+                "baseline": {
+                    "qualified": base["thresholdPerformance"]["observations"],
+                    "hitRate": base["thresholdPerformance"]["hitRate"],
+                    "brier": base["thresholdPerformance"]["brierScore"],
+                    "calibrationGap": base["absoluteCalibrationGap"],
+                    "holdoutTrain": base_holdout["trainingObservations"],
+                    "holdoutTest": base_holdout["observations"],
+                },
+                "marketPrior": {
+                    "qualified": adjusted["thresholdPerformance"]["observations"],
+                    "hitRate": adjusted["thresholdPerformance"]["hitRate"],
+                    "brier": adjusted["thresholdPerformance"]["brierScore"],
+                    "calibrationGap": adjusted["absoluteCalibrationGap"],
+                    "holdoutTrain": prior_holdout["trainingObservations"],
+                    "holdoutTest": prior_holdout["observations"],
+                },
+            }
+        print("MARKET_PRIOR_ABLATION:", json.dumps({
+            "historyFixtures": baseline["historyFixtures"],
+            "markets": comparison,
+            "modelApproval": "NOT_APPROVED",
+        }, sort_keys=True))
+
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)
