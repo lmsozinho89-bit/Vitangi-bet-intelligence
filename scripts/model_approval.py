@@ -85,6 +85,32 @@ def assess_league(league_data):
     }
 
 
+
+def assess_league(league_data):
+    """Assess a league using only its own chronological selected-pick holdouts."""
+    market_data = (league_data or {}).get("markets", {})
+    assessments = {}
+    missing = [market for market in REQUIRED_MARKETS if market not in market_data]
+    for market in REQUIRED_MARKETS:
+        league_market = market_data.get(market) or {}
+        holdout = league_market.get("chronologicalHoldout") or {}
+        assessments[market] = assess_market({
+            "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
+        })
+    ready = not missing and all(
+        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        for item in assessments.values()
+    )
+    return {
+        "leagueId": (league_data or {}).get("leagueId"),
+        "league": (league_data or {}).get("league", "Unknown"),
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
+        "markets": assessments,
+        "missingMarkets": missing,
+        "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence.",
+    }
+
+
 def build_approval_report(backtest):
     recent = (backtest or {}).get("recentChronologicalHoldout", {})
     market_data = recent.get("markets", {})
@@ -93,7 +119,10 @@ def build_approval_report(backtest):
         for market in REQUIRED_MARKETS
     }
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
-    all_ready = not missing and all(
+    league_breakdown = (backtest or {}).get("leagueBreakdown", {})
+    league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
+    all_leagues_ready = all(item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" for item in league_assessments.values())
+    all_ready = not missing and all_leagues_ready and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
     )
@@ -108,6 +137,12 @@ def build_approval_report(backtest):
         "requirements": dict(REQUIREMENTS),
         "markets": assessments,
         "missingMarkets": missing,
+        "leagueAssessments": league_assessments,
+        "leagueSummary": {
+            "leaguesEvaluated": len(league_assessments),
+            "leaguesReadyForIndependentHumanReview": sum(item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" for item in league_assessments.values()),
+            "leaguesNotReady": sum(item["status"] == "NOT_READY" for item in league_assessments.values()),
+        },
         "decision": (
             "Evidence gates passed. Independent human review and explicit approval are still required."
             if all_ready else
