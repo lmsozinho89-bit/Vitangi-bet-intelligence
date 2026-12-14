@@ -133,9 +133,9 @@ class BacktestTests(unittest.TestCase):
              0.82 if day % 2 else 0.68, int(day % 5 != 0))
             for day in range(1, 301)
         ]
-        cutoff = (datetime(2026, 1, 1) + timedelta(days=240)).date()
-        result = _threshold_sensitivity(rows, cutoff, thresholds=(0.70, 0.80))
-        self.assertEqual([item["threshold"] for item in result], [0.70, 0.80])
+        cutoff = (datetime(2026, 1, 1) + timedelta(days=150)).date()
+        result = _threshold_sensitivity(rows, cutoff, thresholds=(0.55, 0.80))
+        self.assertEqual([item["threshold"] for item in result], [0.55, 0.80])
         self.assertGreater(result[0]["trainingSelections"], result[1]["trainingSelections"])
         self.assertGreater(result[0]["holdoutSelections"], result[1]["holdoutSelections"])
         self.assertEqual(result[0]["sampleStatus"], "SUFFICIENT_FOR_REVIEW")
