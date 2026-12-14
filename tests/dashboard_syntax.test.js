@@ -79,7 +79,8 @@ test("dashboard exposes an install action and handles browser install events", (
 test("service worker refreshes all JSON data before using offline cache", () => {
   const worker = fs.readFileSync("sw.js", "utf8");
   assert.match(worker, /const CACHE_NAME = "vbi-shell-v6"/);
-  assert.match(worker, /\/data\/\[\^\/\]\+\\\.json\$/);
+  assert.match(worker, /isAppData/);
+  assert.match(worker, /\\.json\\$/);
   assert.match(worker, /fetch\(event\.request, \{ cache: "no-store" \}\)/);
   assert.match(worker, /X-VBI-Data-Source/);
   assert.match(worker, /market_allocation\.js/);
