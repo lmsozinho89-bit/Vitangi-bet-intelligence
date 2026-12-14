@@ -108,7 +108,8 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(_wilson_interval(0, 0))
 
     def test_platt_calibrator_requires_minimum_training_sample(self):
-        self.assertIsNone(_fit_platt_scaler([(0.7, 1)] * 49))
+        self.assertIsNone(_fit_platt_scaler([(0.7, 1)] * 99))
+        self.assertIsNotNone(_fit_platt_scaler([(0.7, 1), (0.3, 0)] * 50))
 
     def test_platt_calibrator_is_fitted_and_preserves_probability_order(self):
         rows = []
