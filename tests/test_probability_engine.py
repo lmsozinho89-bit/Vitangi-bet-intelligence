@@ -314,16 +314,16 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(entry["probability"], entry["rawProbability"])
         self.assertEqual(entry["calibrationMethod"], "CALIBRATION_MODEL_VERSION_MISMATCH")
 
-    def test_home_and_away_team_score_share_combined_approval_gate(self):
+    def test_home_and_away_team_score_use_independent_approval_gates(self):
         with patch(
             "scripts.probability_engine.market_is_approved",
-            side_effect=lambda market, *args, **kwargs: market == "team_to_score",
+            side_effect=lambda market, *args, **kwargs: market == "away_team_to_score",
         ):
             result = estimate_fixture(
                 {"home": "Alpha", "away": "Beta"}, self.history,
                 activation={}, approval_report={},
             )
-        self.assertTrue(result["markets"]["home_team_to_score"]["modelValidated"])
+        self.assertFalse(result["markets"]["home_team_to_score"]["modelValidated"])
         self.assertTrue(result["markets"]["away_team_to_score"]["modelValidated"])
 
     def test_team_matches_does_not_count_wrong_venue(self):
