@@ -38,6 +38,8 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(count, 24)
         self.assertGreater(shared, 0)
         self.assertLess(shared, 1.0)
+        # Without a league identifier, never pool unrelated competitions.
+        self.assertEqual(_shared_goal_component(rows, league_id=None, league_name=None), (0.0, 0))
 
     def test_bivariate_btts_candidate_is_opt_in_and_reports_diagnostics(self):
         result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history,
