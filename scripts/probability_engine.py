@@ -128,7 +128,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -210,9 +210,12 @@ def estimate_fixture(fixture, history, enrichment=None):
         prior_away_win = sum(row["homeGoals"] < row["awayGoals"] for row in valid_history) / history_count
         prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
     denominator = form_evidence + prior_evidence
-    home_win = (raw_home_win * form_evidence + prior_home_win * prior_evidence) / denominator
-    draw_probability = (raw_draw_probability * form_evidence + prior_draw * prior_evidence) / denominator
-    away_win = (raw_away_win * form_evidence + prior_away_win * prior_evidence) / denominator
+    if use_market_priors:
+        home_win = (raw_home_win * form_evidence + prior_home_win * prior_evidence) / denominator
+        draw_probability = (raw_draw_probability * form_evidence + prior_draw * prior_evidence) / denominator
+        away_win = (raw_away_win * form_evidence + prior_away_win * prior_evidence) / denominator
+    else:
+        home_win, draw_probability, away_win = raw_home_win, raw_draw_probability, raw_away_win
 
     # Score probabilities combine the Poisson goal estimate with each side's
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
@@ -231,7 +234,10 @@ def estimate_fixture(fixture, history, enrichment=None):
     # Either Team to Score: at least one of the two teams scores one or more goals.
     either_team_to_score = 1 - (p_home_blank * p_away_blank)
     raw_btts = home_team_to_score * away_team_to_score
-    btts = (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
+    btts = (
+        (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
+        if use_market_priors else raw_btts
+    )
     total_probs = [
         sum(
             hp[i] * ap[total - i]
@@ -299,6 +305,7 @@ def estimate_fixture(fixture, history, enrichment=None):
         },
         "marketPriorModel": {
             "method": "team-form Poisson blended with league outcome and BTTS base rates",
+            "applied": bool(use_market_priors),
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
