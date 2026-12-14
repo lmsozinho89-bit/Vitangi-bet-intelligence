@@ -129,7 +129,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, use_outcome_priors=False):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -213,7 +213,11 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
     denominator = form_evidence + prior_evidence
     outcome_denominator = form_evidence + outcome_prior_evidence
-    if use_market_priors:
+    # Outcome priors are isolated from BTTS priors. Walk-forward ablations
+    # showed that blending league W/D/L rates into fixture-level outcomes
+    # suppresses useful straight-win selections when combined with Elo.
+    # Keep the outcome prior opt-in until it demonstrates out-of-sample value.
+    if use_outcome_priors:
         home_win = (raw_home_win * form_evidence + prior_home_win * outcome_prior_evidence) / outcome_denominator
         draw_probability = (raw_draw_probability * form_evidence + prior_draw * outcome_prior_evidence) / outcome_denominator
         away_win = (raw_away_win * form_evidence + prior_away_win * outcome_prior_evidence) / outcome_denominator
@@ -332,11 +336,12 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "awayWinComponent": round(elo_away_win, 4),
         },
         "marketPriorModel": {
-            "method": "team-form Poisson blended with league outcome and BTTS base rates",
+            "method": "team-form Poisson with independently controlled BTTS and match-outcome priors",
             "applied": bool(use_market_priors),
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "outcomePriorMatches": outcome_prior_evidence,
+            "outcomePriorApplied": bool(use_outcome_priors),
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
             "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
