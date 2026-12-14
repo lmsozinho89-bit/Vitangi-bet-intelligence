@@ -245,15 +245,18 @@ class ProbabilityEngineTests(unittest.TestCase):
                             "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                         }
                     },
-                    "team_to_score": {
+                    "home_team_to_score": {
                         "calibrationMethod": {
-                            "intercept": -0.5,
-                            "slope": 0.8,
-                            "strength": 1.0,
+                            "intercept": -0.5, "slope": 0.8, "strength": 1.0,
                             "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                         }
                     },
-                }
+                    "away_team_to_score": {
+                        "calibrationMethod": {
+                            "intercept": 0.5, "slope": 1.1, "strength": 1.0,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }
+                    },
             },
         }
         result = estimate_fixture(
