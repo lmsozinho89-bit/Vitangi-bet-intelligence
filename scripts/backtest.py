@@ -311,7 +311,7 @@ def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
     cutoff = when - timedelta(days=lookback_days)
     return [
         row for row in ordered[:index]
-        if cutoff <= parse_date(row) < when
+        if cutoff.date() <= parse_date(row).date() < when.date()
     ]
 
 def evaluate(history):
