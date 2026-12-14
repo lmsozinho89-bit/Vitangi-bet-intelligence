@@ -106,6 +106,41 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=4,
         )
 
+    def test_venue_adjusted_marginal_btts_isolated_to_btts_market(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        joint = estimate_fixture(
+            fixture, self.history, btts_method="joint_poisson"
+        )
+        venue_adjusted = estimate_fixture(
+            fixture, self.history, btts_method="venue_adjusted_marginals"
+        )
+        self.assertEqual(
+            venue_adjusted["marketPriorModel"]["bttsMethod"],
+            "venue_adjusted_marginals",
+        )
+        self.assertEqual(
+            venue_adjusted["marketPriorModel"]["bttsProbabilitySource"],
+            "venue_adjusted_marginal_product",
+        )
+        self.assertNotEqual(
+            joint["marketPriorModel"]["rawBttsProbability"],
+            venue_adjusted["marketPriorModel"]["rawBttsProbability"],
+        )
+        self.assertNotEqual(
+            joint["markets"]["btts"]["probability"],
+            venue_adjusted["markets"]["btts"]["probability"],
+        )
+        for market in (
+            "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+            "either_team_to_score", "home_team_to_score",
+            "away_team_to_score", "straight_win",
+        ):
+            self.assertEqual(
+                joint["markets"][market]["probability"],
+                venue_adjusted["markets"][market]["probability"],
+                market,
+            )
+
     def test_outcome_market_priors_can_be_abated_without_removing_goal_priors(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         hybrid = estimate_fixture(
