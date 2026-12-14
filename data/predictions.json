@@ -1,7 +1,7 @@
 {
   "source": "VBI experimental Poisson model",
   "method": "League-relative attack/defence Poisson with four-match venue shrinkage and independent score probabilities",
-  "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
+  "warning": "Experimental estimates; no market activates without current league-specific holdout eligibility and explicit version-matched human approval. No bookmaker odds are supplied.",
   "analysisLayers": [
     "recent_form",
     "goal_patterns",
