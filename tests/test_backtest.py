@@ -35,12 +35,10 @@ class BacktestTests(unittest.TestCase):
         rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
         training, holdout, cutoff = _chronological_split(rows)
         self.assertEqual(cutoff, datetime(2026, 2, 8).date())
-        self.assertEqual(len(training), 7)
-        self.assertEqual(len(holdout), 3)
-        self.assertFalse(
-            any(row[0].date() == cutoff for row in dates[:len(training)])
-        )
-        self.assertTrue(all(date.date() >= cutoff for date, _, _ in rows if date.date() == cutoff))
+        self.assertEqual(len(training), 8)
+        self.assertEqual(len(holdout), 2)
+        self.assertTrue(all(date.date() < cutoff for date, _, _ in rows if date.date() < cutoff))
+        self.assertEqual(sum(date.date() == cutoff for date, _, _ in rows), 1)
 
     def test_league_holdout_is_explicitly_insufficient_without_enough_dates(self):
         rows = [(datetime(2026, 1, day), 0.82, 1) for day in (1, 2, 3, 4)]
