@@ -40,14 +40,18 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
                if isinstance(value, dict) and str(value.get("leagueId")) == str(league_id)]
     if len(leagues) != 1:
         return False
+    side_assessment = leagues[0].get("teamToScoreSideAssessments") or {}
+    side_rows = side_assessment.get("sides") or {}
+    if market in {"home_team_to_score", "away_team_to_score"}:
+        # Side-specific approval uses only that side own chronological evidence.
+        return (side_rows.get(market) or {}).get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
     status = ((leagues[0].get("markets") or {}).get(market) or {}).get("status")
     if status != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
         return False
     if market == "team_to_score":
-        side_assessment = leagues[0].get("teamToScoreSideAssessments") or {}
+        # The combined market remains strict: both sides must independently pass.
         if side_assessment.get("status") != "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
             return False
-        side_rows = side_assessment.get("sides") or {}
         for side in ("home_team_to_score", "away_team_to_score"):
             if (side_rows.get(side) or {}).get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
                 return False
