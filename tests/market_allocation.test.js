@@ -46,7 +46,7 @@ test("returns only one market when only one qualifies", () => {
 test("returns no market when none qualifies", () => {
   const rows = allocateMarkets([fixture(3, {
     over_1_5: market(0.79, 0.80),
-    btts: market(0.74, 0.75),
+    btts: market(0.69, 0.70),
   })], config, thresholds);
   assert.equal(rows.length, 0);
 });
@@ -73,8 +73,8 @@ test("duplicate rows for one provider fixture are merged before the two-market l
 
 test("keeps each fixture's allocation independent", () => {
   const rows = allocateMarkets([
-    fixture(5, { over_1_5: market(0.91, 0.80), btts: market(0.80, 0.75) }),
-    fixture(6, { straight_win: { ...market(0.78, 0.75), selection: "AWAY" } }),
+    fixture(5, { over_1_5: market(0.91, 0.80), btts: market(0.80, 0.70) }),
+    fixture(6, { straight_win: { ...market(0.78, 0.70), selection: "AWAY" } }),
   ], config, thresholds);
   assert.equal(rows.length, 3);
   assert.equal(rows.filter(x => x.fixtureKey === "id:5").length, 2);
@@ -99,7 +99,7 @@ test("duplicate rows cannot spend both slots on the same market", () => {
     }),
     fixture(9, {
       over_1_5: market(0.91, 0.80),
-      straight_win: { ...market(0.77, 0.75), selection: "HOME" },
+      straight_win: { ...market(0.77, 0.70), selection: "HOME" },
     }),
   ], config, thresholds);
   assert.equal(rows.length, 2);
