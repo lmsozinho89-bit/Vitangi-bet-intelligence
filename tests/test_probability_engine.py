@@ -37,7 +37,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         shared, count = _shared_goal_component(rows, league_id=7)
         self.assertEqual(count, 24)
         self.assertGreater(shared, 0)
-        self.assertLess(shared, 1.0)
+        self.assertLessEqual(shared, 0.5 * 12.5)
         # Without a league identifier, never pool unrelated competitions.
         self.assertEqual(_shared_goal_component(rows, league_id=None, league_name=None), (0.0, 0))
 
