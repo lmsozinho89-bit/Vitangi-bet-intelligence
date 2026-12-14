@@ -675,7 +675,10 @@ def evaluate(history):
         ablation_predictions = {
             "poisson_plus_market_priors": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False),
             "poisson_plus_elo": estimate_fixture(actual, prior, use_market_priors=False, use_elo=True),
-            "poisson_market_priors_and_elo": prediction,
+            "poisson_goal_priors_plus_elo_without_outcome_priors": estimate_fixture(
+                actual, prior, use_market_priors=True, use_outcome_market_priors=False, use_elo=True
+            ),
+            "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
         }
         if (prediction.get("status") != "ESTIMATED"
                 or baseline_prediction.get("status") != "ESTIMATED"
