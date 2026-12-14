@@ -266,7 +266,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(over["thresholdMet"], over["probability"] >= over["minimum"])
         self.assertTrue(result["markets"]["home_team_to_score"]["calibrationApplied"])
         self.assertTrue(result["markets"]["away_team_to_score"]["calibrationApplied"])
-        self.assertIn("team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertIn("home_team_to_score", result["calibration"]["appliedMarkets"])\n        self.assertIn("away_team_to_score", result["calibration"]["appliedMarkets"])\n        self.assertNotIn("team_to_score", result["calibration"]["appliedMarkets"])
 
     def test_stale_calibration_version_is_not_applied(self):
         report = {
