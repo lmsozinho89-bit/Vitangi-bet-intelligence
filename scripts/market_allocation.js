@@ -1,6 +1,6 @@
 "use strict";
 
-const MAX_MARKETS_PER_FIXTURE = 2;
+const MAX_MARKETS_PER_FIXTURE = 1;
 
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
@@ -26,18 +26,7 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
         ].filter(Boolean);
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
-        const approvedChoices = choices.filter(choice => {
-          const probability = Number(choice.probability);
-          const minimum = Math.max(
-            Number(thresholds[item.key]) || 0,
-            Number(choice.minimum) || 0
-          );
-          return choice.modelValidated === true
-            && choice.decision === "QUALIFIED"
-            && Number.isFinite(probability)
-            && probability >= minimum;
-        });
-        market = approvedChoices[0] || choices[0] || null;
+        market = choices[0] || null;
         if (market) selection = market.team + " to score";
       } else {
         market = markets[item.key] || null;
@@ -65,25 +54,19 @@ function allocateMarkets(predictions, config, thresholds) {
     });
   });
 
-  // Merge duplicate fixture rows, then keep the two strongest distinct market
-  // candidates. Each candidate must pass its own configured and market minimum.
-  // Team to Score contributes only the higher-probability scoring side.
-  // Stable market priority breaks exact probability ties.
+  // Deduplicate fixture rows, then assign exactly one highest-probability
+  // qualifying market to each fixture. Stable market priority breaks ties.
+  // Team to Score competes as one market, using its stronger scoring side.
   const byFixture = new Map();
   candidates.forEach(candidate => {
-    if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, new Map());
-    const byMarket = byFixture.get(candidate.fixtureKey);
-    const existing = byMarket.get(candidate.item.key);
-    if (!existing || candidate.probability > existing.probability) {
-      byMarket.set(candidate.item.key, candidate);
+    const existing = byFixture.get(candidate.fixtureKey);
+    if (!existing || candidate.probability > existing.probability ||
+        (candidate.probability === existing.probability && candidate.priority < existing.priority)) {
+      byFixture.set(candidate.fixtureKey, candidate);
     }
   });
 
-  return [...byFixture.values()].flatMap(byMarket =>
-    [...byMarket.values()]
-      .sort((a, b) => b.probability - a.probability || a.priority - b.priority)
-      .slice(0, MAX_MARKETS_PER_FIXTURE)
-  );
+  return [...byFixture.values()];
 }
 
 const api = { allocateMarkets, MAX_MARKETS_PER_FIXTURE };
