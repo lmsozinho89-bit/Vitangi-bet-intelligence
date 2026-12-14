@@ -133,6 +133,16 @@ def estimate_fixture(fixture, history, enrichment=None):
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
 
+    # Enforce a fixture-specific information cutoff at the model boundary.
+    # Backtests already pass a prior-only window, but every caller (including
+    # live prediction generation) must be protected from future-result leakage.
+    fixture_time = _recency_key(fixture)
+    if fixture_time != float("-inf"):
+        history = [
+            row for row in history
+            if _recency_key(row) < fixture_time
+        ]
+
     home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
     # Use the most recent eight matches overall and the most recent five
     # relevant venue matches, preventing older results from dominating form.
