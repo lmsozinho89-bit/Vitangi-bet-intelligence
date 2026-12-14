@@ -76,6 +76,23 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
         self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
 
+    def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
+        from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
+        kickoff = datetime(2026, 12, 1, 15, 0)
+        rows = [
+            {"date": "2025-11-30 15:00:00"},
+            {"date": "2026-04-01 12:00:00"},
+            {"date": "2026-08-01 12:00:00"},
+            {"date": "2026-12-01 09:00:00"},
+            {"date": "2026-12-02 09:00:00"},
+        ]
+        selected = _prior_history(rows, len(rows), kickoff)
+        self.assertEqual(BACKTEST_LOOKBACK_DAYS, 365)
+        self.assertEqual([row["date"] for row in selected], [
+            "2026-04-01 12:00:00",
+            "2026-08-01 12:00:00",
+        ])
+
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)
