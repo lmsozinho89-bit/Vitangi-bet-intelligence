@@ -11,9 +11,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
-    from .probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+    from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
+    from .market_activation import MODEL_VERSION
 except ImportError:
-    from probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+    from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
+    from market_activation import MODEL_VERSION
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -368,6 +370,87 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
     return final_scaler, "CHRONOLOGICALLY_VALIDATED_PLATT"
 
 
+def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_validation=30):
+    """Create training-only calibrated probabilities for threshold sample counts."""
+    ordered = sorted(dated_rows, key=lambda row: row[0])
+    distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
+    if len(distinct_dates) < 5:
+        return list(ordered), []
+    fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
+    calibrated_rows, fold_reports = [], []
+    date_count = len(distinct_dates)
+    for fit_fraction, validation_end_fraction in fold_specs:
+        fit_index = max(1, min(date_count - 1, int(date_count * fit_fraction)))
+        end_index = min(date_count, max(fit_index + 1, int(date_count * validation_end_fraction)))
+        fit_cutoff = distinct_dates[fit_index]
+        end_cutoff = distinct_dates[end_index] if end_index < date_count else None
+        fit_dated = [row for row in ordered if _calendar_date(row[0]) < fit_cutoff]
+        validation_dated = [
+            row for row in ordered
+            if _calendar_date(row[0]) >= fit_cutoff
+            and (end_cutoff is None or _calendar_date(row[0]) < end_cutoff)
+        ]
+        if len(fit_dated) < minimum_training or len(validation_dated) < minimum_validation:
+            continue
+        fit_pairs = [(probability, outcome) for _, probability, outcome in fit_dated]
+        scaler = _fit_platt_scaler(fit_pairs)
+        if scaler is not None:
+            scaler["strength"] = 1.0  # Predeclared OOF strength; no validation-label tuning.
+        method = "FIXED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_FIT_UNAVAILABLE"
+        pairs = [(probability, outcome) for _, probability, outcome in validation_dated]
+        calibrated_pairs = _apply_platt_scaler(pairs, scaler) if scaler is not None else pairs
+        calibrated_rows.extend(
+            (date, calibrated_probability, outcome)
+            for (date, _, outcome), (calibrated_probability, _) in zip(validation_dated, calibrated_pairs)
+        )
+        fold_reports.append({
+            "fitObservations": len(fit_dated),
+            "validationObservations": len(validation_dated),
+            "calibrationSelection": method,
+            "calibratorApplied": scaler is not None,
+        })
+    if not calibrated_rows:
+        return list(ordered), fold_reports
+    return sorted(calibrated_rows, key=lambda row: row[0]), fold_reports
+
+
+def _threshold_for_market(market):
+    return THRESHOLDS["home_team_to_score"] if market == "team_to_score" else THRESHOLDS[market]
+
+
+def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, market, scaler):
+    """Apply the same training-only market calibrator before its threshold."""
+    cutoff = _calendar_date(cutoff) if cutoff is not None else None
+    training_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) < cutoff]
+    holdout_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) >= cutoff]
+    oof_training, fold_reports = _rolling_oof_calibrated_rows(training_dated)
+    training_pairs = [(p, y) for _, p, y in oof_training]
+    holdout_pairs = [(p, y) for _, p, y in holdout_dated]
+    calibrated_holdout = _apply_platt_scaler(holdout_pairs, scaler) if scaler is not None else holdout_pairs
+    threshold = _threshold_for_market(market)
+    training_picks = [(p, y) for p, y in training_pairs if p >= threshold]
+    holdout_picks = [(p, y) for p, y in calibrated_holdout if p >= threshold]
+    raw_training_picks = sum(
+        _calendar_date(date) < cutoff and probability >= threshold
+        for date, probability, _ in threshold_dated_rows
+    ) if cutoff is not None else 0
+    raw_holdout_picks = sum(
+        _calendar_date(date) >= cutoff and probability >= threshold
+        for date, probability, _ in threshold_dated_rows
+    ) if cutoff is not None else 0
+    calibrated_dated = oof_training + [
+        (date, probability, outcome)
+        for (date, _, outcome), (probability, _) in zip(holdout_dated, calibrated_holdout)
+    ]
+    return {
+        "training": training_picks, "holdout": holdout_picks,
+        "rawTrainingSelections": raw_training_picks,
+        "rawHoldoutSelections": raw_holdout_picks,
+        "calibratedDatedRows": sorted(calibrated_dated, key=lambda row: row[0]),
+        "trainingCalibrationFolds": fold_reports, "threshold": threshold,
+    }
+
+
 def _calendar_date(value):
     """Normalize kickoff timestamps to calendar dates for leakage-safe splits."""
     return value.date() if isinstance(value, datetime) else value
@@ -446,13 +529,8 @@ def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.55, 0.60, 0.65, 0.7
     return report
 
 
-def _league_market_holdout(dated_rows, threshold_dated_rows):
-    """Evaluate each league/market on a date-disjoint final holdout.
-
-    Calibration parameters and the reference event rate are learned exclusively
-    from that league's earlier observations. All fixtures sharing a date remain
-    together on one side of the split.
-    """
+def _league_market_holdout(dated_rows, threshold_dated_rows, market="over_1_5"):
+    """Evaluate league/market probabilities using calibration-before-threshold."""
     training, holdout, cutoff = _chronological_split(dated_rows)
     reference_rate = (sum(y for _, y in training) / len(training)) if training else None
     diagnostics = _calibration_diagnostics(holdout, reference_rate=reference_rate)
@@ -468,42 +546,28 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         {**scaler, "selection": calibration_method} if scaler is not None else calibration_method
     )
     selected_holdout = _apply_platt_scaler(holdout, scaler) if scaler is not None else holdout
-    diagnostics["calibratedHoldout"] = _calibration_diagnostics(
-        selected_holdout, reference_rate=reference_rate
-    )
+    diagnostics["calibratedHoldout"] = _calibration_diagnostics(selected_holdout, reference_rate=reference_rate)
     diagnostics["calibrationReview"] = _calibration_review(diagnostics)
 
-    threshold_training, threshold_holdout, threshold_cutoff = _chronological_split(threshold_dated_rows)
+    evidence = _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, market, scaler)
+    threshold_training, threshold_holdout = evidence["training"], evidence["holdout"]
     threshold_reference = (
-        sum(y for _, y in threshold_training) / len(threshold_training)
-        if threshold_training else None
+        sum(y for _, y in threshold_training) / len(threshold_training) if threshold_training else None
     )
-    # Fit a separate calibrator using only earlier threshold-qualified picks.
-    # Reusing the all-predictions scaler can misrepresent the selected market
-    # population, even though it does not expose the holdout labels.
-    dated_threshold_training = [
-        row for row in threshold_dated_rows
-        if threshold_cutoff is not None and _calendar_date(row[0]) < threshold_cutoff
-    ]
-    threshold_scaler, threshold_calibration_method = _select_platt_scaler(
-        dated_threshold_training
-    )
-    selected_threshold_holdout = (
-        _apply_platt_scaler(threshold_holdout, threshold_scaler)
-        if threshold_scaler is not None else threshold_holdout
-    )
-    calibrated_threshold = _calibration_diagnostics(
-        selected_threshold_holdout, reference_rate=threshold_reference
-    )
-    threshold_diagnostics = _calibration_diagnostics(
-        threshold_holdout, reference_rate=threshold_reference
-    )
+    calibrated_threshold = _calibration_diagnostics(threshold_holdout, reference_rate=threshold_reference)
+    threshold_diagnostics = dict(calibrated_threshold or {})
     threshold_diagnostics.update({
-        "cutoff": threshold_cutoff.isoformat() if threshold_cutoff else None,
-        "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
+        "cutoff": cutoff.isoformat() if cutoff else None,
+        "method": "League-specific predictions calibrated on earlier dates before applying the market threshold",
         "trainingObservations": len(threshold_training),
-        "calibrationMethod": ({**threshold_scaler, "selection": threshold_calibration_method}
-            if threshold_scaler is not None else threshold_calibration_method),
+        "rawTrainingSelections": evidence["rawTrainingSelections"],
+        "rawHoldoutSelections": evidence["rawHoldoutSelections"],
+        "threshold": evidence["threshold"],
+        "calibrationMethod": {
+            "method": "market_calibrator_applied_before_threshold",
+            "selection": calibration_method,
+            "trainingOofFolds": evidence["trainingCalibrationFolds"],
+        },
         "calibrated": calibrated_threshold,
         "calibrationReview": _calibration_review({
             "observations": len(threshold_holdout),
@@ -513,7 +577,6 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
     })
     diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
     return diagnostics
-
 
 
 def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
@@ -766,56 +829,38 @@ def evaluate(history):
         )
         diagnostics["calibrationReview"] = _calibration_review(diagnostics)
 
-        # Separately evaluate the picks that would actually reach the dashboard.
-        # This prevents strong performance on low-confidence fixtures from
-        # masking poor calibration among threshold-qualified selections.
+        # Apply the same training-only market calibrator before checking the threshold.
         threshold_dated = dated_threshold_samples[market]
-        if holdout_cutoff is None:
-            threshold_train, threshold_holdout = [], []
-        else:
-            threshold_train = [
-                (p, y) for date, p, y in threshold_dated if _calendar_date(date) < holdout_cutoff
-            ]
-            threshold_holdout = [
-                (p, y) for date, p, y in threshold_dated if _calendar_date(date) >= holdout_cutoff
-            ]
+        evidence = _calibrated_threshold_evidence(dated, threshold_dated, holdout_cutoff, market, scaler)
+        threshold_train, threshold_holdout = evidence["training"], evidence["holdout"]
         threshold_reference = (
-            sum(y for _, y in threshold_train) / len(threshold_train)
-            if threshold_train else None
+            sum(y for _, y in threshold_train) / len(threshold_train) if threshold_train else None
         )
-        threshold_diagnostics = _calibration_diagnostics(
-            threshold_holdout, reference_rate=threshold_reference
-        )
-        threshold_diagnostics["trainingObservations"] = len(threshold_train)
-        # Fit on earlier threshold-qualified picks only; never reuse a scaler
-        # trained on the broader population for the selected-pick holdout.
-        dated_threshold_training = [
-            (date, probability, result) for date, probability, result in threshold_dated
-            if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
-        ]
-        threshold_scaler, threshold_calibration_method = _select_platt_scaler(
-            dated_threshold_training
-        )
-        threshold_diagnostics["calibrationMethod"] = (
-            {**threshold_scaler, "selection": threshold_calibration_method}
-            if threshold_scaler is not None else threshold_calibration_method
-        )
-        selected_threshold_holdout = (
-            _apply_platt_scaler(threshold_holdout, threshold_scaler)
-            if threshold_scaler is not None else threshold_holdout
-        )
-        threshold_diagnostics["calibrated"] = _calibration_diagnostics(
-            selected_threshold_holdout, reference_rate=threshold_reference
-        )
-        threshold_diagnostics["calibrationReview"] = _calibration_review(
-            {
+        calibrated_threshold = _calibration_diagnostics(threshold_holdout, reference_rate=threshold_reference)
+        threshold_diagnostics = dict(calibrated_threshold or {})
+        threshold_diagnostics.update({
+            "trainingObservations": len(threshold_train),
+            "rawTrainingSelections": evidence["rawTrainingSelections"],
+            "rawHoldoutSelections": evidence["rawHoldoutSelections"],
+            "threshold": evidence["threshold"],
+            "calibrationMethod": {
+                "method": "market_calibrator_applied_before_threshold",
+                "selection": calibration_method,
+                "trainingOofFolds": evidence["trainingCalibrationFolds"],
+            },
+            "calibrated": calibrated_threshold,
+            "calibrationReview": _calibration_review({
                 "observations": len(threshold_holdout),
                 "trainingObservations": len(threshold_train),
-                "calibratedHoldout": threshold_diagnostics["calibrated"] or {},
-            }
-        )
+                "calibratedHoldout": calibrated_threshold or {},
+            }),
+        })
         diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
-        diagnostics["thresholdSensitivity"] = _threshold_sensitivity(dated, holdout_cutoff)
+        diagnostics["thresholdSensitivity"] = _threshold_sensitivity(evidence["calibratedDatedRows"], holdout_cutoff)
+        diagnostics["rawThresholdSensitivity"] = _threshold_sensitivity(dated, holdout_cutoff)
+        calibrated_threshold_rows = threshold_train + threshold_holdout
+        report[market]["thresholdPerformance"] = _summarize_threshold(calibrated_threshold_rows)
+        report[market]["status"] = report[market]["thresholdPerformance"]["status"]
         holdout_report[market] = diagnostics
 
     league_report = {}
@@ -866,11 +911,13 @@ def evaluate(history):
                 "chronologicalHoldout": _league_market_holdout(
                     league_dated_samples[league_key][market],
                     league_dated_threshold_samples[league_key][market],
+                    market,
                 ),
             }
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
     return {
+        "modelVersion": MODEL_VERSION,
         "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
         "duplicateFixturesRemoved": duplicate_fixtures_removed,

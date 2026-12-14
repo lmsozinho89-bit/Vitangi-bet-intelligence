@@ -25,7 +25,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Match analysis reports recent scoring patterns, clean-sheet/failed-to-score rates, league goal baselines and head-to-head context when the history contains enough matches.
 - Current enabled league coverage is retained as-is. Expansion is intentionally postponed until subscriber tiers are introduced.
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
-- The historical-form probability engine remains experimental and unvalidated; all selections remain NO BET until model approval.
+- The probability engine applies only version-matched, training-only calibration from the latest chronological backtest before checking market thresholds. Missing or stale calibration is explicitly marked and does not enable a market. The model remains experimental and unvalidated; all selections remain NO BET until model approval.
 - The dashboard compares qualifying Over 1.5, Team to Score, Straight Win and BTTS candidates, then allocates only the single highest-probability market to each fixture. Configured market order breaks exact probability ties.
 - Duplicate rows for the same provider fixture ID (or the same complete legacy fixture key) are grouped before allocation.
 - Section thresholds remain Over 1.5 80%, Team to Score 80%, Straight Win 75% and BTTS 75%. Each market's own threshold is applied before fixture-level ranking.

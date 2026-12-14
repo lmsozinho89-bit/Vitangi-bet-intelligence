@@ -2,10 +2,26 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _best_team_score_entry, _team_score_outcome, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
+from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
 class BacktestTests(unittest.TestCase):
+
+    def test_market_threshold_is_applied_after_training_only_calibration(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day), 0.82, 1 if day % 4 else 0)
+            for day in range(60)
+        ]
+        raw_threshold_rows = list(dated)
+        cutoff = start + timedelta(days=48)
+        scaler = {"intercept": -2.0, "slope": 0.5, "strength": 1.0}
+        evidence = _calibrated_threshold_evidence(
+            dated, raw_threshold_rows, cutoff, "over_1_5", scaler
+        )
+        self.assertGreater(evidence["rawHoldoutSelections"], 0)
+        self.assertEqual(evidence["holdout"], [])
+        self.assertEqual(evidence["threshold"], 0.80)
 
     def test_best_team_score_entry_selects_highest_probability_side(self):
         entry = _best_team_score_entry({
@@ -116,11 +132,13 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(result["cutoff"])
 
     def test_league_holdout_uses_only_earlier_dates_for_reference(self):
-        rows = [(datetime(2026, 1, day), 0.7, int(day < 9)) for day in range(1, 11)]
+        rows = [(datetime(2026, 1, day), 0.82, int(day < 9)) for day in range(1, 11)]
         result = _league_market_holdout(rows, rows)
         self.assertEqual(result["cutoff"], "2026-01-09")
         self.assertEqual(result["trainingObservations"], 8)
         self.assertEqual(result["observations"], 2)
+        self.assertEqual(result["thresholdSelectionHoldout"]["rawTrainingSelections"], 8)
+        self.assertEqual(result["thresholdSelectionHoldout"]["rawHoldoutSelections"], 2)
         self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
 
@@ -128,24 +146,21 @@ class BacktestTests(unittest.TestCase):
         from scripts.backtest import _select_platt_scaler
 
         rows = [
-            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
+            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.82 if day % 2 == 0 else 0.61, int(day % 4 != 0))
             for day in range(1, 301)
         ]
-        threshold_rows = [row for row in rows if row[0].day % 2 == 0]
+        threshold_rows = [row for row in rows if row[1] >= 0.80]
         threshold_training, threshold_holdout, cutoff = _chronological_split(threshold_rows)
-        dated_training = [row for row in threshold_rows if row[0].date() < cutoff]
+        dated_training = [row for row in rows if row[0].date() < cutoff]
         expected_scaler, expected_method = _select_platt_scaler(dated_training)
 
         result = _league_market_holdout(rows, threshold_rows)
         selection = result["thresholdSelectionHoldout"]
 
-        self.assertEqual(selection["trainingObservations"], len(threshold_training))
-        self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
+        self.assertEqual(selection["rawTrainingSelections"], len(threshold_training))
+        self.assertEqual(selection["rawHoldoutSelections"], len(threshold_holdout))
         self.assertIn(expected_method, str(selection["calibrationMethod"]))
-        if expected_scaler is None:
-            self.assertEqual(selection["calibrationMethod"], expected_method)
-        else:
-            self.assertEqual(selection["calibrationMethod"]["selection"], expected_method)
+        self.assertEqual(selection["calibrationMethod"]["selection"], expected_method)
         self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
 
     def test_calibrator_is_rejected_when_inner_chronological_validation_does_not_improve(self):
