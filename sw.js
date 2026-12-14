@@ -1,8 +1,16 @@
-const CACHE_NAME = "vbi-shell-v5";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "vbi-shell-v6";
+const APP_FILES = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./scripts/market_allocation.js"
+];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
+  );
   self.skipWaiting();
 });
 
@@ -20,10 +28,10 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Fixture and prediction JSON must always try the network first.
-  // Fall back to the last cached copy only when the device is offline.
-  const isLiveData = /\/data\/(fixtures|history|predictions)\.json$/.test(url.pathname);
-  if (isLiveData) {
+  // All app data must refresh from the server first, not remain stale in cache.
+  // Use the last successful copy only when the device is offline.
+  const isAppData = /\/data\/[^/]+\.json$/.test(url.pathname);
+  if (isAppData) {
     event.respondWith(
       fetch(event.request, { cache: "no-store" }).then(response => {
         if (response.ok) {
@@ -54,7 +62,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Keep the app shell available offline.
+  // Cache the installable app shell for repeat visits and offline launch.
   event.respondWith(
     caches.match(event.request).then(cached =>
       cached || fetch(event.request).then(response => {
