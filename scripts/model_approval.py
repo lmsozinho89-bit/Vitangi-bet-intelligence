@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Fail-closed, market-specific model approval readiness report.
+
+This module never activates the prediction model. It only determines whether
+market evidence is strong enough to request independent human sign-off.
+"""
+import json
+from pathlib import Path
+
+REQUIRED_MARKETS = (
+    "over_1_5",
+    "home_team_to_score",
+    "away_team_to_score",
+    "btts",
+    "straight_win",
+)
+
+REQUIREMENTS = {
+    "minimum_training_selections": 100,
+    "minimum_holdout_selections": 50,
+    "minimum_brier_skill_score": 0.0,
+    "maximum_calibration_gap": 0.05,
+    "maximum_expected_calibration_error": 0.05,
+    "maximum_calibration_error": 0.10,
+}
+
+
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def assess_market(market_data):
+    """Assess threshold-qualified picks using only their untouched holdout."""
+    selected = (market_data or {}).get("thresholdSelectionHoldout") or {}
+    calibrated = selected.get("calibrated") or {}
+    checks = {
+        "training_sample": selected.get("trainingObservations", 0)
+        >= REQUIREMENTS["minimum_training_selections"],
+        "holdout_sample": selected.get("observations", 0)
+        >= REQUIREMENTS["minimum_holdout_selections"],
+        "calibrated_holdout_available": bool(selected.get("calibrated")),
+        "positive_brier_skill": _number(calibrated.get("brierSkillScore"))
+        and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
+        "calibration_gap": _number(calibrated.get("absoluteCalibrationGap"))
+        and calibrated["absoluteCalibrationGap"] <= REQUIREMENTS["maximum_calibration_gap"],
+        "expected_calibration_error": _number(calibrated.get("expectedCalibrationError"))
+        and calibrated["expectedCalibrationError"] <= REQUIREMENTS["maximum_expected_calibration_error"],
+        "maximum_calibration_error": _number(calibrated.get("maximumCalibrationError"))
+        and calibrated["maximumCalibrationError"] <= REQUIREMENTS["maximum_calibration_error"],
+    }
+    failed = [name for name, passed in checks.items() if not passed]
+    return {
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if not failed else "NOT_READY",
+        "checks": checks,
+        "failedChecks": failed,
+        "trainingSelections": selected.get("trainingObservations", 0),
+        "holdoutSelections": selected.get("observations", 0),
+        "calibratedHoldout": calibrated or None,
+    }
+
+
+def build_approval_report(backtest):
+    recent = (backtest or {}).get("recentChronologicalHoldout", {})
+    market_data = recent.get("markets", {})
+    assessments = {
+        market: assess_market(market_data.get(market))
+        for market in REQUIRED_MARKETS
+    }
+    missing = [market for market in REQUIRED_MARKETS if market not in market_data]
+    all_ready = not missing and all(
+        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        for item in assessments.values()
+    )
+    return {
+        "schemaVersion": 1,
+        "modelApproval": "NOT_APPROVED",
+        "activationAllowed": False,
+        "readiness": "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF" if all_ready else "NOT_READY",
+        "holdoutCutoff": recent.get("cutoff"),
+        "historyFixtures": backtest.get("historyFixtures", 0),
+        "requiredMarkets": list(REQUIRED_MARKETS),
+        "requirements": dict(REQUIREMENTS),
+        "markets": assessments,
+        "missingMarkets": missing,
+        "decision": (
+            "Evidence gates passed. Independent human review and explicit approval are still required."
+            if all_ready else
+            "Do not approve or activate. At least one required market lacks sufficient independent evidence."
+        ),
+        "safety": [
+            "This report is a readiness assessment, not model approval.",
+            "A software test pass or high historical hit rate cannot approve the model.",
+            "Never treat missing, uncalibrated or undersampled evidence as a pass.",
+            "Approval must be explicit, versioned and independently reviewed.",
+        ],
+    }
+
+
+def main():
+    source = Path("data/backtest.json")
+    if not source.exists():
+        raise SystemExit("data/backtest.json is missing; approval readiness cannot be assessed.")
+    backtest = json.loads(source.read_text(encoding="utf-8"))
+    report = build_approval_report(backtest)
+    target = Path("data/model_approval.json")
+    target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "readiness": report["readiness"],
+        "modelApproval": report["modelApproval"],
+        "marketsReady": sum(
+            item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            for item in report["markets"].values()
+        ),
+        "marketsRequired": len(REQUIRED_MARKETS),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
