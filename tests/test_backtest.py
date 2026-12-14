@@ -123,7 +123,7 @@ class BacktestTests(unittest.TestCase):
         ]
         scaler, method = _select_platt_scaler(rows)
         self.assertIsNone(scaler)
-        self.assertEqual(method, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_VALIDATION")
+        self.assertEqual(method, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION")
 
     def test_threshold_sensitivity_keeps_holdout_separate_and_does_not_change_thresholds(self):
         from scripts.backtest import _threshold_sensitivity
@@ -140,6 +140,31 @@ class BacktestTests(unittest.TestCase):
         self.assertGreater(result[0]["holdoutSelections"], result[1]["holdoutSelections"])
         self.assertEqual(result[0]["sampleStatus"], "SUFFICIENT_FOR_REVIEW")
         self.assertEqual(result[1]["sampleStatus"], "INSUFFICIENT_SAMPLE")
+
+
+
+    def test_platt_strength_zero_preserves_raw_probabilities(self):
+        from scripts.backtest import _apply_platt_scaler
+        rows = [(0.8, 1), (0.4, 0)]
+        scaler = {"intercept": -0.5, "slope": 0.6, "strength": 0.0}
+        self.assertEqual(_apply_platt_scaler(rows, scaler), rows)
+
+    def test_rolling_calibration_requires_consistent_improvement_across_folds(self):
+        from scripts.backtest import _select_platt_scaler
+
+        rows = []
+        start = datetime(2026, 1, 1)
+        for day in range(20):
+            probability = 0.9 if day % 2 else 0.8
+            successes = 8 if day % 2 else 7
+            for index in range(10):
+                rows.append((start + timedelta(days=day), probability, int(index < successes)))
+        scaler, method = _select_platt_scaler(rows)
+        self.assertIsNotNone(scaler)
+        self.assertEqual(method, "CHRONOLOGICALLY_VALIDATED_PLATT")
+        self.assertGreaterEqual(scaler["innerValidation"]["positiveFolds"], 2)
+        self.assertEqual(scaler["innerValidation"]["foldCount"], 3)
+        self.assertIn(scaler["innerValidation"]["strength"], (0.25, 0.5, 0.75, 1.0))
 
     def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
@@ -183,6 +208,11 @@ class BacktestTests(unittest.TestCase):
                     "threshold_brier": value["thresholdPerformance"]["brierScore"],
                     "holdout_train_picks": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["trainingObservations"],
                     "holdout_test_picks": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["observations"],
+                    "calibration_method": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrationMethod"],
+                    "calibration_review": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrationReview"],
+                    "calibrated_brier": (report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrated"] or {}).get("brierScore"),
+                    "calibrated_gap": (report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrated"] or {}).get("absoluteCalibrationGap"),
+                    "calibrated_ece": (report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrated"] or {}).get("expectedCalibrationError"),
                 }
                 for key, value in report["markets"].items()
             },
