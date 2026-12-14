@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Transparent match-context metrics derived only from verified Sportmonks results."""
 from datetime import datetime, timezone
+import math
 
 FINISHED = {"FT", "AET", "PEN"}
 
@@ -126,6 +127,67 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20)
         "status": "AVAILABLE",
     }
 
+
+
+def elo_ratings(history, fixture, k_factor=20, home_advantage=60):
+    """Calculate league-scoped Elo ratings using only the supplied prior results."""
+    league_id = fixture.get("leagueId")
+    league_name = fixture.get("league")
+
+    def in_competition(row):
+        if league_id is not None:
+            return row.get("leagueId") == league_id
+        if league_name:
+            return row.get("league") == league_name
+        return True
+
+    def team_key(row, side):
+        return (str(row.get(side) or "").strip().casefold())
+
+    ratings = {}
+    appearances = {}
+    rows = sorted(
+        (row for row in history if _valid(row) and in_competition(row)),
+        key=_recency_key,
+    )
+    for row in rows:
+        home_key, away_key = team_key(row, "home"), team_key(row, "away")
+        home_rating = ratings.get(home_key, 1500.0)
+        away_rating = ratings.get(away_key, 1500.0)
+        expected_home = 1.0 / (
+            1.0 + 10.0 ** ((away_rating - home_rating - home_advantage) / 400.0)
+        )
+        if row["homeGoals"] > row["awayGoals"]:
+            actual_home = 1.0
+        elif row["homeGoals"] == row["awayGoals"]:
+            actual_home = 0.5
+        else:
+            actual_home = 0.0
+        margin = abs(row["homeGoals"] - row["awayGoals"])
+        margin_multiplier = min(1.75, 1.0 + 0.25 * math.log(max(1, margin)))
+        change = k_factor * margin_multiplier * (actual_home - expected_home)
+        ratings[home_key] = home_rating + change
+        ratings[away_key] = away_rating - change
+        appearances[home_key] = appearances.get(home_key, 0) + 1
+        appearances[away_key] = appearances.get(away_key, 0) + 1
+
+    home_key = str(fixture.get("home") or "").strip().casefold()
+    away_key = str(fixture.get("away") or "").strip().casefold()
+    home_rating = ratings.get(home_key, 1500.0)
+    away_rating = ratings.get(away_key, 1500.0)
+    expected_home = 1.0 / (
+        1.0 + 10.0 ** ((away_rating - home_rating - home_advantage) / 400.0)
+    )
+    return {
+        "homeRating": round(home_rating, 2),
+        "awayRating": round(away_rating, 2),
+        "ratingDifference": round(home_rating - away_rating, 2),
+        "expectedHomeScore": round(expected_home, 6),
+        "homeMatches": appearances.get(home_key, 0),
+        "awayMatches": appearances.get(away_key, 0),
+        "competition": league_id if league_id is not None else league_name,
+        "method": "league-scoped chronological Elo; K=20; 60-point home advantage",
+    }
 
 def head_to_head(history, fixture, window=5):
     home, away = fixture.get("home"), fixture.get("away")
