@@ -90,3 +90,19 @@ test("never fills the second slot with a below-threshold market", () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "over_1_5");
 });
+
+test("duplicate rows cannot spend both slots on the same market", () => {
+  const rows = allocateMarkets([
+    fixture(9, {
+      over_1_5: market(0.82, 0.80),
+      btts: market(0.76, 0.75),
+    }),
+    fixture(9, {
+      over_1_5: market(0.91, 0.80),
+      straight_win: { ...market(0.77, 0.75), selection: "HOME" },
+    }),
+  ], config, thresholds);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map(x => x.item.key), ["over_1_5", "straight_win"]);
+  assert.equal(rows[0].probability, 0.91);
+});
