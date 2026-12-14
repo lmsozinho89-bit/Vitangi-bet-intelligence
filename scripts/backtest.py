@@ -7,7 +7,7 @@ diagnostic: it never switches MODEL_VALIDATED on or approves betting selections.
 import json
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -29,7 +29,12 @@ def parse_date(match):
     if not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).replace(tzinfo=None)
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Normalize aware timestamps to UTC before removing tzinfo. Stripping
+        # offsets directly can misorder fixtures near timezone boundaries.
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
+        return parsed
     except (TypeError, ValueError):
         return None
 
@@ -314,10 +319,45 @@ def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
         if cutoff.date() <= parse_date(row).date() < when.date()
     ]
 
+def _deduplicate_history(rows):
+    """Remove duplicate provider fixtures before scoring or counting evidence.
+
+    Sportmonks fixture IDs are authoritative. For legacy rows without IDs, use
+    a stable kickoff/competition/team identity so repeated imports cannot
+    inflate training or holdout sample counts.
+    """
+    unique = []
+    seen = set()
+    duplicates = 0
+    for row in rows:
+        fixture_id = row.get("id")
+        if fixture_id is not None:
+            key = ("fixture_id", str(fixture_id))
+        else:
+            kickoff = parse_date(row)
+            if kickoff is None:
+                # Undated rows are excluded by evaluate; retain a deterministic
+                # fallback for direct callers of this helper.
+                kickoff = row.get("date")
+            key = (
+                "fixture_identity",
+                str(row.get("leagueId") or ""),
+                str(kickoff),
+                str(row.get("homeId") or row.get("home") or "").casefold(),
+                str(row.get("awayId") or row.get("away") or "").casefold(),
+            )
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        unique.append(row)
+    return unique, duplicates
+
+
 def evaluate(history):
-    ordered = sorted(
-        (m for m in history if valid_result(m) and parse_date(m)),
-        key=parse_date,
+    eligible = [m for m in history if valid_result(m) and parse_date(m)]
+    ordered, duplicate_fixtures_removed = _deduplicate_history(
+        sorted(eligible, key=parse_date)
     )
     samples = defaultdict(list)
     threshold_samples = defaultdict(list)
@@ -506,6 +546,7 @@ def evaluate(history):
     return {
         "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
+        "duplicateFixturesRemoved": duplicate_fixtures_removed,
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
