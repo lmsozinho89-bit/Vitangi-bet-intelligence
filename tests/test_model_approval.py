@@ -7,7 +7,7 @@ def passing_market():
     return {
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
-            "observations": 60,
+            "observations": 100,
             "calibrated": {
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
@@ -23,6 +23,14 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+
+    def test_ninety_nine_holdout_selections_are_not_enough(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["observations"] = 99
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("holdout_sample", result["failedChecks"])
 
     def test_small_or_uncalibrated_samples_fail_closed(self):
         result = assess_market({

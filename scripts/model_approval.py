@@ -17,7 +17,7 @@ REQUIRED_MARKETS = (
 
 REQUIREMENTS = {
     "minimum_training_selections": 100,
-    "minimum_holdout_selections": 50,
+    "minimum_holdout_selections": 100,
     "minimum_brier_skill_score": 0.0,
     "maximum_calibration_gap": 0.05,
     "maximum_expected_calibration_error": 0.05,
