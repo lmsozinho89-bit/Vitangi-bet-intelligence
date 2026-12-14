@@ -1,0 +1,32 @@
+name: VITANGI backend validation
+
+on:
+  push:
+    branches: [main, "development/**"]
+    paths:
+      - "backend/**"
+      - "tests/**"
+      - ".github/workflows/vbi-validation.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "tests/**"
+      - ".github/workflows/vbi-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run backend validation tests
+        run: python -m unittest discover -s tests -v
