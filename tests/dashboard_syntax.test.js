@@ -66,3 +66,21 @@ test("approval dashboard reads the actual model approval report schema", () => {
   assert.match(html, /report\.teamToScoreSideAssessments\?\.sides/);
   assert.match(html, /m\.calibratedHoldout/);
 });
+
+
+test("dashboard exposes an install action and handles browser install events", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /id="install-app"/);
+  assert.match(html, /beforeinstallprompt/);
+  assert.match(html, /appinstalled/);
+  assert.match(html, /Add to Home screen/);
+});
+
+test("service worker refreshes all JSON data before using offline cache", () => {
+  const worker = fs.readFileSync("sw.js", "utf8");
+  assert.match(worker, /const CACHE_NAME = "vbi-shell-v6"/);
+  assert.match(worker, /\/data\/\[\^\/\]\+\\\.json\$/);
+  assert.match(worker, /fetch\(event\.request, \{ cache: "no-store" \}\)/);
+  assert.match(worker, /X-VBI-Data-Source/);
+  assert.match(worker, /market_allocation\.js/);
+});
