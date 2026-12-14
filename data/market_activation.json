@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelVersion": "vbi-poisson-2026-12-14.1",
+  "modelVersion": "vbi-poisson-2026-12-14.2",
   "approvedMarkets": [],
-  "note": "All markets remain disabled. Add a reviewer record only after the matching league-market evidence passes and a human explicitly approves it."
+  "note": "All markets remain disabled. The configuration version is aligned with the current model version; add a reviewer record only after matching league-market evidence passes and a human explicitly approves it."
 }
