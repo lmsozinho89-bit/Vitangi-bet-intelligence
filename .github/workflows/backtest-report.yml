@@ -33,11 +33,13 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Rebuild chronological reports from stored history
         run: python scripts/backtest.py
-      - name: Commit refreshed backtest and approval diagnostics
+      - name: Regenerate upcoming predictions using the current calibration
+        run: python scripts/probability_engine.py
+      - name: Commit refreshed backtest, approval and prediction diagnostics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add data/backtest.json data/model_approval.json
+          git add data/backtest.json data/model_approval.json data/predictions.json
           if git diff --cached --quiet; then
             echo "Backtest diagnostics already current."
           else
