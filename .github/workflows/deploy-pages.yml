@@ -27,10 +27,12 @@ jobs:
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js icon.svg _site/
           cp -R data _site/data
+          cp -R scripts _site/scripts
           test -s _site/index.html
           test -s _site/manifest.webmanifest
           test -s _site/data/fixtures.json
           test -s _site/data/predictions.json
+          test -s _site/scripts/market_allocation.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
