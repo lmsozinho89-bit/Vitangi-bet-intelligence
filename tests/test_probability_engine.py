@@ -331,5 +331,47 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertTrue(all(item[2] == "home" for item in home_only))
 
 
+    def test_team_btts_form_candidate_uses_both_teams_recent_btts_rates(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        baseline = estimate_fixture(fixture, self.history, use_market_priors=True, use_elo=False)
+        candidate = estimate_fixture(
+            fixture, self.history, use_market_priors=True, use_elo=False,
+            use_btts_team_form=True,
+        )
+        self.assertTrue(candidate["marketPriorModel"]["teamBttsFormApplied"])
+        self.assertEqual(
+            candidate["marketPriorModel"]["bttsProbabilitySource"],
+            "joint_independent_poisson_plus_team_form",
+        )
+        self.assertNotEqual(
+            candidate["markets"]["btts"]["rawProbability"],
+            baseline["markets"]["btts"]["rawProbability"],
+        )
+        self.assertGreaterEqual(candidate["markets"]["btts"]["probability"], 0.0)
+        self.assertLessEqual(candidate["markets"]["btts"]["probability"], 1.0)
+
+    def test_elo_expected_score_conversion_allocates_half_draw_to_each_side(self):
+        with patch(
+            "scripts.probability_engine.elo_ratings",
+            return_value={"expectedHomeScore": 0.7, "homeRating": 1600,
+                          "awayRating": 1500, "ratingDifference": 100,
+                          "homeMatches": 10, "awayMatches": 10,
+                          "competition": 1, "method": "test"},
+        ):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                use_market_priors=False, use_elo=True,
+            )
+        outcome = result["matchOutcomeProbabilities"]
+        # The Elo component is now a coherent win/draw/loss split.
+        elo = result["eloModel"]
+        self.assertAlmostEqual(
+            elo["homeWinComponent"] + elo["awayWinComponent"]
+            + outcome["draw"], 1.0, places=4,
+        )
+        self.assertAlmostEqual(
+            elo["homeWinComponent"], 0.7 - 0.5 * outcome["draw"], places=4,
+        )
+
 if __name__ == "__main__":
     unittest.main()
