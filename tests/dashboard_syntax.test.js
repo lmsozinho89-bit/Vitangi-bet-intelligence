@@ -30,3 +30,11 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.doesNotMatch(html, /BTTS · 75%\+/);
   assert.doesNotMatch(html, /Straight Win · 75%\+/);
 });
+
+test("service worker shell cache is versioned and old caches are cleared", () => {
+  const worker = fs.readFileSync("sw.js", "utf8");
+  assert.match(worker, /const CACHE_NAME = "vbi-shell-v[0-9]+";/);
+  assert.match(worker, /keys\.filter\(key => key !== CACHE_NAME\)/);
+  assert.match(worker, /self\.skipWaiting\(\)/);
+  assert.match(worker, /self\.clients\.claim\(\)/);
+});
