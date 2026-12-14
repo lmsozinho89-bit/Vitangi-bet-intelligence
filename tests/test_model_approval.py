@@ -22,20 +22,20 @@ class ModelApprovalTests(unittest.TestCase):
 
     def test_team_to_score_sides_are_assessed_independently(self):
         sides = {
-            "home_team_to_score": {
+            "home_team_to_score": {"thresholdSelectionHoldout": {
                 "trainingObservations": 285, "observations": 227,
                 "calibrated": {
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                 },
-            },
-            "away_team_to_score": {
+            }},
+            "away_team_to_score": {"thresholdSelectionHoldout": {
                 "trainingObservations": 49, "observations": 27,
                 "calibrated": {
                     "brierSkillScore": -0.0284, "absoluteCalibrationGap": 0.0709,
                     "expectedCalibrationError": 0.0709, "maximumCalibrationError": 0.0709,
                 },
-            },
+            }},
         }
         result = assess_team_to_score_sides(sides)
         self.assertEqual(result["status"], "NOT_READY")
@@ -48,13 +48,13 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertIn("positive_brier_skill", result["sides"]["away_team_to_score"]["failedChecks"])
 
     def test_missing_team_to_score_side_evidence_fails_closed(self):
-        result = assess_team_to_score_sides({"home_team_to_score": {
+        result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
             "trainingObservations": 200, "observations": 150,
             "calibrated": {
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
             },
-        }})
+        }}})
         self.assertEqual(result["status"], "NOT_READY")
         self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
 
