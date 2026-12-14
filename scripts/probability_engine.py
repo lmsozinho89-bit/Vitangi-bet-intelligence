@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
+    from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 except ImportError:
     from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
 
@@ -28,6 +28,7 @@ THRESHOLDS = {
 MIN_MATCHES = 5
 FORM_WINDOW = 8
 VENUE_WINDOW = 5
+ELO_BLEND_WEIGHT = 0.35
 # Keep every market NO BET until an out-of-sample backtest and calibration review pass.
 MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
@@ -128,7 +129,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -254,6 +255,13 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
     over15 = 1 - under15
     over25 = 1 - under25
 
+    elo = elo_ratings(history, fixture)
+    elo_home_win = elo["expectedHomeScore"] * (1 - draw_probability)
+    elo_away_win = (1 - elo["expectedHomeScore"]) * (1 - draw_probability)
+    if use_elo:
+        home_win = (1 - ELO_BLEND_WEIGHT) * home_win + ELO_BLEND_WEIGHT * elo_home_win
+        away_win = (1 - ELO_BLEND_WEIGHT) * away_win + ELO_BLEND_WEIGHT * elo_away_win
+
     straight_selection = "HOME" if home_win >= away_win else "AWAY"
     straight_probability = max(home_win, away_win)
     values = {
@@ -304,6 +312,13 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
             "draw": round(draw_probability, 6),
             "awayWin": round(away_win, 6),
             "sum": round(home_win + draw_probability + away_win, 6),
+        },
+        "eloModel": {
+            **elo,
+            "applied": bool(use_elo),
+            "blendWeight": ELO_BLEND_WEIGHT if use_elo else 0.0,
+            "homeWinComponent": round(elo_home_win, 4),
+            "awayWinComponent": round(elo_away_win, 4),
         },
         "marketPriorModel": {
             "method": "team-form Poisson blended with league outcome and BTTS base rates",
