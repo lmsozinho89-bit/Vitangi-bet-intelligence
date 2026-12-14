@@ -38,7 +38,7 @@ class ModelApprovalTests(unittest.TestCase):
             }},
         }
         result = assess_team_to_score_sides(sides)
-        self.assertEqual(result["status"], "NOT_READY")
+        self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(
             result["sides"]["home_team_to_score"]["status"],
             "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
@@ -235,7 +235,15 @@ class ModelApprovalTests(unittest.TestCase):
                 "leagueId": 82, "league": "Bundesliga", "markets": league_markets
             }},
         })
-        self.assertEqual(report["teamToScoreSideAssessments"]["status"], "NOT_READY")
+        self.assertEqual(
+            report["teamToScoreSideAssessments"]["status"],
+            "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        self.assertEqual(
+            report["markets"]["team_to_score"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        # Other required markets / league gates still prevent global sign-off.
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertFalse(report["activationAllowed"])
 
