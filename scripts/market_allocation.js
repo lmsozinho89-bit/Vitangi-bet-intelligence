@@ -1,6 +1,6 @@
 "use strict";
 
-const MAX_MARKETS_PER_FIXTURE = 2;
+const MAX_MARKETS_PER_FIXTURE = 1;
 
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
@@ -54,9 +54,8 @@ function allocateMarkets(predictions, config, thresholds) {
     });
   });
 
-  // Keep the two strongest independently qualifying markets for each fixture.
-  // A fixture can appear once in each of those market sections, but never more
-  // than twice overall. Stable market priority breaks equal-probability ties.
+  // Keep only the single strongest qualifying market for each fixture.
+  // Stable market priority breaks equal-probability ties.
   const byFixture = new Map();
   candidates.forEach(candidate => {
     if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, []);
