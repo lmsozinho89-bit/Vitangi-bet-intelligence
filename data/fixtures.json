@@ -1,16 +1,36 @@
 {
-  "updatedAt": "2026-12-14T04:56:44.388426+00:00",
+  "updatedAt": "2026-12-14T05:39:31.080840+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
-  "fixtureCount": 42,
-  "historyCount": 1105,
+  "fixtureCount": 43,
+  "historyCount": 2235,
   "historyLeagueCount": 5,
   "datesRequested": [
-    "2025-12-14",
+    "2024-12-14",
     "2026-12-28"
   ],
   "errors": [],
   "fixtures": [
+    {
+      "id": 19154669,
+      "date": "2024-12-14 14:30:00",
+      "timestamp": 1734186600,
+      "status": "AWAR",
+      "statusLong": "Awarded",
+      "leagueId": 82,
+      "league": "Bundesliga",
+      "country": null,
+      "season": null,
+      "type": "men",
+      "home": "FC Union Berlin",
+      "away": "VfL Bochum 1848",
+      "homeId": 1079,
+      "awayId": 999,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/23/1079.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/7/999.png",
+      "homeGoals": 0,
+      "awayGoals": 2
+    },
     {
       "id": 19722058,
       "date": "2026-12-14 20:00:00",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T04:56:44.388426+00:00",
+  "updatedAt": "2026-12-14T05:39:31.080840+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -48,7 +48,7 @@
   "fixtures": [
     {
       "fixtureId": 19722058,
-      "fetchedAt": "2026-12-14T04:56:36.214427+00:00",
+      "fetchedAt": "2026-12-14T05:39:24.528513+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -60,7 +60,7 @@
           "sideline_id": 768717,
           "participant_id": 6,
           "player_id": 37593240,
-          "type_id": 1918
+          "type_id": 557
         },
         {
           "id": 10350380,
@@ -68,7 +68,7 @@
           "sideline_id": 787489,
           "participant_id": 22,
           "player_id": 21412837,
-          "type_id": 1918
+          "type_id": 557
         },
         {
           "id": 10350376,
@@ -76,7 +76,7 @@
           "sideline_id": 787504,
           "participant_id": 6,
           "player_id": 37317392,
-          "type_id": 1918
+          "type_id": 557
         },
         {
           "id": 10350375,
@@ -92,7 +92,7 @@
           "sideline_id": 830133,
           "participant_id": 22,
           "player_id": 1387,
-          "type_id": 672
+          "type_id": 537
         },
         {
           "id": 10350381,
@@ -116,7 +116,7 @@
           "sideline_id": 848411,
           "participant_id": 6,
           "player_id": 37527169,
-          "type_id": 532
+          "type_id": 554
         }
       ],
       "prematchNews": [],
@@ -416,7 +416,7 @@
     },
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-14T04:56:39.631718+00:00",
+      "fetchedAt": "2026-12-14T05:39:27.182110+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -545,7 +545,7 @@
     },
     {
       "fixtureId": 19722051,
-      "fetchedAt": "2026-12-14T04:56:41.162019+00:00",
+      "fetchedAt": "2026-12-14T05:39:28.426294+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -873,7 +873,7 @@
     },
     {
       "fixtureId": 19735072,
-      "fetchedAt": "2026-12-14T04:56:42.815390+00:00",
+      "fetchedAt": "2026-12-14T05:39:29.877791+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
