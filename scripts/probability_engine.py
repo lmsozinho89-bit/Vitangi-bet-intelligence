@@ -128,7 +128,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=False):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -190,9 +190,35 @@ def estimate_fixture(fixture, history, enrichment=None):
     hp = poisson_probabilities(home_lambda)
     ap = poisson_probabilities(away_lambda)
 
-    home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
-    draw_probability = sum(hp[i] * ap[i] for i in range(min(len(hp), len(ap))))
-    away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
+    raw_home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
+    raw_draw_probability = sum(hp[i] * ap[i] for i in range(min(len(hp), len(ap))))
+    raw_away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
+
+    # Shrink extreme match-outcome and BTTS estimates toward observed league
+    # base rates. This is a prior, not a replacement for the team-level model.
+    form_evidence = min(len(home_form), len(away_form))
+    prior_evidence = min(4.0, float(league.get("matches", 0) or len(valid_history)))
+    outcome_prior_evidence = min(8.0, float(league.get("matches", 0) or len(valid_history)))
+    if league.get("matches", 0):
+        prior_home_win = league["homeWinRate"]
+        prior_draw = league["drawRate"]
+        prior_away_win = league["awayWinRate"]
+        prior_btts = league["bttsRate"]
+    else:
+        history_count = len(valid_history)
+        prior_home_win = sum(row["homeGoals"] > row["awayGoals"] for row in valid_history) / history_count
+        prior_draw = sum(row["homeGoals"] == row["awayGoals"] for row in valid_history) / history_count
+        prior_away_win = sum(row["homeGoals"] < row["awayGoals"] for row in valid_history) / history_count
+        prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
+    denominator = form_evidence + prior_evidence
+    outcome_denominator = form_evidence + outcome_prior_evidence
+    if use_market_priors:
+        home_win = (raw_home_win * form_evidence + prior_home_win * outcome_prior_evidence) / outcome_denominator
+        draw_probability = (raw_draw_probability * form_evidence + prior_draw * outcome_prior_evidence) / outcome_denominator
+        away_win = (raw_away_win * form_evidence + prior_away_win * outcome_prior_evidence) / outcome_denominator
+    else:
+        home_win, draw_probability, away_win = raw_home_win, raw_draw_probability, raw_away_win
+
     # Score probabilities combine the Poisson goal estimate with each side's
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
     home_scoring_sample = home_at_home or home_form
@@ -209,7 +235,11 @@ def estimate_fixture(fixture, history, enrichment=None):
     p_away_blank = 1 - away_team_to_score
     # Either Team to Score: at least one of the two teams scores one or more goals.
     either_team_to_score = 1 - (p_home_blank * p_away_blank)
-    btts = home_team_to_score * away_team_to_score
+    raw_btts = home_team_to_score * away_team_to_score
+    btts = (
+        (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
+        if use_market_priors else raw_btts
+    )
     total_probs = [
         sum(
             hp[i] * ap[total - i]
@@ -274,6 +304,19 @@ def estimate_fixture(fixture, history, enrichment=None):
             "draw": round(draw_probability, 6),
             "awayWin": round(away_win, 6),
             "sum": round(home_win + draw_probability + away_win, 6),
+        },
+        "marketPriorModel": {
+            "method": "team-form Poisson blended with league outcome and BTTS base rates",
+            "applied": bool(use_market_priors),
+            "formEvidenceMatches": form_evidence,
+            "leaguePriorMatches": prior_evidence,
+            "outcomePriorMatches": outcome_prior_evidence,
+            "rawBttsProbability": round(raw_btts, 4),
+            "adjustedBttsProbability": round(btts, 4),
+            "leagueBttsRate": round(prior_btts, 4),
+            "rawHomeWinProbability": round(raw_home_win, 4),
+            "adjustedHomeWinProbability": round(home_win, 4),
+            "leagueHomeWinRate": round(prior_home_win, 4),
         },
         "teamScoringModel": {
             "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
