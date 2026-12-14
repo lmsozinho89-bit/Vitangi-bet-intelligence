@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -18,6 +18,21 @@ class ProbabilityEngineTests(unittest.TestCase):
         for i in range(4):
             self.history.append({"status":"FT","home":f"Neutral{i}","away":"Alpha","homeGoals":1,"awayGoals":2})
             self.history.append({"status":"FT","home":"Beta","away":f"NeutralAway{i}","homeGoals":1,"awayGoals":1})
+
+    def test_upcoming_fixture_filter_rejects_stale_provider_status(self):
+        now = 1_800_000_000
+        self.assertTrue(is_upcoming_fixture(
+            {"status": "NS", "timestamp": now + 3600}, now
+        ))
+        self.assertFalse(is_upcoming_fixture(
+            {"status": "NS", "timestamp": now - 60}, now
+        ))
+        self.assertFalse(is_upcoming_fixture(
+            {"status": "1H", "timestamp": now + 3600}, now
+        ))
+        self.assertFalse(is_upcoming_fixture(
+            {"status": "NS", "date": "not-a-date"}, now
+        ))
 
     def test_finished_match_validation(self):
         self.assertTrue(valid_result(self.history[0]))
