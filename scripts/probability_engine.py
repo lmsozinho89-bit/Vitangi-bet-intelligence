@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Experimental, transparent Poisson estimates for VBI.
+"""Experimental Poisson estimates with version-matched chronological calibration.
 
-These estimates are research outputs only. They are not calibrated betting
-forecasts. Every market remains NO BET unless its explicit threshold is met.
+Calibration is fitted only on earlier historical observations. Missing or stale
+calibration is reported explicitly; no market activates without human approval.
 """
 import json
 import math
