@@ -114,6 +114,7 @@ footer{color:#84988a}
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Either Team to Score · 80%+</strong><span>At least one of the two teams must score; qualify only at 80% or higher.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 4–5 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
+<script src="./scripts/market_allocation.js"></script>
 <script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const fixtureHost=document.getElementById('fixtures');
 const statusHost=document.getElementById('feed-status');
@@ -183,10 +184,31 @@ fetch('./data/fixtures.json',{cache:'no-store'})
 })
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
- const predictions=Array.isArray(data.predictions)?data.predictions:[];
+ const rawPredictions=Array.isArray(data.predictions)?data.predictions:[];
+ // Reject duplicate fixture records before either the research table or market
+ // allocation. Provider fixture IDs are authoritative; legacy rows use a
+ // stable kickoff/team/competition identity.
+ const seenFixtures=new Set();
+ let duplicatePredictionsRemoved=0;
+ const predictions=rawPredictions.filter((p,index)=>{
+  const providerId=p.fixtureId??p.fixture_id??p.id;
+  const identity=[p.date,p.leagueId??p.league,p.home,p.away]
+   .map(v=>String(v??'').trim().toLowerCase());
+  const hasLegacyIdentity=identity.some(Boolean);
+  const key=providerId!=null?'id:'+String(providerId):
+   hasLegacyIdentity?'legacy:'+identity.join('|'):'unidentified:'+index;
+  if(seenFixtures.has(key)){duplicatePredictionsRemoved++;return false;}
+  seenFixtures.add(key);return true;
+ });
  const experimentalHost=document.getElementById('experimental-estimates');
  const experimentalRows=predictions.filter(p=>p.status==='ESTIMATED');
- const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toFixed(1)+'%':'—';
+ const pct=value=>value===null||value===undefined||value===''||!Number.isFinite(Number(value))||Number(value)<0||Number(value)>1?'—':(Number(value)*100).toFixed(1)+'%';
+ if(duplicatePredictionsRemoved){
+  const note=document.createElement('p');
+  note.className='muted';
+  note.textContent=duplicatePredictionsRemoved+' duplicate fixture record(s) excluded from dashboard display.';
+  experimentalHost.before(note);
+ }
  if(experimentalRows.length){
   experimentalHost.className='tablewrap';
   experimentalHost.innerHTML='<table><thead><tr><th>Match</th><th>League</th><th>Over 1.5</th><th>Home to score</th><th>Away to score</th><th>BTTS</th><th>Expected goals</th><th>Form sample</th></tr></thead><tbody>'+experimentalRows.map(p=>{
@@ -203,54 +225,11 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'},
   {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
  ];
- const fmt=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+'%':'—';
+ const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign each fixture to exactly one market: its highest-probability
  // qualifying selection. Never repeat a fixture across market sections.
- const MAX_SELECTIONS_PER_FIXTURE=1;
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
- const candidates=[];
- predictions.forEach(p=>{
-  const markets=p.markets||{};
-  const fixtureKey=String(p.fixtureId??p.fixture_id??p.id??[p.date,p.home,p.away].join('|'));
-  config.forEach(item=>{
-   let market=null,selection='';
-   if(item.key==='team_score'){
-    const h=markets.home_team_to_score,a=markets.away_team_to_score;
-    const choices=[
-     h&&{...h,team:p.home,side:'HOME'},
-     a&&{...a,team:p.away,side:'AWAY'}
-    ].filter(Boolean);
-    choices.sort((x,y)=>Number(y.probability)-Number(x.probability));
-    market=choices[0]||null;
-    if(market)selection=market.team+' to score';
-   }else{
-    market=markets[item.key]||null;
-    if(market)selection=item.label({...market,home:p.home,away:p.away});
-   }
-   if(!market)return;
-   const probability=Number(market.probability);
-   if(!Number.isFinite(probability))return;
-   const configuredMinimum=Number.isFinite(Number(market.minimum))?Number(market.minimum):0;
-   const minimum=Math.max(thresholds[item.key],configuredMinimum);
-   if(probability<minimum)return;
-   candidates.push({
-    fixtureKey,item,home:p.home,away:p.away,league:p.league,date:p.date,
-    probability,minimum,selection,decision:market.decision||'NO BET',
-    sample:p.sample||{},dataAvailability:p.dataAvailability||{},
-    modelValidated:!!market.modelValidated
-   });
-  });
- });
- const rankedByFixture=new Map();
- candidates.forEach(candidate=>{
-  if(!rankedByFixture.has(candidate.fixtureKey))rankedByFixture.set(candidate.fixtureKey,[]);
-  rankedByFixture.get(candidate.fixtureKey).push(candidate);
- });
- const selected=[];
- rankedByFixture.forEach(rows=>{
-  rows.sort((a,b)=>b.probability-a.probability);
-  selected.push(...rows.slice(0,MAX_SELECTIONS_PER_FIXTURE));
- });
+ const selected=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
