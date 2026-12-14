@@ -171,7 +171,31 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+
+def _bivariate_poisson_btts_probability(home_lambda, away_lambda, shared_component):
+    """BTTS probability for a bivariate Poisson with a shared scoring component."""
+    shared = max(0.0, min(float(shared_component), float(home_lambda), float(away_lambda)))
+    probability = (1.0 - math.exp(-home_lambda) - math.exp(-away_lambda)
+                   + math.exp(-(home_lambda + away_lambda - shared)))
+    return max(0.0, min(1.0, probability))
+
+
+def _shared_goal_component(history, league_id=None, league_name=None, window=120, prior_strength=30.0):
+    """Estimate positive home/away goal covariance from prior same-league results."""
+    rows = [
+        row for row in history if valid_result(row)
+        and ((league_id is not None and str(row.get("leagueId")) == str(league_id))
+             or (league_id is None and league_name and row.get("league") == league_name)
+             or (league_id is None and not league_name))
+    ][-window:]
+    if len(rows) < 20:
+        return 0.0, len(rows)
+    home = [float(row["homeGoals"]) for row in rows]
+    away = [float(row["awayGoals"]) for row in rows]
+    covariance = mean([(h - mean(home)) * (a - mean(away)) for h, a in zip(home, away)])
+    return max(0.0, covariance) * len(rows) / (len(rows) + prior_strength), len(rows)
+
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_bivariate_btts=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -286,10 +310,19 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # the goal model. Venue-adjusted marginal Team-to-Score probabilities are
     # intentionally not multiplied here: doing so mixes two different models
     # and can distort the joint event probability.
-    raw_btts = sum(
+    independent_btts = sum(
         hp[i] * ap[j]
         for i in range(1, len(hp))
         for j in range(1, len(ap))
+    )
+    shared_goal_component, btts_covariance_samples = _shared_goal_component(
+        history, fixture.get("leagueId"), fixture.get("league")
+    )
+    raw_btts = (
+        _bivariate_poisson_btts_probability(
+            home_lambda, away_lambda,
+            min(shared_goal_component, 0.5 * min(home_lambda, away_lambda)),
+        ) if use_bivariate_btts else independent_btts
     )
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
@@ -425,7 +458,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "outcomePriorMatches": outcome_prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "bttsProbabilitySource": ("bivariate_poisson_shared_goal_component" if use_bivariate_btts else ("joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution")),\n            "independentBttsProbability": round(independent_btts, 4),\n            "sharedGoalComponent": round(shared_goal_component, 4),\n            "bttsCovarianceSamples": btts_covariance_samples,\n            "bivariateBttsApplied": bool(use_bivariate_btts),
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
             "leagueBttsRate": round(prior_btts, 4),
