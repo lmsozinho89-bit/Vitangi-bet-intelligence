@@ -106,6 +106,31 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=4,
         )
 
+    def test_outcome_market_priors_can_be_abated_without_removing_goal_priors(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        hybrid = estimate_fixture(
+            fixture, self.history,
+            use_market_priors=True,
+            use_outcome_market_priors=False,
+            use_elo=True,
+        )
+        no_priors = estimate_fixture(
+            fixture, self.history,
+            use_market_priors=False,
+            use_outcome_market_priors=False,
+            use_elo=True,
+        )
+        self.assertTrue(hybrid["marketPriorModel"]["applied"])
+        self.assertFalse(hybrid["marketPriorModel"]["outcomePriorsApplied"])
+        self.assertEqual(
+            hybrid["markets"]["straight_win"]["probability"],
+            no_priors["markets"]["straight_win"]["probability"],
+        )
+        self.assertNotEqual(
+            hybrid["markets"]["btts"]["probability"],
+            no_priors["markets"]["btts"]["probability"],
+        )
+
     def test_elo_component_is_isolated_to_straight_win_market(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         without_elo = estimate_fixture(
