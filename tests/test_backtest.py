@@ -1,6 +1,8 @@
 import unittest
+import json
+from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
+from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
 
 
 class BacktestTests(unittest.TestCase):
@@ -91,7 +93,7 @@ class BacktestTests(unittest.TestCase):
     def test_threshold_holdout_uses_its_own_training_only_calibrator(self):
         rows = [
             (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
-            for day in range(1, 151)
+            for day in range(1, 301)
         ]
         threshold_rows = [row for row in rows if row[0].day % 2 == 0]
         threshold_training, threshold_holdout, _ = _chronological_split(threshold_rows)
@@ -105,6 +107,41 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(selection["trainingObservations"], len(threshold_training))
         self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
         self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
+
+    def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
+        from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
+        kickoff = datetime(2026, 12, 1, 15, 0)
+        rows = [
+            {"date": "2025-11-30 15:00:00"},
+            {"date": "2026-04-01 12:00:00"},
+            {"date": "2026-08-01 12:00:00"},
+            {"date": "2026-12-01 09:00:00"},
+            {"date": "2026-12-02 09:00:00"},
+        ]
+        selected = _prior_history(rows, len(rows), kickoff)
+        self.assertEqual(BACKTEST_LOOKBACK_DAYS, 365)
+        self.assertEqual([row["date"] for row in selected], [
+            "2026-04-01 12:00:00",
+            "2026-08-01 12:00:00",
+        ])
+
+    def test_expanded_lookback_increases_real_history_evaluation_coverage(self):
+        history_path = Path("data/history.json")
+        if not history_path.exists():
+            self.skipTest("Repository historical dataset is unavailable.")
+        history = json.loads(history_path.read_text(encoding="utf-8")).get("fixtures", [])
+        report = evaluate(history)
+        over15 = report["markets"]["over_1_5"]["observations"]
+        self.assertGreater(over15, 330, "365-day lookback should evaluate more Over 1.5 cases than the former 90-day baseline.")
+        self.assertLess(report["skippedForInsufficientHistory"], 320)
+        self.assertIn("prior 365-day", report["method"])
+        self.assertEqual(report["modelValidation"], "NOT_APPROVED")
+        print("REAL_DATA_BACKTEST:", json.dumps({
+            "historyFixtures": report["historyFixtures"],
+            "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
+            "over_1_5_observations": over15,
+            "markets": {key: value["observations"] for key, value in report["markets"].items()},
+        }, sort_keys=True))
 
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
@@ -138,7 +175,8 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(_wilson_interval(0, 0))
 
     def test_platt_calibrator_requires_minimum_training_sample(self):
-        self.assertIsNone(_fit_platt_scaler([(0.7, 1)] * 49))
+        self.assertIsNone(_fit_platt_scaler([(0.7, 1)] * 99))
+        self.assertIsNotNone(_fit_platt_scaler([(0.7, 1), (0.3, 0)] * 50))
 
     def test_platt_calibrator_is_fitted_and_preserves_probability_order(self):
         rows = []
