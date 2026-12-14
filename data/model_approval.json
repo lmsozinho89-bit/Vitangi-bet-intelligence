@@ -114,7 +114,7 @@
         "training_sample": false,
         "holdout_sample": false,
         "calibrated_holdout_available": true,
-        "positive_brier_skill": false,
+        "positive_brier_skill": true,
         "calibration_gap": false,
         "expected_calibration_error": false,
         "maximum_calibration_error": false
@@ -122,24 +122,23 @@
       "failedChecks": [
         "training_sample",
         "holdout_sample",
-        "positive_brier_skill",
         "calibration_gap",
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 3,
-      "holdoutSelections": 0,
+      "trainingSelections": 2,
+      "holdoutSelections": 1,
       "calibratedHoldout": {
-        "observations": 0,
-        "brierScore": null,
-        "meanPredictedProbability": null,
-        "observedSuccessRate": null,
-        "absoluteCalibrationGap": null,
-        "expectedCalibrationError": null,
-        "maximumCalibrationError": null,
-        "logLoss": null,
-        "referenceBrierScore": null,
-        "brierSkillScore": null
+        "observations": 1,
+        "brierScore": 0.5697,
+        "meanPredictedProbability": 0.7548,
+        "observedSuccessRate": 0.0,
+        "absoluteCalibrationGap": 0.7548,
+        "expectedCalibrationError": 0.7548,
+        "maximumCalibrationError": 0.7548,
+        "logLoss": 1.4057,
+        "referenceBrierScore": 1.0,
+        "brierSkillScore": 0.4303
       }
     },
     "straight_win": {
@@ -803,7 +802,7 @@
             "training_sample": false,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
+            "positive_brier_skill": true,
             "calibration_gap": false,
             "expected_calibration_error": false,
             "maximum_calibration_error": false
@@ -811,7 +810,6 @@
           "failedChecks": [
             "training_sample",
             "holdout_sample",
-            "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
             "maximum_calibration_error"
@@ -820,15 +818,15 @@
           "holdoutSelections": 3,
           "calibratedHoldout": {
             "observations": 3,
-            "brierScore": 0.0539,
-            "meanPredictedProbability": 0.7682,
-            "observedSuccessRate": 1.0,
-            "absoluteCalibrationGap": 0.2318,
-            "expectedCalibrationError": 0.2318,
-            "maximumCalibrationError": 0.2318,
-            "logLoss": 0.2638,
-            "referenceBrierScore": 0.0,
-            "brierSkillScore": null
+            "brierScore": 0.2217,
+            "meanPredictedProbability": 0.7729,
+            "observedSuccessRate": 0.6667,
+            "absoluteCalibrationGap": 0.1062,
+            "expectedCalibrationError": 0.1062,
+            "maximumCalibrationError": 0.1062,
+            "logLoss": 0.6326,
+            "referenceBrierScore": 0.2222,
+            "brierSkillScore": 0.0024
           }
         },
         "straight_win": {
