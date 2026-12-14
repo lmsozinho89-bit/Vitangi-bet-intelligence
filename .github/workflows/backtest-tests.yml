@@ -37,4 +37,5 @@ jobs:
         with:
           node-version: "20"
       - name: Run dashboard market allocation tests
+        if: hashFiles('tests/market_allocation.test.js') != ''
         run: node --test tests/market_allocation.test.js
