@@ -12,7 +12,7 @@ from pathlib import Path
 try:
     from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 except ImportError:
-    from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
+    from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 
 THRESHOLDS = {
     "over_1_5": 0.80,
