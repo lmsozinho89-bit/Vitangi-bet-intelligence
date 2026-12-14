@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "modelApproval": "NOT_APPROVED",
+  "activationAllowed": false,
+  "readiness": "NOT_READY",
+  "holdoutCutoff": "2026-11-06",
+  "historyFixtures": 650,
+  "requiredMarkets": [
+    "over_1_5",
+    "home_team_to_score",
+    "away_team_to_score",
+    "btts",
+    "straight_win"
+  ],
+  "requirements": {
+    "minimum_training_selections": 100,
+    "minimum_holdout_selections": 50,
+    "minimum_brier_skill_score": 0.0,
+    "maximum_calibration_gap": 0.05,
+    "maximum_expected_calibration_error": 0.05,
+    "maximum_calibration_error": 0.1
+  },
+  "markets": {
+    "over_1_5": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": true,
+        "calibrated_holdout_available": true,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": true
+      },
+      "failedChecks": [
+        "training_sample",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error"
+      ],
+      "trainingSelections": 73,
+      "holdoutSelections": 93,
+      "calibratedHoldout": {
+        "observations": 93,
+        "brierScore": 0.1397,
+        "meanPredictedProbability": 0.9052,
+        "observedSuccessRate": 0.8387,
+        "absoluteCalibrationGap": 0.0665,
+        "expectedCalibrationError": 0.0665,
+        "maximumCalibrationError": 0.0665,
+        "logLoss": 0.4635,
+        "referenceBrierScore": 0.1386,
+        "brierSkillScore": -0.0077
+      }
+    },
+    "home_team_to_score": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": true,
+        "calibrated_holdout_available": true,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": false
+      },
+      "failedChecks": [
+        "training_sample",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 70,
+      "holdoutSelections": 88,
+      "calibratedHoldout": {
+        "observations": 88,
+        "brierScore": 0.1379,
+        "meanPredictedProbability": 0.7573,
+        "observedSuccessRate": 0.8636,
+        "absoluteCalibrationGap": 0.1064,
+        "expectedCalibrationError": 0.1552,
+        "maximumCalibrationError": 0.2368,
+        "logLoss": 0.4538,
+        "referenceBrierScore": 0.1324,
+        "brierSkillScore": -0.0417
+      }
+    },
+    "away_team_to_score": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": false,
+        "calibrated_holdout_available": false,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": false
+      },
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "calibrated_holdout_available",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 43,
+      "holdoutSelections": 41,
+      "calibratedHoldout": null
+    },
+    "btts": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": false,
+        "calibrated_holdout_available": false,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": false
+      },
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "calibrated_holdout_available",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 3,
+      "holdoutSelections": 5,
+      "calibratedHoldout": null
+    },
+    "straight_win": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": false,
+        "calibrated_holdout_available": false,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": false
+      },
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "calibrated_holdout_available",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 3,
+      "holdoutSelections": 11,
+      "calibratedHoldout": null
+    }
+  },
+  "missingMarkets": [],
+  "decision": "Do not approve or activate. At least one required market lacks sufficient independent evidence.",
+  "safety": [
+    "This report is a readiness assessment, not model approval.",
+    "A software test pass or high historical hit rate cannot approve the model.",
+    "Never treat missing, uncalibrated or undersampled evidence as a pass.",
+    "Approval must be explicit, versioned and independently reviewed."
+  ]
+}
