@@ -243,8 +243,9 @@ class ModelApprovalTests(unittest.TestCase):
             report["markets"]["team_to_score"]["status"],
             "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
         )
-        # Other required markets / league gates still prevent global sign-off.
-        self.assertEqual(report["readiness"], "NOT_READY")
+        # The selected Team-to-Score side is eligible; the weak opposite side
+        # does not veto it. All other required markets and league evidence pass.
+        self.assertEqual(report["readiness"], "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF")
         self.assertFalse(report["activationAllowed"])
 
     def test_market_readiness_is_reported_independently(self):
