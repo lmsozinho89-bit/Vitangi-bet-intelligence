@@ -22,10 +22,10 @@ THRESHOLDS = {
     "under_2_5": 0.75,
     "under_3_5": 0.75,
     "either_team_to_score": 0.80,
-    "home_team_to_score": 0.80,
-    "away_team_to_score": 0.80,
-    "btts": 0.75,
-    "straight_win": 0.75,
+    "home_team_to_score": 0.75,
+    "away_team_to_score": 0.75,
+    "btts": 0.70,
+    "straight_win": 0.70,
 }
 MIN_MATCHES = 5
 FORM_WINDOW = 8
