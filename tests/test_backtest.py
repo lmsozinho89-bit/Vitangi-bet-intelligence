@@ -136,6 +136,12 @@ class BacktestTests(unittest.TestCase):
         self.assertLess(report["skippedForInsufficientHistory"], 320)
         self.assertIn("prior 365-day", report["method"])
         self.assertEqual(report["modelValidation"], "NOT_APPROVED")
+        straight_comparison = report["modelVariantComparison"]["straight_win"]
+        self.assertEqual(
+            report["markets"]["straight_win"]["thresholdPerformance"]["observations"],
+            straight_comparison["baseline"]["thresholdPerformance"]["observations"],
+        )
+        self.assertIn("candidate", straight_comparison)
         print("REAL_DATA_BACKTEST:", json.dumps({
             "historyFixtures": report["historyFixtures"],
             "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
