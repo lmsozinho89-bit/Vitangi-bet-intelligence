@@ -55,6 +55,10 @@ def assess_market(market_data):
         "trainingSelections": selected.get("trainingObservations", 0),
         "holdoutSelections": selected.get("observations", 0),
         "calibratedHoldout": calibrated or None,
+        # Diagnostic threshold sweeps are shown to guide model development,
+        # but they never alter the production threshold or approval decision.
+        "thresholdSensitivity": (market_data or {}).get("thresholdSensitivity", []),
+        "thresholdSensitivityIsDiagnosticOnly": True,
     }
 
 
@@ -67,7 +71,8 @@ def assess_league(league_data):
         league_market = market_data.get(market) or {}
         holdout = league_market.get("chronologicalHoldout") or {}
         assessments[market] = assess_market({
-            "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
+            "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout"),
+            "thresholdSensitivity": holdout.get("thresholdSensitivity", []),
         })
     # Build this league's market-level view locally. Do not reference the
     # global report's variable here: assess_league is also called directly.
