@@ -1,0 +1,40 @@
+name: VITANGI regression tests
+
+on:
+  push:
+    branches:
+      - main
+      - "development/**"
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/backtest-tests.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/backtest-tests.yml"
+      - "index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run Python regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run dashboard market allocation tests
+        run: node --test tests/market_allocation.test.js
