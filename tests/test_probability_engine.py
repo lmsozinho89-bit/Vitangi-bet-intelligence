@@ -61,7 +61,14 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIn("venue rates", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
         prior_model = result["marketPriorModel"]
-        self.assertLessEqual(prior_model["adjustedBttsProbability"], prior_model["rawBttsProbability"])
+        self.assertGreaterEqual(
+            prior_model["adjustedBttsProbability"],
+            min(prior_model["rawBttsProbability"], prior_model["leagueBttsRate"]),
+        )
+        self.assertLessEqual(
+            prior_model["adjustedBttsProbability"],
+            max(prior_model["rawBttsProbability"], prior_model["leagueBttsRate"]),
+        )
         self.assertEqual(prior_model["formEvidenceMatches"], 8)
         self.assertEqual(prior_model["leaguePriorMatches"], 4)
         self.assertAlmostEqual(
