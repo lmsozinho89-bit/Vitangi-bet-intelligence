@@ -181,13 +181,19 @@ def _bivariate_poisson_btts_probability(home_lambda, away_lambda, shared_compone
 
 
 def _shared_goal_component(history, league_id=None, league_name=None, window=120, prior_strength=30.0):
-    """Estimate positive home/away goal covariance from prior same-league results."""
+    """Estimate positive home/away goal covariance from prior same-league results.
+
+    Refuse pooled cross-league estimates when the fixture has no league identity.
+    Sort by match date so the window is genuinely the most recent prior sample.
+    """
+    if league_id is None and not league_name:
+        return 0.0, 0
     rows = [
         row for row in history if valid_result(row)
         and ((league_id is not None and str(row.get("leagueId")) == str(league_id))
-             or (league_id is None and league_name and row.get("league") == league_name)
-             or (league_id is None and not league_name))
-    ][-window:]
+             or (league_id is None and league_name and row.get("league") == league_name))
+    ]
+    rows = sorted(rows, key=_recency_key)[-window:]
     if len(rows) < 20:
         return 0.0, len(rows)
     home = [float(row["homeGoals"]) for row in rows]
