@@ -18,7 +18,7 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-HISTORY_LOOKBACK_DAYS = 240  # Extend history gradually while keeping Sportmonks requests bounded
+HISTORY_LOOKBACK_DAYS = 365  # Build a full year of evidence without expanding competition coverage
 start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + timedelta(days=14)
 BASE = "https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
