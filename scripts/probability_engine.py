@@ -336,7 +336,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         scaler, calibration_method = _calibration_for_market(calibration_report, market)
         probability, calibration_applied = _calibrate_probability(raw_probability, scaler)
         threshold_met = probability >= threshold
-        approval_market = "team_to_score" if market in {"home_team_to_score", "away_team_to_score"} else market
+        approval_market = market
         model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
         qualified = threshold_met and model_validated
         entry = {

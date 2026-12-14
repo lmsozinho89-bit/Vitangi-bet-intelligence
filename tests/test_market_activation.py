@@ -29,6 +29,35 @@ class MarketActivationTests(unittest.TestCase):
         league["teamToScoreSideAssessments"]["sides"]["away_team_to_score"]["status"] = "NOT_READY"
         self.assertFalse(market_is_approved("team_to_score", 82, activation, report))
 
+    def test_away_team_to_score_can_be_reviewed_without_home_side_passing(self):
+        report = make_report()
+        league = report["leagueAssessments"]["82::Bundesliga"]
+        league["teamToScoreSideAssessments"] = {
+            "status": "NOT_READY",
+            "sides": {
+                "home_team_to_score": {"status": "NOT_READY"},
+                "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+            },
+        }
+        activation = make_activation(market="away_team_to_score")
+        self.assertTrue(market_is_approved("away_team_to_score", 82, activation, report))
+        self.assertFalse(market_is_approved("home_team_to_score", 82, activation, report))
+
+    def test_side_specific_approval_does_not_borrow_other_side_evidence(self):
+        report = make_report()
+        league = report["leagueAssessments"]["82::Bundesliga"]
+        league["teamToScoreSideAssessments"] = {
+            "status": "NOT_READY",
+            "sides": {
+                "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                "away_team_to_score": {"status": "NOT_READY"},
+            },
+        }
+        activation = make_activation(market="home_team_to_score")
+        self.assertTrue(market_is_approved("home_team_to_score", 82, activation, report))
+        activation["approvedMarkets"][0]["market"] = "away_team_to_score"
+        self.assertFalse(market_is_approved("away_team_to_score", 82, activation, report))
+
     def test_requires_explicit_approval_and_current_league_evidence(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
     def test_unapproved_market_stays_disabled(self):

@@ -26,7 +26,18 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
         ].filter(Boolean);
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
-        market = choices[0] || null;
+        const approvedChoices = choices.filter(choice => {
+          const probability = Number(choice.probability);
+          const minimum = Math.max(
+            Number(thresholds[item.key]) || 0,
+            Number(choice.minimum) || 0
+          );
+          return choice.modelValidated === true
+            && choice.decision === "QUALIFIED"
+            && Number.isFinite(probability)
+            && probability >= minimum;
+        });
+        market = approvedChoices[0] || choices[0] || null;
         if (market) selection = market.team + " to score";
       } else {
         market = markets[item.key] || null;
