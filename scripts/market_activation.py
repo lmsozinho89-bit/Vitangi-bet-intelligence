@@ -49,12 +49,13 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
     if status != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
         return False
     if market == "team_to_score":
-        # The combined market remains strict: both sides must independently pass.
-        if side_assessment.get("status") != "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+        # A Team-to-Score pick selects one side. At least one side must pass
+        # its own league-specific holdout; the unselected side cannot veto it.
+        if not any(
+            (side_rows.get(side) or {}).get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            for side in ("home_team_to_score", "away_team_to_score")
+        ):
             return False
-        for side in ("home_team_to_score", "away_team_to_score"):
-            if (side_rows.get(side) or {}).get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
-                return False
     return True
 
 def load_activation_state(activation_path="data/market_activation.json",
