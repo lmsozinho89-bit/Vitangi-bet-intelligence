@@ -90,23 +90,40 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
 
-    def test_threshold_holdout_uses_its_own_training_only_calibrator(self):
+    def test_threshold_holdout_calibration_is_selected_without_using_outer_holdout(self):
+        from scripts.backtest import _select_platt_scaler
+
         rows = [
             (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
             for day in range(1, 301)
         ]
         threshold_rows = [row for row in rows if row[0].day % 2 == 0]
-        threshold_training, threshold_holdout, _ = _chronological_split(threshold_rows)
-        expected_scaler = _fit_platt_scaler(threshold_training)
+        threshold_training, threshold_holdout, cutoff = _chronological_split(threshold_rows)
+        dated_training = [row for row in threshold_rows if row[0].date() < cutoff]
+        expected_scaler, expected_method = _select_platt_scaler(dated_training)
 
         result = _league_market_holdout(rows, threshold_rows)
         selection = result["thresholdSelectionHoldout"]
 
-        self.assertIsNotNone(expected_scaler)
-        self.assertEqual(selection["calibrationMethod"], expected_scaler)
         self.assertEqual(selection["trainingObservations"], len(threshold_training))
         self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
+        self.assertIn(expected_method, str(selection["calibrationMethod"]))
+        if expected_scaler is None:
+            self.assertEqual(selection["calibrationMethod"], expected_method)
+        else:
+            self.assertEqual(selection["calibrationMethod"]["selection"], expected_method)
         self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
+
+    def test_calibrator_is_rejected_when_inner_chronological_validation_does_not_improve(self):
+        from scripts.backtest import _select_platt_scaler
+
+        rows = [
+            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.8, int(day % 5 != 0))
+            for day in range(1, 301)
+        ]
+        scaler, method = _select_platt_scaler(rows)
+        self.assertIsNone(scaler)
+        self.assertEqual(method, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_VALIDATION")
 
     def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
