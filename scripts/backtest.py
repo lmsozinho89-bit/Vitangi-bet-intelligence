@@ -21,6 +21,7 @@ MARKET_NAMES = (
     "away_team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
+BACKTEST_LOOKBACK_DAYS = 365
 
 
 def parse_date(match):
@@ -183,7 +184,7 @@ def _sigmoid(value):
     return exp_value / (1 + exp_value)
 
 
-def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=50):
+def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=100):
     """Fit a regularized monotonic logistic calibrator on training predictions only."""
     if len(rows) < minimum_observations:
         return None
@@ -309,6 +310,15 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
     return diagnostics
 
 
+
+def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
+    """Return strictly pre-kickoff results inside the configured rolling window."""
+    cutoff = when - timedelta(days=lookback_days)
+    return [
+        row for row in ordered[:index]
+        if cutoff.date() <= parse_date(row).date() < when.date()
+    ]
+
 def _deduplicate_history(rows):
     """Remove duplicate provider fixtures before scoring or counting evidence.
 
@@ -361,10 +371,7 @@ def evaluate(history):
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
-        prior = [
-            row for row in ordered[:index]
-            if when - timedelta(days=90) <= parse_date(row) < when
-        ]
+        prior = _prior_history(ordered, index, when)
         prediction = estimate_fixture(actual, prior)
         if prediction.get("status") != "ESTIMATED":
             skipped += 1
@@ -537,7 +544,7 @@ def evaluate(history):
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
     return {
-        "method": "Chronological walk-forward; each prediction uses only prior 90-day results",
+        "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
         "duplicateFixturesRemoved": duplicate_fixtures_removed,
         "skippedForInsufficientHistory": skipped,
