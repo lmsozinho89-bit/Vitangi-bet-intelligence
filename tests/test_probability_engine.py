@@ -373,5 +373,27 @@ class ProbabilityEngineTests(unittest.TestCase):
             elo["homeWinComponent"], 0.7 - 0.5 * outcome["draw"], places=3,
         )
 
+    def test_extreme_elo_components_are_renormalized_to_one_x_two_distribution(self):
+        with patch(
+            "scripts.probability_engine.elo_ratings",
+            return_value={"expectedHomeScore": 1.0, "homeRating": 2400,
+                          "awayRating": 1000, "ratingDifference": 1400,
+                          "homeMatches": 20, "awayMatches": 20,
+                          "competition": 1, "method": "extreme-test"},
+        ):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                use_market_priors=False, use_elo=True,
+            )
+        outcomes = result["matchOutcomeProbabilities"]
+        self.assertAlmostEqual(
+            outcomes["homeWin"] + outcomes["draw"] + outcomes["awayWin"],
+            1.0, places=6,
+        )
+        self.assertAlmostEqual(outcomes["sum"], 1.0, places=6)
+        self.assertGreaterEqual(outcomes["homeWin"], 0.0)
+        self.assertGreaterEqual(outcomes["draw"], 0.0)
+        self.assertGreaterEqual(outcomes["awayWin"], 0.0)
+
 if __name__ == "__main__":
     unittest.main()
