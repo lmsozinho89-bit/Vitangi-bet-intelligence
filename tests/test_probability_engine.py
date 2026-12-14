@@ -112,6 +112,24 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=4,
         )
 
+    def test_straight_win_outcome_priors_are_disabled_by_default_but_goal_priors_remain(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        default = estimate_fixture(fixture, self.history, use_elo=True)
+        explicit_ablation = estimate_fixture(
+            fixture, self.history, use_market_priors=True,
+            use_outcome_market_priors=False, use_elo=True,
+        )
+        self.assertFalse(default["marketPriorModel"]["outcomePriorsApplied"])
+        self.assertTrue(default["marketPriorModel"]["applied"])
+        self.assertEqual(
+            default["markets"]["straight_win"]["probability"],
+            explicit_ablation["markets"]["straight_win"]["probability"],
+        )
+        self.assertEqual(
+            default["markets"]["btts"]["probability"],
+            explicit_ablation["markets"]["btts"]["probability"],
+        )
+
     def test_outcome_market_priors_can_be_abated_without_removing_goal_priors(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         hybrid = estimate_fixture(
