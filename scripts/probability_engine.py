@@ -236,7 +236,15 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     p_away_blank = 1 - away_team_to_score
     # Either Team to Score: at least one of the two teams scores one or more goals.
     either_team_to_score = 1 - (p_home_blank * p_away_blank)
-    raw_btts = home_team_to_score * away_team_to_score
+    # BTTS must come from the same joint scoreline distribution used by
+    # the goal model. Venue-adjusted marginal Team-to-Score probabilities are
+    # intentionally not multiplied here: doing so mixes two different models
+    # and can distort the joint event probability.
+    raw_btts = sum(
+        hp[i] * ap[j]
+        for i in range(1, len(hp))
+        for j in range(1, len(ap))
+    )
     btts = (
         (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
         if use_market_priors else raw_btts
@@ -329,6 +337,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "outcomePriorMatches": outcome_prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
+            "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
