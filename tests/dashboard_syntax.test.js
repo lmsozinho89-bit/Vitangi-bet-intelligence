@@ -44,3 +44,44 @@ test("runtime market allocation thresholds match the agreed policy", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.70,straight_win:0\.70,btts:0\.70\};/);
 });
+
+
+test("approval gate is visible and fails closed when its report is unavailable", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /id="approval-status"/);
+  assert.match(html, /id="approval-summary"/);
+  assert.match(html, /fetch\('\.\/data\/model_approval\.json'/);
+  assert.match(html, /activationAllowed===true/);
+  assert.match(html, /All markets remain NO BET until verified/);
+  assert.match(html, /not activated and is not a betting recommendation/);
+});
+
+test("approval dashboard reads the actual model approval report schema", () => {
+  const report = JSON.parse(fs.readFileSync("data/model_approval.json", "utf8"));
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.ok(report.markets && report.teamToScoreSideAssessments?.sides);
+  for (const key of ["over_1_5", "team_to_score", "btts", "straight_win"]) {
+    assert.ok(report.markets[key], "missing approval market: " + key);
+  }
+  assert.match(html, /report\.teamToScoreSideAssessments\?\.sides/);
+  assert.match(html, /m\.calibratedHoldout/);
+});
+
+
+test("dashboard exposes an install action and handles browser install events", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /id="install-app"/);
+  assert.match(html, /beforeinstallprompt/);
+  assert.match(html, /appinstalled/);
+  assert.match(html, /Add to Home screen/);
+});
+
+test("service worker refreshes all JSON data before using offline cache", () => {
+  const worker = fs.readFileSync("sw.js", "utf8");
+  assert.match(worker, /const CACHE_NAME = "vbi-shell-v6"/);
+  assert.match(worker, /isAppData/);
+  assert.match(worker, /\.json\$/);
+  assert.match(worker, /fetch\(event\.request, \{ cache: "no-store" \}\)/);
+  assert.match(worker, /X-VBI-Data-Source/);
+  assert.match(worker, /market_allocation\.js/);
+});
