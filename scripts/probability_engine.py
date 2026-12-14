@@ -332,6 +332,16 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         home_win = (1 - ELO_BLEND_WEIGHT) * home_win + ELO_BLEND_WEIGHT * elo_home_win
         away_win = (1 - ELO_BLEND_WEIGHT) * away_win + ELO_BLEND_WEIGHT * elo_away_win
 
+    # Clipping an extreme Elo component can otherwise leave the 1X2 vector
+    # with total mass below one. Renormalize after blending so all three
+    # mutually exclusive outcomes remain a coherent probability distribution.
+    outcome_total = home_win + draw_probability + away_win
+    if not math.isfinite(outcome_total) or outcome_total <= 0:
+        return {"status": "INSUFFICIENT_DATA", "markets": {}}
+    home_win /= outcome_total
+    draw_probability /= outcome_total
+    away_win /= outcome_total
+
     straight_selection = "HOME" if home_win >= away_win else "AWAY"
     straight_probability = max(home_win, away_win)
     values = {
