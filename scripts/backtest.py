@@ -512,6 +512,13 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         }),
     })
     diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
+    # Report the fixed threshold grid separately for each league and market.
+    # The cutoff comes from all league/market predictions, not from a
+    # threshold-filtered subset, so changing a diagnostic threshold cannot
+    # move the chronological boundary or leak holdout outcomes into training.
+    diagnostics["thresholdSensitivity"] = _threshold_sensitivity(
+        dated_rows, cutoff
+    )
     return diagnostics
 
 
