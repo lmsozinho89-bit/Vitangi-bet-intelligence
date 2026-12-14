@@ -41,7 +41,17 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
     if len(leagues) != 1:
         return False
     status = ((leagues[0].get("markets") or {}).get(market) or {}).get("status")
-    return status == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+    if status != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+        return False
+    if market == "team_to_score":
+        side_assessment = leagues[0].get("teamToScoreSideAssessments") or {}
+        if side_assessment.get("status") != "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+            return False
+        side_rows = side_assessment.get("sides") or {}
+        for side in ("home_team_to_score", "away_team_to_score"):
+            if (side_rows.get(side) or {}).get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+                return False
+    return True
 
 def load_activation_state(activation_path="data/market_activation.json",
                           report_path="data/model_approval.json"):

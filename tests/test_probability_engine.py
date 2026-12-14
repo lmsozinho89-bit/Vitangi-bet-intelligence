@@ -36,10 +36,10 @@ class ProbabilityEngineTests(unittest.TestCase):
             1.0, places=4
         )
         self.assertEqual(result["markets"]["either_team_to_score"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["btts"]["minimum"], 0.75)
-        self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["btts"]["minimum"], 0.70)
+        self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.70)
         for market in result["markets"].values():
             self.assertFalse(market["modelValidated"])
             self.assertEqual(market["decision"], "NO BET")
@@ -237,22 +237,18 @@ class ProbabilityEngineTests(unittest.TestCase):
             "modelVersion": MODEL_VERSION,
             "recentChronologicalHoldout": {
                 "markets": {
-                    "over_1_5": {
-                        "calibrationMethod": {
-                            "intercept": -1.0,
-                            "slope": 0.5,
-                            "strength": 1.0,
-                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
-                        }
-                    },
-                    "team_to_score": {
-                        "calibrationMethod": {
-                            "intercept": -0.5,
-                            "slope": 0.8,
-                            "strength": 1.0,
-                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
-                        }
-                    },
+                    "over_1_5": {"calibrationMethod": {
+                        "intercept": -1.0, "slope": 0.5, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
+                    "home_team_to_score": {"calibrationMethod": {
+                        "intercept": -0.5, "slope": 0.8, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
+                    "away_team_to_score": {"calibrationMethod": {
+                        "intercept": 0.5, "slope": 1.1, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
                 }
             },
         }
@@ -266,7 +262,9 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(over["thresholdMet"], over["probability"] >= over["minimum"])
         self.assertTrue(result["markets"]["home_team_to_score"]["calibrationApplied"])
         self.assertTrue(result["markets"]["away_team_to_score"]["calibrationApplied"])
-        self.assertIn("team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertIn("home_team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertIn("away_team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertNotIn("team_to_score", result["calibration"]["appliedMarkets"])
 
     def test_stale_calibration_version_is_not_applied(self):
         report = {

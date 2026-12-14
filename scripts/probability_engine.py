@@ -22,10 +22,10 @@ THRESHOLDS = {
     "under_2_5": 0.75,
     "under_3_5": 0.75,
     "either_team_to_score": 0.80,
-    "home_team_to_score": 0.80,
-    "away_team_to_score": 0.80,
-    "btts": 0.75,
-    "straight_win": 0.75,
+    "home_team_to_score": 0.75,
+    "away_team_to_score": 0.75,
+    "btts": 0.70,
+    "straight_win": 0.70,
 }
 MIN_MATCHES = 5
 FORM_WINDOW = 8
@@ -54,9 +54,8 @@ def _calibration_for_market(calibration_report, market):
         return None, "CALIBRATION_REPORT_MISSING"
     if calibration_report.get("modelVersion") != MODEL_VERSION:
         return None, "CALIBRATION_MODEL_VERSION_MISMATCH"
-    key = "team_to_score" if market in {"home_team_to_score", "away_team_to_score"} else market
     row = (
-        ((calibration_report.get("recentChronologicalHoldout") or {}).get("markets") or {}).get(key)
+        ((calibration_report.get("recentChronologicalHoldout") or {}).get("markets") or {}).get(market)
         or {}
     )
     method = row.get("calibrationMethod")
@@ -346,7 +345,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "modelValidated": model_validated,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
-        calibration_applied_markets[approval_market] = calibration_applied
+        calibration_applied_markets[market] = calibration_applied
         if market == "straight_win":
             entry["selection"] = straight_selection
             entry["homeWinProbability"] = round(home_win, 4)

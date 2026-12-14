@@ -58,6 +58,33 @@ def assess_market(market_data):
     }
 
 
+
+def assess_team_to_score_sides(market_data):
+    """Report home/away Team-to-Score evidence independently, never pooling sides."""
+    sides = {}
+    for side in ("home_team_to_score", "away_team_to_score"):
+        row = (market_data or {}).get(side) or {}
+        # recentChronologicalHoldout stores selected-pick evidence under
+        # each market's thresholdSelectionHoldout object.
+        selected = (
+            row.get("thresholdSelectionHoldout")
+            or (row.get("chronologicalHoldout") or {}).get("thresholdSelectionHoldout")
+            or {}
+        )
+        sides[side] = assess_market({
+            "thresholdSelectionHoldout": selected
+        })
+    ready = all(
+        result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        for result in sides.values()
+    )
+    return {
+        "status": "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
+        "sides": sides,
+        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other.",
+    }
+
+
 def assess_league(league_data):
     """Assess a league using only its own chronological selected-pick holdouts."""
     market_data = (league_data or {}).get("markets", {})
@@ -80,7 +107,8 @@ def assess_league(league_data):
         }
         for market, assessment in assessments.items()
     }
-    ready = not missing and all(
+    team_to_score_sides = assess_team_to_score_sides(market_data)
+    ready = not missing and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
     )
@@ -89,6 +117,7 @@ def assess_league(league_data):
         "league": (league_data or {}).get("league", "Unknown"),
         "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
         "markets": assessments,
+        "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(
@@ -111,6 +140,7 @@ def build_approval_report(backtest):
         market: assess_market(market_data.get(market))
         for market in REQUIRED_MARKETS
     }
+    team_to_score_sides = assess_team_to_score_sides(market_data)
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = (backtest or {}).get("leagueBreakdown", {})
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
@@ -132,9 +162,14 @@ def build_approval_report(backtest):
         }
         for market, assessment in assessments.items()
     }
-    all_ready = not missing and all_leagues_ready and all(
-        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-        for item in assessments.values()
+    all_ready = (
+        not missing
+        and all_leagues_ready
+        and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        and all(
+            item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            for item in assessments.values()
+        )
     )
     return {
         "schemaVersion": 1,
@@ -146,6 +181,7 @@ def build_approval_report(backtest):
         "requiredMarkets": list(REQUIRED_MARKETS),
         "requirements": dict(REQUIREMENTS),
         "markets": assessments,
+        "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(

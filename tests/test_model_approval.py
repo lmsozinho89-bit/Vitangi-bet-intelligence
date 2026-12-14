@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.model_approval import REQUIRED_MARKETS, assess_market, build_approval_report
+from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report
 
 
 def passing_market():
@@ -19,6 +19,45 @@ def passing_market():
 
 
 class ModelApprovalTests(unittest.TestCase):
+
+    def test_team_to_score_sides_are_assessed_independently(self):
+        sides = {
+            "home_team_to_score": {"thresholdSelectionHoldout": {
+                "trainingObservations": 285, "observations": 227,
+                "calibrated": {
+                    "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
+                    "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
+                },
+            }},
+            "away_team_to_score": {"thresholdSelectionHoldout": {
+                "trainingObservations": 49, "observations": 27,
+                "calibrated": {
+                    "brierSkillScore": -0.0284, "absoluteCalibrationGap": 0.0709,
+                    "expectedCalibrationError": 0.0709, "maximumCalibrationError": 0.0709,
+                },
+            }},
+        }
+        result = assess_team_to_score_sides(sides)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertEqual(
+            result["sides"]["home_team_to_score"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        self.assertEqual(result["sides"]["away_team_to_score"]["status"], "NOT_READY")
+        self.assertIn("training_sample", result["sides"]["away_team_to_score"]["failedChecks"])
+        self.assertIn("positive_brier_skill", result["sides"]["away_team_to_score"]["failedChecks"])
+
+    def test_missing_team_to_score_side_evidence_fails_closed(self):
+        result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
+            "trainingObservations": 200, "observations": 150,
+            "calibrated": {
+                "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
+            },
+        }}})
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
+
     def test_team_to_score_is_one_required_market(self):
         from scripts.model_approval import REQUIRED_MARKETS
         self.assertIn("team_to_score", REQUIRED_MARKETS)
@@ -73,6 +112,14 @@ class ModelApprovalTests(unittest.TestCase):
                 "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
             }} for name in REQUIRED_MARKETS
         }
+        for side in ("home_team_to_score", "away_team_to_score"):
+            league_markets[side] = {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }}
+        markets.update({
+            side: passing_market()
+            for side in ("home_team_to_score", "away_team_to_score")
+        })
         report = build_approval_report({
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
@@ -92,11 +139,24 @@ class ModelApprovalTests(unittest.TestCase):
                     "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
                 }
             }
+        for side in ("home_team_to_score", "away_team_to_score"):
+            league_markets[side] = {
+                "chronologicalHoldout": {
+                    "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+                }
+            }
+        side_markets = {
+            side: passing_market()
+            for side in ("home_team_to_score", "away_team_to_score")
+        }
         backtest = {
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
-                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+                "markets": {
+                    **{name: passing_market() for name in REQUIRED_MARKETS},
+                    **side_markets,
+                },
             },
             "leagueBreakdown": {
                 "82::Bundesliga": {
@@ -138,6 +198,45 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["leagueAssessments"]["271::Superliga"]["status"], "NOT_READY")
         self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 1)
+        self.assertFalse(report["activationAllowed"])
+
+    def test_weak_team_to_score_side_blocks_global_readiness(self):
+        weak_side = passing_market()
+        weak_side["thresholdSelectionHoldout"].update({
+            "trainingObservations": 49,
+            "observations": 27,
+            "calibrated": {
+                "brierSkillScore": -0.0284,
+                "absoluteCalibrationGap": 0.0709,
+                "expectedCalibrationError": 0.0709,
+                "maximumCalibrationError": 0.0709,
+            },
+        })
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        markets["home_team_to_score"] = passing_market()
+        markets["away_team_to_score"] = weak_side
+        league_markets = {
+            name: {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }} for name in REQUIRED_MARKETS
+        }
+        league_markets["home_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+        }}
+        league_markets["away_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": weak_side["thresholdSelectionHoldout"]
+        }}
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01", "markets": markets
+            },
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+            }},
+        })
+        self.assertEqual(report["teamToScoreSideAssessments"]["status"], "NOT_READY")
+        self.assertEqual(report["readiness"], "NOT_READY")
         self.assertFalse(report["activationAllowed"])
 
     def test_market_readiness_is_reported_independently(self):
