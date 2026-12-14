@@ -86,7 +86,6 @@ def assess_league(league_data):
     """Assess a league using only its own chronological selected-pick holdouts."""
     market_data = (league_data or {}).get("markets", {})
     assessments = {}
-    team_to_score_sides = assess_team_to_score_sides(market_data)\n    team_to_score_sides = assess_team_to_score_sides(market_data)
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     for market in REQUIRED_MARKETS:
         league_market = market_data.get(market) or {}
