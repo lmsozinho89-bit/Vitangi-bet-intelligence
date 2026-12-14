@@ -5651,7 +5651,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 269,
+                "holdoutSelections": 65,
+                "holdoutHitRate": 0.8462,
+                "holdoutBrierScore": 0.1331,
+                "trainingBaseRate": 0.8104,
+                "holdoutReferenceBrierScore": 0.1315,
+                "holdoutBrierSkillScore": -0.0125,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 263,
+                "holdoutSelections": 64,
+                "holdoutHitRate": 0.8594,
+                "holdoutBrierScore": 0.1302,
+                "trainingBaseRate": 0.8061,
+                "holdoutReferenceBrierScore": 0.1237,
+                "holdoutBrierSkillScore": -0.0524,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 256,
+                "holdoutSelections": 62,
+                "holdoutHitRate": 0.871,
+                "holdoutBrierScore": 0.1258,
+                "trainingBaseRate": 0.8086,
+                "holdoutReferenceBrierScore": 0.1163,
+                "holdoutBrierSkillScore": -0.0819,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 229,
+                "holdoutSelections": 61,
+                "holdoutHitRate": 0.8689,
+                "holdoutBrierScore": 0.1264,
+                "trainingBaseRate": 0.821,
+                "holdoutReferenceBrierScore": 0.1162,
+                "holdoutBrierSkillScore": -0.087,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 187,
+                "holdoutSelections": 50,
+                "holdoutHitRate": 0.84,
+                "holdoutBrierScore": 0.1384,
+                "trainingBaseRate": 0.8075,
+                "holdoutReferenceBrierScore": 0.1355,
+                "holdoutBrierSkillScore": -0.022,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 144,
+                "holdoutSelections": 36,
+                "holdoutHitRate": 0.8333,
+                "holdoutBrierScore": 0.1427,
+                "trainingBaseRate": 0.8264,
+                "holdoutReferenceBrierScore": 0.1389,
+                "holdoutBrierSkillScore": -0.0273,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 86,
+                "holdoutSelections": 23,
+                "holdoutHitRate": 0.8261,
+                "holdoutBrierScore": 0.1496,
+                "trainingBaseRate": 0.8605,
+                "holdoutReferenceBrierScore": 0.1448,
+                "holdoutBrierSkillScore": -0.0328,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "over_2_5": {
@@ -5813,7 +5892,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 159,
+                "holdoutSelections": 44,
+                "holdoutHitRate": 0.5909,
+                "holdoutBrierScore": 0.2584,
+                "trainingBaseRate": 0.6415,
+                "holdoutReferenceBrierScore": 0.2443,
+                "holdoutBrierSkillScore": -0.0576,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 127,
+                "holdoutSelections": 33,
+                "holdoutHitRate": 0.5758,
+                "holdoutBrierScore": 0.265,
+                "trainingBaseRate": 0.6693,
+                "holdoutReferenceBrierScore": 0.253,
+                "holdoutBrierSkillScore": -0.0474,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 92,
+                "holdoutSelections": 23,
+                "holdoutHitRate": 0.5217,
+                "holdoutBrierScore": 0.2873,
+                "trainingBaseRate": 0.6848,
+                "holdoutReferenceBrierScore": 0.2761,
+                "holdoutBrierSkillScore": -0.0405,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 62,
+                "holdoutSelections": 13,
+                "holdoutHitRate": 0.5385,
+                "holdoutBrierScore": 0.2896,
+                "trainingBaseRate": 0.6613,
+                "holdoutReferenceBrierScore": 0.2636,
+                "holdoutBrierSkillScore": -0.0986,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 24,
+                "holdoutSelections": 6,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2223,
+                "trainingBaseRate": 0.6667,
+                "holdoutReferenceBrierScore": 0.2222,
+                "holdoutBrierSkillScore": -0.0004,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 15,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0296,
+                "trainingBaseRate": 0.6,
+                "holdoutReferenceBrierScore": 0.16,
+                "holdoutBrierSkillScore": 0.8148,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 4,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.75,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_2_5": {
@@ -5975,7 +6133,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 46,
+                "holdoutSelections": 7,
+                "holdoutHitRate": 0.5714,
+                "holdoutBrierScore": 0.24,
+                "trainingBaseRate": 0.3696,
+                "holdoutReferenceBrierScore": 0.2856,
+                "holdoutBrierSkillScore": 0.1599,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 20,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.2179,
+                "trainingBaseRate": 0.3,
+                "holdoutReferenceBrierScore": 0.39,
+                "holdoutBrierSkillScore": 0.4412,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 11,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.3086,
+                "trainingBaseRate": 0.1818,
+                "holdoutReferenceBrierScore": 0.3512,
+                "holdoutBrierSkillScore": 0.1214,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 3,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.3086,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": 0.5,
+                "holdoutBrierSkillScore": 0.3828,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 1,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_3_5": {
@@ -6137,7 +6374,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 190,
+                "holdoutSelections": 44,
+                "holdoutHitRate": 0.6136,
+                "holdoutBrierScore": 0.2455,
+                "trainingBaseRate": 0.6526,
+                "holdoutReferenceBrierScore": 0.2386,
+                "holdoutBrierSkillScore": -0.0288,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 159,
+                "holdoutSelections": 38,
+                "holdoutHitRate": 0.5789,
+                "holdoutBrierScore": 0.2524,
+                "trainingBaseRate": 0.6604,
+                "holdoutReferenceBrierScore": 0.2504,
+                "holdoutBrierSkillScore": -0.0082,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 124,
+                "holdoutSelections": 30,
+                "holdoutHitRate": 0.6,
+                "holdoutBrierScore": 0.2503,
+                "trainingBaseRate": 0.6855,
+                "holdoutReferenceBrierScore": 0.2473,
+                "holdoutBrierSkillScore": -0.0121,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 99,
+                "holdoutSelections": 17,
+                "holdoutHitRate": 0.7059,
+                "holdoutBrierScore": 0.2173,
+                "trainingBaseRate": 0.6869,
+                "holdoutReferenceBrierScore": 0.208,
+                "holdoutBrierSkillScore": -0.0448,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 54,
+                "holdoutSelections": 7,
+                "holdoutHitRate": 0.7143,
+                "holdoutBrierScore": 0.2216,
+                "trainingBaseRate": 0.6852,
+                "holdoutReferenceBrierScore": 0.2049,
+                "holdoutBrierSkillScore": -0.0812,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 22,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.2155,
+                "trainingBaseRate": 0.6364,
+                "holdoutReferenceBrierScore": 0.2004,
+                "holdoutBrierSkillScore": -0.0751,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 10,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.4034,
+                "trainingBaseRate": 0.5,
+                "holdoutReferenceBrierScore": 0.25,
+                "holdoutBrierSkillScore": -0.6138,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "either_team_to_score": {
@@ -6299,7 +6615,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 268,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.944,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0308,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "home_team_to_score": {
@@ -6461,7 +6856,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 269,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7879,
+                "holdoutBrierScore": 0.1725,
+                "trainingBaseRate": 0.7993,
+                "holdoutReferenceBrierScore": 0.1673,
+                "holdoutBrierSkillScore": -0.0312,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 264,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7879,
+                "holdoutBrierScore": 0.1725,
+                "trainingBaseRate": 0.7992,
+                "holdoutReferenceBrierScore": 0.1673,
+                "holdoutBrierSkillScore": -0.0312,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 251,
+                "holdoutSelections": 64,
+                "holdoutHitRate": 0.7812,
+                "holdoutBrierScore": 0.1733,
+                "trainingBaseRate": 0.8048,
+                "holdoutReferenceBrierScore": 0.1715,
+                "holdoutBrierSkillScore": -0.011,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 231,
+                "holdoutSelections": 63,
+                "holdoutHitRate": 0.7778,
+                "holdoutBrierScore": 0.1746,
+                "trainingBaseRate": 0.7965,
+                "holdoutReferenceBrierScore": 0.1732,
+                "holdoutBrierSkillScore": -0.0079,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 188,
+                "holdoutSelections": 46,
+                "holdoutHitRate": 0.7826,
+                "holdoutBrierScore": 0.1702,
+                "trainingBaseRate": 0.8085,
+                "holdoutReferenceBrierScore": 0.1708,
+                "holdoutBrierSkillScore": 0.0038,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 135,
+                "holdoutSelections": 32,
+                "holdoutHitRate": 0.7812,
+                "holdoutBrierScore": 0.1705,
+                "trainingBaseRate": 0.8222,
+                "holdoutReferenceBrierScore": 0.1726,
+                "holdoutBrierSkillScore": 0.012,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 74,
+                "holdoutSelections": 14,
+                "holdoutHitRate": 0.9286,
+                "holdoutBrierScore": 0.0666,
+                "trainingBaseRate": 0.8514,
+                "holdoutReferenceBrierScore": 0.0723,
+                "holdoutBrierSkillScore": 0.0781,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "away_team_to_score": {
@@ -6623,7 +7097,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 264,
+                "holdoutSelections": 64,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.1841,
+                "trainingBaseRate": 0.7386,
+                "holdoutReferenceBrierScore": 0.1876,
+                "holdoutBrierSkillScore": 0.0187,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 256,
+                "holdoutSelections": 63,
+                "holdoutHitRate": 0.746,
+                "holdoutBrierScore": 0.1843,
+                "trainingBaseRate": 0.7383,
+                "holdoutReferenceBrierScore": 0.1895,
+                "holdoutBrierSkillScore": 0.0277,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 238,
+                "holdoutSelections": 58,
+                "holdoutHitRate": 0.7241,
+                "holdoutBrierScore": 0.1889,
+                "trainingBaseRate": 0.7395,
+                "holdoutReferenceBrierScore": 0.2,
+                "holdoutBrierSkillScore": 0.0556,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 197,
+                "holdoutSelections": 48,
+                "holdoutHitRate": 0.7708,
+                "holdoutBrierScore": 0.17,
+                "trainingBaseRate": 0.7411,
+                "holdoutReferenceBrierScore": 0.1775,
+                "holdoutBrierSkillScore": 0.0424,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 149,
+                "holdoutSelections": 36,
+                "holdoutHitRate": 0.8056,
+                "holdoutBrierScore": 0.1497,
+                "trainingBaseRate": 0.7248,
+                "holdoutReferenceBrierScore": 0.1632,
+                "holdoutBrierSkillScore": 0.0825,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 87,
+                "holdoutSelections": 20,
+                "holdoutHitRate": 0.9,
+                "holdoutBrierScore": 0.0939,
+                "trainingBaseRate": 0.7126,
+                "holdoutReferenceBrierScore": 0.1251,
+                "holdoutBrierSkillScore": 0.2497,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 38,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0154,
+                "trainingBaseRate": 0.8421,
+                "holdoutReferenceBrierScore": 0.0249,
+                "holdoutBrierSkillScore": 0.3834,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "team_to_score": {
@@ -6749,7 +7302,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.786,
+                "holdoutReferenceBrierScore": 0.1498,
+                "holdoutBrierSkillScore": 0.0057,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.786,
+                "holdoutReferenceBrierScore": 0.1498,
+                "holdoutBrierSkillScore": 0.0057,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 270,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.7852,
+                "holdoutReferenceBrierScore": 0.1498,
+                "holdoutBrierSkillScore": 0.006,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 260,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.7846,
+                "holdoutReferenceBrierScore": 0.1499,
+                "holdoutBrierSkillScore": 0.0063,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 236,
+                "holdoutSelections": 58,
+                "holdoutHitRate": 0.8276,
+                "holdoutBrierScore": 0.1426,
+                "trainingBaseRate": 0.7924,
+                "holdoutReferenceBrierScore": 0.1439,
+                "holdoutBrierSkillScore": 0.009,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 180,
+                "holdoutSelections": 46,
+                "holdoutHitRate": 0.8261,
+                "holdoutBrierScore": 0.1417,
+                "trainingBaseRate": 0.8111,
+                "holdoutReferenceBrierScore": 0.1439,
+                "holdoutBrierSkillScore": 0.0154,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 103,
+                "holdoutSelections": 18,
+                "holdoutHitRate": 0.9444,
+                "holdoutBrierScore": 0.0552,
+                "trainingBaseRate": 0.8447,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.115,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "btts": {
@@ -6911,7 +7543,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 197,
+                "holdoutSelections": 52,
+                "holdoutHitRate": 0.6154,
+                "holdoutBrierScore": 0.2384,
+                "trainingBaseRate": 0.5888,
+                "holdoutReferenceBrierScore": 0.2374,
+                "holdoutBrierSkillScore": -0.0043,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 126,
+                "holdoutSelections": 32,
+                "holdoutHitRate": 0.5625,
+                "holdoutBrierScore": 0.2491,
+                "trainingBaseRate": 0.6349,
+                "holdoutReferenceBrierScore": 0.2513,
+                "holdoutBrierSkillScore": 0.009,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 61,
+                "holdoutSelections": 13,
+                "holdoutHitRate": 0.5385,
+                "holdoutBrierScore": 0.2585,
+                "trainingBaseRate": 0.6393,
+                "holdoutReferenceBrierScore": 0.2587,
+                "holdoutBrierSkillScore": 0.0009,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 14,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0813,
+                "trainingBaseRate": 0.8571,
+                "holdoutReferenceBrierScore": 0.0204,
+                "holdoutBrierSkillScore": -2.9829,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 4,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 1.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "straight_win": {
@@ -7034,7 +7745,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 12,
+                "holdoutSelections": 5,
+                "holdoutHitRate": 0.4,
+                "holdoutBrierScore": 0.2788,
+                "trainingBaseRate": 0.5833,
+                "holdoutReferenceBrierScore": 0.2736,
+                "holdoutBrierSkillScore": -0.019,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 4,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 0.0,
+                "holdoutBrierScore": 0.372,
+                "trainingBaseRate": 0.25,
+                "holdoutReferenceBrierScore": 0.0625,
+                "holdoutBrierSkillScore": -4.9516,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         }
       },
@@ -8920,7 +9710,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 319,
+                "holdoutSelections": 93,
+                "holdoutHitRate": 0.8172,
+                "holdoutBrierScore": 0.1523,
+                "trainingBaseRate": 0.7806,
+                "holdoutReferenceBrierScore": 0.1507,
+                "holdoutBrierSkillScore": -0.0106,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 305,
+                "holdoutSelections": 89,
+                "holdoutHitRate": 0.8315,
+                "holdoutBrierScore": 0.1481,
+                "trainingBaseRate": 0.7869,
+                "holdoutReferenceBrierScore": 0.1421,
+                "holdoutBrierSkillScore": -0.0419,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 284,
+                "holdoutSelections": 86,
+                "holdoutHitRate": 0.8256,
+                "holdoutBrierScore": 0.1484,
+                "trainingBaseRate": 0.7923,
+                "holdoutReferenceBrierScore": 0.1451,
+                "holdoutBrierSkillScore": -0.0229,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 246,
+                "holdoutSelections": 80,
+                "holdoutHitRate": 0.8375,
+                "holdoutBrierScore": 0.1431,
+                "trainingBaseRate": 0.7846,
+                "holdoutReferenceBrierScore": 0.1389,
+                "holdoutBrierSkillScore": -0.03,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 167,
+                "holdoutSelections": 69,
+                "holdoutHitRate": 0.8406,
+                "holdoutBrierScore": 0.1412,
+                "trainingBaseRate": 0.7904,
+                "holdoutReferenceBrierScore": 0.1365,
+                "holdoutBrierSkillScore": -0.0339,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 108,
+                "holdoutSelections": 46,
+                "holdoutHitRate": 0.8261,
+                "holdoutBrierScore": 0.1513,
+                "trainingBaseRate": 0.7963,
+                "holdoutReferenceBrierScore": 0.1446,
+                "holdoutBrierSkillScore": -0.0469,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 61,
+                "holdoutSelections": 19,
+                "holdoutHitRate": 0.7895,
+                "holdoutBrierScore": 0.1837,
+                "trainingBaseRate": 0.8361,
+                "holdoutReferenceBrierScore": 0.1684,
+                "holdoutBrierSkillScore": -0.0911,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "over_2_5": {
@@ -9082,7 +9951,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 128,
+                "holdoutSelections": 55,
+                "holdoutHitRate": 0.6182,
+                "holdoutBrierScore": 0.238,
+                "trainingBaseRate": 0.4922,
+                "holdoutReferenceBrierScore": 0.2519,
+                "holdoutBrierSkillScore": 0.0554,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 91,
+                "holdoutSelections": 37,
+                "holdoutHitRate": 0.6486,
+                "holdoutBrierScore": 0.2348,
+                "trainingBaseRate": 0.4835,
+                "holdoutReferenceBrierScore": 0.2552,
+                "holdoutBrierSkillScore": 0.0797,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 65,
+                "holdoutSelections": 21,
+                "holdoutHitRate": 0.619,
+                "holdoutBrierScore": 0.2467,
+                "trainingBaseRate": 0.5231,
+                "holdoutReferenceBrierScore": 0.245,
+                "holdoutBrierSkillScore": -0.0067,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 32,
+                "holdoutSelections": 14,
+                "holdoutHitRate": 0.6429,
+                "holdoutBrierScore": 0.244,
+                "trainingBaseRate": 0.5938,
+                "holdoutReferenceBrierScore": 0.232,
+                "holdoutBrierSkillScore": -0.0519,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 20,
+                "holdoutSelections": 10,
+                "holdoutHitRate": 0.6,
+                "holdoutBrierScore": 0.2686,
+                "trainingBaseRate": 0.7,
+                "holdoutReferenceBrierScore": 0.25,
+                "holdoutBrierSkillScore": -0.0743,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 9,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.1855,
+                "trainingBaseRate": 0.6667,
+                "holdoutReferenceBrierScore": 0.1944,
+                "holdoutBrierSkillScore": 0.046,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 5,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0192,
+                "trainingBaseRate": 0.8,
+                "holdoutReferenceBrierScore": 0.04,
+                "holdoutBrierSkillScore": 0.5191,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_2_5": {
@@ -9244,7 +10192,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 93,
+                "holdoutSelections": 14,
+                "holdoutHitRate": 0.3571,
+                "holdoutBrierScore": 0.3187,
+                "trainingBaseRate": 0.4516,
+                "holdoutReferenceBrierScore": 0.2385,
+                "holdoutBrierSkillScore": -0.3363,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 54,
+                "holdoutSelections": 10,
+                "holdoutHitRate": 0.3,
+                "holdoutBrierScore": 0.3435,
+                "trainingBaseRate": 0.537,
+                "holdoutReferenceBrierScore": 0.2662,
+                "holdoutBrierSkillScore": -0.2906,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 30,
+                "holdoutSelections": 6,
+                "holdoutHitRate": 0.3333,
+                "holdoutBrierScore": 0.3515,
+                "trainingBaseRate": 0.6,
+                "holdoutReferenceBrierScore": 0.2933,
+                "holdoutBrierSkillScore": -0.1981,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 13,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.3065,
+                "trainingBaseRate": 0.6154,
+                "holdoutReferenceBrierScore": 0.2633,
+                "holdoutBrierSkillScore": -0.1641,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 5,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.6,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 1,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 1,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_3_5": {
@@ -9406,7 +10433,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 279,
+                "holdoutSelections": 77,
+                "holdoutHitRate": 0.6104,
+                "holdoutBrierScore": 0.2536,
+                "trainingBaseRate": 0.6774,
+                "holdoutReferenceBrierScore": 0.2423,
+                "holdoutBrierSkillScore": -0.0467,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 245,
+                "holdoutSelections": 63,
+                "holdoutHitRate": 0.6032,
+                "holdoutBrierScore": 0.2581,
+                "trainingBaseRate": 0.6694,
+                "holdoutReferenceBrierScore": 0.2437,
+                "holdoutBrierSkillScore": -0.0589,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 221,
+                "holdoutSelections": 46,
+                "holdoutHitRate": 0.6304,
+                "holdoutBrierScore": 0.2592,
+                "trainingBaseRate": 0.6471,
+                "holdoutReferenceBrierScore": 0.2333,
+                "holdoutBrierSkillScore": -0.1111,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 177,
+                "holdoutSelections": 30,
+                "holdoutHitRate": 0.6333,
+                "holdoutBrierScore": 0.2717,
+                "trainingBaseRate": 0.6328,
+                "holdoutReferenceBrierScore": 0.2322,
+                "holdoutBrierSkillScore": -0.1701,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 109,
+                "holdoutSelections": 16,
+                "holdoutHitRate": 0.5625,
+                "holdoutBrierScore": 0.3288,
+                "trainingBaseRate": 0.6514,
+                "holdoutReferenceBrierScore": 0.254,
+                "holdoutBrierSkillScore": -0.2945,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 57,
+                "holdoutSelections": 10,
+                "holdoutHitRate": 0.4,
+                "holdoutBrierScore": 0.4391,
+                "trainingBaseRate": 0.7193,
+                "holdoutReferenceBrierScore": 0.342,
+                "holdoutBrierSkillScore": -0.2842,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 27,
+                "holdoutSelections": 5,
+                "holdoutHitRate": 0.6,
+                "holdoutBrierScore": 0.3261,
+                "trainingBaseRate": 0.7037,
+                "holdoutReferenceBrierScore": 0.2508,
+                "holdoutBrierSkillScore": -0.3003,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "either_team_to_score": {
@@ -9532,7 +10638,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 330,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9364,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.0258,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 330,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9364,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.0258,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 330,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9364,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.0258,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 330,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9364,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.0258,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 329,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9362,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.0254,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 326,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.9387,
+                "holdoutReferenceBrierScore": 0.0318,
+                "holdoutBrierSkillScore": -0.0303,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 321,
+                "holdoutSelections": 91,
+                "holdoutHitRate": 0.967,
+                "holdoutBrierScore": 0.0329,
+                "trainingBaseRate": 0.9408,
+                "holdoutReferenceBrierScore": 0.0326,
+                "holdoutBrierSkillScore": -0.0112,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "home_team_to_score": {
@@ -9658,7 +10843,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 324,
+                "holdoutSelections": 91,
+                "holdoutHitRate": 0.7582,
+                "holdoutBrierScore": 0.1907,
+                "trainingBaseRate": 0.7963,
+                "holdoutReferenceBrierScore": 0.1848,
+                "holdoutBrierSkillScore": -0.032,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 319,
+                "holdoutSelections": 88,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.1916,
+                "trainingBaseRate": 0.7962,
+                "holdoutReferenceBrierScore": 0.1896,
+                "holdoutBrierSkillScore": -0.0105,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 300,
+                "holdoutSelections": 81,
+                "holdoutHitRate": 0.7531,
+                "holdoutBrierScore": 0.1908,
+                "trainingBaseRate": 0.8033,
+                "holdoutReferenceBrierScore": 0.1885,
+                "holdoutBrierSkillScore": -0.0125,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 272,
+                "holdoutSelections": 72,
+                "holdoutHitRate": 0.7639,
+                "holdoutBrierScore": 0.1869,
+                "trainingBaseRate": 0.8051,
+                "holdoutReferenceBrierScore": 0.1821,
+                "holdoutBrierSkillScore": -0.0267,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 224,
+                "holdoutSelections": 56,
+                "holdoutHitRate": 0.7857,
+                "holdoutBrierScore": 0.1798,
+                "trainingBaseRate": 0.8348,
+                "holdoutReferenceBrierScore": 0.1708,
+                "holdoutBrierSkillScore": -0.0529,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 163,
+                "holdoutSelections": 41,
+                "holdoutHitRate": 0.7317,
+                "holdoutBrierScore": 0.2147,
+                "trainingBaseRate": 0.8221,
+                "holdoutReferenceBrierScore": 0.2045,
+                "holdoutBrierSkillScore": -0.0501,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 86,
+                "holdoutSelections": 26,
+                "holdoutHitRate": 0.8077,
+                "holdoutBrierScore": 0.1671,
+                "trainingBaseRate": 0.8837,
+                "holdoutReferenceBrierScore": 0.1611,
+                "holdoutBrierSkillScore": -0.037,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "away_team_to_score": {
@@ -9784,7 +11048,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 281,
+                "holdoutSelections": 90,
+                "holdoutHitRate": 0.7889,
+                "holdoutBrierScore": 0.1757,
+                "trainingBaseRate": 0.6868,
+                "holdoutReferenceBrierScore": 0.177,
+                "holdoutBrierSkillScore": 0.0073,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 252,
+                "holdoutSelections": 85,
+                "holdoutHitRate": 0.7882,
+                "holdoutBrierScore": 0.1739,
+                "trainingBaseRate": 0.6825,
+                "holdoutReferenceBrierScore": 0.1781,
+                "holdoutBrierSkillScore": 0.0237,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 199,
+                "holdoutSelections": 70,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1673,
+                "trainingBaseRate": 0.6884,
+                "holdoutReferenceBrierScore": 0.1724,
+                "holdoutBrierSkillScore": 0.0296,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 140,
+                "holdoutSelections": 57,
+                "holdoutHitRate": 0.807,
+                "holdoutBrierScore": 0.1626,
+                "trainingBaseRate": 0.7286,
+                "holdoutReferenceBrierScore": 0.1619,
+                "holdoutBrierSkillScore": -0.0043,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 81,
+                "holdoutSelections": 46,
+                "holdoutHitRate": 0.7826,
+                "holdoutBrierScore": 0.1739,
+                "trainingBaseRate": 0.7284,
+                "holdoutReferenceBrierScore": 0.1731,
+                "holdoutBrierSkillScore": -0.0047,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 46,
+                "holdoutSelections": 28,
+                "holdoutHitRate": 0.7857,
+                "holdoutBrierScore": 0.1738,
+                "trainingBaseRate": 0.6739,
+                "holdoutReferenceBrierScore": 0.1809,
+                "holdoutBrierSkillScore": 0.0392,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 12,
+                "holdoutSelections": 13,
+                "holdoutHitRate": 0.7692,
+                "holdoutBrierScore": 0.1882,
+                "trainingBaseRate": 0.75,
+                "holdoutReferenceBrierScore": 0.1779,
+                "holdoutBrierSkillScore": -0.0577,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "team_to_score": {
@@ -9910,7 +11253,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 328,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7766,
+                "holdoutBrierScore": 0.1801,
+                "trainingBaseRate": 0.7927,
+                "holdoutReferenceBrierScore": 0.1738,
+                "holdoutBrierSkillScore": -0.0365,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 327,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7766,
+                "holdoutBrierScore": 0.1801,
+                "trainingBaseRate": 0.792,
+                "holdoutReferenceBrierScore": 0.1737,
+                "holdoutBrierSkillScore": -0.0366,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 322,
+                "holdoutSelections": 90,
+                "holdoutHitRate": 0.7778,
+                "holdoutBrierScore": 0.1791,
+                "trainingBaseRate": 0.7919,
+                "holdoutReferenceBrierScore": 0.173,
+                "holdoutBrierSkillScore": -0.0353,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 302,
+                "holdoutSelections": 87,
+                "holdoutHitRate": 0.7816,
+                "holdoutBrierScore": 0.1777,
+                "trainingBaseRate": 0.7947,
+                "holdoutReferenceBrierScore": 0.1709,
+                "holdoutBrierSkillScore": -0.0401,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 252,
+                "holdoutSelections": 80,
+                "holdoutHitRate": 0.775,
+                "holdoutBrierScore": 0.1813,
+                "trainingBaseRate": 0.8175,
+                "holdoutReferenceBrierScore": 0.1762,
+                "holdoutBrierSkillScore": -0.0288,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 186,
+                "holdoutSelections": 63,
+                "holdoutHitRate": 0.7778,
+                "holdoutBrierScore": 0.1826,
+                "trainingBaseRate": 0.8011,
+                "holdoutReferenceBrierScore": 0.1734,
+                "holdoutBrierSkillScore": -0.0532,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 95,
+                "holdoutSelections": 38,
+                "holdoutHitRate": 0.7895,
+                "holdoutBrierScore": 0.1784,
+                "trainingBaseRate": 0.8632,
+                "holdoutReferenceBrierScore": 0.1716,
+                "holdoutBrierSkillScore": -0.0394,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "btts": {
@@ -10036,7 +11458,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 112,
+                "holdoutSelections": 44,
+                "holdoutHitRate": 0.5909,
+                "holdoutBrierScore": 0.2517,
+                "trainingBaseRate": 0.5179,
+                "holdoutReferenceBrierScore": 0.2471,
+                "holdoutBrierSkillScore": -0.0186,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 57,
+                "holdoutSelections": 22,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.2745,
+                "trainingBaseRate": 0.7018,
+                "holdoutReferenceBrierScore": 0.2907,
+                "holdoutBrierSkillScore": 0.0559,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 15,
+                "holdoutSelections": 9,
+                "holdoutHitRate": 0.4444,
+                "holdoutBrierScore": 0.2926,
+                "trainingBaseRate": 0.6,
+                "holdoutReferenceBrierScore": 0.2711,
+                "holdoutBrierSkillScore": -0.0792,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 4,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0696,
+                "trainingBaseRate": 0.75,
+                "holdoutReferenceBrierScore": 0.0625,
+                "holdoutBrierSkillScore": -0.1143,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "straight_win": {
@@ -10195,7 +11696,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 40,
+                "holdoutSelections": 12,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2123,
+                "trainingBaseRate": 0.75,
+                "holdoutReferenceBrierScore": 0.2292,
+                "holdoutBrierSkillScore": 0.0734,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 13,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.1412,
+                "trainingBaseRate": 0.8462,
+                "holdoutReferenceBrierScore": 0.0237,
+                "holdoutBrierSkillScore": -4.9651,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 2,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 1.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         }
       },
@@ -12081,7 +13661,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 533,
+                "holdoutSelections": 128,
+                "holdoutHitRate": 0.8203,
+                "holdoutBrierScore": 0.1552,
+                "trainingBaseRate": 0.7955,
+                "holdoutReferenceBrierScore": 0.148,
+                "holdoutBrierSkillScore": -0.0483,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 503,
+                "holdoutSelections": 119,
+                "holdoutHitRate": 0.8235,
+                "holdoutBrierScore": 0.1509,
+                "trainingBaseRate": 0.7952,
+                "holdoutReferenceBrierScore": 0.1461,
+                "holdoutBrierSkillScore": -0.0329,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 458,
+                "holdoutSelections": 109,
+                "holdoutHitRate": 0.8349,
+                "holdoutBrierScore": 0.1443,
+                "trainingBaseRate": 0.7969,
+                "holdoutReferenceBrierScore": 0.1393,
+                "holdoutBrierSkillScore": -0.0361,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 391,
+                "holdoutSelections": 89,
+                "holdoutHitRate": 0.8539,
+                "holdoutBrierScore": 0.1336,
+                "trainingBaseRate": 0.7903,
+                "holdoutReferenceBrierScore": 0.1288,
+                "holdoutBrierSkillScore": -0.0372,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 298,
+                "holdoutSelections": 72,
+                "holdoutHitRate": 0.8611,
+                "holdoutBrierScore": 0.129,
+                "trainingBaseRate": 0.7852,
+                "holdoutReferenceBrierScore": 0.1254,
+                "holdoutBrierSkillScore": -0.0294,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 202,
+                "holdoutSelections": 49,
+                "holdoutHitRate": 0.8367,
+                "holdoutBrierScore": 0.1432,
+                "trainingBaseRate": 0.7921,
+                "holdoutReferenceBrierScore": 0.1386,
+                "holdoutBrierSkillScore": -0.0333,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 77,
+                "holdoutSelections": 27,
+                "holdoutHitRate": 0.7778,
+                "holdoutBrierScore": 0.1852,
+                "trainingBaseRate": 0.7922,
+                "holdoutReferenceBrierScore": 0.173,
+                "holdoutBrierSkillScore": -0.0701,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "over_2_5": {
@@ -12243,7 +13902,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 236,
+                "holdoutSelections": 57,
+                "holdoutHitRate": 0.5439,
+                "holdoutBrierScore": 0.2694,
+                "trainingBaseRate": 0.5297,
+                "holdoutReferenceBrierScore": 0.2483,
+                "holdoutBrierSkillScore": -0.0852,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 155,
+                "holdoutSelections": 42,
+                "holdoutHitRate": 0.5238,
+                "holdoutBrierScore": 0.278,
+                "trainingBaseRate": 0.5419,
+                "holdoutReferenceBrierScore": 0.2498,
+                "holdoutBrierSkillScore": -0.1132,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 81,
+                "holdoutSelections": 28,
+                "holdoutHitRate": 0.4643,
+                "holdoutBrierScore": 0.3004,
+                "trainingBaseRate": 0.5556,
+                "holdoutReferenceBrierScore": 0.2571,
+                "holdoutBrierSkillScore": -0.1688,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 47,
+                "holdoutSelections": 14,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.2997,
+                "trainingBaseRate": 0.5532,
+                "holdoutReferenceBrierScore": 0.2528,
+                "holdoutBrierSkillScore": -0.1852,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 21,
+                "holdoutSelections": 4,
+                "holdoutHitRate": 0.75,
+                "holdoutBrierScore": 0.1878,
+                "trainingBaseRate": 0.619,
+                "holdoutReferenceBrierScore": 0.2046,
+                "holdoutBrierSkillScore": 0.0823,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 5,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.4,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_2_5": {
@@ -12405,7 +14143,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 167,
+                "holdoutSelections": 50,
+                "holdoutHitRate": 0.54,
+                "holdoutBrierScore": 0.2535,
+                "trainingBaseRate": 0.4072,
+                "holdoutReferenceBrierScore": 0.266,
+                "holdoutBrierSkillScore": 0.0473,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 101,
+                "holdoutSelections": 32,
+                "holdoutHitRate": 0.5938,
+                "holdoutBrierScore": 0.2482,
+                "trainingBaseRate": 0.4752,
+                "holdoutReferenceBrierScore": 0.2553,
+                "holdoutBrierSkillScore": 0.0275,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 57,
+                "holdoutSelections": 20,
+                "holdoutHitRate": 0.55,
+                "holdoutBrierScore": 0.2615,
+                "trainingBaseRate": 0.4211,
+                "holdoutReferenceBrierScore": 0.2641,
+                "holdoutBrierSkillScore": 0.0101,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 28,
+                "holdoutSelections": 10,
+                "holdoutHitRate": 0.6,
+                "holdoutBrierScore": 0.2439,
+                "trainingBaseRate": 0.4643,
+                "holdoutReferenceBrierScore": 0.2584,
+                "holdoutBrierSkillScore": 0.0561,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 5,
+                "holdoutSelections": 3,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0434,
+                "trainingBaseRate": 0.4,
+                "holdoutReferenceBrierScore": 0.36,
+                "holdoutBrierSkillScore": 0.8794,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 1,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0311,
+                "trainingBaseRate": 1.0,
+                "holdoutReferenceBrierScore": 0.0,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 1,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 1.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_3_5": {
@@ -12567,7 +14384,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 480,
+                "holdoutSelections": 111,
+                "holdoutHitRate": 0.6757,
+                "holdoutBrierScore": 0.2308,
+                "trainingBaseRate": 0.6958,
+                "holdoutReferenceBrierScore": 0.2195,
+                "holdoutBrierSkillScore": -0.0512,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 429,
+                "holdoutSelections": 101,
+                "holdoutHitRate": 0.6634,
+                "holdoutBrierScore": 0.2322,
+                "trainingBaseRate": 0.697,
+                "holdoutReferenceBrierScore": 0.2244,
+                "holdoutBrierSkillScore": -0.0348,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 344,
+                "holdoutSelections": 85,
+                "holdoutHitRate": 0.6824,
+                "holdoutBrierScore": 0.2293,
+                "trainingBaseRate": 0.6977,
+                "holdoutReferenceBrierScore": 0.217,
+                "holdoutBrierSkillScore": -0.0569,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 261,
+                "holdoutSelections": 69,
+                "holdoutHitRate": 0.6812,
+                "holdoutBrierScore": 0.2339,
+                "trainingBaseRate": 0.705,
+                "holdoutReferenceBrierScore": 0.2177,
+                "holdoutBrierSkillScore": -0.0742,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 191,
+                "holdoutSelections": 53,
+                "holdoutHitRate": 0.6792,
+                "holdoutBrierScore": 0.2414,
+                "trainingBaseRate": 0.6963,
+                "holdoutReferenceBrierScore": 0.2182,
+                "holdoutBrierSkillScore": -0.1063,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 102,
+                "holdoutSelections": 32,
+                "holdoutHitRate": 0.6562,
+                "holdoutBrierScore": 0.2659,
+                "trainingBaseRate": 0.7157,
+                "holdoutReferenceBrierScore": 0.2291,
+                "holdoutBrierSkillScore": -0.1606,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 45,
+                "holdoutSelections": 18,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2634,
+                "trainingBaseRate": 0.6889,
+                "holdoutReferenceBrierScore": 0.2227,
+                "holdoutBrierSkillScore": -0.1825,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "either_team_to_score": {
@@ -12693,7 +14589,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 547,
+                "holdoutSelections": 135,
+                "holdoutHitRate": 0.9333,
+                "holdoutBrierScore": 0.0608,
+                "trainingBaseRate": 0.9452,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.0251,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 547,
+                "holdoutSelections": 135,
+                "holdoutHitRate": 0.9333,
+                "holdoutBrierScore": 0.0608,
+                "trainingBaseRate": 0.9452,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.0251,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 547,
+                "holdoutSelections": 135,
+                "holdoutHitRate": 0.9333,
+                "holdoutBrierScore": 0.0608,
+                "trainingBaseRate": 0.9452,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.0251,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 547,
+                "holdoutSelections": 135,
+                "holdoutHitRate": 0.9333,
+                "holdoutBrierScore": 0.0608,
+                "trainingBaseRate": 0.9452,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.0251,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 547,
+                "holdoutSelections": 135,
+                "holdoutHitRate": 0.9333,
+                "holdoutBrierScore": 0.0608,
+                "trainingBaseRate": 0.9452,
+                "holdoutReferenceBrierScore": 0.0624,
+                "holdoutBrierSkillScore": 0.0251,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 544,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.9323,
+                "holdoutBrierScore": 0.061,
+                "trainingBaseRate": 0.9449,
+                "holdoutReferenceBrierScore": 0.0632,
+                "holdoutBrierSkillScore": 0.0358,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 535,
+                "holdoutSelections": 127,
+                "holdoutHitRate": 0.937,
+                "holdoutBrierScore": 0.0575,
+                "trainingBaseRate": 0.9458,
+                "holdoutReferenceBrierScore": 0.0591,
+                "holdoutBrierSkillScore": 0.0275,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              }
+            ]
           }
         },
         "home_team_to_score": {
@@ -12855,7 +14830,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 520,
+                "holdoutSelections": 131,
+                "holdoutHitRate": 0.7481,
+                "holdoutBrierScore": 0.1957,
+                "trainingBaseRate": 0.7731,
+                "holdoutReferenceBrierScore": 0.1891,
+                "holdoutBrierSkillScore": -0.035,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 501,
+                "holdoutSelections": 126,
+                "holdoutHitRate": 0.754,
+                "holdoutBrierScore": 0.1938,
+                "trainingBaseRate": 0.7725,
+                "holdoutReferenceBrierScore": 0.1858,
+                "holdoutBrierSkillScore": -0.0426,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 446,
+                "holdoutSelections": 118,
+                "holdoutHitRate": 0.7627,
+                "holdoutBrierScore": 0.1911,
+                "trainingBaseRate": 0.7892,
+                "holdoutReferenceBrierScore": 0.1817,
+                "holdoutBrierSkillScore": -0.0516,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 379,
+                "holdoutSelections": 109,
+                "holdoutHitRate": 0.7615,
+                "holdoutBrierScore": 0.1917,
+                "trainingBaseRate": 0.8021,
+                "holdoutReferenceBrierScore": 0.1833,
+                "holdoutBrierSkillScore": -0.0457,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 291,
+                "holdoutSelections": 88,
+                "holdoutHitRate": 0.7614,
+                "holdoutBrierScore": 0.1946,
+                "trainingBaseRate": 0.8144,
+                "holdoutReferenceBrierScore": 0.1845,
+                "holdoutBrierSkillScore": -0.0545,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 190,
+                "holdoutSelections": 57,
+                "holdoutHitRate": 0.7544,
+                "holdoutBrierScore": 0.2047,
+                "trainingBaseRate": 0.8368,
+                "holdoutReferenceBrierScore": 0.1921,
+                "holdoutBrierSkillScore": -0.0657,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 92,
+                "holdoutSelections": 23,
+                "holdoutHitRate": 0.5652,
+                "holdoutBrierScore": 0.3477,
+                "trainingBaseRate": 0.8696,
+                "holdoutReferenceBrierScore": 0.3384,
+                "holdoutBrierSkillScore": -0.0275,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "away_team_to_score": {
@@ -13017,7 +15071,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 520,
+                "holdoutSelections": 120,
+                "holdoutHitRate": 0.7333,
+                "holdoutBrierScore": 0.1926,
+                "trainingBaseRate": 0.7519,
+                "holdoutReferenceBrierScore": 0.1959,
+                "holdoutBrierSkillScore": 0.0167,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 477,
+                "holdoutSelections": 106,
+                "holdoutHitRate": 0.7642,
+                "holdoutBrierScore": 0.1841,
+                "trainingBaseRate": 0.7505,
+                "holdoutReferenceBrierScore": 0.1804,
+                "holdoutBrierSkillScore": -0.0205,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 413,
+                "holdoutSelections": 84,
+                "holdoutHitRate": 0.7619,
+                "holdoutBrierScore": 0.1797,
+                "trainingBaseRate": 0.7651,
+                "holdoutReferenceBrierScore": 0.1814,
+                "holdoutBrierSkillScore": 0.0097,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 339,
+                "holdoutSelections": 69,
+                "holdoutHitRate": 0.7681,
+                "holdoutBrierScore": 0.1748,
+                "trainingBaseRate": 0.7758,
+                "holdoutReferenceBrierScore": 0.1782,
+                "holdoutBrierSkillScore": 0.019,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 233,
+                "holdoutSelections": 43,
+                "holdoutHitRate": 0.7674,
+                "holdoutBrierScore": 0.1723,
+                "trainingBaseRate": 0.7768,
+                "holdoutReferenceBrierScore": 0.1786,
+                "holdoutBrierSkillScore": 0.035,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 125,
+                "holdoutSelections": 21,
+                "holdoutHitRate": 0.9048,
+                "holdoutBrierScore": 0.0883,
+                "trainingBaseRate": 0.776,
+                "holdoutReferenceBrierScore": 0.1027,
+                "holdoutBrierSkillScore": 0.1404,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 43,
+                "holdoutSelections": 6,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0099,
+                "trainingBaseRate": 0.8372,
+                "holdoutReferenceBrierScore": 0.0265,
+                "holdoutBrierSkillScore": 0.6253,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "team_to_score": {
@@ -13179,7 +15312,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 546,
+                "holdoutSelections": 134,
+                "holdoutHitRate": 0.7836,
+                "holdoutBrierScore": 0.1753,
+                "trainingBaseRate": 0.8004,
+                "holdoutReferenceBrierScore": 0.1699,
+                "holdoutBrierSkillScore": -0.0322,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 543,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.782,
+                "holdoutBrierScore": 0.1753,
+                "trainingBaseRate": 0.7993,
+                "holdoutReferenceBrierScore": 0.1708,
+                "holdoutBrierSkillScore": -0.0266,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 528,
+                "holdoutSelections": 129,
+                "holdoutHitRate": 0.7829,
+                "holdoutBrierScore": 0.1747,
+                "trainingBaseRate": 0.8068,
+                "holdoutReferenceBrierScore": 0.1705,
+                "holdoutBrierSkillScore": -0.0245,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 500,
+                "holdoutSelections": 122,
+                "holdoutHitRate": 0.7869,
+                "holdoutBrierScore": 0.173,
+                "trainingBaseRate": 0.806,
+                "holdoutReferenceBrierScore": 0.1681,
+                "holdoutBrierSkillScore": -0.0295,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 419,
+                "holdoutSelections": 102,
+                "holdoutHitRate": 0.7941,
+                "holdoutBrierScore": 0.1706,
+                "trainingBaseRate": 0.8043,
+                "holdoutReferenceBrierScore": 0.1636,
+                "holdoutBrierSkillScore": -0.0426,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 290,
+                "holdoutSelections": 70,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1703,
+                "trainingBaseRate": 0.8207,
+                "holdoutReferenceBrierScore": 0.1604,
+                "holdoutBrierSkillScore": -0.0614,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 133,
+                "holdoutSelections": 28,
+                "holdoutHitRate": 0.6786,
+                "holdoutBrierScore": 0.2614,
+                "trainingBaseRate": 0.8647,
+                "holdoutReferenceBrierScore": 0.2527,
+                "holdoutBrierSkillScore": -0.0343,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "btts": {
@@ -13341,7 +15553,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 225,
+                "holdoutSelections": 58,
+                "holdoutHitRate": 0.5172,
+                "holdoutBrierScore": 0.2638,
+                "trainingBaseRate": 0.56,
+                "holdoutReferenceBrierScore": 0.2515,
+                "holdoutBrierSkillScore": -0.0486,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 80,
+                "holdoutSelections": 32,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.2772,
+                "trainingBaseRate": 0.6,
+                "holdoutReferenceBrierScore": 0.26,
+                "holdoutBrierSkillScore": -0.0661,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 17,
+                "holdoutSelections": 7,
+                "holdoutHitRate": 0.2857,
+                "holdoutBrierScore": 0.3512,
+                "trainingBaseRate": 0.7059,
+                "holdoutReferenceBrierScore": 0.3806,
+                "holdoutBrierSkillScore": 0.0773,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 1,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "straight_win": {
@@ -13464,7 +15755,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 29,
+                "holdoutSelections": 3,
+                "holdoutHitRate": 0.3333,
+                "holdoutBrierScore": 0.2802,
+                "trainingBaseRate": 0.7241,
+                "holdoutReferenceBrierScore": 0.375,
+                "holdoutBrierSkillScore": 0.2528,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 5,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": 0.8,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         }
       },
@@ -15353,7 +17723,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 437,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.8351,
+                "holdoutBrierScore": 0.1358,
+                "trainingBaseRate": 0.8215,
+                "holdoutReferenceBrierScore": 0.1379,
+                "holdoutBrierSkillScore": 0.0152,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 429,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.8351,
+                "holdoutBrierScore": 0.1358,
+                "trainingBaseRate": 0.8228,
+                "holdoutReferenceBrierScore": 0.1379,
+                "holdoutBrierSkillScore": 0.0149,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 415,
+                "holdoutSelections": 96,
+                "holdoutHitRate": 0.8438,
+                "holdoutBrierScore": 0.1331,
+                "trainingBaseRate": 0.8241,
+                "holdoutReferenceBrierScore": 0.1322,
+                "holdoutBrierSkillScore": -0.0069,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 388,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.8511,
+                "holdoutBrierScore": 0.1299,
+                "trainingBaseRate": 0.8222,
+                "holdoutReferenceBrierScore": 0.1276,
+                "holdoutBrierSkillScore": -0.0184,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 342,
+                "holdoutSelections": 90,
+                "holdoutHitRate": 0.8444,
+                "holdoutBrierScore": 0.1322,
+                "trainingBaseRate": 0.8216,
+                "holdoutReferenceBrierScore": 0.1319,
+                "holdoutBrierSkillScore": -0.0027,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 226,
+                "holdoutSelections": 80,
+                "holdoutHitRate": 0.85,
+                "holdoutBrierScore": 0.1289,
+                "trainingBaseRate": 0.823,
+                "holdoutReferenceBrierScore": 0.1282,
+                "holdoutBrierSkillScore": -0.0049,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 134,
+                "holdoutSelections": 54,
+                "holdoutHitRate": 0.8519,
+                "holdoutBrierScore": 0.1278,
+                "trainingBaseRate": 0.8358,
+                "holdoutReferenceBrierScore": 0.1265,
+                "holdoutBrierSkillScore": -0.0106,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "over_2_5": {
@@ -15515,7 +17964,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 273,
+                "holdoutSelections": 87,
+                "holdoutHitRate": 0.7471,
+                "holdoutBrierScore": 0.2067,
+                "trainingBaseRate": 0.63,
+                "holdoutReferenceBrierScore": 0.2026,
+                "holdoutBrierSkillScore": -0.0203,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 195,
+                "holdoutSelections": 74,
+                "holdoutHitRate": 0.7432,
+                "holdoutBrierScore": 0.2061,
+                "trainingBaseRate": 0.6718,
+                "holdoutReferenceBrierScore": 0.1959,
+                "holdoutBrierSkillScore": -0.0519,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 143,
+                "holdoutSelections": 55,
+                "holdoutHitRate": 0.7091,
+                "holdoutBrierScore": 0.215,
+                "trainingBaseRate": 0.6294,
+                "holdoutReferenceBrierScore": 0.2126,
+                "holdoutBrierSkillScore": -0.0111,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 98,
+                "holdoutSelections": 33,
+                "holdoutHitRate": 0.697,
+                "holdoutBrierScore": 0.2247,
+                "trainingBaseRate": 0.6429,
+                "holdoutReferenceBrierScore": 0.2141,
+                "holdoutBrierSkillScore": -0.0495,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 55,
+                "holdoutSelections": 24,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2407,
+                "trainingBaseRate": 0.5818,
+                "holdoutReferenceBrierScore": 0.2294,
+                "holdoutBrierSkillScore": -0.0494,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 31,
+                "holdoutSelections": 13,
+                "holdoutHitRate": 0.6923,
+                "holdoutBrierScore": 0.2369,
+                "trainingBaseRate": 0.6774,
+                "holdoutReferenceBrierScore": 0.2132,
+                "holdoutBrierSkillScore": -0.1108,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 8,
+                "holdoutSelections": 6,
+                "holdoutHitRate": 0.8333,
+                "holdoutBrierScore": 0.1458,
+                "trainingBaseRate": 0.75,
+                "holdoutReferenceBrierScore": 0.1458,
+                "holdoutBrierSkillScore": 0.0003,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_2_5": {
@@ -15677,7 +18205,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 56,
+                "holdoutSelections": 5,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1682,
+                "trainingBaseRate": 0.375,
+                "holdoutReferenceBrierScore": 0.3406,
+                "holdoutBrierSkillScore": 0.5062,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 30,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0838,
+                "trainingBaseRate": 0.4333,
+                "holdoutReferenceBrierScore": 0.3211,
+                "holdoutBrierSkillScore": 0.739,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 18,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.039,
+                "trainingBaseRate": 0.3889,
+                "holdoutReferenceBrierScore": 0.3735,
+                "holdoutBrierSkillScore": 0.8957,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 6,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.039,
+                "trainingBaseRate": 0.5,
+                "holdoutReferenceBrierScore": 0.25,
+                "holdoutBrierSkillScore": 0.8441,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 2,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.039,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": 1.0,
+                "holdoutBrierSkillScore": 0.961,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 1,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.039,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": 1.0,
+                "holdoutBrierSkillScore": 0.961,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "under_3_5": {
@@ -15839,7 +18446,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 318,
+                "holdoutSelections": 57,
+                "holdoutHitRate": 0.4561,
+                "holdoutBrierScore": 0.2754,
+                "trainingBaseRate": 0.5912,
+                "holdoutReferenceBrierScore": 0.2663,
+                "holdoutBrierSkillScore": -0.0341,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 272,
+                "holdoutSelections": 29,
+                "holdoutHitRate": 0.4828,
+                "holdoutBrierScore": 0.2803,
+                "trainingBaseRate": 0.5993,
+                "holdoutReferenceBrierScore": 0.2633,
+                "holdoutBrierSkillScore": -0.0647,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 214,
+                "holdoutSelections": 18,
+                "holdoutHitRate": 0.5556,
+                "holdoutBrierScore": 0.2712,
+                "trainingBaseRate": 0.6075,
+                "holdoutReferenceBrierScore": 0.2496,
+                "holdoutBrierSkillScore": -0.0866,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 119,
+                "holdoutSelections": 9,
+                "holdoutHitRate": 0.4444,
+                "holdoutBrierScore": 0.3186,
+                "trainingBaseRate": 0.5882,
+                "holdoutReferenceBrierScore": 0.2676,
+                "holdoutBrierSkillScore": -0.1907,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 64,
+                "holdoutSelections": 5,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1431,
+                "trainingBaseRate": 0.5938,
+                "holdoutReferenceBrierScore": 0.2025,
+                "holdoutBrierSkillScore": 0.2935,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 32,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0163,
+                "trainingBaseRate": 0.625,
+                "holdoutReferenceBrierScore": 0.1406,
+                "holdoutBrierSkillScore": 0.8838,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 13,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 1.0,
+                "holdoutBrierScore": 0.0047,
+                "trainingBaseRate": 0.6154,
+                "holdoutReferenceBrierScore": 0.1479,
+                "holdoutBrierSkillScore": 0.968,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "either_team_to_score": {
@@ -15965,7 +18651,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9501,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 437,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.9485,
+                "holdoutBrierScore": 0.0477,
+                "trainingBaseRate": 0.9497,
+                "holdoutReferenceBrierScore": 0.0489,
+                "holdoutBrierSkillScore": 0.0245,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "home_team_to_score": {
@@ -16091,7 +18856,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 435,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.866,
+                "holdoutBrierScore": 0.1033,
+                "trainingBaseRate": 0.8023,
+                "holdoutReferenceBrierScore": 0.1201,
+                "holdoutBrierSkillScore": 0.1402,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 420,
+                "holdoutSelections": 95,
+                "holdoutHitRate": 0.8842,
+                "holdoutBrierScore": 0.0986,
+                "trainingBaseRate": 0.8048,
+                "holdoutReferenceBrierScore": 0.1087,
+                "holdoutBrierSkillScore": 0.0926,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 400,
+                "holdoutSelections": 95,
+                "holdoutHitRate": 0.8842,
+                "holdoutBrierScore": 0.0986,
+                "trainingBaseRate": 0.81,
+                "holdoutReferenceBrierScore": 0.1079,
+                "holdoutBrierSkillScore": 0.0858,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 364,
+                "holdoutSelections": 93,
+                "holdoutHitRate": 0.9032,
+                "holdoutBrierScore": 0.0906,
+                "trainingBaseRate": 0.8159,
+                "holdoutReferenceBrierScore": 0.095,
+                "holdoutBrierSkillScore": 0.0464,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 294,
+                "holdoutSelections": 89,
+                "holdoutHitRate": 0.8989,
+                "holdoutBrierScore": 0.0914,
+                "trainingBaseRate": 0.8333,
+                "holdoutReferenceBrierScore": 0.0952,
+                "holdoutBrierSkillScore": 0.0395,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 213,
+                "holdoutSelections": 78,
+                "holdoutHitRate": 0.9103,
+                "holdoutBrierScore": 0.0833,
+                "trainingBaseRate": 0.8592,
+                "holdoutReferenceBrierScore": 0.0843,
+                "holdoutBrierSkillScore": 0.0124,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 124,
+                "holdoutSelections": 59,
+                "holdoutHitRate": 0.9153,
+                "holdoutBrierScore": 0.0786,
+                "trainingBaseRate": 0.8952,
+                "holdoutReferenceBrierScore": 0.078,
+                "holdoutBrierSkillScore": -0.0087,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "away_team_to_score": {
@@ -16253,7 +19097,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 425,
+                "holdoutSelections": 93,
+                "holdoutHitRate": 0.7419,
+                "holdoutBrierScore": 0.1899,
+                "trainingBaseRate": 0.7412,
+                "holdoutReferenceBrierScore": 0.1915,
+                "holdoutBrierSkillScore": 0.0079,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 396,
+                "holdoutSelections": 89,
+                "holdoutHitRate": 0.7528,
+                "holdoutBrierScore": 0.1872,
+                "trainingBaseRate": 0.7399,
+                "holdoutReferenceBrierScore": 0.1863,
+                "holdoutBrierSkillScore": -0.005,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 363,
+                "holdoutSelections": 82,
+                "holdoutHitRate": 0.7683,
+                "holdoutBrierScore": 0.1818,
+                "trainingBaseRate": 0.7383,
+                "holdoutReferenceBrierScore": 0.1789,
+                "holdoutBrierSkillScore": -0.0162,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 305,
+                "holdoutSelections": 64,
+                "holdoutHitRate": 0.7656,
+                "holdoutBrierScore": 0.1801,
+                "trainingBaseRate": 0.7508,
+                "holdoutReferenceBrierScore": 0.1797,
+                "holdoutBrierSkillScore": -0.0024,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 209,
+                "holdoutSelections": 44,
+                "holdoutHitRate": 0.7727,
+                "holdoutBrierScore": 0.177,
+                "trainingBaseRate": 0.7799,
+                "holdoutReferenceBrierScore": 0.1757,
+                "holdoutBrierSkillScore": -0.0075,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 118,
+                "holdoutSelections": 30,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1632,
+                "trainingBaseRate": 0.822,
+                "holdoutReferenceBrierScore": 0.1605,
+                "holdoutBrierSkillScore": -0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 62,
+                "holdoutSelections": 15,
+                "holdoutHitRate": 0.8,
+                "holdoutBrierScore": 0.1682,
+                "trainingBaseRate": 0.8871,
+                "holdoutReferenceBrierScore": 0.1676,
+                "holdoutBrierSkillScore": -0.0038,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "team_to_score": {
@@ -16379,7 +19302,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8878,
+                "holdoutBrierScore": 0.0976,
+                "trainingBaseRate": 0.8345,
+                "holdoutReferenceBrierScore": 0.1025,
+                "holdoutBrierSkillScore": 0.0474,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 441,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8878,
+                "holdoutBrierScore": 0.0976,
+                "trainingBaseRate": 0.8345,
+                "holdoutReferenceBrierScore": 0.1025,
+                "holdoutBrierSkillScore": 0.0474,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 435,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8878,
+                "holdoutBrierScore": 0.0976,
+                "trainingBaseRate": 0.8322,
+                "holdoutReferenceBrierScore": 0.1027,
+                "holdoutBrierSkillScore": 0.0497,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 426,
+                "holdoutSelections": 96,
+                "holdoutHitRate": 0.8958,
+                "holdoutBrierScore": 0.0935,
+                "trainingBaseRate": 0.8357,
+                "holdoutReferenceBrierScore": 0.0969,
+                "holdoutBrierSkillScore": 0.0359,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 379,
+                "holdoutSelections": 93,
+                "holdoutHitRate": 0.9032,
+                "holdoutBrierScore": 0.0895,
+                "trainingBaseRate": 0.8496,
+                "holdoutReferenceBrierScore": 0.0903,
+                "holdoutBrierSkillScore": 0.0091,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 288,
+                "holdoutSelections": 88,
+                "holdoutHitRate": 0.8977,
+                "holdoutBrierScore": 0.0919,
+                "trainingBaseRate": 0.8576,
+                "holdoutReferenceBrierScore": 0.0934,
+                "holdoutBrierSkillScore": 0.0161,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 174,
+                "holdoutSelections": 68,
+                "holdoutHitRate": 0.9118,
+                "holdoutBrierScore": 0.0817,
+                "trainingBaseRate": 0.9023,
+                "holdoutReferenceBrierScore": 0.0805,
+                "holdoutBrierSkillScore": -0.014,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "btts": {
@@ -16541,7 +19543,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 296,
+                "holdoutSelections": 85,
+                "holdoutHitRate": 0.6824,
+                "holdoutBrierScore": 0.2268,
+                "trainingBaseRate": 0.5878,
+                "holdoutReferenceBrierScore": 0.2257,
+                "holdoutBrierSkillScore": -0.0052,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 145,
+                "holdoutSelections": 69,
+                "holdoutHitRate": 0.6812,
+                "holdoutBrierScore": 0.2267,
+                "trainingBaseRate": 0.6069,
+                "holdoutReferenceBrierScore": 0.2227,
+                "holdoutBrierSkillScore": -0.0179,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 53,
+                "holdoutSelections": 31,
+                "holdoutHitRate": 0.6129,
+                "holdoutBrierScore": 0.25,
+                "trainingBaseRate": 0.6415,
+                "holdoutReferenceBrierScore": 0.2381,
+                "holdoutBrierSkillScore": -0.0501,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 16,
+                "holdoutSelections": 11,
+                "holdoutHitRate": 0.3636,
+                "holdoutBrierScore": 0.3571,
+                "trainingBaseRate": 0.625,
+                "holdoutReferenceBrierScore": 0.2997,
+                "holdoutBrierSkillScore": -0.1915,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 2,
+                "holdoutSelections": 2,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.3132,
+                "trainingBaseRate": 1.0,
+                "holdoutReferenceBrierScore": 0.5,
+                "holdoutBrierSkillScore": 0.3736,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         },
         "straight_win": {
@@ -16667,7 +19748,86 @@
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
-            }
+            },
+            "thresholdSensitivity": [
+              {
+                "threshold": 0.55,
+                "trainingSelections": 41,
+                "holdoutSelections": 18,
+                "holdoutHitRate": 0.6111,
+                "holdoutBrierScore": 0.2383,
+                "trainingBaseRate": 0.7805,
+                "holdoutReferenceBrierScore": 0.2663,
+                "holdoutBrierSkillScore": 0.1054,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.6,
+                "trainingSelections": 14,
+                "holdoutSelections": 12,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2253,
+                "trainingBaseRate": 0.5,
+                "holdoutReferenceBrierScore": 0.25,
+                "holdoutBrierSkillScore": 0.099,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.65,
+                "trainingSelections": 2,
+                "holdoutSelections": 3,
+                "holdoutHitRate": 0.6667,
+                "holdoutBrierScore": 0.2382,
+                "trainingBaseRate": 0.0,
+                "holdoutReferenceBrierScore": 0.6667,
+                "holdoutBrierSkillScore": 0.6428,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.7,
+                "trainingSelections": 0,
+                "holdoutSelections": 1,
+                "holdoutHitRate": 0.0,
+                "holdoutBrierScore": 0.4917,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.75,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.8,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.85,
+                "trainingSelections": 0,
+                "holdoutSelections": 0,
+                "holdoutHitRate": null,
+                "holdoutBrierScore": null,
+                "trainingBaseRate": null,
+                "holdoutReferenceBrierScore": null,
+                "holdoutBrierSkillScore": null,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              }
+            ]
           }
         }
       },
