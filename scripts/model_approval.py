@@ -170,6 +170,7 @@ def build_approval_report(backtest):
         "requiredMarkets": list(REQUIRED_MARKETS),
         "requirements": dict(REQUIREMENTS),
         "markets": assessments,
+        "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(
