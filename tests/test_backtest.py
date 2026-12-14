@@ -2,10 +2,40 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
+from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
 
 
 class BacktestTests(unittest.TestCase):
+    def test_duplicate_fixture_ids_do_not_inflate_backtest_history(self):
+        first = {
+            "id": 123, "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha", "away": "Beta",
+        }
+        duplicate = dict(first, homeGoals=9, awayGoals=0)
+        legacy = {
+            "leagueId": 8, "date": "2026-01-02T12:00:00Z",
+            "homeId": 1, "awayId": 2, "home": "Alpha", "away": "Beta",
+        }
+        legacy_duplicate = dict(legacy)
+        unique, removed = _deduplicate_history(
+            [first, duplicate, legacy, legacy_duplicate]
+        )
+        self.assertEqual(len(unique), 2)
+        self.assertEqual(removed, 2)
+        # Keep the first occurrence deterministically; do not silently replace
+        # its outcome with a conflicting duplicate later in the feed.
+        self.assertNotIn("homeGoals", unique[0])
+
+    def test_parse_date_normalizes_offsets_to_utc_without_shifting_naive_dates(self):
+        from scripts.backtest import parse_date
+
+        offset_date = parse_date({"date": "2026-01-01T00:30:00+02:00"})
+        utc_date = parse_date({"date": "2025-12-31T22:30:00Z"})
+        naive_date = parse_date({"date": "2026-01-01 00:30:00"})
+        self.assertEqual(offset_date, datetime(2025, 12, 31, 22, 30))
+        self.assertEqual(offset_date, utc_date)
+        self.assertEqual(naive_date, datetime(2026, 1, 1, 0, 30))
+
     def test_chronological_cutoff_uses_distinct_dates_not_fixture_count(self):
         dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 5, 6, 7, 8)]
         self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 7).date())
