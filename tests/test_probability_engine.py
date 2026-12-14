@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities, _shrunk_average
 
 
@@ -91,6 +92,25 @@ class ProbabilityEngineTests(unittest.TestCase):
         prior = result["marketPriorModel"]
         self.assertFalse(prior["applied"])
         self.assertEqual(prior["rawBttsProbability"], prior["adjustedBttsProbability"])
+
+
+    def test_market_prior_falls_back_when_league_outcome_rates_are_missing(self):
+        partial_baseline = {
+            "matches": 10,
+            "homeGoalsPerMatch": 1.5,
+            "awayGoalsPerMatch": 1.2,
+            "homeScoringRate": 0.7,
+            "awayScoringRate": 0.65,
+        }
+        with patch("scripts.probability_engine.league_baseline", return_value=partial_baseline):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                use_market_priors=True,
+            )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertTrue(result["marketPriorModel"]["applied"])
+        self.assertGreaterEqual(result["marketPriorModel"]["adjustedBttsProbability"], 0.0)
+        self.assertLessEqual(result["marketPriorModel"]["adjustedBttsProbability"], 1.0)
 
     def test_shrinkage_reduces_extreme_small_sample_rates(self):
         self.assertAlmostEqual(_shrunk_average([4.0], 2.0, prior_matches=4), 2.4)
