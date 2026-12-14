@@ -237,26 +237,19 @@ class ProbabilityEngineTests(unittest.TestCase):
             "modelVersion": MODEL_VERSION,
             "recentChronologicalHoldout": {
                 "markets": {
-                    "over_1_5": {
-                        "calibrationMethod": {
-                            "intercept": -1.0,
-                            "slope": 0.5,
-                            "strength": 1.0,
-                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
-                        }
-                    },
-                    "home_team_to_score": {
-                        "calibrationMethod": {
-                            "intercept": -0.5, "slope": 0.8, "strength": 1.0,
-                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
-                        }
-                    },
-                    "away_team_to_score": {
-                        "calibrationMethod": {
-                            "intercept": 0.5, "slope": 1.1, "strength": 1.0,
-                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
-                        }
-                    },
+                    "over_1_5": {"calibrationMethod": {
+                        "intercept": -1.0, "slope": 0.5, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
+                    "home_team_to_score": {"calibrationMethod": {
+                        "intercept": -0.5, "slope": 0.8, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
+                    "away_team_to_score": {"calibrationMethod": {
+                        "intercept": 0.5, "slope": 1.1, "strength": 1.0,
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                    }},
+                }
             },
         }
         result = estimate_fixture(
@@ -269,7 +262,9 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(over["thresholdMet"], over["probability"] >= over["minimum"])
         self.assertTrue(result["markets"]["home_team_to_score"]["calibrationApplied"])
         self.assertTrue(result["markets"]["away_team_to_score"]["calibrationApplied"])
-        self.assertIn("home_team_to_score", result["calibration"]["appliedMarkets"])\n        self.assertIn("away_team_to_score", result["calibration"]["appliedMarkets"])\n        self.assertNotIn("team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertIn("home_team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertIn("away_team_to_score", result["calibration"]["appliedMarkets"])
+        self.assertNotIn("team_to_score", result["calibration"]["appliedMarkets"])
 
     def test_stale_calibration_version_is_not_applied(self):
         report = {
