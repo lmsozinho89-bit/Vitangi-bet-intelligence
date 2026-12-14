@@ -516,6 +516,16 @@ def evaluate(history):
     threshold_samples = defaultdict(list)
     baseline_samples = defaultdict(list)
     baseline_threshold_samples = defaultdict(list)
+    # Ablation variants isolate the contribution of league-market priors and Elo.
+    # They are diagnostic only; no variant can approve or activate a market.
+    variant_samples = {
+        "poisson_plus_market_priors": defaultdict(list),
+        "poisson_plus_elo": defaultdict(list),
+        "poisson_market_priors_and_elo": defaultdict(list),
+    }
+    variant_threshold_samples = {
+        name: defaultdict(list) for name in variant_samples
+    }
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_dated_samples = defaultdict(lambda: defaultdict(list))
@@ -529,7 +539,14 @@ def evaluate(history):
         prior = _prior_history(ordered, index, when)
         prediction = estimate_fixture(actual, prior)
         baseline_prediction = estimate_fixture(actual, prior, use_market_priors=False, use_elo=False)
-        if prediction.get("status") != "ESTIMATED" or baseline_prediction.get("status") != "ESTIMATED":
+        ablation_predictions = {
+            "poisson_plus_market_priors": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False),
+            "poisson_plus_elo": estimate_fixture(actual, prior, use_market_priors=False, use_elo=True),
+            "poisson_market_priors_and_elo": prediction,
+        }
+        if (prediction.get("status") != "ESTIMATED"
+                or baseline_prediction.get("status") != "ESTIMATED"
+                or any(value.get("status") != "ESTIMATED" for value in ablation_predictions.values())):
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
@@ -546,6 +563,19 @@ def evaluate(history):
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
+            for variant_name, variant_prediction in ablation_predictions.items():
+                variant_entry = variant_prediction.get("markets", {}).get(market)
+                if not variant_entry or variant_entry.get("probability") is None:
+                    continue
+                variant_probability = float(variant_entry["probability"])
+                variant_result = (
+                    _straight_win_outcome(actual, variant_entry.get("selection"))
+                    if market == "straight_win" else actual_outcomes[market]
+                )
+                variant_pair = (variant_probability, variant_result)
+                variant_samples[variant_name][market].append(variant_pair)
+                if variant_probability >= float(variant_entry.get("minimum", 0.0)):
+                    variant_threshold_samples[variant_name][market].append(variant_pair)
             baseline_entry = baseline_prediction.get("markets", {}).get(market)
             if baseline_entry and baseline_entry.get("probability") is not None:
                 baseline_probability = float(baseline_entry["probability"])
@@ -734,6 +764,19 @@ def evaluate(history):
         "markets": report,
         "modelVariantComparison": {
             market: {
+                "ablations": {
+                    variant_name: {
+                        "observations": len(variant_samples[variant_name][market]),
+                        "brierScore": round(
+                            sum((p - y) ** 2 for p, y in variant_samples[variant_name][market])
+                            / len(variant_samples[variant_name][market]), 4
+                        ) if variant_samples[variant_name][market] else None,
+                        "thresholdPerformance": _summarize_threshold(
+                            variant_threshold_samples[variant_name][market]
+                        ),
+                    }
+                    for variant_name in variant_samples
+                },
                 "baseline": {
                     "observations": len(baseline_samples[market]),
                     "brierScore": round(sum((p - y) ** 2 for p, y in baseline_samples[market]) / len(baseline_samples[market]), 4)
