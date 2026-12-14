@@ -217,34 +217,102 @@ def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=100):
 
 
 def _apply_platt_scaler(rows, scaler):
-    return [
-        (_sigmoid(scaler["intercept"] + scaler["slope"] * _logit(p)), y)
-        for p, y in rows
-    ]
+    strength = max(0.0, min(1.0, float(scaler.get("strength", 1.0))))
+    adjusted = []
+    for probability, outcome in rows:
+        raw_logit = _logit(probability)
+        calibrated_logit = scaler["intercept"] + scaler["slope"] * raw_logit
+        blended_logit = raw_logit + strength * (calibrated_logit - raw_logit)
+        adjusted.append((_sigmoid(blended_logit), outcome))
+    return adjusted
 
 
 def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
                          minimum_validation=30, minimum_brier_improvement=0.0005):
-    """Select calibration using an inner chronological split of training data only.
+    """Select a conservative calibration strength across rolling-origin folds.
 
-    The untouched outer holdout is never used to decide whether calibration is
-    applied. If Platt scaling does not improve inner-validation Brier score,
-    retain the original probabilities rather than forcing a worse transform.
+    The outer holdout is never used to choose calibration. A transform is
+    activated only when the same strength improves Brier score on at least two
+    non-overlapping chronological validation windows.
     """
-    inner_training, validation, cutoff = _chronological_split(dated_training_rows)
-    if len(inner_training) < minimum_inner_training or len(validation) < minimum_validation:
-        return None, "IDENTITY_INSUFFICIENT_INNER_VALIDATION"
-    candidate = _fit_platt_scaler(inner_training)
-    if candidate is None:
-        return None, "IDENTITY_CALIBRATOR_UNAVAILABLE"
-    raw_brier = sum((p - y) ** 2 for p, y in validation) / len(validation)
-    calibrated = _apply_platt_scaler(validation, candidate)
-    calibrated_brier = sum((p - y) ** 2 for p, y in calibrated) / len(calibrated)
-    if raw_brier - calibrated_brier <= minimum_brier_improvement:
-        return None, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_VALIDATION"
-    final_scaler = _fit_platt_scaler([(p, y) for _, p, y in dated_training_rows])
+    ordered = sorted(dated_training_rows, key=lambda row: row[0])
+    distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
+    fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
+    fold_inputs = []
+
+    for fit_fraction, validation_end_fraction in fold_specs:
+        date_count = len(distinct_dates)
+        if date_count < 5:
+            break
+        fit_index = max(1, min(date_count - 1, int(date_count * fit_fraction)))
+        end_index = min(date_count, max(fit_index + 1, int(date_count * validation_end_fraction)))
+        fit_cutoff = distinct_dates[fit_index]
+        end_cutoff = distinct_dates[end_index] if end_index < date_count else None
+        fit_rows = [
+            (probability, outcome) for date, probability, outcome in ordered
+            if _calendar_date(date) < fit_cutoff
+        ]
+        validation_rows = [
+            (probability, outcome) for date, probability, outcome in ordered
+            if _calendar_date(date) >= fit_cutoff
+            and (end_cutoff is None or _calendar_date(date) < end_cutoff)
+        ]
+        if len(fit_rows) < minimum_inner_training or len(validation_rows) < minimum_validation:
+            continue
+        candidate = _fit_platt_scaler(fit_rows, minimum_observations=minimum_inner_training)
+        if candidate is not None:
+            fold_inputs.append((fit_rows, validation_rows, candidate))
+
+    if len(fold_inputs) < 2:
+        return None, "IDENTITY_INSUFFICIENT_ROLLING_VALIDATION"
+
+    strength_results = []
+    for strength in (0.25, 0.5, 0.75, 1.0):
+        fold_results = []
+        for fit_rows, validation_rows, candidate in fold_inputs:
+            raw_brier = sum((p - y) ** 2 for p, y in validation_rows) / len(validation_rows)
+            calibrated_rows = _apply_platt_scaler(validation_rows, {**candidate, "strength": strength})
+            calibrated_brier = sum((p - y) ** 2 for p, y in calibrated_rows) / len(calibrated_rows)
+            fold_results.append({
+                "fitObservations": len(fit_rows),
+                "validationObservations": len(validation_rows),
+                "rawBrierScore": round(raw_brier, 6),
+                "calibratedBrierScore": round(calibrated_brier, 6),
+                "brierImprovement": round(raw_brier - calibrated_brier, 6),
+            })
+        positive_folds = sum(
+            fold["brierImprovement"] >= minimum_brier_improvement
+            for fold in fold_results
+        )
+        mean_improvement = sum(fold["brierImprovement"] for fold in fold_results) / len(fold_results)
+        if positive_folds >= 2 and mean_improvement > minimum_brier_improvement:
+            strength_results.append({
+                "strength": strength,
+                "positiveFolds": positive_folds,
+                "meanBrierImprovement": mean_improvement,
+                "folds": fold_results,
+            })
+
+    if not strength_results:
+        return None, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION"
+
+    # Prefer the smallest strength among near-ties to avoid unnecessary
+    # probability movement while retaining a consistent validation gain.
+    strength_results.sort(key=lambda result: (-result["meanBrierImprovement"], result["strength"]))
+    best = strength_results[0]
+    final_rows = [(probability, outcome) for _, probability, outcome in ordered]
+    final_scaler = _fit_platt_scaler(final_rows)
     if final_scaler is None:
         return None, "IDENTITY_FINAL_CALIBRATOR_UNAVAILABLE"
+    final_scaler["strength"] = best["strength"]
+    final_scaler["innerValidation"] = {
+        "method": "non_overlapping_rolling_origin_folds",
+        "foldCount": len(best["folds"]),
+        "positiveFolds": best["positiveFolds"],
+        "meanBrierImprovement": round(best["meanBrierImprovement"], 6),
+        "strength": best["strength"],
+        "folds": best["folds"],
+    }
     return final_scaler, "CHRONOLOGICALLY_VALIDATED_PLATT"
 
 
