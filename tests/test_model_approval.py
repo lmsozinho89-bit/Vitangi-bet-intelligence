@@ -112,6 +112,14 @@ class ModelApprovalTests(unittest.TestCase):
                 "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
             }} for name in REQUIRED_MARKETS
         }
+        for side in ("home_team_to_score", "away_team_to_score"):
+            league_markets[side] = {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }}
+        markets.update({
+            side: passing_market()
+            for side in ("home_team_to_score", "away_team_to_score")
+        })
         report = build_approval_report({
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
@@ -131,11 +139,24 @@ class ModelApprovalTests(unittest.TestCase):
                     "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
                 }
             }
+        for side in ("home_team_to_score", "away_team_to_score"):
+            league_markets[side] = {
+                "chronologicalHoldout": {
+                    "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+                }
+            }
+        side_markets = {
+            side: passing_market()
+            for side in ("home_team_to_score", "away_team_to_score")
+        }
         backtest = {
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
-                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+                "markets": {
+                    **{name: passing_market() for name in REQUIRED_MARKETS},
+                    **side_markets,
+                },
             },
             "leagueBreakdown": {
                 "82::Bundesliga": {
