@@ -232,6 +232,28 @@
       "holdoutSelections": 8
     }
   },
+  "marketLeagueReviewReadiness": {
+    "over_1_5": {
+      "status": "NOT_READY",
+      "eligibleLeagues": [],
+      "eligibleLeagueCount": 0
+    },
+    "team_to_score": {
+      "status": "NOT_READY",
+      "eligibleLeagues": [],
+      "eligibleLeagueCount": 0
+    },
+    "btts": {
+      "status": "NOT_READY",
+      "eligibleLeagues": [],
+      "eligibleLeagueCount": 0
+    },
+    "straight_win": {
+      "status": "NOT_READY",
+      "eligibleLeagues": [],
+      "eligibleLeagueCount": 0
+    }
+  },
   "marketSummary": {
     "marketsEligibleForIndependentHumanReview": 2,
     "marketsNotReady": 2
@@ -1190,7 +1212,7 @@
     "leaguesReadyForIndependentHumanReview": 0,
     "leaguesNotReady": 4
   },
-  "decision": "Do not approve or activate. At least one required market lacks sufficient independent evidence.",
+  "decision": "Do not approve or activate. No market/league pair has sufficient independent evidence.",
   "safety": [
     "This report is a readiness assessment, not model approval.",
     "A software test pass or high historical hit rate cannot approve the model.",
