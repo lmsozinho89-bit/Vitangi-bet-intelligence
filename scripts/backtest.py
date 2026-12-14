@@ -217,9 +217,14 @@ def _apply_platt_scaler(rows, scaler):
     ]
 
 
+def _calendar_date(value):
+    """Normalize kickoff timestamps to calendar dates for leakage-safe splits."""
+    return value.date() if isinstance(value, datetime) else value
+
+
 def _chronological_cutoff(dates, train_fraction=0.8, minimum_dates=5):
-    """Choose a cutoff from distinct dates, never from an individual fixture."""
-    distinct_dates = sorted(set(dates))
+    """Choose a cutoff from distinct calendar dates, never individual kickoffs."""
+    distinct_dates = sorted({_calendar_date(value) for value in dates})
     if len(distinct_dates) < minimum_dates:
         return None
     split_index = max(1, min(
@@ -229,15 +234,15 @@ def _chronological_cutoff(dates, train_fraction=0.8, minimum_dates=5):
 
 
 def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
-    """Split whole calendar dates so simultaneous fixtures cannot cross the boundary."""
+    """Keep every fixture on a calendar date wholly in train or holdout."""
     ordered = sorted(dated_rows, key=lambda row: row[0])
     cutoff = _chronological_cutoff(
         (row[0] for row in ordered), train_fraction, minimum_dates
     )
     if cutoff is None:
         return [], [(p, y) for _, p, y in ordered], None
-    training = [(p, y) for date, p, y in ordered if date < cutoff]
-    holdout = [(p, y) for date, p, y in ordered if date >= cutoff]
+    training = [(p, y) for date, p, y in ordered if _calendar_date(date) < cutoff]
+    holdout = [(p, y) for date, p, y in ordered if _calendar_date(date) >= cutoff]
     return training, holdout, cutoff
 
 
@@ -397,8 +402,8 @@ def evaluate(history):
         if holdout_cutoff is None:
             train_rows, holdout_rows = [], []
         else:
-            train_rows = [(p, y) for date, p, y in dated if date < holdout_cutoff]
-            holdout_rows = [(p, y) for date, p, y in dated if date >= holdout_cutoff]
+            train_rows = [(p, y) for date, p, y in dated if _calendar_date(date) < holdout_cutoff]
+            holdout_rows = [(p, y) for date, p, y in dated if _calendar_date(date) >= holdout_cutoff]
         training_rate = (sum(y for _, y in train_rows) / len(train_rows)) if train_rows else None
         diagnostics = _calibration_diagnostics(holdout_rows, reference_rate=training_rate)
         diagnostics["status"] = "READY_FOR_REVIEW" if len(holdout_rows) >= 50 else "INSUFFICIENT_SAMPLE"
