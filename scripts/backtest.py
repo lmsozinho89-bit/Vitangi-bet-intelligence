@@ -17,8 +17,8 @@ except ImportError:
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
-    "either_team_to_score", "home_team_to_score",
-    "away_team_to_score", "btts", "straight_win",
+    "either_team_to_score", "home_team_to_score", "away_team_to_score",
+    "team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
 BACKTEST_LOOKBACK_DAYS = 365
@@ -47,6 +47,31 @@ def _straight_win_outcome(match, selection):
     if selection == "AWAY":
         return int(away_goals > home_goals)
     raise ValueError("Straight-win selection must be HOME or AWAY.")
+
+
+def _best_team_score_entry(markets):
+    """Build the exact best-side Team to Score selection used by the dashboard."""
+    choices = [
+        ("HOME", markets.get("home_team_to_score")),
+        ("AWAY", markets.get("away_team_to_score")),
+    ]
+    choices = [
+        (side, entry) for side, entry in choices
+        if isinstance(entry, dict) and entry.get("probability") is not None
+    ]
+    if not choices:
+        return None
+    # max() is stable: HOME wins an exact probability tie.
+    side, entry = max(choices, key=lambda item: float(item[1]["probability"]))
+    return {**entry, "selection": side}
+
+
+def _team_score_outcome(match, selection):
+    if selection == "HOME":
+        return int(match["homeGoals"] >= 1)
+    if selection == "AWAY":
+        return int(match["awayGoals"] >= 1)
+    raise ValueError("Team-to-score selection must be HOME or AWAY.")
 
 
 def outcomes(match):
@@ -533,26 +558,35 @@ def evaluate(history):
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
+        prediction_markets = dict(prediction.get("markets", {}))
+        prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
+        baseline_markets = dict(baseline_prediction.get("markets", {}))
+        baseline_markets["team_to_score"] = _best_team_score_entry(baseline_markets)
         for market in MARKET_NAMES:
-            entry = prediction.get("markets", {}).get(market)
+            entry = prediction_markets.get(market)
             if not entry or entry.get("probability") is None:
                 continue
-            # Straight-win probability is for the model's selected side; draws lose.
-            result = (
-                _straight_win_outcome(actual, entry.get("selection"))
-                if market == "straight_win" else actual_outcomes[market]
-            )
+            # Score the exact best-side selection used by the Team to Score
+            # dashboard section; the opposite side is not treated as a second pick.
+            if market == "straight_win":
+                result = _straight_win_outcome(actual, entry.get("selection"))
+            elif market == "team_to_score":
+                result = _team_score_outcome(actual, entry.get("selection"))
+            else:
+                result = actual_outcomes[market]
             probability = float(entry["probability"])
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
-            baseline_entry = baseline_prediction.get("markets", {}).get(market)
+            baseline_entry = baseline_markets.get(market)
             if baseline_entry and baseline_entry.get("probability") is not None:
                 baseline_probability = float(baseline_entry["probability"])
-                baseline_result = (
-                    _straight_win_outcome(actual, baseline_entry.get("selection"))
-                    if market == "straight_win" else actual_outcomes[market]
-                )
+                if market == "straight_win":
+                    baseline_result = _straight_win_outcome(actual, baseline_entry.get("selection"))
+                elif market == "team_to_score":
+                    baseline_result = _team_score_outcome(actual, baseline_entry.get("selection"))
+                else:
+                    baseline_result = actual_outcomes[market]
                 baseline_pair = (baseline_probability, baseline_result)
                 baseline_samples[market].append(baseline_pair)
                 if baseline_probability >= float(baseline_entry.get("minimum", 0.0)):
