@@ -19,6 +19,12 @@ def passing_market():
 
 
 class ModelApprovalTests(unittest.TestCase):
+    def test_team_to_score_is_one_required_market(self):
+        from scripts.model_approval import REQUIRED_MARKETS
+        self.assertIn("team_to_score", REQUIRED_MARKETS)
+        self.assertNotIn("home_team_to_score", REQUIRED_MARKETS)
+        self.assertNotIn("away_team_to_score", REQUIRED_MARKETS)
+
     def test_market_requires_all_independent_evidence_gates(self):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
@@ -153,7 +159,7 @@ class ModelApprovalTests(unittest.TestCase):
             report["marketReviewReadiness"]["btts"]["status"], "NOT_READY"
         )
         self.assertEqual(
-            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 4
+            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 3
         )
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")

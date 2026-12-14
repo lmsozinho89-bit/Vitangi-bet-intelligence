@@ -2,10 +2,29 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
+from scripts.backtest import _best_team_score_entry, _team_score_outcome, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
 class BacktestTests(unittest.TestCase):
+
+    def test_best_team_score_entry_selects_highest_probability_side(self):
+        entry = _best_team_score_entry({
+            "home_team_to_score": {"probability": 0.84, "minimum": 0.80},
+            "away_team_to_score": {"probability": 0.88, "minimum": 0.80},
+        })
+        self.assertEqual(entry["selection"], "AWAY")
+        self.assertEqual(entry["probability"], 0.88)
+
+    def test_best_team_score_tie_breaks_to_home_and_scores_selected_side(self):
+        entry = _best_team_score_entry({
+            "home_team_to_score": {"probability": 0.85},
+            "away_team_to_score": {"probability": 0.85},
+        })
+        self.assertEqual(entry["selection"], "HOME")
+        actual = {"homeGoals": 0, "awayGoals": 2}
+        self.assertEqual(_team_score_outcome(actual, "AWAY"), 1)
+        self.assertEqual(_team_score_outcome(actual, "HOME"), 0)
+
     def test_duplicate_fixture_ids_do_not_inflate_backtest_history(self):
         first = {
             "id": 123, "leagueId": 8, "date": "2026-01-01T12:00:00Z",

@@ -17,8 +17,8 @@ except ImportError:
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
-    "either_team_to_score", "home_team_to_score",
-    "away_team_to_score", "btts", "straight_win",
+    "either_team_to_score", "home_team_to_score", "away_team_to_score",
+    "team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
 BACKTEST_LOOKBACK_DAYS = 365
@@ -47,6 +47,39 @@ def _straight_win_outcome(match, selection):
     if selection == "AWAY":
         return int(away_goals > home_goals)
     raise ValueError("Straight-win selection must be HOME or AWAY.")
+
+
+def _best_team_score_entry(markets):
+    """Select the higher-probability side exactly as the dashboard does."""
+    choices = [
+        ("HOME", markets.get("home_team_to_score")),
+        ("AWAY", markets.get("away_team_to_score")),
+    ]
+    choices = [
+        (side, entry) for side, entry in choices
+        if isinstance(entry, dict) and entry.get("probability") is not None
+    ]
+    if not choices:
+        return None
+    # Stable tie-break: HOME is listed first and wins an exact tie.
+    side, entry = max(choices, key=lambda item: float(item[1]["probability"]))
+    return {**entry, "selection": side}
+
+
+def _team_score_outcome(match, selection):
+    if selection == "HOME":
+        return int(match["homeGoals"] >= 1)
+    if selection == "AWAY":
+        return int(match["awayGoals"] >= 1)
+    raise ValueError("Team-to-score selection must be HOME or AWAY.")
+
+
+def _market_outcome(match, market, entry, actual_outcomes):
+    if market == "straight_win":
+        return _straight_win_outcome(match, entry.get("selection"))
+    if market == "team_to_score":
+        return _team_score_outcome(match, entry.get("selection"))
+    return actual_outcomes[market]
 
 
 def outcomes(match):
@@ -587,28 +620,32 @@ def evaluate(history):
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
+        prediction_markets = dict(prediction.get("markets", {}))
+        prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
+        baseline_markets = dict(baseline_prediction.get("markets", {}))
+        baseline_markets["team_to_score"] = _best_team_score_entry(baseline_markets)
+        variant_markets = {}
+        for variant_name, variant_prediction in ablation_predictions.items():
+            market_rows = dict(variant_prediction.get("markets", {}))
+            market_rows["team_to_score"] = _best_team_score_entry(market_rows)
+            variant_markets[variant_name] = market_rows
+
         for market in MARKET_NAMES:
-            entry = prediction.get("markets", {}).get(market)
+            entry = prediction_markets.get(market)
             if not entry or entry.get("probability") is None:
                 continue
-            # Straight-win probability is for the model's selected side; draws lose.
-            result = (
-                _straight_win_outcome(actual, entry.get("selection"))
-                if market == "straight_win" else actual_outcomes[market]
-            )
+            # Score the same side-selection rule used by the dashboard.
+            result = _market_outcome(actual, market, entry, actual_outcomes)
             probability = float(entry["probability"])
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
             for variant_name, variant_prediction in ablation_predictions.items():
-                variant_entry = variant_prediction.get("markets", {}).get(market)
+                variant_entry = variant_markets[variant_name].get(market)
                 if not variant_entry or variant_entry.get("probability") is None:
                     continue
                 variant_probability = float(variant_entry["probability"])
-                variant_result = (
-                    _straight_win_outcome(actual, variant_entry.get("selection"))
-                    if market == "straight_win" else actual_outcomes[market]
-                )
+                variant_result = _market_outcome(actual, market, variant_entry, actual_outcomes)
                 variant_pair = (variant_probability, variant_result)
                 variant_samples[variant_name][market].append(variant_pair)
                 variant_dated_samples[variant_name][market].append(
@@ -619,13 +656,10 @@ def evaluate(history):
                     variant_dated_threshold_samples[variant_name][market].append(
                         (when, variant_probability, variant_result)
                     )
-            baseline_entry = baseline_prediction.get("markets", {}).get(market)
+            baseline_entry = baseline_markets.get(market)
             if baseline_entry and baseline_entry.get("probability") is not None:
                 baseline_probability = float(baseline_entry["probability"])
-                baseline_result = (
-                    _straight_win_outcome(actual, baseline_entry.get("selection"))
-                    if market == "straight_win" else actual_outcomes[market]
-                )
+                baseline_result = _market_outcome(actual, market, baseline_entry, actual_outcomes)
                 baseline_pair = (baseline_probability, baseline_result)
                 baseline_samples[market].append(baseline_pair)
                 if baseline_probability >= float(baseline_entry.get("minimum", 0.0)):
@@ -636,14 +670,11 @@ def evaluate(history):
                 dated_threshold_samples[market].append((when, probability, result))
             league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
             for variant_name, variant_prediction in ablation_predictions.items():
-                variant_entry = variant_prediction.get("markets", {}).get(market)
+                variant_entry = variant_markets[variant_name].get(market)
                 if not variant_entry or variant_entry.get("probability") is None:
                     continue
                 variant_probability = float(variant_entry["probability"])
-                variant_result = (
-                    _straight_win_outcome(actual, variant_entry.get("selection"))
-                    if market == "straight_win" else actual_outcomes[market]
-                )
+                variant_result = _market_outcome(actual, market, variant_entry, actual_outcomes)
                 variant_pair = (variant_probability, variant_result)
                 league_variant_samples[league_key][variant_name][market].append(variant_pair)
                 league_variant_dated_samples[league_key][variant_name][market].append(
