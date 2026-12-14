@@ -70,6 +70,17 @@ def assess_league(league_data):
         assessments[market] = assess_market({
             "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
         })
+    # Build this league's market-level view locally. Do not reference the
+    # global report's variable here: assess_league is also called directly.
+    market_review_readiness = {
+        market: {
+            "status": assessment["status"],
+            "failedChecks": assessment["failedChecks"],
+            "trainingSelections": assessment["trainingSelections"],
+            "holdoutSelections": assessment["holdoutSelections"],
+        }
+        for market, assessment in assessments.items()
+    }
     ready = not missing and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
@@ -136,6 +147,16 @@ def build_approval_report(backtest):
         "requiredMarkets": list(REQUIRED_MARKETS),
         "requirements": dict(REQUIREMENTS),
         "markets": assessments,
+        "marketReviewReadiness": market_review_readiness,
+        "marketSummary": {
+            "marketsEligibleForIndependentHumanReview": sum(
+                item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for item in assessments.values()
+            ),
+            "marketsNotReady": sum(
+                item["status"] == "NOT_READY" for item in assessments.values()
+            ),
+        },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,
         "leagueSummary": {
