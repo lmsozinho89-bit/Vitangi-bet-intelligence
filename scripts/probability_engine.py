@@ -147,6 +147,54 @@ def _scoring_probability(poisson_probability, matches, league_rate, prior_matche
     return max(0.0, min(1.0, 0.65 * poisson_probability + 0.35 * posterior))
 
 
+def _dixon_coles_rho(history, fixture, min_matches=20, prior_matches=30):
+    """Estimate a shrunken low-score dependence parameter from prior same-league results."""
+    league_id = fixture.get("leagueId")
+    league_name = fixture.get("league")
+    rows = [
+        row for row in history
+        if valid_result(row)
+        and (
+            (league_id is not None and row.get("leagueId") == league_id)
+            or (league_id is None and league_name and row.get("league") == league_name)
+        )
+    ]
+    if len(rows) < min_matches:
+        return 0.0, len(rows), "INSUFFICIENT_LEAGUE_HISTORY"
+    home_mean = max(0.1, mean([row["homeGoals"] for row in rows]))
+    away_mean = max(0.1, mean([row["awayGoals"] for row in rows]))
+    # Standard Dixon-Coles tau terms for 0-0, 0-1, 1-0 and 1-1.
+    lower = -0.12
+    upper = min(0.12, 0.8 / (home_mean * away_mean))
+    best_rho, best_score = 0.0, float("-inf")
+    steps = 120
+    for step in range(steps + 1):
+        rho = lower + (upper - lower) * step / steps
+        tau = []
+        for row in rows:
+            hg, ag = row["homeGoals"], row["awayGoals"]
+            if hg == 0 and ag == 0:
+                factor = 1 - home_mean * away_mean * rho
+            elif hg == 0 and ag == 1:
+                factor = 1 + home_mean * rho
+            elif hg == 1 and ag == 0:
+                factor = 1 + away_mean * rho
+            elif hg == 1 and ag == 1:
+                factor = 1 - rho
+            else:
+                factor = 1.0
+            if factor <= 0:
+                tau = []
+                break
+            tau.append(math.log(factor))
+        if tau:
+            score = sum(tau)
+            if score > best_score:
+                best_rho, best_score = rho, score
+    shrunk = best_rho * len(rows) / (len(rows) + prior_matches)
+    return max(lower, min(upper, shrunk)), len(rows), "SHRUNK_SAME_LEAGUE_DIXON_COLES"
+
+
 def poisson_probabilities(lam):
     """Return a Poisson distribution with its omitted tail below tolerance.
 
@@ -171,7 +219,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles_btts=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -286,11 +334,17 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # the goal model. Venue-adjusted marginal Team-to-Score probabilities are
     # intentionally not multiplied here: doing so mixes two different models
     # and can distort the joint event probability.
-    raw_btts = sum(
+    independent_btts = sum(
         hp[i] * ap[j]
         for i in range(1, len(hp))
         for j in range(1, len(ap))
     )
+    dixon_coles_rho, dixon_coles_matches, dixon_coles_method = (
+        _dixon_coles_rho(history, fixture) if use_dixon_coles_btts else (0.0, 0, "NOT_APPLIED")
+    )
+    # Under Dixon-Coles, only the 1-1 cell contributes to the BTTS event's
+    # low-score correction; the four tau adjustments preserve total mass.
+    raw_btts = max(0.0, min(1.0, independent_btts - dixon_coles_rho * hp[1] * ap[1]))
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
     team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
@@ -423,9 +477,17 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "outcomePriorMatches": outcome_prior_evidence,
-            "rawBttsProbability": round(raw_btts, 4),
+            "rawBttsProbability": round(independent_btts, 4),
+            "dixonColesBttsProbability": round(raw_btts, 4),
+            "dixonColesRho": round(dixon_coles_rho, 5),
+            "dixonColesLeagueMatches": dixon_coles_matches,
+            "dixonColesMethod": dixon_coles_method,
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "bttsProbabilitySource": (
+                "dixon_coles_low_score_adjusted_joint_scoreline"
+                if use_dixon_coles_btts else
+                ("joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution")
+            ),
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
             "leagueBttsRate": round(prior_btts, 4),
