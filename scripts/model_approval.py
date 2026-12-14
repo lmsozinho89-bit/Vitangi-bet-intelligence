@@ -203,11 +203,40 @@ def build_approval_report(backtest):
             for item in assessments.values()
         )
     )
+    # Readiness is reported per market AND per league. A weak BTTS model or
+    # one weak league must not hide a different market/league pair that has
+    # independently passed the evidence gates. This is visibility only:
+    # it does not approve or activate any market.
+    market_league_readiness = {}
+    for market in REQUIRED_MARKETS:
+        eligible_leagues = []
+        for league_key, league in league_assessments.items():
+            market_result = (league.get("markets") or {}).get(market) or {}
+            if market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+                eligible_leagues.append({
+                    "leagueKey": league_key,
+                    "leagueId": league.get("leagueId"),
+                    "league": league.get("league"),
+                })
+        market_league_readiness[market] = {
+            "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if eligible_leagues else "NOT_READY",
+            "eligibleLeagues": eligible_leagues,
+            "eligibleLeagueCount": len(eligible_leagues),
+        }
+    any_market_league_ready = any(
+        item["eligibleLeagueCount"] > 0
+        for item in market_league_readiness.values()
+    )
+    readiness = (
+        "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF" if all_ready else
+        "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW" if any_market_league_ready else
+        "NOT_READY"
+    )
     return {
         "schemaVersion": 1,
         "modelApproval": "NOT_APPROVED",
         "activationAllowed": False,
-        "readiness": "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF" if all_ready else "NOT_READY",
+        "readiness": readiness,
         "holdoutCutoff": recent.get("cutoff"),
         "historyFixtures": backtest.get("historyFixtures", 0),
         "requiredMarkets": list(REQUIRED_MARKETS),
@@ -215,6 +244,7 @@ def build_approval_report(backtest):
         "markets": assessments,
         "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
+        "marketLeagueReviewReadiness": market_league_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(
                 item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
@@ -234,7 +264,8 @@ def build_approval_report(backtest):
         "decision": (
             "Evidence gates passed. Independent human review and explicit approval are still required."
             if all_ready else
-            "Do not approve or activate. At least one required market lacks sufficient independent evidence."
+            "Some market/league pairs are eligible for independent review, but other required evidence is still missing. Do not approve or activate." if any_market_league_ready else
+            "Do not approve or activate. No market/league pair has sufficient independent evidence."
         ),
         "safety": [
             "This report is a readiness assessment, not model approval.",

@@ -274,6 +274,57 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
+    def test_partial_readiness_exposes_passing_market_league_pairs_without_approving(self):
+        weak = {
+            "thresholdSelectionHoldout": {
+                "trainingObservations": 20,
+                "observations": 5,
+                "calibrated": {
+                    "brierSkillScore": -0.02,
+                    "absoluteCalibrationGap": 0.12,
+                    "expectedCalibrationError": 0.12,
+                    "maximumCalibrationError": 0.2,
+                },
+            }
+        }
+        pooled = {name: passing_market() for name in REQUIRED_MARKETS}
+        pooled["btts"] = weak
+        league_markets = {
+            name: {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }} for name in REQUIRED_MARKETS
+        }
+        league_markets["btts"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": weak["thresholdSelectionHoldout"]
+        }}
+        for side in ("home_team_to_score", "away_team_to_score"):
+            league_markets[side] = {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }}
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": {
+                    **pooled,
+                    "home_team_to_score": passing_market(),
+                    "away_team_to_score": passing_market(),
+                },
+            },
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+            }},
+        })
+        self.assertEqual(report["readiness"], "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(
+            report["marketLeagueReviewReadiness"]["over_1_5"]["eligibleLeagueCount"], 1
+        )
+        self.assertEqual(
+            report["marketLeagueReviewReadiness"]["btts"]["eligibleLeagueCount"], 0
+        )
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
     def test_missing_league_evidence_blocks_global_readiness(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         report = build_approval_report({

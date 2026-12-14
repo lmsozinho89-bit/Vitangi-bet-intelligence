@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"):
@@ -13,6 +15,11 @@ def make_activation(**overrides):
     return {"schemaVersion": 1, "modelVersion": MODEL_VERSION, "approvedMarkets": [item]}
 
 class MarketActivationTests(unittest.TestCase):
+    def test_committed_activation_config_matches_current_model_version_and_stays_closed(self):
+        config = json.loads(Path("data/market_activation.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["modelVersion"], MODEL_VERSION)
+        self.assertEqual(config["approvedMarkets"], [])
+
     def test_team_to_score_activation_requires_at_least_one_side_evidence(self):
         report = make_report()
         league = report["leagueAssessments"]["82::Bundesliga"]
