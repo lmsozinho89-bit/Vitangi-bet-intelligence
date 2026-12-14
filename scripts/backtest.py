@@ -333,7 +333,8 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         "cutoff": threshold_cutoff.isoformat() if threshold_cutoff else None,
         "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
         "trainingObservations": len(threshold_training),
-        "calibrationMethod": ({**threshold_scaler, "selection": threshold_calibration_method}\n            if threshold_scaler is not None else threshold_calibration_method),
+        "calibrationMethod": ({**threshold_scaler, "selection": threshold_calibration_method}
+            if threshold_scaler is not None else threshold_calibration_method),
         "calibrated": calibrated_threshold,
         "calibrationReview": _calibration_review({
             "observations": len(threshold_holdout),
