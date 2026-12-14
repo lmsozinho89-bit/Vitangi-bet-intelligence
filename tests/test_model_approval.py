@@ -101,6 +101,10 @@ class ModelApprovalTests(unittest.TestCase):
         report = build_approval_report(backtest)
         league = report["leagueAssessments"]["82::Bundesliga"]
         self.assertEqual(league["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(
+            league["marketReviewReadiness"]["over_1_5"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
         self.assertEqual(report["leagueSummary"]["leaguesReadyForIndependentHumanReview"], 1)
 
     def test_pooled_market_strength_cannot_rescue_weak_league(self):
