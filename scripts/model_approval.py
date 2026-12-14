@@ -9,8 +9,7 @@ from pathlib import Path
 
 REQUIRED_MARKETS = (
     "over_1_5",
-    "home_team_to_score",
-    "away_team_to_score",
+    "team_to_score",
     "btts",
     "straight_win",
 )
