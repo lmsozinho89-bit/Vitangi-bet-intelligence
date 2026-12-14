@@ -60,7 +60,11 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-HISTORY_LOOKBACK_DAYS = 365  # Build a full year of evidence without expanding competition coverage
+DEFAULT_HISTORY_LOOKBACK_DAYS = 730
+FALLBACK_HISTORY_LOOKBACK_DAYS = 365
+HISTORY_LOOKBACK_DAYS = int(os.environ.get("HISTORY_LOOKBACK_DAYS", str(DEFAULT_HISTORY_LOOKBACK_DAYS)))
+if not FALLBACK_HISTORY_LOOKBACK_DAYS <= HISTORY_LOOKBACK_DAYS <= 1460:
+    raise ValueError("HISTORY_LOOKBACK_DAYS must be between 365 and 1460 days.")
 start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + timedelta(days=14)
 BASE = "https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
@@ -88,6 +92,31 @@ def get_page(page, range_start, range_end):
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise RuntimeError("Unexpected Sportmonks response; existing data preserved.")
     return payload
+
+def fetch_fixture_window(window_start, window_end):
+    """Fetch a complete non-overlapping fixture window in provider-safe chunks."""
+    fetched = []
+    range_start = window_start
+    while range_start <= window_end:
+        range_end = min(range_start + timedelta(days=99), window_end)
+        page = 1
+        while page <= 100:
+            payload = get_page(page, range_start, range_end)
+            fetched.extend(payload["data"])
+            pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+            total_pages = pagination.get("total_pages")
+            has_more = pagination.get("has_more")
+            if has_more is False or (total_pages is not None and page >= int(total_pages)):
+                break
+            if has_more is None and total_pages is None and len(payload["data"]) < 50:
+                break
+            page += 1
+            time.sleep(1.2)
+        else:
+            raise RuntimeError("Pagination safety limit reached; existing data preserved.")
+        range_start = range_end + timedelta(days=1)
+    return fetched
+
 
 def get_my_leagues():
     """Return football competitions enabled for this Sportmonks token.
@@ -170,27 +199,22 @@ def normalize(item):
         "homeGoals":goals("home"), "awayGoals":goals("away")
     }
 
+effective_history_lookback_days = HISTORY_LOOKBACK_DAYS
 try:
-    all_items = []
-    # Sportmonks limits each fixture date-range request to 100 days.
-    # Split the full history + upcoming window into non-overlapping chunks.
-    range_start = start_date
-    while range_start <= end_date:
-        range_end = min(range_start + timedelta(days=99), end_date)
-        page = 1
-        while page <= 100:
-            payload = get_page(page, range_start, range_end)
-            all_items.extend(payload["data"])
-            pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
-            total_pages = pagination.get("total_pages")
-            has_more = pagination.get("has_more")
-            if has_more is False or (total_pages is not None and page >= int(total_pages)): break
-            if has_more is None and total_pages is None and len(payload["data"]) < 50: break
-            page += 1
-            time.sleep(1.2)
-        else:
-            raise RuntimeError("Pagination safety limit reached; existing data preserved.")
-        range_start = range_end + timedelta(days=1)
+    try:
+        all_items = fetch_fixture_window(start_date, end_date)
+    except urllib.error.HTTPError as exc:
+        # Some Sportmonks plans restrict older fixture history. Retry the
+        # normal live-feed window rather than sacrificing today's fixtures.
+        if exc.code != 403 or HISTORY_LOOKBACK_DAYS <= FALLBACK_HISTORY_LOOKBACK_DAYS:
+            raise
+        effective_history_lookback_days = FALLBACK_HISTORY_LOOKBACK_DAYS
+        start_date = today - timedelta(days=effective_history_lookback_days)
+        print(
+            "::warning::Sportmonks denied the extended history window (HTTP 403); "
+            "retrying with the supported 365-day window. Existing live-feed behavior is preserved."
+        )
+        all_items = fetch_fixture_window(start_date, end_date)
 except urllib.error.HTTPError as exc:
     # Report provider details without printing request headers or the token.
     try:
@@ -330,7 +354,7 @@ enrichment_coverage = {
 
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
-Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":HISTORY_LOOKBACK_DAYS,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":effective_history_lookback_days,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
 coverage = {
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
@@ -342,7 +366,7 @@ coverage = {
     "availableLeagues": available_leagues,
     "leaguesWithFixtures": sorted(fixture_league_ids),
     "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
-    "lookbackDays": HISTORY_LOOKBACK_DAYS,
+    "lookbackDays": effective_history_lookback_days,
     "upcomingDays": 14,
     "coverageTargetMinimum": 15,
     "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,

@@ -20,7 +20,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 
 - Sportmonks v3 fixture and recent-results importer implemented.
 - Importer requests participants, league, state and scores and follows pagination.
-- Fixture horizon is 14 days ahead; historical form uses the latest 85 days.
+- Fixture horizon is 14 days ahead. The importer targets 730 days of results for same-league chronological backtesting, falls back safely to 365 days if older Sportmonks history is denied, and keeps recent form limited to the latest 8 matches and 5 venue-specific matches.
 - A separate, non-blocking enrichment pass samples up to four upcoming fixtures for statistics, xG, expected lineups, sidelined players, pre-match news and confirmed lineups.
 - Match analysis reports recent scoring patterns, clean-sheet/failed-to-score rates, league goal baselines and head-to-head context when the history contains enough matches.
 - Current enabled league coverage is retained as-is. Expansion is intentionally postponed until subscriber tiers are introduced.

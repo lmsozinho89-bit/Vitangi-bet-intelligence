@@ -8,10 +8,15 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn(r'output.write("rate_limited=true\n")', source)
         self.assertNotIn(r'output.write("rate_limited=true\\n")', source)
 
-    def test_history_lookback_covers_a_full_year(self):
+    def test_history_lookback_targets_two_years_with_safe_one_year_fallback(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
-        self.assertIn("HISTORY_LOOKBACK_DAYS = 365", source)
-        self.assertIn("range_start + timedelta(days=99)", source)
+        workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
+        self.assertIn("DEFAULT_HISTORY_LOOKBACK_DAYS = 730", source)
+        self.assertIn("FALLBACK_HISTORY_LOOKBACK_DAYS = 365", source)
+        self.assertIn("exc.code != 403", source)
+        self.assertIn("fetch_fixture_window(start_date, end_date)", source)
+        self.assertIn('HISTORY_LOOKBACK_DAYS: "730"', workflow)
+        self.assertIn("timedelta(days=99)", source)
 
 
 
