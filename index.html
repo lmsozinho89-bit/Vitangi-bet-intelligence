@@ -245,7 +245,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   const host=document.getElementById(item.id),rows=rowsFor(item);
   if(!rows.length){
    host.className='empty';
-   host.innerHTML='<strong>No qualifying selections</strong>No fixture currently meets this market’s own minimum probability within the top-two-per-match selection limit.';
+   host.innerHTML='<strong>No qualifying selections</strong>No fixture currently meets this market’s own minimum probability within the one-market-per-match allocation rule.';
    return;
   }
   host.className='tablewrap';
