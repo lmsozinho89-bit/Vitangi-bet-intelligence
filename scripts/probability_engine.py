@@ -502,6 +502,7 @@ def main():
         if is_upcoming_fixture(fixture):
             results.append({
                 "fixtureId": fixture.get("id"),
+                "timestamp": fixture.get("timestamp"),
                 "date": fixture.get("date"),
                 "league": fixture.get("league"),
                 "country": fixture.get("country"),
