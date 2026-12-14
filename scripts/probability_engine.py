@@ -24,7 +24,7 @@ THRESHOLDS = {
     "either_team_to_score": 0.80,
     "home_team_to_score": 0.70,
     "away_team_to_score": 0.70,
-    "btts": 0.65,
+    "btts": 0.70,
     "straight_win": 0.70,
 }
 MIN_MATCHES = 5
