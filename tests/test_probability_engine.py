@@ -401,5 +401,61 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreaterEqual(outcomes["draw"], 0.0)
         self.assertGreaterEqual(outcomes["awayWin"], 0.0)
 
+    def test_dixon_coles_btts_is_opt_in_league_scoped_and_isolated(self):
+        history = []
+        for index in range(30):
+            scores = [(0, 0), (1, 1), (1, 0), (0, 1), (2, 1)][index % 5]
+            history.append({
+                "status": "FT", "leagueId": 99, "league": "Test League",
+                "date": f"2026-01-{index + 1:02d}T12:00:00Z",
+                "home": f"Home{index}", "away": f"Away{index}",
+                "homeGoals": scores[0], "awayGoals": scores[1],
+            })
+        # Add the target teams' form without contaminating the league fit.
+        for index in range(8):
+            history.append({
+                "status": "FT", "leagueId": 99, "league": "Test League",
+                "date": f"2026-03-{index + 1:02d}T12:00:00Z",
+                "home": "Alpha", "away": f"Rival{index}",
+                "homeGoals": 2, "awayGoals": 1,
+            })
+            history.append({
+                "status": "FT", "leagueId": 99, "league": "Test League",
+                "date": f"2026-04-{index + 1:02d}T12:00:00Z",
+                "home": f"Opponent{index}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+            })
+        fixture = {"home": "Alpha", "away": "Beta", "leagueId": 99, "league": "Test League",
+                   "date": "2026-05-01T12:00:00Z"}
+        baseline = estimate_fixture(fixture, history)
+        candidate = estimate_fixture(fixture, history, use_dixon_coles_btts=True)
+        self.assertEqual(baseline["marketPriorModel"]["dixonColesMethod"], "NOT_APPLIED")
+        self.assertEqual(candidate["marketPriorModel"]["dixonColesLeagueMatches"], 30)
+        self.assertEqual(
+            candidate["marketPriorModel"]["dixonColesMethod"],
+            "SHRUNK_SAME_LEAGUE_DIXON_COLES",
+        )
+        self.assertNotEqual(
+            baseline["marketPriorModel"]["dixonColesBttsProbability"],
+            candidate["marketPriorModel"]["dixonColesBttsProbability"],
+        )
+        for market in ("over_1_5", "over_2_5", "under_2_5", "under_3_5",
+                       "home_team_to_score", "away_team_to_score", "straight_win"):
+            self.assertEqual(
+                baseline["markets"][market]["rawProbability"],
+                candidate["markets"][market]["rawProbability"],
+                market,
+            )
+        self.assertGreaterEqual(candidate["markets"]["btts"]["rawProbability"], 0.0)
+        self.assertLessEqual(candidate["markets"]["btts"]["rawProbability"], 1.0)
+
+    def test_dixon_coles_requires_same_league_sample(self):
+        from scripts.probability_engine import _dixon_coles_rho
+        rho, count, method = _dixon_coles_rho(self.history, {"leagueId": 123})
+        self.assertEqual(rho, 0.0)
+        self.assertEqual(count, 0)
+        self.assertEqual(method, "INSUFFICIENT_LEAGUE_HISTORY")
+
+
 if __name__ == "__main__":
     unittest.main()
