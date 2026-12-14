@@ -103,17 +103,6 @@ def assess_league(league_data):
         assessments[market] = assess_market({
             "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
         })
-    # Build this league's market-level view locally. Do not reference the
-    # global report's variable here: assess_league is also called directly.
-    market_review_readiness = {
-        market: {
-            "status": assessment["status"],
-            "failedChecks": assessment["failedChecks"],
-            "trainingSelections": assessment["trainingSelections"],
-            "holdoutSelections": assessment["holdoutSelections"],
-        }
-        for market, assessment in assessments.items()
-    }
     team_to_score_sides = assess_team_to_score_sides(market_data)
     # Team to Score is a per-fixture choice of ONE side. Requiring both home
     # and away models to pass would suppress a valid side because the opposite
@@ -127,6 +116,16 @@ def assess_league(league_data):
         "holdoutSelections": sum(item["holdoutSelections"] for item in team_to_score_sides["sides"].values()),
         "eligibleSides": team_to_score_sides["eligibleSides"],
         "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration.",
+    }
+    # Build this league's market-level view after the side-aware override.
+    market_review_readiness = {
+        market: {
+            "status": assessment["status"],
+            "failedChecks": assessment["failedChecks"],
+            "trainingSelections": assessment["trainingSelections"],
+            "holdoutSelections": assessment["holdoutSelections"],
+        }
+        for market, assessment in assessments.items()
     }
     ready = not missing and bool(team_to_score_sides["eligibleSides"]) and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
