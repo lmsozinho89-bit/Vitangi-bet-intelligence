@@ -41,6 +41,7 @@ jobs:
         id: refresh
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
+          HISTORY_LOOKBACK_DAYS: "730"
         run: python scripts/refresh_fixtures.py
       - name: Generate experimental VBI estimates
         if: steps.refresh.outputs.rate_limited != 'true'
