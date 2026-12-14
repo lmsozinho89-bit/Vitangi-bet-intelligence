@@ -1,8 +1,9 @@
 name: Deploy VITANGI dashboard to GitHub Pages
 
-# Automatic branch-based GitHub Pages publishing is already enabled for this
-# repository. Keep this workflow manual-only to avoid competing deployments.
+# Publish the installable dashboard whenever the main branch changes.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
