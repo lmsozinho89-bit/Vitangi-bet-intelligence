@@ -253,7 +253,8 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  config.forEach(render);
  document.getElementById('model-status')?.remove();
 }).catch(()=>{
- const experimentalHost=document.getElementById('experimental-estimates');if(experimentalHost){experimentalHost.className='empty';experimentalHost.innerHTML='<strong>Experimental model data unavailable</strong>Refresh the verified Sportmonks feed before displaying estimates.';}\n ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
+ const experimentalHost=document.getElementById('experimental-estimates');if(experimentalHost){experimentalHost.className='empty';experimentalHost.innerHTML='<strong>Experimental model data unavailable</strong>Refresh the verified Sportmonks feed before displaying estimates.';}
+ ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
   const host=document.getElementById(id);if(host){host.className='empty';host.innerHTML='<strong>NO BET — waiting for model data</strong>Market probabilities will appear after the next successful verified data refresh.';}
  });
 });
