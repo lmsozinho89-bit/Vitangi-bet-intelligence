@@ -175,7 +175,11 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
-        use_outcome_market_priors = use_market_priors
+        # Keep outcome markets (1X2/Straight Win) free of a second league-rate
+        # shrinkage layer by default. Walk-forward ablation showed that adding
+        # this prior reduced 70% Straight-Win selections from 89 to 18 without
+        # improving overall Brier score. Goal/BTTS priors remain enabled.
+        use_outcome_market_priors = False
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
