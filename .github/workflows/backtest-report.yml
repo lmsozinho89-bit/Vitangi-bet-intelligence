@@ -1,6 +1,7 @@
 name: VITANGI backtest report refresh
 
 on:
+  pull_request:
   push:
     branches: [main]
     paths:
