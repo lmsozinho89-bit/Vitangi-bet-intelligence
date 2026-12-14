@@ -866,11 +866,13 @@ def evaluate(history):
                 "chronologicalHoldout": _league_market_holdout(
                     league_dated_samples[league_key][market],
                     league_dated_threshold_samples[league_key][market],
+                    market,
                 ),
             }
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
     return {
+        "modelVersion": MODEL_VERSION,
         "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
         "duplicateFixturesRemoved": duplicate_fixtures_removed,
