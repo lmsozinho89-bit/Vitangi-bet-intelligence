@@ -10,10 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from .market_activation import load_activation_state, market_is_approved
+    from .market_activation import MODEL_VERSION, load_activation_state, market_is_approved
     from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 except ImportError:
-    from market_activation import load_activation_state, market_is_approved
+    from market_activation import MODEL_VERSION, load_activation_state, market_is_approved
     from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 
 THRESHOLDS = {
@@ -34,6 +34,49 @@ ELO_BLEND_WEIGHT = 0.35
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
 PREMATCH_STATUSES = {"NS", "TBD"}
 POISSON_TAIL_TOLERANCE = 1e-12
+
+
+def _logit(probability):
+    value = min(1 - 1e-9, max(1e-9, float(probability)))
+    return math.log(value / (1 - value))
+
+
+def _sigmoid(value):
+    if value >= 0:
+        z = math.exp(-value)
+        return 1 / (1 + z)
+    z = math.exp(value)
+    return z / (1 + z)
+
+
+def _calibration_for_market(calibration_report, market):
+    if not isinstance(calibration_report, dict):
+        return None, "CALIBRATION_REPORT_MISSING"
+    if calibration_report.get("modelVersion") != MODEL_VERSION:
+        return None, "CALIBRATION_MODEL_VERSION_MISMATCH"
+    key = "team_to_score" if market in {"home_team_to_score", "away_team_to_score"} else market
+    row = (
+        ((calibration_report.get("recentChronologicalHoldout") or {}).get("markets") or {}).get(key)
+        or {}
+    )
+    method = row.get("calibrationMethod")
+    if not isinstance(method, dict):
+        return None, str(method or "IDENTITY_CALIBRATION_UNAVAILABLE")
+    if method.get("selection") != "CHRONOLOGICALLY_VALIDATED_PLATT":
+        return None, str(method.get("selection") or "IDENTITY_CALIBRATION_NOT_SELECTED")
+    if not all(isinstance(method.get(k), (int, float)) for k in ("intercept", "slope", "strength")):
+        return None, "IDENTITY_CALIBRATION_PARAMETERS_INVALID"
+    return method, "CHRONOLOGICALLY_VALIDATED_PLATT"
+
+
+def _calibrate_probability(probability, scaler):
+    if not isinstance(scaler, dict):
+        return min(1.0, max(0.0, float(probability))), False
+    strength = max(0.0, min(1.0, float(scaler.get("strength", 1.0))))
+    raw_logit = _logit(probability)
+    calibrated_logit = float(scaler["intercept"]) + float(scaler["slope"]) * raw_logit
+    blended_logit = raw_logit + strength * (calibrated_logit - raw_logit)
+    return min(1.0, max(0.0, _sigmoid(blended_logit))), strength > 0
 
 
 def valid_result(match):
@@ -129,7 +172,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -284,29 +327,42 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         "straight_win": straight_probability,
     }
     markets = {}
-    for market, probability in values.items():
+    calibration_applied_markets = {}
+    for market, raw_probability in values.items():
         threshold = THRESHOLDS[market]
+        scaler, calibration_method = _calibration_for_market(calibration_report, market)
+        probability, calibration_applied = _calibrate_probability(raw_probability, scaler)
         threshold_met = probability >= threshold
         approval_market = "team_to_score" if market in {"home_team_to_score", "away_team_to_score"} else market
         model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
         qualified = threshold_met and model_validated
         entry = {
             "probability": round(probability, 4),
+            "rawProbability": round(raw_probability, 4),
+            "calibrationApplied": calibration_applied,
+            "calibrationMethod": calibration_method,
             "minimum": threshold,
             "thresholdMet": threshold_met,
             "modelValidated": model_validated,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
+        calibration_applied_markets[market] = calibration_applied
         if market == "straight_win":
             entry["selection"] = straight_selection
             entry["homeWinProbability"] = round(home_win, 4)
             entry["drawProbability"] = round(draw_probability, 4)
             entry["awayWinProbability"] = round(away_win, 4)
-            entry["selectionProbability"] = round(straight_probability, 4)
+            entry["selectionProbability"] = round(probability, 4)
+            entry["rawSelectionProbability"] = round(straight_probability, 4)
         markets[market] = entry
 
     return {
         "status": "ESTIMATED",
+        "calibration": {
+            "modelVersion": calibration_report.get("modelVersion") if isinstance(calibration_report, dict) else None,
+            "appliedMarkets": [market for market, applied in calibration_applied_markets.items() if applied],
+            "uncalibratedMarkets": [market for market, applied in calibration_applied_markets.items() if not applied],
+        },
         "sample": {
             "home_all": len(home_form),
             "away_all": len(away_form),
@@ -382,6 +438,15 @@ def main():
     enrichment_rows = json.loads(enrichment_path.read_text(encoding="utf-8")).get("fixtures", []) if enrichment_path.exists() else []
     enrichment_by_id = {str(row.get("fixtureId")): row for row in enrichment_rows if row.get("fixtureId") is not None}
     activation, approval_report = load_activation_state()
+    calibration_path = Path("data/backtest.json")
+    calibration_report = {}
+    if calibration_path.exists():
+        try:
+            candidate_report = json.loads(calibration_path.read_text(encoding="utf-8"))
+            if candidate_report.get("modelVersion") == MODEL_VERSION:
+                calibration_report = candidate_report
+        except (OSError, json.JSONDecodeError):
+            calibration_report = {}
     results = []
     for fixture in fixtures:
         # Never publish pre-match probabilities for fixtures already live or finished.
@@ -393,15 +458,16 @@ def main():
                 "country": fixture.get("country"),
                 "home": fixture.get("home"),
                 "away": fixture.get("away"),
-                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id"))), activation=activation, approval_report=approval_report),
+                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id"))), activation=activation, approval_report=approval_report, calibration_report=calibration_report),
             })
     output = {
         "source": "VBI experimental Poisson model",
-        "method": "League-relative attack/defence Poisson with four-match venue shrinkage and independent score probabilities",
+        "method": "League-relative attack/defence Poisson with four-match venue shrinkage and training-only calibrated market probabilities",
         "warning": "Experimental estimates; no market activates without current league-specific holdout eligibility and explicit version-matched human approval. No bookmaker odds are supplied.",
         "analysisLayers": ["recent_form", "goal_patterns", "league_relative_attack_defence", "venue_sample_shrinkage", "head_to_head_context", "provider_data_availability"],
         "fixtureCount": len(results),
         "historyCount": len(history),
+        "calibrationModelVersion": calibration_report.get("modelVersion") if calibration_report else None,
         "predictions": results,
     }
     Path("data").mkdir(exist_ok=True)
