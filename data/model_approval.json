@@ -48,33 +48,17 @@
       }
     },
     "team_to_score": {
-      "status": "NOT_READY",
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
       "checks": {
-        "training_sample": true,
-        "holdout_sample": true,
-        "calibrated_holdout_available": true,
-        "positive_brier_skill": false,
-        "calibration_gap": true,
-        "expected_calibration_error": true,
-        "maximum_calibration_error": true
+        "at_least_one_side_eligible": true
       },
-      "failedChecks": [
-        "positive_brier_skill"
+      "failedChecks": [],
+      "trainingSelections": 753,
+      "holdoutSelections": 448,
+      "eligibleSides": [
+        "away_team_to_score"
       ],
-      "trainingSelections": 623,
-      "holdoutSelections": 365,
-      "calibratedHoldout": {
-        "observations": 365,
-        "brierScore": 0.1404,
-        "meanPredictedProbability": 0.8463,
-        "observedSuccessRate": 0.8329,
-        "absoluteCalibrationGap": 0.0134,
-        "expectedCalibrationError": 0.0307,
-        "maximumCalibrationError": 0.0623,
-        "logLoss": 0.4563,
-        "referenceBrierScore": 0.1392,
-        "brierSkillScore": -0.0087
-      }
+      "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
     },
     "btts": {
       "status": "NOT_READY",
@@ -145,7 +129,10 @@
     }
   },
   "teamToScoreSideAssessments": {
-    "status": "NOT_READY",
+    "status": "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+    "eligibleSides": [
+      "away_team_to_score"
+    ],
     "sides": {
       "home_team_to_score": {
         "status": "NOT_READY",
@@ -214,12 +201,10 @@
       "holdoutSelections": 282
     },
     "team_to_score": {
-      "status": "NOT_READY",
-      "failedChecks": [
-        "positive_brier_skill"
-      ],
-      "trainingSelections": 623,
-      "holdoutSelections": 365
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "failedChecks": [],
+      "trainingSelections": 753,
+      "holdoutSelections": 448
     },
     "btts": {
       "status": "NOT_READY",
@@ -248,8 +233,8 @@
     }
   },
   "marketSummary": {
-    "marketsEligibleForIndependentHumanReview": 1,
-    "marketsNotReady": 3
+    "marketsEligibleForIndependentHumanReview": 2,
+    "marketsNotReady": 2
   },
   "missingMarkets": [],
   "leagueAssessments": {
@@ -291,32 +276,15 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": false,
-            "holdout_sample": false,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": true,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "at_least_one_side_eligible": false
           },
           "failedChecks": [
-            "training_sample",
-            "holdout_sample"
+            "no_eligible_side"
           ],
-          "trainingSelections": 75,
-          "holdoutSelections": 58,
-          "calibratedHoldout": {
-            "observations": 58,
-            "brierScore": 0.1426,
-            "meanPredictedProbability": 0.835,
-            "observedSuccessRate": 0.8276,
-            "absoluteCalibrationGap": 0.0074,
-            "expectedCalibrationError": 0.0479,
-            "maximumCalibrationError": 0.0792,
-            "logLoss": 0.456,
-            "referenceBrierScore": 0.1427,
-            "brierSkillScore": 0.0004
-          }
+          "trainingSelections": 215,
+          "holdoutSelections": 66,
+          "eligibleSides": [],
+          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
         },
         "btts": {
           "status": "NOT_READY",
@@ -389,6 +357,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
             "status": "NOT_READY",
@@ -467,11 +436,10 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "training_sample",
-            "holdout_sample"
+            "no_eligible_side"
           ],
-          "trainingSelections": 75,
-          "holdoutSelections": 58
+          "trainingSelections": 215,
+          "holdoutSelections": 66
         },
         "btts": {
           "status": "NOT_READY",
@@ -546,35 +514,15 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": false,
-            "holdout_sample": false,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": true,
-            "calibration_gap": false,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "at_least_one_side_eligible": false
           },
           "failedChecks": [
-            "training_sample",
-            "holdout_sample",
-            "calibration_gap",
-            "expected_calibration_error",
-            "maximum_calibration_error"
+            "no_eligible_side"
           ],
-          "trainingSelections": 76,
-          "holdoutSelections": 80,
-          "calibratedHoldout": {
-            "observations": 80,
-            "brierScore": 0.1813,
-            "meanPredictedProbability": 0.8427,
-            "observedSuccessRate": 0.775,
-            "absoluteCalibrationGap": 0.0677,
-            "expectedCalibrationError": 0.0677,
-            "maximumCalibrationError": 0.2775,
-            "logLoss": 0.5638,
-            "referenceBrierScore": 0.1857,
-            "brierSkillScore": 0.0241
-          }
+          "trainingSelections": 120,
+          "holdoutSelections": 102,
+          "eligibleSides": [],
+          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
         },
         "btts": {
           "status": "NOT_READY",
@@ -645,6 +593,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
             "status": "NOT_READY",
@@ -727,14 +676,10 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "training_sample",
-            "holdout_sample",
-            "calibration_gap",
-            "expected_calibration_error",
-            "maximum_calibration_error"
+            "no_eligible_side"
           ],
-          "trainingSelections": 76,
-          "holdoutSelections": 80
+          "trainingSelections": 120,
+          "holdoutSelections": 102
         },
         "btts": {
           "status": "NOT_READY",
@@ -807,31 +752,15 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": true,
-            "holdout_sample": true,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "at_least_one_side_eligible": false
           },
           "failedChecks": [
-            "positive_brier_skill"
+            "no_eligible_side"
           ],
-          "trainingSelections": 261,
-          "holdoutSelections": 125,
-          "calibratedHoldout": {
-            "observations": 125,
-            "brierScore": 0.1712,
-            "meanPredictedProbability": 0.8044,
-            "observedSuccessRate": 0.784,
-            "absoluteCalibrationGap": 0.0204,
-            "expectedCalibrationError": 0.0204,
-            "maximumCalibrationError": 0.024,
-            "logLoss": 0.5287,
-            "referenceBrierScore": 0.1693,
-            "brierSkillScore": -0.011
-          }
+          "trainingSelections": 283,
+          "holdoutSelections": 142,
+          "eligibleSides": [],
+          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
         },
         "btts": {
           "status": "NOT_READY",
@@ -904,6 +833,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
             "status": "NOT_READY",
@@ -983,10 +913,10 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "positive_brier_skill"
+            "no_eligible_side"
           ],
-          "trainingSelections": 261,
-          "holdoutSelections": 125
+          "trainingSelections": 283,
+          "holdoutSelections": 142
         },
         "btts": {
           "status": "NOT_READY",
@@ -1059,33 +989,15 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": true,
-            "holdout_sample": false,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "at_least_one_side_eligible": false
           },
           "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "no_eligible_side"
           ],
-          "trainingSelections": 190,
-          "holdoutSelections": 93,
-          "calibratedHoldout": {
-            "observations": 93,
-            "brierScore": 0.0895,
-            "meanPredictedProbability": 0.8783,
-            "observedSuccessRate": 0.9032,
-            "absoluteCalibrationGap": 0.0249,
-            "expectedCalibrationError": 0.0396,
-            "maximumCalibrationError": 0.2151,
-            "logLoss": 0.3249,
-            "referenceBrierScore": 0.0878,
-            "brierSkillScore": -0.0193
-          }
+          "trainingSelections": 236,
+          "holdoutSelections": 124,
+          "eligibleSides": [],
+          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
         },
         "btts": {
           "status": "NOT_READY",
@@ -1158,6 +1070,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
             "status": "NOT_READY",
@@ -1235,12 +1148,10 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "no_eligible_side"
           ],
-          "trainingSelections": 190,
-          "holdoutSelections": 93
+          "trainingSelections": 236,
+          "holdoutSelections": 124
         },
         "btts": {
           "status": "NOT_READY",
