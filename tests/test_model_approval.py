@@ -109,7 +109,7 @@ class ModelApprovalTests(unittest.TestCase):
                 }
             },
         })
-        self.assertEqual(report["readiness"], "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF")
+        self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["leagueAssessments"]["271::Superliga"]["status"], "NOT_READY")
         self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 1)
         self.assertFalse(report["activationAllowed"])
