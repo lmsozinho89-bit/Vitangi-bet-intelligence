@@ -199,17 +199,23 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=False)
     form_evidence = min(len(home_form), len(away_form))
     prior_evidence = min(4.0, float(league.get("matches", 0) or len(valid_history)))
     outcome_prior_evidence = min(8.0, float(league.get("matches", 0) or len(valid_history)))
-    if league.get("matches", 0):
+    prior_fields = ("homeWinRate", "drawRate", "awayWinRate", "bttsRate")
+    if league.get("matches", 0) and all(league.get(field) is not None for field in prior_fields):
         prior_home_win = league["homeWinRate"]
         prior_draw = league["drawRate"]
         prior_away_win = league["awayWinRate"]
         prior_btts = league["bttsRate"]
     else:
+        # Some older or partial league-baseline payloads contain goal rates but
+        # omit outcome rates. Fall back to the already-filtered valid history.
         history_count = len(valid_history)
-        prior_home_win = sum(row["homeGoals"] > row["awayGoals"] for row in valid_history) / history_count
-        prior_draw = sum(row["homeGoals"] == row["awayGoals"] for row in valid_history) / history_count
-        prior_away_win = sum(row["homeGoals"] < row["awayGoals"] for row in valid_history) / history_count
-        prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
+        if history_count:
+            prior_home_win = sum(row["homeGoals"] > row["awayGoals"] for row in valid_history) / history_count
+            prior_draw = sum(row["homeGoals"] == row["awayGoals"] for row in valid_history) / history_count
+            prior_away_win = sum(row["homeGoals"] < row["awayGoals"] for row in valid_history) / history_count
+            prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
+        else:
+            prior_home_win = prior_draw = prior_away_win = prior_btts = 0.5
     denominator = form_evidence + prior_evidence
     outcome_denominator = form_evidence + outcome_prior_evidence
     if use_market_priors:
