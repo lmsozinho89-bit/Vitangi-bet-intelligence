@@ -6,7 +6,7 @@ from scripts.backtest import _straight_win_outcome, outcomes, _summarize_thresho
 class BacktestTests(unittest.TestCase):
     def test_chronological_cutoff_uses_distinct_dates_not_fixture_count(self):
         dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 5, 6, 7, 8)]
-        self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 7))
+        self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 7).date())
         self.assertIsNone(_chronological_cutoff(dates[:4]))
 
     def test_chronological_split_keeps_same_date_fixtures_together(self):
@@ -14,10 +14,33 @@ class BacktestTests(unittest.TestCase):
         rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
         training, holdout, cutoff = _chronological_split(rows)
         self.assertIsNotNone(cutoff)
-        self.assertEqual(cutoff, datetime(2026, 1, 8))
+        self.assertEqual(cutoff, datetime(2026, 1, 8).date())
         self.assertEqual(len(training), 8)
         self.assertEqual(len(holdout), 2)
         self.assertEqual(len(training) + len(holdout), len(rows))
+
+    def test_chronological_split_never_splits_different_kickoff_times_on_same_day(self):
+        dates = [
+            datetime(2026, 2, 1, 9, 0),
+            datetime(2026, 2, 2, 12, 0),
+            datetime(2026, 2, 3, 10, 0),
+            datetime(2026, 2, 4, 8, 0),
+            datetime(2026, 2, 5, 9, 0),
+            datetime(2026, 2, 5, 20, 0),
+            datetime(2026, 2, 6, 11, 0),
+            datetime(2026, 2, 7, 14, 0),
+            datetime(2026, 2, 8, 16, 0),
+            datetime(2026, 2, 9, 18, 0),
+        ]
+        rows = [(date, 0.8, index % 2) for index, date in enumerate(dates)]
+        training, holdout, cutoff = _chronological_split(rows)
+        self.assertEqual(cutoff, datetime(2026, 2, 8).date())
+        self.assertEqual(len(training), 7)
+        self.assertEqual(len(holdout), 3)
+        self.assertFalse(
+            any(row[0].date() == cutoff for row in dates[:len(training)])
+        )
+        self.assertTrue(all(date.date() >= cutoff for date, _, _ in rows if date.date() == cutoff))
 
     def test_league_holdout_is_explicitly_insufficient_without_enough_dates(self):
         rows = [(datetime(2026, 1, day), 0.82, 1) for day in (1, 2, 3, 4)]
@@ -31,7 +54,7 @@ class BacktestTests(unittest.TestCase):
     def test_league_holdout_uses_only_earlier_dates_for_reference(self):
         rows = [(datetime(2026, 1, day), 0.7, int(day < 9)) for day in range(1, 11)]
         result = _league_market_holdout(rows, rows)
-        self.assertEqual(result["cutoff"], "2026-01-09T00:00:00")
+        self.assertEqual(result["cutoff"], "2026-01-09")
         self.assertEqual(result["trainingObservations"], 8)
         self.assertEqual(result["observations"], 2)
         self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
