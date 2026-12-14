@@ -15,6 +15,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Straight Win: minimum estimated probability 75%.
 - Other markets remain NO BET until their individual thresholds are agreed.
 - Under-18 and Under-19 competitions are excluded. Currently enabled Sportmonks competitions are retained; league expansion is reserved for the subscriber stage.
+- Show at most two distinct qualifying market options per fixture. If only one passes its market threshold, show one; if none pass, show none. Never fill a slot with a weak market.
 
 ## Current development status
 
@@ -26,7 +27,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Current enabled league coverage is retained as-is. Expansion is intentionally postponed until subscriber tiers are introduced.
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
 - The probability engine applies only version-matched, training-only calibration from the latest chronological backtest before checking market thresholds. Missing or stale calibration is explicitly marked and does not enable a market. The model remains experimental and unvalidated; all selections remain NO BET until model approval.
-- The dashboard compares qualifying Over 1.5, Team to Score, Straight Win and BTTS candidates, then allocates only the single highest-probability market to each fixture. Configured market order breaks exact probability ties.
+- The dashboard compares qualifying Over 1.5, Team to Score, Straight Win and BTTS candidates, then allocates the two highest-probability distinct markets to each fixture. Configured market order breaks exact probability ties.
 - Duplicate rows for the same provider fixture ID (or the same complete legacy fixture key) are grouped before allocation.
 - Section thresholds remain Over 1.5 80%, Team to Score 80%, Straight Win 75% and BTTS 75%. Each market's own threshold is applied before fixture-level ranking.
 - If no market qualifies, the fixture produces no selection. Missing data or incomplete model validation keeps the decision at NO BET.
