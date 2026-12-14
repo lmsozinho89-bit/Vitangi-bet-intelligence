@@ -1,0 +1,32 @@
+name: VITANGI backtest regression tests
+
+on:
+  push:
+    branches:
+      - development/utc-safe-backtest-dates
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/backtest-tests.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/backtest-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run complete test suite
+        run: python -m unittest discover -s tests -v
