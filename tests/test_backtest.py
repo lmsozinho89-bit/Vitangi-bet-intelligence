@@ -146,8 +146,12 @@ class BacktestTests(unittest.TestCase):
                          [0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85])
         self.assertEqual(sensitivity[3]["trainingSelections"], 8)
         self.assertEqual(sensitivity[3]["holdoutSelections"], 2)
-        self.assertEqual(sensitivity[4]["trainingSelections"], 0)
-        self.assertEqual(sensitivity[4]["holdoutSelections"], 0)
+        # 0.75 is below the fixture probability (0.82), so it must retain
+        # the same 8/2 chronological split. The 0.85 row is the zero-pick case.
+        self.assertEqual(sensitivity[4]["trainingSelections"], 8)
+        self.assertEqual(sensitivity[4]["holdoutSelections"], 2)
+        self.assertEqual(sensitivity[6]["trainingSelections"], 0)
+        self.assertEqual(sensitivity[6]["holdoutSelections"], 0)
         self.assertEqual(sensitivity[3]["sampleStatus"], "INSUFFICIENT_SAMPLE")
 
     def test_threshold_holdout_calibration_is_selected_without_using_outer_holdout(self):
