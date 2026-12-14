@@ -645,6 +645,7 @@ def evaluate(history):
         "poisson_plus_elo": defaultdict(list),
         "poisson_goal_priors_plus_elo_without_outcome_priors": defaultdict(list),
         "poisson_market_priors_and_elo": defaultdict(list),
+        "poisson_venue_adjusted_btts": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
@@ -687,6 +688,10 @@ def evaluate(history):
                 actual, prior, use_market_priors=True, use_outcome_market_priors=False, use_elo=True
             ),
             "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
+            "poisson_venue_adjusted_btts": estimate_fixture(
+                actual, prior, use_market_priors=True, use_elo=True,
+                use_outcome_market_priors=False, btts_method="venue_adjusted_marginals",
+            ),
         }
         if (prediction.get("status") != "ESTIMATED"
                 or baseline_prediction.get("status") != "ESTIMATED"
