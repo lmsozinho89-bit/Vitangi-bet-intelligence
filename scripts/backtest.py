@@ -277,6 +277,55 @@ def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
     return training, holdout, cutoff
 
 
+def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85),
+                          minimum_training=100, minimum_holdout=100):
+    """Audit fixed probability thresholds on a chronological, untouched holdout.
+
+    This is diagnostic only: it never changes production thresholds or selects
+    a threshold from holdout outcomes.
+    """
+    report = []
+    for threshold in thresholds:
+        training = [
+            (probability, result) for date, probability, result in dated_rows
+            if cutoff is not None and _calendar_date(date) < cutoff and probability >= threshold
+        ]
+        holdout = [
+            (probability, result) for date, probability, result in dated_rows
+            if cutoff is not None and _calendar_date(date) >= cutoff and probability >= threshold
+        ]
+        training_rate = (
+            sum(result for _, result in training) / len(training) if training else None
+        )
+        if holdout:
+            hit_rate = sum(result for _, result in holdout) / len(holdout)
+            brier = sum((probability - result) ** 2 for probability, result in holdout) / len(holdout)
+            reference = training_rate
+            reference_brier = (
+                sum((reference - result) ** 2 for _, result in holdout) / len(holdout)
+                if reference is not None else None
+            )
+            skill = (
+                1 - brier / reference_brier
+                if reference_brier is not None and reference_brier > 0 else None
+            )
+        else:
+            hit_rate = brier = reference_brier = skill = None
+        ready = len(training) >= minimum_training and len(holdout) >= minimum_holdout
+        report.append({
+            "threshold": threshold,
+            "trainingSelections": len(training),
+            "holdoutSelections": len(holdout),
+            "holdoutHitRate": round(hit_rate, 4) if hit_rate is not None else None,
+            "holdoutBrierScore": round(brier, 4) if brier is not None else None,
+            "trainingBaseRate": round(training_rate, 4) if training_rate is not None else None,
+            "holdoutReferenceBrierScore": round(reference_brier, 4) if reference_brier is not None else None,
+            "holdoutBrierSkillScore": round(skill, 4) if skill is not None else None,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW" if ready else "INSUFFICIENT_SAMPLE",
+        })
+    return report
+
+
 def _league_market_holdout(dated_rows, threshold_dated_rows):
     """Evaluate each league/market on a date-disjoint final holdout.
 
@@ -573,6 +622,7 @@ def evaluate(history):
             }
         )
         diagnostics["thresholdSelectionHoldout"] = threshold_diagnostics
+        diagnostics["thresholdSensitivity"] = _threshold_sensitivity(dated, holdout_cutoff)
         holdout_report[market] = diagnostics
 
     league_report = {}
