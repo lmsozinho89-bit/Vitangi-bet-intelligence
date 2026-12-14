@@ -1,0 +1,47 @@
+name: VITANGI backtest report refresh
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/backtest-report.yml"
+      - "scripts/backtest.py"
+      - "scripts/probability_engine.py"
+      - "scripts/model_approval.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vbi-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild chronological reports from stored history
+        run: python scripts/backtest.py
+      - name: Commit refreshed backtest and approval diagnostics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/backtest.json data/model_approval.json
+          if git diff --cached --quiet; then
+            echo "Backtest diagnostics already current."
+          else
+            git commit -m "Refresh VBI backtest diagnostics from stored history"
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
+          fi
