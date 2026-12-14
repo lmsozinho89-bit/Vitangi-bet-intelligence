@@ -178,7 +178,7 @@ def _sigmoid(value):
     return exp_value / (1 + exp_value)
 
 
-def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=50):
+def _fit_platt_scaler(rows, ridge=0.01, minimum_observations=100):
     """Fit a regularized monotonic logistic calibrator on training predictions only."""
     if len(rows) < minimum_observations:
         return None
