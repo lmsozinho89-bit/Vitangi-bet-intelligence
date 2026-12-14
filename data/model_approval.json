@@ -21,32 +21,30 @@
   },
   "markets": {
     "over_1_5": {
-      "status": "NOT_READY",
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
       "checks": {
         "training_sample": true,
         "holdout_sample": true,
         "calibrated_holdout_available": true,
-        "positive_brier_skill": false,
+        "positive_brier_skill": true,
         "calibration_gap": true,
         "expected_calibration_error": true,
         "maximum_calibration_error": true
       },
-      "failedChecks": [
-        "positive_brier_skill"
-      ],
-      "trainingSelections": 659,
-      "holdoutSelections": 232,
+      "failedChecks": [],
+      "trainingSelections": 313,
+      "holdoutSelections": 282,
       "calibratedHoldout": {
-        "observations": 232,
-        "brierScore": 0.1474,
-        "meanPredictedProbability": 0.8188,
-        "observedSuccessRate": 0.8233,
-        "absoluteCalibrationGap": 0.0045,
-        "expectedCalibrationError": 0.0416,
-        "maximumCalibrationError": 0.0763,
-        "logLoss": 0.4716,
-        "referenceBrierScore": 0.1456,
-        "brierSkillScore": -0.0124
+        "observations": 282,
+        "brierScore": 0.1396,
+        "meanPredictedProbability": 0.8186,
+        "observedSuccessRate": 0.8333,
+        "absoluteCalibrationGap": 0.0147,
+        "expectedCalibrationError": 0.0147,
+        "maximumCalibrationError": 0.0147,
+        "logLoss": 0.4529,
+        "referenceBrierScore": 0.1399,
+        "brierSkillScore": 0.0018
       }
     },
     "team_to_score": {
@@ -63,7 +61,7 @@
       "failedChecks": [
         "positive_brier_skill"
       ],
-      "trainingSelections": 923,
+      "trainingSelections": 349,
       "holdoutSelections": 288,
       "calibratedHoldout": {
         "observations": 288,
@@ -74,43 +72,11 @@
         "expectedCalibrationError": 0.028,
         "maximumCalibrationError": 0.0623,
         "logLoss": 0.4509,
-        "referenceBrierScore": 0.1367,
-        "brierSkillScore": -0.009
+        "referenceBrierScore": 0.1374,
+        "brierSkillScore": -0.0041
       }
     },
     "btts": {
-      "status": "NOT_READY",
-      "checks": {
-        "training_sample": false,
-        "holdout_sample": false,
-        "calibrated_holdout_available": true,
-        "positive_brier_skill": true,
-        "calibration_gap": false,
-        "expected_calibration_error": false,
-        "maximum_calibration_error": true
-      },
-      "failedChecks": [
-        "training_sample",
-        "holdout_sample",
-        "calibration_gap",
-        "expected_calibration_error"
-      ],
-      "trainingSelections": 5,
-      "holdoutSelections": 3,
-      "calibratedHoldout": {
-        "observations": 3,
-        "brierScore": 0.2248,
-        "meanPredictedProbability": 0.7661,
-        "observedSuccessRate": 0.6667,
-        "absoluteCalibrationGap": 0.0994,
-        "expectedCalibrationError": 0.0994,
-        "maximumCalibrationError": 0.0994,
-        "logLoss": 0.6417,
-        "referenceBrierScore": 0.3333,
-        "brierSkillScore": 0.3255
-      }
-    },
-    "straight_win": {
       "status": "NOT_READY",
       "checks": {
         "training_sample": false,
@@ -143,23 +109,55 @@
         "referenceBrierScore": null,
         "brierSkillScore": null
       }
+    },
+    "straight_win": {
+      "status": "NOT_READY",
+      "checks": {
+        "training_sample": false,
+        "holdout_sample": false,
+        "calibrated_holdout_available": true,
+        "positive_brier_skill": false,
+        "calibration_gap": false,
+        "expected_calibration_error": false,
+        "maximum_calibration_error": false
+      },
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 0,
+      "holdoutSelections": 2,
+      "calibratedHoldout": {
+        "observations": 2,
+        "brierScore": 0.3434,
+        "meanPredictedProbability": 0.7885,
+        "observedSuccessRate": 0.5,
+        "absoluteCalibrationGap": 0.2885,
+        "expectedCalibrationError": 0.2885,
+        "maximumCalibrationError": 0.2885,
+        "logLoss": 0.9264,
+        "referenceBrierScore": 0.25,
+        "brierSkillScore": -0.3736
+      }
     }
   },
   "marketReviewReadiness": {
     "over_1_5": {
-      "status": "NOT_READY",
-      "failedChecks": [
-        "positive_brier_skill"
-      ],
-      "trainingSelections": 659,
-      "holdoutSelections": 232
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "failedChecks": [],
+      "trainingSelections": 313,
+      "holdoutSelections": 282
     },
     "team_to_score": {
       "status": "NOT_READY",
       "failedChecks": [
         "positive_brier_skill"
       ],
-      "trainingSelections": 923,
+      "trainingSelections": 349,
       "holdoutSelections": 288
     },
     "btts": {
@@ -167,11 +165,13 @@
       "failedChecks": [
         "training_sample",
         "holdout_sample",
+        "positive_brier_skill",
         "calibration_gap",
-        "expected_calibration_error"
+        "expected_calibration_error",
+        "maximum_calibration_error"
       ],
-      "trainingSelections": 5,
-      "holdoutSelections": 3
+      "trainingSelections": 0,
+      "holdoutSelections": 0
     },
     "straight_win": {
       "status": "NOT_READY",
@@ -184,12 +184,12 @@
         "maximum_calibration_error"
       ],
       "trainingSelections": 0,
-      "holdoutSelections": 0
+      "holdoutSelections": 2
     }
   },
   "marketSummary": {
-    "marketsEligibleForIndependentHumanReview": 0,
-    "marketsNotReady": 4
+    "marketsEligibleForIndependentHumanReview": 1,
+    "marketsNotReady": 3
   },
   "missingMarkets": [],
   "leagueAssessments": {
@@ -201,37 +201,7 @@
         "over_1_5": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": true,
-            "holdout_sample": false,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": true
-          },
-          "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill"
-          ],
-          "trainingSelections": 144,
-          "holdoutSelections": 36,
-          "calibratedHoldout": {
-            "observations": 36,
-            "brierScore": 0.1427,
-            "meanPredictedProbability": 0.8658,
-            "observedSuccessRate": 0.8333,
-            "absoluteCalibrationGap": 0.0325,
-            "expectedCalibrationError": 0.0325,
-            "maximumCalibrationError": 0.0883,
-            "logLoss": 0.4678,
-            "referenceBrierScore": 0.1389,
-            "brierSkillScore": -0.0273
-          }
-        },
-        "team_to_score": {
-          "status": "NOT_READY",
-          "checks": {
-            "training_sample": true,
+            "training_sample": false,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
             "positive_brier_skill": true,
@@ -240,21 +210,52 @@
             "maximum_calibration_error": true
           },
           "failedChecks": [
+            "training_sample",
             "holdout_sample"
           ],
-          "trainingSelections": 185,
-          "holdoutSelections": 41,
+          "trainingSelections": 76,
+          "holdoutSelections": 47,
           "calibratedHoldout": {
-            "observations": 41,
-            "brierScore": 0.1228,
-            "meanPredictedProbability": 0.8514,
-            "observedSuccessRate": 0.8537,
-            "absoluteCalibrationGap": 0.0023,
-            "expectedCalibrationError": 0.0209,
+            "observations": 47,
+            "brierScore": 0.129,
+            "meanPredictedProbability": 0.8287,
+            "observedSuccessRate": 0.8511,
+            "absoluteCalibrationGap": 0.0224,
+            "expectedCalibrationError": 0.0224,
+            "maximumCalibrationError": 0.0224,
+            "logLoss": 0.4287,
+            "referenceBrierScore": 0.1323,
+            "brierSkillScore": 0.0251
+          }
+        },
+        "team_to_score": {
+          "status": "NOT_READY",
+          "checks": {
+            "training_sample": false,
+            "holdout_sample": false,
+            "calibrated_holdout_available": true,
+            "positive_brier_skill": true,
+            "calibration_gap": true,
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true
+          },
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample"
+          ],
+          "trainingSelections": 41,
+          "holdoutSelections": 46,
+          "calibratedHoldout": {
+            "observations": 46,
+            "brierScore": 0.1417,
+            "meanPredictedProbability": 0.8506,
+            "observedSuccessRate": 0.8261,
+            "absoluteCalibrationGap": 0.0245,
+            "expectedCalibrationError": 0.0452,
             "maximumCalibrationError": 0.0792,
-            "logLoss": 0.4053,
-            "referenceBrierScore": 0.1273,
-            "brierSkillScore": 0.0349
+            "logLoss": 0.4517,
+            "referenceBrierScore": 0.1495,
+            "brierSkillScore": 0.0523
           }
         },
         "btts": {
@@ -277,17 +278,17 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 4,
+          "holdoutSelections": 0,
           "calibratedHoldout": {
-            "observations": 4,
-            "brierScore": 0.0605,
-            "meanPredictedProbability": 0.754,
-            "observedSuccessRate": 1.0,
-            "absoluteCalibrationGap": 0.246,
-            "expectedCalibrationError": 0.246,
-            "maximumCalibrationError": 0.246,
-            "logLoss": 0.2823,
-            "referenceBrierScore": 0.0,
+            "observations": 0,
+            "brierScore": null,
+            "meanPredictedProbability": null,
+            "observedSuccessRate": null,
+            "absoluteCalibrationGap": null,
+            "expectedCalibrationError": null,
+            "maximumCalibrationError": null,
+            "logLoss": null,
+            "referenceBrierScore": null,
             "brierSkillScore": null
           }
         },
@@ -330,19 +331,20 @@
         "over_1_5": {
           "status": "NOT_READY",
           "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill"
+            "training_sample",
+            "holdout_sample"
           ],
-          "trainingSelections": 144,
-          "holdoutSelections": 36
+          "trainingSelections": 76,
+          "holdoutSelections": 47
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
+            "training_sample",
             "holdout_sample"
           ],
-          "trainingSelections": 185,
-          "holdoutSelections": 41
+          "trainingSelections": 41,
+          "holdoutSelections": 46
         },
         "btts": {
           "status": "NOT_READY",
@@ -355,7 +357,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 4
+          "holdoutSelections": 0
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -386,64 +388,65 @@
         "over_1_5": {
           "status": "NOT_READY",
           "checks": {
-            "training_sample": true,
-            "holdout_sample": false,
-            "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
-          },
-          "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill",
-            "expected_calibration_error",
-            "maximum_calibration_error"
-          ],
-          "trainingSelections": 117,
-          "holdoutSelections": 37,
-          "calibratedHoldout": {
-            "observations": 37,
-            "brierScore": 0.1431,
-            "meanPredictedProbability": 0.8521,
-            "observedSuccessRate": 0.8378,
-            "absoluteCalibrationGap": 0.0142,
-            "expectedCalibrationError": 0.0653,
-            "maximumCalibrationError": 0.2102,
-            "logLoss": 0.4788,
-            "referenceBrierScore": 0.1377,
-            "brierSkillScore": -0.0394
-          }
-        },
-        "team_to_score": {
-          "status": "NOT_READY",
-          "checks": {
-            "training_sample": true,
+            "training_sample": false,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
             "positive_brier_skill": false,
             "calibration_gap": true,
             "expected_calibration_error": true,
+            "maximum_calibration_error": true
+          },
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill"
+          ],
+          "trainingSelections": 35,
+          "holdoutSelections": 22,
+          "calibratedHoldout": {
+            "observations": 22,
+            "brierScore": 0.1518,
+            "meanPredictedProbability": 0.8192,
+            "observedSuccessRate": 0.8182,
+            "absoluteCalibrationGap": 0.001,
+            "expectedCalibrationError": 0.001,
+            "maximumCalibrationError": 0.001,
+            "logLoss": 0.4843,
+            "referenceBrierScore": 0.1509,
+            "brierSkillScore": -0.0056
+          }
+        },
+        "team_to_score": {
+          "status": "NOT_READY",
+          "checks": {
+            "training_sample": false,
+            "holdout_sample": false,
+            "calibrated_holdout_available": true,
+            "positive_brier_skill": true,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
             "maximum_calibration_error": false
           },
           "failedChecks": [
+            "training_sample",
             "holdout_sample",
-            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 193,
-          "holdoutSelections": 56,
+          "trainingSelections": 38,
+          "holdoutSelections": 63,
           "calibratedHoldout": {
-            "observations": 56,
-            "brierScore": 0.1647,
-            "meanPredictedProbability": 0.845,
-            "observedSuccessRate": 0.8036,
-            "absoluteCalibrationGap": 0.0414,
-            "expectedCalibrationError": 0.0414,
-            "maximumCalibrationError": 0.1622,
-            "logLoss": 0.5233,
-            "referenceBrierScore": 0.158,
-            "brierSkillScore": -0.0425
+            "observations": 63,
+            "brierScore": 0.1826,
+            "meanPredictedProbability": 0.8606,
+            "observedSuccessRate": 0.7778,
+            "absoluteCalibrationGap": 0.0828,
+            "expectedCalibrationError": 0.0828,
+            "maximumCalibrationError": 0.2775,
+            "logLoss": 0.5715,
+            "referenceBrierScore": 0.2016,
+            "brierSkillScore": 0.0942
           }
         },
         "btts": {
@@ -465,7 +468,7 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
+          "trainingSelections": 2,
           "holdoutSelections": 0,
           "calibratedHoldout": {
             "observations": 0,
@@ -499,18 +502,18 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
-          "holdoutSelections": 0,
+          "trainingSelections": 4,
+          "holdoutSelections": 3,
           "calibratedHoldout": {
-            "observations": 0,
-            "brierScore": null,
-            "meanPredictedProbability": null,
-            "observedSuccessRate": null,
-            "absoluteCalibrationGap": null,
-            "expectedCalibrationError": null,
-            "maximumCalibrationError": null,
-            "logLoss": null,
-            "referenceBrierScore": null,
+            "observations": 3,
+            "brierScore": 0.0445,
+            "meanPredictedProbability": 0.7896,
+            "observedSuccessRate": 1.0,
+            "absoluteCalibrationGap": 0.2104,
+            "expectedCalibrationError": 0.2104,
+            "maximumCalibrationError": 0.218,
+            "logLoss": 0.2364,
+            "referenceBrierScore": 0.0,
             "brierSkillScore": null
           }
         }
@@ -519,23 +522,24 @@
         "over_1_5": {
           "status": "NOT_READY",
           "failedChecks": [
+            "training_sample",
             "holdout_sample",
-            "positive_brier_skill",
-            "expected_calibration_error",
-            "maximum_calibration_error"
+            "positive_brier_skill"
           ],
-          "trainingSelections": 117,
-          "holdoutSelections": 37
+          "trainingSelections": 35,
+          "holdoutSelections": 22
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
+            "training_sample",
             "holdout_sample",
-            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 193,
-          "holdoutSelections": 56
+          "trainingSelections": 38,
+          "holdoutSelections": 63
         },
         "btts": {
           "status": "NOT_READY",
@@ -547,7 +551,7 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
+          "trainingSelections": 2,
           "holdoutSelections": 0
         },
         "straight_win": {
@@ -560,8 +564,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
-          "holdoutSelections": 0
+          "trainingSelections": 4,
+          "holdoutSelections": 3
         }
       },
       "marketSummary": {
@@ -582,29 +586,29 @@
             "training_sample": true,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "positive_brier_skill": true,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": true
           },
           "failedChecks": [
             "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "calibration_gap",
+            "expected_calibration_error"
           ],
-          "trainingSelections": 193,
-          "holdoutSelections": 58,
+          "trainingSelections": 139,
+          "holdoutSelections": 69,
           "calibratedHoldout": {
-            "observations": 58,
-            "brierScore": 0.1496,
-            "meanPredictedProbability": 0.8519,
-            "observedSuccessRate": 0.8276,
-            "absoluteCalibrationGap": 0.0244,
-            "expectedCalibrationError": 0.0244,
-            "maximumCalibrationError": 0.1167,
-            "logLoss": 0.489,
-            "referenceBrierScore": 0.1439,
-            "brierSkillScore": -0.0398
+            "observations": 69,
+            "brierScore": 0.1269,
+            "meanPredictedProbability": 0.8008,
+            "observedSuccessRate": 0.8551,
+            "absoluteCalibrationGap": 0.0542,
+            "expectedCalibrationError": 0.0542,
+            "maximumCalibrationError": 0.0542,
+            "logLoss": 0.424,
+            "referenceBrierScore": 0.1339,
+            "brierSkillScore": 0.0517
           }
         },
         "team_to_score": {
@@ -616,26 +620,25 @@
             "positive_brier_skill": false,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": true
           },
           "failedChecks": [
             "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "positive_brier_skill"
           ],
-          "trainingSelections": 283,
-          "holdoutSelections": 77,
+          "trainingSelections": 160,
+          "holdoutSelections": 70,
           "calibratedHoldout": {
-            "observations": 77,
-            "brierScore": 0.1654,
-            "meanPredictedProbability": 0.8528,
-            "observedSuccessRate": 0.8052,
-            "absoluteCalibrationGap": 0.0476,
-            "expectedCalibrationError": 0.0476,
-            "maximumCalibrationError": 0.1616,
-            "logLoss": 0.5284,
-            "referenceBrierScore": 0.1571,
-            "brierSkillScore": -0.0529
+            "observations": 70,
+            "brierScore": 0.1643,
+            "meanPredictedProbability": 0.824,
+            "observedSuccessRate": 0.8,
+            "absoluteCalibrationGap": 0.024,
+            "expectedCalibrationError": 0.024,
+            "maximumCalibrationError": 0.024,
+            "logLoss": 0.5155,
+            "referenceBrierScore": 0.16,
+            "brierSkillScore": -0.0267
           }
         },
         "btts": {
@@ -691,7 +694,7 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
+          "trainingSelections": 6,
           "holdoutSelections": 0,
           "calibratedHoldout": {
             "observations": 0,
@@ -712,21 +715,20 @@
           "status": "NOT_READY",
           "failedChecks": [
             "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "calibration_gap",
+            "expected_calibration_error"
           ],
-          "trainingSelections": 193,
-          "holdoutSelections": 58
+          "trainingSelections": 139,
+          "holdoutSelections": 69
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
             "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "positive_brier_skill"
           ],
-          "trainingSelections": 283,
-          "holdoutSelections": 77
+          "trainingSelections": 160,
+          "holdoutSelections": 70
         },
         "btts": {
           "status": "NOT_READY",
@@ -751,7 +753,7 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 0,
+          "trainingSelections": 6,
           "holdoutSelections": 0
         }
       },
@@ -773,29 +775,27 @@
             "training_sample": true,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
-            "positive_brier_skill": false,
+            "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": true
           },
           "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "holdout_sample"
           ],
-          "trainingSelections": 236,
-          "holdoutSelections": 70,
+          "trainingSelections": 143,
+          "holdoutSelections": 97,
           "calibratedHoldout": {
-            "observations": 70,
-            "brierScore": 0.1444,
-            "meanPredictedProbability": 0.8772,
-            "observedSuccessRate": 0.8286,
-            "absoluteCalibrationGap": 0.0486,
-            "expectedCalibrationError": 0.0486,
-            "maximumCalibrationError": 0.1169,
-            "logLoss": 0.467,
-            "referenceBrierScore": 0.142,
-            "brierSkillScore": -0.0163
+            "observations": 97,
+            "brierScore": 0.1368,
+            "meanPredictedProbability": 0.8301,
+            "observedSuccessRate": 0.8351,
+            "absoluteCalibrationGap": 0.0049,
+            "expectedCalibrationError": 0.0049,
+            "maximumCalibrationError": 0.0049,
+            "logLoss": 0.4446,
+            "referenceBrierScore": 0.1384,
+            "brierSkillScore": 0.011
           }
         },
         "team_to_score": {
@@ -804,27 +804,28 @@
             "training_sample": true,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
-            "positive_brier_skill": true,
+            "positive_brier_skill": false,
             "calibration_gap": true,
             "expected_calibration_error": true,
             "maximum_calibration_error": true
           },
           "failedChecks": [
-            "holdout_sample"
+            "holdout_sample",
+            "positive_brier_skill"
           ],
-          "trainingSelections": 293,
-          "holdoutSelections": 83,
+          "trainingSelections": 139,
+          "holdoutSelections": 88,
           "calibratedHoldout": {
-            "observations": 83,
-            "brierScore": 0.096,
-            "meanPredictedProbability": 0.8857,
-            "observedSuccessRate": 0.8916,
-            "absoluteCalibrationGap": 0.0059,
-            "expectedCalibrationError": 0.0243,
-            "maximumCalibrationError": 0.0245,
-            "logLoss": 0.3396,
-            "referenceBrierScore": 0.0977,
-            "brierSkillScore": 0.0172
+            "observations": 88,
+            "brierScore": 0.0919,
+            "meanPredictedProbability": 0.8836,
+            "observedSuccessRate": 0.8977,
+            "absoluteCalibrationGap": 0.0141,
+            "expectedCalibrationError": 0.0297,
+            "maximumCalibrationError": 0.035,
+            "logLoss": 0.3296,
+            "referenceBrierScore": 0.0918,
+            "brierSkillScore": -0.0007
           }
         },
         "btts": {
@@ -833,28 +834,32 @@
             "training_sample": false,
             "holdout_sample": false,
             "calibrated_holdout_available": true,
-            "positive_brier_skill": true,
-            "calibration_gap": true,
-            "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 4,
+          "holdoutSelections": 0,
           "calibratedHoldout": {
-            "observations": 4,
-            "brierScore": 0.1841,
-            "meanPredictedProbability": 0.7624,
-            "observedSuccessRate": 0.75,
-            "absoluteCalibrationGap": 0.0124,
-            "expectedCalibrationError": 0.0124,
-            "maximumCalibrationError": 0.0124,
-            "logLoss": 0.5528,
-            "referenceBrierScore": 0.1875,
-            "brierSkillScore": 0.0182
+            "observations": 0,
+            "brierScore": null,
+            "meanPredictedProbability": null,
+            "observedSuccessRate": null,
+            "absoluteCalibrationGap": null,
+            "expectedCalibrationError": null,
+            "maximumCalibrationError": null,
+            "logLoss": null,
+            "referenceBrierScore": null,
+            "brierSkillScore": null
           }
         },
         "straight_win": {
@@ -896,29 +901,32 @@
         "over_1_5": {
           "status": "NOT_READY",
           "failedChecks": [
-            "holdout_sample",
-            "positive_brier_skill",
-            "maximum_calibration_error"
+            "holdout_sample"
           ],
-          "trainingSelections": 236,
-          "holdoutSelections": 70
+          "trainingSelections": 143,
+          "holdoutSelections": 97
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "holdout_sample"
+            "holdout_sample",
+            "positive_brier_skill"
           ],
-          "trainingSelections": 293,
-          "holdoutSelections": 83
+          "trainingSelections": 139,
+          "holdoutSelections": 88
         },
         "btts": {
           "status": "NOT_READY",
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 4
+          "holdoutSelections": 0
         },
         "straight_win": {
           "status": "NOT_READY",
