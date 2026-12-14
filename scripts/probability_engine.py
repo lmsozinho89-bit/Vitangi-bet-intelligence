@@ -171,7 +171,11 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None):
+    # Keep goal/BTTS priors independently configurable from match-result priors.
+    # When omitted, preserve the legacy behavior for existing callers.
+    if use_outcome_market_priors is None:
+        use_outcome_market_priors = use_market_priors
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -255,7 +259,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
     denominator = form_evidence + prior_evidence
     outcome_denominator = form_evidence + outcome_prior_evidence
-    if use_market_priors:
+    if use_outcome_market_priors:
         home_win = (raw_home_win * form_evidence + prior_home_win * outcome_prior_evidence) / outcome_denominator
         draw_probability = (raw_draw_probability * form_evidence + prior_draw * outcome_prior_evidence) / outcome_denominator
         away_win = (raw_away_win * form_evidence + prior_away_win * outcome_prior_evidence) / outcome_denominator
@@ -389,6 +393,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         "marketPriorModel": {
             "method": "team-form Poisson blended with league outcome and BTTS base rates",
             "applied": bool(use_market_priors),
+            "outcomePriorsApplied": bool(use_outcome_market_priors),
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "outcomePriorMatches": outcome_prior_evidence,
