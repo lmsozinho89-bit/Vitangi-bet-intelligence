@@ -551,6 +551,18 @@ def evaluate(history):
     variant_dated_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
     }
+    league_variant_samples = defaultdict(
+        lambda: {name: defaultdict(list) for name in variant_samples}
+    )
+    league_variant_threshold_samples = defaultdict(
+        lambda: {name: defaultdict(list) for name in variant_samples}
+    )
+    league_variant_dated_samples = defaultdict(
+        lambda: {name: defaultdict(list) for name in variant_samples}
+    )
+    league_variant_dated_threshold_samples = defaultdict(
+        lambda: {name: defaultdict(list) for name in variant_samples}
+    )
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_dated_samples = defaultdict(lambda: defaultdict(list))
@@ -623,6 +635,27 @@ def evaluate(history):
                 threshold_samples[market].append(pair)
                 dated_threshold_samples[market].append((when, probability, result))
             league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
+            for variant_name, variant_prediction in ablation_predictions.items():
+                variant_entry = variant_prediction.get("markets", {}).get(market)
+                if not variant_entry or variant_entry.get("probability") is None:
+                    continue
+                variant_probability = float(variant_entry["probability"])
+                variant_result = (
+                    _straight_win_outcome(actual, variant_entry.get("selection"))
+                    if market == "straight_win" else actual_outcomes[market]
+                )
+                variant_pair = (variant_probability, variant_result)
+                league_variant_samples[league_key][variant_name][market].append(variant_pair)
+                league_variant_dated_samples[league_key][variant_name][market].append(
+                    (when, variant_probability, variant_result)
+                )
+                if variant_probability >= float(variant_entry.get("minimum", 0.0)):
+                    league_variant_threshold_samples[league_key][variant_name][market].append(
+                        variant_pair
+                    )
+                    league_variant_dated_threshold_samples[league_key][variant_name][market].append(
+                        (when, variant_probability, variant_result)
+                    )
             league_samples[league_key][market].append(pair)
             league_dated_samples[league_key][market].append((when, probability, result))
             league_metadata[league_key] = {"leagueId": actual.get("leagueId"), "league": actual.get("league") or "Unknown"}
@@ -764,8 +797,28 @@ def evaluate(history):
             "leagueId": metadata["leagueId"],
             "league": metadata["league"],
             "markets": {},
+            "modelVariantComparison": {},
         }
         for market, rows in markets.items():
+            league_entry["modelVariantComparison"][market] = {
+                variant_name: {
+                    "observations": len(league_variant_samples[league_key][variant_name][market]),
+                    "brierScore": round(
+                        sum(
+                            (p - y) ** 2
+                            for p, y in league_variant_samples[league_key][variant_name][market]
+                        ) / len(league_variant_samples[league_key][variant_name][market]), 4
+                    ) if league_variant_samples[league_key][variant_name][market] else None,
+                    "thresholdPerformance": _summarize_threshold(
+                        league_variant_threshold_samples[league_key][variant_name][market]
+                    ),
+                    "chronologicalHoldout": _variant_holdout_summary(
+                        league_variant_dated_samples[league_key][variant_name][market],
+                        league_variant_dated_threshold_samples[league_key][variant_name][market],
+                    ),
+                }
+                for variant_name in variant_samples
+            }
             mean_probability = sum(p for p, _ in rows) / len(rows)
             observed_rate = sum(y for _, y in rows) / len(rows)
             threshold_summary = _summarize_threshold(league_threshold_samples[league_key][market])
