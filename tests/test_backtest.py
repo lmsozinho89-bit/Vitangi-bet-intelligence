@@ -2,7 +2,7 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
+from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
 class BacktestTests(unittest.TestCase):
@@ -71,6 +71,21 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(len(holdout), 2)
         self.assertTrue(all(date.date() < cutoff for date, _, _ in rows if date.date() < cutoff))
         self.assertEqual(sum(date.date() == cutoff for date, _, _ in rows), 1)
+
+    def test_ablation_holdout_is_date_disjoint_and_uses_training_only_reference_rate(self):
+        rows = [
+            (datetime(2026, 3, day), 0.7, outcome)
+            for day, outcome in enumerate((1, 1, 1, 1, 0, 0, 0, 0, 1, 1), start=1)
+        ]
+        threshold_rows = [row for row in rows if row[1] >= 0.75]
+        result = _variant_holdout_summary(rows, threshold_rows)
+
+        self.assertEqual(result["cutoff"], "2026-03-09")
+        self.assertEqual(result["trainingObservations"], 8)
+        self.assertEqual(result["holdout"]["observations"], 2)
+        self.assertAlmostEqual(result["holdout"]["referenceBrierScore"], 0.25)
+        self.assertEqual(result["thresholdHoldout"]["observations"], 0)
+        self.assertEqual(result["status"], "EVALUATED")
 
     def test_league_holdout_is_explicitly_insufficient_without_enough_dates(self):
         rows = [(datetime(2026, 1, day), 0.82, 1) for day in (1, 2, 3, 4)]
