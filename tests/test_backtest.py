@@ -2,7 +2,8 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
+from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _prior_history, evaluate, parse_date
+from scripts.probability_engine import estimate_fixture, valid_result
 
 
 class BacktestTests(unittest.TestCase):
@@ -106,6 +107,27 @@ class BacktestTests(unittest.TestCase):
         self.assertLess(report["skippedForInsufficientHistory"], 320)
         self.assertIn("prior 365-day", report["method"])
         self.assertEqual(report["modelValidation"], "NOT_APPROVED")
+        ordered = sorted((row for row in history if valid_result(row) and parse_date(row)), key=parse_date)
+        examples = {"btts": [], "straight_win": []}
+        for index, actual in enumerate(ordered):
+            when = parse_date(actual)
+            prior = _prior_history(ordered, index, when)
+            prediction = estimate_fixture(actual, prior)
+            if prediction.get("status") != "ESTIMATED":
+                continue
+            actual_outcome = outcomes(actual)
+            for market in ("btts", "straight_win"):
+                entry = prediction["markets"][market]
+                if entry["probability"] >= entry["minimum"]:
+                    won = (_straight_win_outcome(actual, entry["selection"])
+                           if market == "straight_win" else actual_outcome[market])
+                    examples[market].append({
+                        "date": actual.get("date"), "home": actual.get("home"),
+                        "away": actual.get("away"), "score": f'{actual["homeGoals"]}-{actual["awayGoals"]}',
+                        "probability": entry["probability"], "selection": entry.get("selection"),
+                        "won": won,
+                    })
+        print("HIGH_CONFIDENCE_EXAMPLES:", json.dumps(examples, sort_keys=True))
         print("REAL_DATA_BACKTEST:", json.dumps({
             "historyFixtures": report["historyFixtures"],
             "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
