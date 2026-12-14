@@ -139,8 +139,8 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 2)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawTrainingSelections"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawHoldoutSelections"], 2)
-        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 0)
-        self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 0)
+        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
+        self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
 
     def test_threshold_holdout_calibration_is_selected_without_using_outer_holdout(self):
         from scripts.backtest import _select_platt_scaler
