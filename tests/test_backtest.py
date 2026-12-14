@@ -159,6 +159,17 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(scaler)
         self.assertEqual(method, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION")
 
+    def test_default_threshold_sensitivity_includes_lower_coverage_diagnostics(self):
+        from scripts.backtest import _threshold_sensitivity
+        rows = [(datetime(2025, 1, day), 0.51, 1) for day in range(1, 21)]
+        result = _threshold_sensitivity(rows, datetime(2025, 1, 17).date())
+        self.assertEqual(
+            [item["threshold"] for item in result],
+            [0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85],
+        )
+        self.assertEqual(result[0]["trainingSelections"], 16)
+        self.assertEqual(result[1]["holdoutSelections"], 4)
+
     def test_threshold_sensitivity_keeps_holdout_separate_and_does_not_change_thresholds(self):
         from scripts.backtest import _threshold_sensitivity
 
