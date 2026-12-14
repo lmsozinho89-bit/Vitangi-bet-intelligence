@@ -137,14 +137,15 @@ def _shrunk_average(values, prior_mean, prior_matches=4):
     return (sum(values) + prior_matches * prior_mean) / (len(values) + prior_matches)
 
 
-def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4):
+def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4, poisson_weight=0.65):
     """Blend goal-model probability with a venue-specific, league-shrunk scoring rate."""
     if not matches:
         return max(0.0, min(1.0, poisson_probability))
     league_prior = 0.5 if league_rate is None else max(0.05, min(0.95, league_rate))
     scored = sum(goals_for > 0 for goals_for, _, _ in matches)
     posterior = (scored + prior_matches * league_prior) / (len(matches) + prior_matches)
-    return max(0.0, min(1.0, 0.65 * poisson_probability + 0.35 * posterior))
+    weight = max(0.0, min(1.0, float(poisson_weight)))
+    return max(0.0, min(1.0, weight * poisson_probability + (1.0 - weight) * posterior))
 
 
 def poisson_probabilities(lam):
@@ -171,7 +172,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, away_score_poisson_weight=0.65):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -276,7 +277,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         poisson_home_score, home_scoring_sample, league.get("homeScoringRate")
     )
     away_team_to_score = _scoring_probability(
-        poisson_away_score, away_scoring_sample, league.get("awayScoringRate")
+        poisson_away_score, away_scoring_sample, league.get("awayScoringRate"),
+        poisson_weight=away_score_poisson_weight,
     )
     p_home_blank = 1 - home_team_to_score
     p_away_blank = 1 - away_team_to_score
