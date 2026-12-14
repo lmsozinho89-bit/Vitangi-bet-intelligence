@@ -36,8 +36,8 @@ class ProbabilityEngineTests(unittest.TestCase):
             1.0, places=4
         )
         self.assertEqual(result["markets"]["either_team_to_score"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.75)
-        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.70)
+        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.70)
         self.assertEqual(result["markets"]["btts"]["minimum"], 0.65)
         self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.70)
         for market in result["markets"].values():
