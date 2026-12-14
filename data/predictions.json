@@ -49,9 +49,9 @@
         "away": 1.085
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.39922,
+        "homeWin": 0.415504,
         "draw": 0.285692,
-        "awayWin": 0.315088,
+        "awayWin": 0.298804,
         "sum": 1.0
       },
       "eloModel": {
@@ -68,8 +68,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4735,
-        "awayWinComponent": 0.2408
+        "homeWinComponent": 0.52,
+        "awayWinComponent": 0.1943
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -81,9 +81,11 @@
         "rawBttsProbability": 0.399,
         "adjustedBttsProbability": 0.4473,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.45,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.3045,
-        "adjustedHomeWinProbability": 0.3992,
+        "adjustedHomeWinProbability": 0.4155,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -275,8 +277,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3998,
-          "rawProbability": 0.3992,
+          "probability": 0.4224,
+          "rawProbability": 0.4155,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -284,11 +286,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.3992,
+          "homeWinProbability": 0.4155,
           "drawProbability": 0.2857,
-          "awayWinProbability": 0.3151,
-          "selectionProbability": 0.3998,
-          "rawSelectionProbability": 0.3992
+          "awayWinProbability": 0.2988,
+          "selectionProbability": 0.4224,
+          "rawSelectionProbability": 0.4155
         }
       }
     },
@@ -327,9 +329,9 @@
         "away": 1.068
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.603081,
+        "homeWin": 0.62979,
         "draw": 0.205961,
-        "awayWin": 0.190958,
+        "awayWin": 0.16425,
         "sum": 1.0
       },
       "eloModel": {
@@ -346,8 +348,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6912,
-        "awayWinComponent": 0.1028
+        "homeWinComponent": 0.7675,
+        "awayWinComponent": 0.0265
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -359,9 +361,11 @@
         "rawBttsProbability": 0.6042,
         "adjustedBttsProbability": 0.6018,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.6913,
-        "adjustedHomeWinProbability": 0.6031,
+        "adjustedHomeWinProbability": 0.6298,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -559,8 +563,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.682,
-          "rawProbability": 0.6031,
+          "probability": 0.6921,
+          "rawProbability": 0.6298,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -568,11 +572,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.6031,
+          "homeWinProbability": 0.6298,
           "drawProbability": 0.206,
-          "awayWinProbability": 0.191,
-          "selectionProbability": 0.682,
-          "rawSelectionProbability": 0.6031
+          "awayWinProbability": 0.1642,
+          "selectionProbability": 0.6921,
+          "rawSelectionProbability": 0.6298
         }
       }
     },
@@ -611,9 +615,9 @@
         "away": 1.153
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.438669,
+        "homeWin": 0.453536,
         "draw": 0.266323,
-        "awayWin": 0.295008,
+        "awayWin": 0.280142,
         "sum": 1.0
       },
       "eloModel": {
@@ -630,8 +634,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4839,
-        "awayWinComponent": 0.2498
+        "homeWinComponent": 0.5263,
+        "awayWinComponent": 0.2074
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -643,9 +647,11 @@
         "rawBttsProbability": 0.5083,
         "adjustedBttsProbability": 0.5202,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.4,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4147,
-        "adjustedHomeWinProbability": 0.4387,
+        "adjustedHomeWinProbability": 0.4535,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -843,8 +849,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4558,
-          "rawProbability": 0.4387,
+          "probability": 0.4716,
+          "rawProbability": 0.4535,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -852,11 +858,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4387,
+          "homeWinProbability": 0.4535,
           "drawProbability": 0.2663,
-          "awayWinProbability": 0.295,
-          "selectionProbability": 0.4558,
-          "rawSelectionProbability": 0.4387
+          "awayWinProbability": 0.2801,
+          "selectionProbability": 0.4716,
+          "rawSelectionProbability": 0.4535
         }
       }
     },
@@ -895,9 +901,9 @@
         "away": 1.487
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.522221,
+        "homeWin": 0.533876,
         "draw": 0.209179,
-        "awayWin": 0.2686,
+        "awayWin": 0.256945,
         "sum": 1.0
       },
       "eloModel": {
@@ -914,8 +920,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5213,
-        "awayWinComponent": 0.2695
+        "homeWinComponent": 0.5546,
+        "awayWinComponent": 0.2362
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -927,9 +933,11 @@
         "rawBttsProbability": 0.7197,
         "adjustedBttsProbability": 0.6788,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.6254,
-        "adjustedHomeWinProbability": 0.5222,
+        "adjustedHomeWinProbability": 0.5339,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -1121,8 +1129,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5737,
-          "rawProbability": 0.5222,
+          "probability": 0.5747,
+          "rawProbability": 0.5339,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -1130,11 +1138,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5222,
+          "homeWinProbability": 0.5339,
           "drawProbability": 0.2092,
-          "awayWinProbability": 0.2686,
-          "selectionProbability": 0.5737,
-          "rawSelectionProbability": 0.5222
+          "awayWinProbability": 0.2569,
+          "selectionProbability": 0.5747,
+          "rawSelectionProbability": 0.5339
         }
       }
     },
@@ -1173,9 +1181,9 @@
         "away": 1.483
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.434589,
+        "homeWin": 0.44574,
         "draw": 0.241433,
-        "awayWin": 0.323978,
+        "awayWin": 0.312827,
         "sum": 1.0
       },
       "eloModel": {
@@ -1192,8 +1200,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4794,
-        "awayWinComponent": 0.2792
+        "homeWinComponent": 0.5112,
+        "awayWinComponent": 0.2473
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1205,9 +1213,11 @@
         "rawBttsProbability": 0.6138,
         "adjustedBttsProbability": 0.6082,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.4009,
-        "adjustedHomeWinProbability": 0.4346,
+        "adjustedHomeWinProbability": 0.4457,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -1405,8 +1415,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.45,
-          "rawProbability": 0.4346,
+          "probability": 0.4615,
+          "rawProbability": 0.4457,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -1414,11 +1424,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4346,
+          "homeWinProbability": 0.4457,
           "drawProbability": 0.2414,
-          "awayWinProbability": 0.324,
-          "selectionProbability": 0.45,
-          "rawSelectionProbability": 0.4346
+          "awayWinProbability": 0.3128,
+          "selectionProbability": 0.4615,
+          "rawSelectionProbability": 0.4457
         }
       }
     },
@@ -1457,9 +1467,9 @@
         "away": 0.784
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.512977,
+        "homeWin": 0.522751,
         "draw": 0.228023,
-        "awayWin": 0.259001,
+        "awayWin": 0.249226,
         "sum": 1.0
       },
       "eloModel": {
@@ -1476,8 +1486,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4805,
-        "awayWinComponent": 0.2914
+        "homeWinComponent": 0.5085,
+        "awayWinComponent": 0.2635
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1489,9 +1499,11 @@
         "rawBttsProbability": 0.4634,
         "adjustedBttsProbability": 0.5079,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.6409,
-        "adjustedHomeWinProbability": 0.513,
+        "adjustedHomeWinProbability": 0.5228,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -1683,8 +1695,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5609,
-          "rawProbability": 0.513,
+          "probability": 0.5606,
+          "rawProbability": 0.5228,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -1692,11 +1704,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.513,
+          "homeWinProbability": 0.5228,
           "drawProbability": 0.228,
-          "awayWinProbability": 0.259,
-          "selectionProbability": 0.5609,
-          "rawSelectionProbability": 0.513
+          "awayWinProbability": 0.2492,
+          "selectionProbability": 0.5606,
+          "rawSelectionProbability": 0.5228
         }
       }
     },
@@ -1735,9 +1747,9 @@
         "away": 1.185
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.570626,
+        "homeWin": 0.586101,
         "draw": 0.198469,
-        "awayWin": 0.230905,
+        "awayWin": 0.21543,
         "sum": 1.0
       },
       "eloModel": {
@@ -1754,8 +1766,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5793,
-        "awayWinComponent": 0.2222
+        "homeWinComponent": 0.6235,
+        "awayWinComponent": 0.178
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1767,9 +1779,11 @@
         "rawBttsProbability": 0.6527,
         "adjustedBttsProbability": 0.6341,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.7119,
-        "adjustedHomeWinProbability": 0.5706,
+        "adjustedHomeWinProbability": 0.5861,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -1967,8 +1981,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6396,
-          "rawProbability": 0.5706,
+          "probability": 0.6397,
+          "rawProbability": 0.5861,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -1976,11 +1990,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5706,
+          "homeWinProbability": 0.5861,
           "drawProbability": 0.1985,
-          "awayWinProbability": 0.2309,
-          "selectionProbability": 0.6396,
-          "rawSelectionProbability": 0.5706
+          "awayWinProbability": 0.2154,
+          "selectionProbability": 0.6397,
+          "rawSelectionProbability": 0.5861
         }
       }
     },
@@ -2019,9 +2033,9 @@
         "away": 1.298
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.462681,
+        "homeWin": 0.48486,
         "draw": 0.258866,
-        "awayWin": 0.278453,
+        "awayWin": 0.256274,
         "sum": 1.0
       },
       "eloModel": {
@@ -2038,8 +2052,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.552,
-        "awayWinComponent": 0.1891
+        "homeWinComponent": 0.6154,
+        "awayWinComponent": 0.1258
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2051,9 +2065,11 @@
         "rawBttsProbability": 0.5615,
         "adjustedBttsProbability": 0.5557,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4152,
-        "adjustedHomeWinProbability": 0.4627,
+        "adjustedHomeWinProbability": 0.4849,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -2245,8 +2261,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.49,
-          "rawProbability": 0.4627,
+          "probability": 0.5121,
+          "rawProbability": 0.4849,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -2254,11 +2270,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4627,
+          "homeWinProbability": 0.4849,
           "drawProbability": 0.2589,
-          "awayWinProbability": 0.2785,
-          "selectionProbability": 0.49,
-          "rawSelectionProbability": 0.4627
+          "awayWinProbability": 0.2563,
+          "selectionProbability": 0.5121,
+          "rawSelectionProbability": 0.4849
         }
       }
     },
@@ -2297,9 +2313,9 @@
         "away": 0.766
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.452606,
+        "homeWin": 0.47044,
         "draw": 0.28483,
-        "awayWin": 0.262563,
+        "awayWin": 0.244729,
         "sum": 1.0
       },
       "eloModel": {
@@ -2316,8 +2332,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4855,
-        "awayWinComponent": 0.2296
+        "homeWinComponent": 0.5365,
+        "awayWinComponent": 0.1787
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2329,9 +2345,11 @@
         "rawBttsProbability": 0.3701,
         "adjustedBttsProbability": 0.4281,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4558,
-        "adjustedHomeWinProbability": 0.4526,
+        "adjustedHomeWinProbability": 0.4704,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -2529,8 +2547,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4757,
-          "rawProbability": 0.4526,
+          "probability": 0.4935,
+          "rawProbability": 0.4704,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -2538,11 +2556,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4526,
+          "homeWinProbability": 0.4704,
           "drawProbability": 0.2848,
-          "awayWinProbability": 0.2626,
-          "selectionProbability": 0.4757,
-          "rawSelectionProbability": 0.4526
+          "awayWinProbability": 0.2447,
+          "selectionProbability": 0.4935,
+          "rawSelectionProbability": 0.4704
         }
       }
     },
@@ -2581,9 +2599,9 @@
         "away": 0.629
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.539166,
+        "homeWin": 0.558793,
         "draw": 0.244003,
-        "awayWin": 0.216831,
+        "awayWin": 0.197203,
         "sum": 1.0
       },
       "eloModel": {
@@ -2600,8 +2618,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5517,
-        "awayWinComponent": 0.2043
+        "homeWinComponent": 0.6078,
+        "awayWinComponent": 0.1482
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2613,9 +2631,11 @@
         "rawBttsProbability": 0.3878,
         "adjustedBttsProbability": 0.4399,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.45,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.6508,
-        "adjustedHomeWinProbability": 0.5392,
+        "adjustedHomeWinProbability": 0.5588,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -2807,8 +2827,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5971,
-          "rawProbability": 0.5392,
+          "probability": 0.6059,
+          "rawProbability": 0.5588,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -2816,11 +2836,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5392,
+          "homeWinProbability": 0.5588,
           "drawProbability": 0.244,
-          "awayWinProbability": 0.2168,
-          "selectionProbability": 0.5971,
-          "rawSelectionProbability": 0.5392
+          "awayWinProbability": 0.1972,
+          "selectionProbability": 0.6059,
+          "rawSelectionProbability": 0.5588
         }
       }
     },
@@ -2859,9 +2879,9 @@
         "away": 2.445
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.31705,
+        "homeWin": 0.313743,
         "draw": 0.200289,
-        "awayWin": 0.482335,
+        "awayWin": 0.485643,
         "sum": 0.999675
       },
       "eloModel": {
@@ -2878,8 +2898,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3621,
-        "awayWinComponent": 0.4376
+        "homeWinComponent": 0.3527,
+        "awayWinComponent": 0.447
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2891,9 +2911,11 @@
         "rawBttsProbability": 0.576,
         "adjustedBttsProbability": 0.5637,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.1356,
-        "adjustedHomeWinProbability": 0.3171,
+        "adjustedHomeWinProbability": 0.3137,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3091,8 +3113,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5178,
-          "rawProbability": 0.4823,
+          "probability": 0.5131,
+          "rawProbability": 0.4856,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3100,11 +3122,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3171,
+          "homeWinProbability": 0.3137,
           "drawProbability": 0.2003,
-          "awayWinProbability": 0.4823,
-          "selectionProbability": 0.5178,
-          "rawSelectionProbability": 0.4823
+          "awayWinProbability": 0.4856,
+          "selectionProbability": 0.5131,
+          "rawSelectionProbability": 0.4856
         }
       }
     },
@@ -3143,9 +3165,9 @@
         "away": 0.892
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.492935,
+        "homeWin": 0.507209,
         "draw": 0.243023,
-        "awayWin": 0.263717,
+        "awayWin": 0.249443,
         "sum": 0.999675
       },
       "eloModel": {
@@ -3162,8 +3184,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5055,
-        "awayWinComponent": 0.2515
+        "homeWinComponent": 0.5463,
+        "awayWinComponent": 0.2107
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3175,9 +3197,11 @@
         "rawBttsProbability": 0.4623,
         "adjustedBttsProbability": 0.4879,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.5223,
-        "adjustedHomeWinProbability": 0.4929,
+        "adjustedHomeWinProbability": 0.5072,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3375,8 +3399,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5328,
-          "rawProbability": 0.4929,
+          "probability": 0.5407,
+          "rawProbability": 0.5072,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3384,11 +3408,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4929,
+          "homeWinProbability": 0.5072,
           "drawProbability": 0.243,
-          "awayWinProbability": 0.2637,
-          "selectionProbability": 0.5328,
-          "rawSelectionProbability": 0.4929
+          "awayWinProbability": 0.2494,
+          "selectionProbability": 0.5407,
+          "rawSelectionProbability": 0.5072
         }
       }
     },
@@ -3427,9 +3451,9 @@
         "away": 2.482
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.42734,
+        "homeWin": 0.439769,
         "draw": 0.209197,
-        "awayWin": 0.363137,
+        "awayWin": 0.350709,
         "sum": 0.999675
       },
       "eloModel": {
@@ -3446,8 +3470,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5296,
-        "awayWinComponent": 0.2612
+        "homeWinComponent": 0.5651,
+        "awayWinComponent": 0.2257
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3459,9 +3483,11 @@
         "rawBttsProbability": 0.7766,
         "adjustedBttsProbability": 0.6974,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.7,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2945,
-        "adjustedHomeWinProbability": 0.4273,
+        "adjustedHomeWinProbability": 0.4398,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3659,8 +3685,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4397,
-          "rawProbability": 0.4273,
+          "probability": 0.4538,
+          "rawProbability": 0.4398,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3668,11 +3694,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4273,
+          "homeWinProbability": 0.4398,
           "drawProbability": 0.2092,
-          "awayWinProbability": 0.3631,
-          "selectionProbability": 0.4397,
-          "rawSelectionProbability": 0.4273
+          "awayWinProbability": 0.3507,
+          "selectionProbability": 0.4538,
+          "rawSelectionProbability": 0.4398
         }
       }
     },
@@ -3711,9 +3737,9 @@
         "away": 1.825
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.420481,
+        "homeWin": 0.431133,
         "draw": 0.227255,
-        "awayWin": 0.351939,
+        "awayWin": 0.341287,
         "sum": 0.999675
       },
       "eloModel": {
@@ -3730,8 +3756,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4899,
-        "awayWinComponent": 0.2829
+        "homeWinComponent": 0.5203,
+        "awayWinComponent": 0.2524
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3743,9 +3769,11 @@
         "rawBttsProbability": 0.6493,
         "adjustedBttsProbability": 0.6125,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.3162,
-        "adjustedHomeWinProbability": 0.4205,
+        "adjustedHomeWinProbability": 0.4311,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3943,8 +3971,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4299,
-          "rawProbability": 0.4205,
+          "probability": 0.4426,
+          "rawProbability": 0.4311,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3952,11 +3980,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4205,
+          "homeWinProbability": 0.4311,
           "drawProbability": 0.2273,
-          "awayWinProbability": 0.3519,
-          "selectionProbability": 0.4299,
-          "rawSelectionProbability": 0.4205
+          "awayWinProbability": 0.3413,
+          "selectionProbability": 0.4426,
+          "rawSelectionProbability": 0.4311
         }
       }
     },
@@ -3995,9 +4023,9 @@
         "away": 0.697
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.437848,
+        "homeWin": 0.4621,
         "draw": 0.306107,
-        "awayWin": 0.256045,
+        "awayWin": 0.231793,
         "sum": 1.0
       },
       "eloModel": {
@@ -4014,8 +4042,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.504,
-        "awayWinComponent": 0.1899
+        "homeWinComponent": 0.5733,
+        "awayWinComponent": 0.1206
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4027,9 +4055,11 @@
         "rawBttsProbability": 0.3026,
         "adjustedBttsProbability": 0.383,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.4,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.3904,
-        "adjustedHomeWinProbability": 0.4378,
+        "adjustedHomeWinProbability": 0.4621,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -4227,8 +4257,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4546,
-          "rawProbability": 0.4378,
+          "probability": 0.4827,
+          "rawProbability": 0.4621,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -4236,11 +4266,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4378,
+          "homeWinProbability": 0.4621,
           "drawProbability": 0.3061,
-          "awayWinProbability": 0.256,
-          "selectionProbability": 0.4546,
-          "rawSelectionProbability": 0.4378
+          "awayWinProbability": 0.2318,
+          "selectionProbability": 0.4827,
+          "rawSelectionProbability": 0.4621
         }
       }
     },
@@ -4279,9 +4309,9 @@
         "away": 0.993
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.434173,
+        "homeWin": 0.428837,
         "draw": 0.237789,
-        "awayWin": 0.328038,
+        "awayWin": 0.333374,
         "sum": 1.0
       },
       "eloModel": {
@@ -4298,8 +4328,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3322,
-        "awayWinComponent": 0.43
+        "homeWinComponent": 0.317,
+        "awayWinComponent": 0.4452
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4311,9 +4341,11 @@
         "rawBttsProbability": 0.5233,
         "adjustedBttsProbability": 0.5478,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.5581,
-        "adjustedHomeWinProbability": 0.4342,
+        "adjustedHomeWinProbability": 0.4288,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -4511,8 +4543,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4494,
-          "rawProbability": 0.4342,
+          "probability": 0.4396,
+          "rawProbability": 0.4288,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -4520,11 +4552,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4342,
+          "homeWinProbability": 0.4288,
           "drawProbability": 0.2378,
-          "awayWinProbability": 0.328,
-          "selectionProbability": 0.4494,
-          "rawSelectionProbability": 0.4342
+          "awayWinProbability": 0.3334,
+          "selectionProbability": 0.4396,
+          "rawSelectionProbability": 0.4288
         }
       }
     },
@@ -4563,9 +4595,9 @@
         "away": 1.651
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.302353,
+        "homeWin": 0.279471,
         "draw": 0.234802,
-        "awayWin": 0.46252,
+        "awayWin": 0.485402,
         "sum": 0.999675
       },
       "eloModel": {
@@ -4582,8 +4614,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.1695,
-        "awayWinComponent": 0.5957
+        "homeWinComponent": 0.1042,
+        "awayWinComponent": 0.661
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4595,9 +4627,11 @@
         "rawBttsProbability": 0.5839,
         "adjustedBttsProbability": 0.5689,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2977,
-        "adjustedHomeWinProbability": 0.3024,
+        "adjustedHomeWinProbability": 0.2795,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -4795,8 +4829,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4898,
-          "rawProbability": 0.4625,
+          "probability": 0.5128,
+          "rawProbability": 0.4854,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -4804,11 +4838,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3024,
+          "homeWinProbability": 0.2795,
           "drawProbability": 0.2348,
-          "awayWinProbability": 0.4625,
-          "selectionProbability": 0.4898,
-          "rawSelectionProbability": 0.4625
+          "awayWinProbability": 0.4854,
+          "selectionProbability": 0.5128,
+          "rawSelectionProbability": 0.4854
         }
       }
     },
@@ -4847,9 +4881,9 @@
         "away": 1.191
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.449832,
+        "homeWin": 0.462613,
         "draw": 0.257905,
-        "awayWin": 0.292263,
+        "awayWin": 0.279481,
         "sum": 1.0
       },
       "eloModel": {
@@ -4866,8 +4900,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4761,
-        "awayWinComponent": 0.266
+        "homeWinComponent": 0.5126,
+        "awayWinComponent": 0.2295
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4879,9 +4913,11 @@
         "rawBttsProbability": 0.5492,
         "adjustedBttsProbability": 0.5474,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4573,
-        "adjustedHomeWinProbability": 0.4498,
+        "adjustedHomeWinProbability": 0.4626,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -5079,8 +5115,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4717,
-          "rawProbability": 0.4498,
+          "probability": 0.4834,
+          "rawProbability": 0.4626,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -5088,11 +5124,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4498,
+          "homeWinProbability": 0.4626,
           "drawProbability": 0.2579,
-          "awayWinProbability": 0.2923,
-          "selectionProbability": 0.4717,
-          "rawSelectionProbability": 0.4498
+          "awayWinProbability": 0.2795,
+          "selectionProbability": 0.4834,
+          "rawSelectionProbability": 0.4626
         }
       }
     },
@@ -5131,9 +5167,9 @@
         "away": 0.794
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.469022,
+        "homeWin": 0.476948,
         "draw": 0.258594,
-        "awayWin": 0.272385,
+        "awayWin": 0.264458,
         "sum": 1.0
       },
       "eloModel": {
@@ -5150,8 +5186,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4356,
-        "awayWinComponent": 0.3058
+        "homeWinComponent": 0.4583,
+        "awayWinComponent": 0.2831
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5163,9 +5199,11 @@
         "rawBttsProbability": 0.4351,
         "adjustedBttsProbability": 0.4714,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.56,
-        "adjustedHomeWinProbability": 0.469,
+        "adjustedHomeWinProbability": 0.4769,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -5363,8 +5401,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.499,
-          "rawProbability": 0.469,
+          "probability": 0.5019,
+          "rawProbability": 0.4769,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -5372,11 +5410,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.469,
+          "homeWinProbability": 0.4769,
           "drawProbability": 0.2586,
-          "awayWinProbability": 0.2724,
-          "selectionProbability": 0.499,
-          "rawSelectionProbability": 0.469
+          "awayWinProbability": 0.2645,
+          "selectionProbability": 0.5019,
+          "rawSelectionProbability": 0.4769
         }
       }
     },
@@ -5415,9 +5453,9 @@
         "away": 0.697
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.61335,
+        "homeWin": 0.636824,
         "draw": 0.20684,
-        "awayWin": 0.17981,
+        "awayWin": 0.156336,
         "sum": 1.0
       },
       "eloModel": {
@@ -5434,8 +5472,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6538,
-        "awayWinComponent": 0.1394
+        "homeWinComponent": 0.7208,
+        "awayWinComponent": 0.0723
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5447,9 +5485,11 @@
         "rawBttsProbability": 0.4614,
         "adjustedBttsProbability": 0.489,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.4,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.7692,
-        "adjustedHomeWinProbability": 0.6134,
+        "adjustedHomeWinProbability": 0.6368,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -5647,20 +5687,20 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.695,
-          "rawProbability": 0.6134,
+          "probability": 0.7004,
+          "rawProbability": 0.6368,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
-          "thresholdMet": false,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.6134,
+          "homeWinProbability": 0.6368,
           "drawProbability": 0.2068,
-          "awayWinProbability": 0.1798,
-          "selectionProbability": 0.695,
-          "rawSelectionProbability": 0.6134
+          "awayWinProbability": 0.1563,
+          "selectionProbability": 0.7004,
+          "rawSelectionProbability": 0.6368
         }
       }
     },
@@ -5699,9 +5739,9 @@
         "away": 1.935
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.477544,
+        "homeWin": 0.487237,
         "draw": 0.211492,
-        "awayWin": 0.310638,
+        "awayWin": 0.300945,
         "sum": 0.999675
       },
       "eloModel": {
@@ -5718,8 +5758,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4975,
-        "awayWinComponent": 0.291
+        "homeWinComponent": 0.5252,
+        "awayWinComponent": 0.2633
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5731,9 +5771,11 @@
         "rawBttsProbability": 0.7759,
         "adjustedBttsProbability": 0.6969,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4836,
-        "adjustedHomeWinProbability": 0.4775,
+        "adjustedHomeWinProbability": 0.4872,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -5931,8 +5973,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5111,
-          "rawProbability": 0.4775,
+          "probability": 0.5151,
+          "rawProbability": 0.4872,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -5940,11 +5982,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4775,
+          "homeWinProbability": 0.4872,
           "drawProbability": 0.2115,
-          "awayWinProbability": 0.3106,
-          "selectionProbability": 0.5111,
-          "rawSelectionProbability": 0.4775
+          "awayWinProbability": 0.3009,
+          "selectionProbability": 0.5151,
+          "rawSelectionProbability": 0.4872
         }
       }
     },
@@ -5983,9 +6025,9 @@
         "away": 1.504
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.425198,
+        "homeWin": 0.433551,
         "draw": 0.24087,
-        "awayWin": 0.333932,
+        "awayWin": 0.325579,
         "sum": 1.0
       },
       "eloModel": {
@@ -6002,8 +6044,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4548,
-        "awayWinComponent": 0.3043
+        "homeWinComponent": 0.4787,
+        "awayWinComponent": 0.2805
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6015,9 +6057,11 @@
         "rawBttsProbability": 0.6185,
         "adjustedBttsProbability": 0.6113,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.3985,
-        "adjustedHomeWinProbability": 0.4252,
+        "adjustedHomeWinProbability": 0.4336,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -6215,8 +6259,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4366,
-          "rawProbability": 0.4252,
+          "probability": 0.4457,
+          "rawProbability": 0.4336,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -6224,11 +6268,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4252,
+          "homeWinProbability": 0.4336,
           "drawProbability": 0.2409,
-          "awayWinProbability": 0.3339,
-          "selectionProbability": 0.4366,
-          "rawSelectionProbability": 0.4252
+          "awayWinProbability": 0.3256,
+          "selectionProbability": 0.4457,
+          "rawSelectionProbability": 0.4336
         }
       }
     },
@@ -6267,9 +6311,9 @@
         "away": 0.716
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.600591,
+        "homeWin": 0.624227,
         "draw": 0.213803,
-        "awayWin": 0.185605,
+        "awayWin": 0.16197,
         "sum": 1.0
       },
       "eloModel": {
@@ -6286,8 +6330,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6414,
-        "awayWinComponent": 0.1448
+        "homeWinComponent": 0.709,
+        "awayWinComponent": 0.0772
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6299,9 +6343,11 @@
         "rawBttsProbability": 0.4639,
         "adjustedBttsProbability": 0.4906,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.7432,
-        "adjustedHomeWinProbability": 0.6006,
+        "adjustedHomeWinProbability": 0.6242,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -6499,8 +6545,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6788,
-          "rawProbability": 0.6006,
+          "probability": 0.6856,
+          "rawProbability": 0.6242,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -6508,11 +6554,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.6006,
+          "homeWinProbability": 0.6242,
           "drawProbability": 0.2138,
-          "awayWinProbability": 0.1856,
-          "selectionProbability": 0.6788,
-          "rawSelectionProbability": 0.6006
+          "awayWinProbability": 0.162,
+          "selectionProbability": 0.6856,
+          "rawSelectionProbability": 0.6242
         }
       }
     },
@@ -6551,9 +6597,9 @@
         "away": 1.151
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.364145,
+        "homeWin": 0.357343,
         "draw": 0.262728,
-        "awayWin": 0.373127,
+        "awayWin": 0.379929,
         "sum": 1.0
       },
       "eloModel": {
@@ -6570,8 +6616,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3141,
-        "awayWinComponent": 0.4232
+        "homeWinComponent": 0.2947,
+        "awayWinComponent": 0.4426
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6583,9 +6629,11 @@
         "rawBttsProbability": 0.4706,
         "adjustedBttsProbability": 0.5127,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.3622,
-        "adjustedHomeWinProbability": 0.3641,
+        "adjustedHomeWinProbability": 0.3573,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -6783,8 +6831,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.363,
-          "rawProbability": 0.3731,
+          "probability": 0.3766,
+          "rawProbability": 0.3799,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -6792,11 +6840,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3641,
+          "homeWinProbability": 0.3573,
           "drawProbability": 0.2627,
-          "awayWinProbability": 0.3731,
-          "selectionProbability": 0.363,
-          "rawSelectionProbability": 0.3731
+          "awayWinProbability": 0.3799,
+          "selectionProbability": 0.3766,
+          "rawSelectionProbability": 0.3799
         }
       }
     },
@@ -6835,9 +6883,9 @@
         "away": 1.235
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.400595,
+        "homeWin": 0.414719,
         "draw": 0.264723,
-        "awayWin": 0.334682,
+        "awayWin": 0.320557,
         "sum": 1.0
       },
       "eloModel": {
@@ -6854,8 +6902,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4797,
-        "awayWinComponent": 0.2555
+        "homeWinComponent": 0.5201,
+        "awayWinComponent": 0.2152
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6867,9 +6915,11 @@
         "rawBttsProbability": 0.446,
         "adjustedBttsProbability": 0.4963,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.597,
         "rawHomeWinProbability": 0.296,
-        "adjustedHomeWinProbability": 0.4006,
+        "adjustedHomeWinProbability": 0.4147,
         "leagueHomeWinRate": 0.42
       },
       "teamScoringModel": {
@@ -7061,8 +7111,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4017,
-          "rawProbability": 0.4006,
+          "probability": 0.4214,
+          "rawProbability": 0.4147,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -7070,11 +7120,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4006,
+          "homeWinProbability": 0.4147,
           "drawProbability": 0.2647,
-          "awayWinProbability": 0.3347,
-          "selectionProbability": 0.4017,
-          "rawSelectionProbability": 0.4006
+          "awayWinProbability": 0.3206,
+          "selectionProbability": 0.4214,
+          "rawSelectionProbability": 0.4147
         }
       }
     },
@@ -7113,9 +7163,9 @@
         "away": 2.457
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.355058,
+        "homeWin": 0.356551,
         "draw": 0.227474,
-        "awayWin": 0.417468,
+        "awayWin": 0.415975,
         "sum": 1.0
       },
       "eloModel": {
@@ -7132,8 +7182,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4007,
-        "awayWinComponent": 0.3718
+        "homeWinComponent": 0.405,
+        "awayWinComponent": 0.3675
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7145,9 +7195,11 @@
         "rawBttsProbability": 0.7319,
         "adjustedBttsProbability": 0.6692,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.2469,
-        "adjustedHomeWinProbability": 0.3551,
+        "adjustedHomeWinProbability": 0.3566,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -7345,8 +7397,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4256,
-          "rawProbability": 0.4175,
+          "probability": 0.423,
+          "rawProbability": 0.416,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -7354,11 +7406,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3551,
+          "homeWinProbability": 0.3566,
           "drawProbability": 0.2275,
-          "awayWinProbability": 0.4175,
-          "selectionProbability": 0.4256,
-          "rawSelectionProbability": 0.4175
+          "awayWinProbability": 0.416,
+          "selectionProbability": 0.423,
+          "rawSelectionProbability": 0.416
         }
       }
     },
@@ -7397,9 +7449,9 @@
         "away": 0.979
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.431005,
+        "homeWin": 0.442266,
         "draw": 0.274423,
-        "awayWin": 0.294573,
+        "awayWin": 0.283311,
         "sum": 1.0
       },
       "eloModel": {
@@ -7416,8 +7468,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4479,
-        "awayWinComponent": 0.2777
+        "homeWinComponent": 0.48,
+        "awayWinComponent": 0.2455
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7429,9 +7481,11 @@
         "rawBttsProbability": 0.4484,
         "adjustedBttsProbability": 0.4803,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4299,
-        "adjustedHomeWinProbability": 0.431,
+        "adjustedHomeWinProbability": 0.4423,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -7629,8 +7683,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4449,
-          "rawProbability": 0.431,
+          "probability": 0.457,
+          "rawProbability": 0.4423,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -7638,11 +7692,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.431,
+          "homeWinProbability": 0.4423,
           "drawProbability": 0.2744,
-          "awayWinProbability": 0.2946,
-          "selectionProbability": 0.4449,
-          "rawSelectionProbability": 0.431
+          "awayWinProbability": 0.2833,
+          "selectionProbability": 0.457,
+          "rawSelectionProbability": 0.4423
         }
       }
     },
@@ -7681,9 +7735,9 @@
         "away": 1.106
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.451844,
+        "homeWin": 0.448215,
         "draw": 0.23549,
-        "awayWin": 0.312666,
+        "awayWin": 0.316295,
         "sum": 1.0
       },
       "eloModel": {
@@ -7700,8 +7754,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3486,
-        "awayWinComponent": 0.4159
+        "homeWinComponent": 0.3382,
+        "awayWinComponent": 0.4263
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7713,9 +7767,11 @@
         "rawBttsProbability": 0.5868,
         "adjustedBttsProbability": 0.5725,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.4,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.6009,
-        "adjustedHomeWinProbability": 0.4518,
+        "adjustedHomeWinProbability": 0.4482,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -7913,8 +7969,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4746,
-          "rawProbability": 0.4518,
+          "probability": 0.4647,
+          "rawProbability": 0.4482,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -7922,11 +7978,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4518,
+          "homeWinProbability": 0.4482,
           "drawProbability": 0.2355,
-          "awayWinProbability": 0.3127,
-          "selectionProbability": 0.4746,
-          "rawSelectionProbability": 0.4518
+          "awayWinProbability": 0.3163,
+          "selectionProbability": 0.4647,
+          "rawSelectionProbability": 0.4482
         }
       }
     },
@@ -7965,9 +8021,9 @@
         "away": 1.915
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.282516,
+        "homeWin": 0.265362,
         "draw": 0.243062,
-        "awayWin": 0.474422,
+        "awayWin": 0.491576,
         "sum": 1.0
       },
       "eloModel": {
@@ -7984,8 +8040,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.2258,
-        "awayWinComponent": 0.5311
+        "homeWinComponent": 0.1768,
+        "awayWinComponent": 0.5801
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7997,9 +8053,11 @@
         "rawBttsProbability": 0.5651,
         "adjustedBttsProbability": 0.558,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.2121,
-        "adjustedHomeWinProbability": 0.2825,
+        "adjustedHomeWinProbability": 0.2654,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -8197,8 +8255,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5066,
-          "rawProbability": 0.4744,
+          "probability": 0.5207,
+          "rawProbability": 0.4916,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -8206,11 +8264,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.2825,
+          "homeWinProbability": 0.2654,
           "drawProbability": 0.2431,
-          "awayWinProbability": 0.4744,
-          "selectionProbability": 0.5066,
-          "rawSelectionProbability": 0.4744
+          "awayWinProbability": 0.4916,
+          "selectionProbability": 0.5207,
+          "rawSelectionProbability": 0.4916
         }
       }
     },
@@ -8249,9 +8307,9 @@
         "away": 0.659
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.359352,
+        "homeWin": 0.353208,
         "draw": 0.316464,
-        "awayWin": 0.324185,
+        "awayWin": 0.330329,
         "sum": 1.0
       },
       "eloModel": {
@@ -8268,8 +8326,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3039,
-        "awayWinComponent": 0.3797
+        "homeWinComponent": 0.2863,
+        "awayWinComponent": 0.3972
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8281,9 +8339,11 @@
         "rawBttsProbability": 0.271,
         "adjustedBttsProbability": 0.362,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.45,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.3645,
-        "adjustedHomeWinProbability": 0.3594,
+        "adjustedHomeWinProbability": 0.3532,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -8481,8 +8541,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3439,
-          "rawProbability": 0.3594,
+          "probability": 0.3425,
+          "rawProbability": 0.3532,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -8490,11 +8550,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.3594,
+          "homeWinProbability": 0.3532,
           "drawProbability": 0.3165,
-          "awayWinProbability": 0.3242,
-          "selectionProbability": 0.3439,
-          "rawSelectionProbability": 0.3594
+          "awayWinProbability": 0.3303,
+          "selectionProbability": 0.3425,
+          "rawSelectionProbability": 0.3532
         }
       }
     },
@@ -8533,9 +8593,9 @@
         "away": 0.872
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.450074,
+        "homeWin": 0.460543,
         "draw": 0.269571,
-        "awayWin": 0.280356,
+        "awayWin": 0.269886,
         "sum": 1.0
       },
       "eloModel": {
@@ -8552,8 +8612,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4463,
-        "awayWinComponent": 0.2842
+        "homeWinComponent": 0.4762,
+        "awayWinComponent": 0.2543
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8565,9 +8625,11 @@
         "rawBttsProbability": 0.437,
         "adjustedBttsProbability": 0.4727,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4902,
-        "adjustedHomeWinProbability": 0.4501,
+        "adjustedHomeWinProbability": 0.4605,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -8765,8 +8827,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.472,
-          "rawProbability": 0.4501,
+          "probability": 0.4807,
+          "rawProbability": 0.4605,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -8774,11 +8836,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4501,
+          "homeWinProbability": 0.4605,
           "drawProbability": 0.2696,
-          "awayWinProbability": 0.2804,
-          "selectionProbability": 0.472,
-          "rawSelectionProbability": 0.4501
+          "awayWinProbability": 0.2699,
+          "selectionProbability": 0.4807,
+          "rawSelectionProbability": 0.4605
         }
       }
     },
@@ -8817,9 +8879,9 @@
         "away": 1.909
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.440858,
+        "homeWin": 0.449563,
         "draw": 0.220312,
-        "awayWin": 0.338505,
+        "awayWin": 0.3298,
         "sum": 0.999675
       },
       "eloModel": {
@@ -8836,8 +8898,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4779,
-        "awayWinComponent": 0.3018
+        "homeWinComponent": 0.5027,
+        "awayWinComponent": 0.2769
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8849,9 +8911,11 @@
         "rawBttsProbability": 0.7244,
         "adjustedBttsProbability": 0.6626,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.3919,
-        "adjustedHomeWinProbability": 0.4409,
+        "adjustedHomeWinProbability": 0.4496,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9049,8 +9113,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4589,
-          "rawProbability": 0.4409,
+          "probability": 0.4665,
+          "rawProbability": 0.4496,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9058,11 +9122,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4409,
+          "homeWinProbability": 0.4496,
           "drawProbability": 0.2203,
-          "awayWinProbability": 0.3385,
-          "selectionProbability": 0.4589,
-          "rawSelectionProbability": 0.4409
+          "awayWinProbability": 0.3298,
+          "selectionProbability": 0.4665,
+          "rawSelectionProbability": 0.4496
         }
       }
     },
@@ -9101,9 +9165,9 @@
         "away": 0.972
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.474312,
+        "homeWin": 0.486019,
         "draw": 0.244777,
-        "awayWin": 0.280586,
+        "awayWin": 0.268879,
         "sum": 0.999675
       },
       "eloModel": {
@@ -9120,8 +9184,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4808,
-        "awayWinComponent": 0.2744
+        "homeWinComponent": 0.5143,
+        "awayWinComponent": 0.241
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9133,9 +9197,11 @@
         "rawBttsProbability": 0.4813,
         "adjustedBttsProbability": 0.5005,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4916,
-        "adjustedHomeWinProbability": 0.4743,
+        "adjustedHomeWinProbability": 0.486,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9333,8 +9399,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5065,
-          "rawProbability": 0.4743,
+          "probability": 0.5136,
+          "rawProbability": 0.486,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9342,11 +9408,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4743,
+          "homeWinProbability": 0.486,
           "drawProbability": 0.2448,
-          "awayWinProbability": 0.2806,
-          "selectionProbability": 0.5065,
-          "rawSelectionProbability": 0.4743
+          "awayWinProbability": 0.2689,
+          "selectionProbability": 0.5136,
+          "rawSelectionProbability": 0.486
         }
       }
     },
@@ -9385,9 +9451,9 @@
         "away": 2.398
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.394195,
+        "homeWin": 0.401734,
         "draw": 0.210556,
-        "awayWin": 0.394924,
+        "awayWin": 0.387385,
         "sum": 0.999675
       },
       "eloModel": {
@@ -9404,8 +9470,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4755,
-        "awayWinComponent": 0.314
+        "homeWinComponent": 0.497,
+        "awayWinComponent": 0.2924
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9417,9 +9483,11 @@
         "rawBttsProbability": 0.7239,
         "adjustedBttsProbability": 0.6622,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2508,
-        "adjustedHomeWinProbability": 0.3942,
+        "adjustedHomeWinProbability": 0.4017,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9617,20 +9685,20 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3937,
-          "rawProbability": 0.3949,
+          "probability": 0.4046,
+          "rawProbability": 0.4017,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET",
-          "selection": "AWAY",
-          "homeWinProbability": 0.3942,
+          "selection": "HOME",
+          "homeWinProbability": 0.4017,
           "drawProbability": 0.2106,
-          "awayWinProbability": 0.3949,
-          "selectionProbability": 0.3937,
-          "rawSelectionProbability": 0.3949
+          "awayWinProbability": 0.3874,
+          "selectionProbability": 0.4046,
+          "rawSelectionProbability": 0.4017
         }
       }
     },
@@ -9669,9 +9737,9 @@
         "away": 1.085
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.637724,
+        "homeWin": 0.657278,
         "draw": 0.175399,
-        "awayWin": 0.186552,
+        "awayWin": 0.166998,
         "sum": 0.999675
       },
       "eloModel": {
@@ -9688,8 +9756,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.675,
-        "awayWinComponent": 0.1496
+        "homeWinComponent": 0.7308,
+        "awayWinComponent": 0.0938
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9701,9 +9769,11 @@
         "rawBttsProbability": 0.6351,
         "adjustedBttsProbability": 0.6031,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.6,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.7854,
-        "adjustedHomeWinProbability": 0.6377,
+        "adjustedHomeWinProbability": 0.6573,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9901,8 +9971,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.7253,
-          "rawProbability": 0.6377,
+          "probability": 0.724,
+          "rawProbability": 0.6573,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9910,11 +9980,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.6377,
+          "homeWinProbability": 0.6573,
           "drawProbability": 0.1754,
-          "awayWinProbability": 0.1866,
-          "selectionProbability": 0.7253,
-          "rawSelectionProbability": 0.6377
+          "awayWinProbability": 0.167,
+          "selectionProbability": 0.724,
+          "rawSelectionProbability": 0.6573
         }
       }
     },
@@ -9953,9 +10023,9 @@
         "away": 1.298
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.393358,
+        "homeWin": 0.394393,
         "draw": 0.262017,
-        "awayWin": 0.344625,
+        "awayWin": 0.34359,
         "sum": 1.0
       },
       "eloModel": {
@@ -9972,8 +10042,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3773,
-        "awayWinComponent": 0.3607
+        "homeWinComponent": 0.3803,
+        "awayWinComponent": 0.3577
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9985,9 +10055,11 @@
         "rawBttsProbability": 0.5444,
         "adjustedBttsProbability": 0.5443,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.45,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.39,
-        "adjustedHomeWinProbability": 0.3934,
+        "adjustedHomeWinProbability": 0.3944,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -10179,8 +10251,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3915,
-          "rawProbability": 0.3934,
+          "probability": 0.3951,
+          "rawProbability": 0.3944,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -10188,11 +10260,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.3934,
+          "homeWinProbability": 0.3944,
           "drawProbability": 0.262,
-          "awayWinProbability": 0.3446,
-          "selectionProbability": 0.3915,
-          "rawSelectionProbability": 0.3934
+          "awayWinProbability": 0.3436,
+          "selectionProbability": 0.3951,
+          "rawSelectionProbability": 0.3944
         }
       }
     },
@@ -10231,9 +10303,9 @@
         "away": 2.33
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.304164,
+        "homeWin": 0.285502,
         "draw": 0.212722,
-        "awayWin": 0.48279,
+        "awayWin": 0.501451,
         "sum": 0.999675
       },
       "eloModel": {
@@ -10250,8 +10322,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.1963,
-        "awayWinComponent": 0.591
+        "homeWinComponent": 0.143,
+        "awayWinComponent": 0.6443
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10263,9 +10335,11 @@
         "rawBttsProbability": 0.7316,
         "adjustedBttsProbability": 0.6674,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2745,
-        "adjustedHomeWinProbability": 0.3042,
+        "adjustedHomeWinProbability": 0.2855,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -10463,8 +10537,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5185,
-          "rawProbability": 0.4828,
+          "probability": 0.5334,
+          "rawProbability": 0.5015,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -10472,11 +10546,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3042,
+          "homeWinProbability": 0.2855,
           "drawProbability": 0.2127,
-          "awayWinProbability": 0.4828,
-          "selectionProbability": 0.5185,
-          "rawSelectionProbability": 0.4828
+          "awayWinProbability": 0.5015,
+          "selectionProbability": 0.5334,
+          "rawSelectionProbability": 0.5015
         }
       }
     },
@@ -10515,9 +10589,9 @@
         "away": 1.404
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.335947,
+        "homeWin": 0.325998,
         "draw": 0.264493,
-        "awayWin": 0.39956,
+        "awayWin": 0.409509,
         "sum": 1.0
       },
       "eloModel": {
@@ -10534,8 +10608,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.2887,
-        "awayWinComponent": 0.4468
+        "homeWinComponent": 0.2603,
+        "awayWinComponent": 0.4752
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10547,9 +10621,11 @@
         "rawBttsProbability": 0.5161,
         "adjustedBttsProbability": 0.5254,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.3088,
-        "adjustedHomeWinProbability": 0.3359,
+        "adjustedHomeWinProbability": 0.326,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -10747,8 +10823,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4002,
-          "rawProbability": 0.3996,
+          "probability": 0.4146,
+          "rawProbability": 0.4095,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -10756,11 +10832,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3359,
+          "homeWinProbability": 0.326,
           "drawProbability": 0.2645,
-          "awayWinProbability": 0.3996,
-          "selectionProbability": 0.4002,
-          "rawSelectionProbability": 0.3996
+          "awayWinProbability": 0.4095,
+          "selectionProbability": 0.4146,
+          "rawSelectionProbability": 0.4095
         }
       }
     },
@@ -10799,9 +10875,9 @@
         "away": 1.641
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.505632,
+        "homeWin": 0.527373,
         "draw": 0.222612,
-        "awayWin": 0.271431,
+        "awayWin": 0.24969,
         "sum": 0.999675
       },
       "eloModel": {
@@ -10818,8 +10894,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6056,
-        "awayWinComponent": 0.1718
+        "homeWinComponent": 0.6677,
+        "awayWinComponent": 0.1097
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10831,9 +10907,11 @@
         "rawBttsProbability": 0.6915,
         "adjustedBttsProbability": 0.6407,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4536,
-        "adjustedHomeWinProbability": 0.5056,
+        "adjustedHomeWinProbability": 0.5274,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -11031,8 +11109,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5506,
-          "rawProbability": 0.5056,
+          "probability": 0.5664,
+          "rawProbability": 0.5274,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -11040,11 +11118,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5056,
+          "homeWinProbability": 0.5274,
           "drawProbability": 0.2226,
-          "awayWinProbability": 0.2714,
-          "selectionProbability": 0.5506,
-          "rawSelectionProbability": 0.5056
+          "awayWinProbability": 0.2497,
+          "selectionProbability": 0.5664,
+          "rawSelectionProbability": 0.5274
         }
       }
     },
@@ -11083,9 +11161,9 @@
         "away": 1.761
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.394882,
+        "homeWin": 0.393452,
         "draw": 0.242042,
-        "awayWin": 0.363076,
+        "awayWin": 0.364505,
         "sum": 1.0
       },
       "eloModel": {
@@ -11102,8 +11180,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3662,
-        "awayWinComponent": 0.3918
+        "homeWinComponent": 0.3621,
+        "awayWinComponent": 0.3959
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11115,9 +11193,11 @@
         "rawBttsProbability": 0.6969,
         "adjustedBttsProbability": 0.6459,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.5,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.4067,
-        "adjustedHomeWinProbability": 0.3949,
+        "adjustedHomeWinProbability": 0.3935,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -11309,8 +11389,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3936,
-          "rawProbability": 0.3949,
+          "probability": 0.3939,
+          "rawProbability": 0.3935,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -11318,11 +11398,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.3949,
+          "homeWinProbability": 0.3935,
           "drawProbability": 0.242,
-          "awayWinProbability": 0.3631,
-          "selectionProbability": 0.3936,
-          "rawSelectionProbability": 0.3949
+          "awayWinProbability": 0.3645,
+          "selectionProbability": 0.3939,
+          "rawSelectionProbability": 0.3935
         }
       }
     },
@@ -11361,9 +11441,9 @@
         "away": 1.59
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.419379,
+        "homeWin": 0.428548,
         "draw": 0.249584,
-        "awayWin": 0.331037,
+        "awayWin": 0.321868,
         "sum": 1.0
       },
       "eloModel": {
@@ -11380,8 +11460,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.454,
-        "awayWinComponent": 0.2964
+        "homeWinComponent": 0.4802,
+        "awayWinComponent": 0.2703
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11393,9 +11473,11 @@
         "rawBttsProbability": 0.6373,
         "adjustedBttsProbability": 0.6062,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.55,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.3875,
-        "adjustedHomeWinProbability": 0.4194,
+        "adjustedHomeWinProbability": 0.4285,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -11593,8 +11675,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4284,
-          "rawProbability": 0.4194,
+          "probability": 0.4393,
+          "rawProbability": 0.4285,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -11602,11 +11684,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4194,
+          "homeWinProbability": 0.4285,
           "drawProbability": 0.2496,
-          "awayWinProbability": 0.331,
-          "selectionProbability": 0.4284,
-          "rawSelectionProbability": 0.4194
+          "awayWinProbability": 0.3219,
+          "selectionProbability": 0.4393,
+          "rawSelectionProbability": 0.4285
         }
       }
     },
@@ -11645,9 +11727,9 @@
         "away": 1.617
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.281785,
+        "homeWin": 0.257268,
         "draw": 0.255826,
-        "awayWin": 0.462389,
+        "awayWin": 0.486906,
         "sum": 1.0
       },
       "eloModel": {
@@ -11664,8 +11746,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.1683,
-        "awayWinComponent": 0.5759
+        "homeWinComponent": 0.0983,
+        "awayWinComponent": 0.6459
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11677,9 +11759,11 @@
         "rawBttsProbability": 0.5483,
         "adjustedBttsProbability": 0.5469,
         "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+        "teamBttsFormRate": 0.65,
+        "teamBttsFormApplied": false,
         "leagueBttsRate": 0.544,
         "rawHomeWinProbability": 0.2718,
-        "adjustedHomeWinProbability": 0.2818,
+        "adjustedHomeWinProbability": 0.2573,
         "leagueHomeWinRate": 0.414
       },
       "teamScoringModel": {
@@ -11877,8 +11961,8 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4896,
-          "rawProbability": 0.4624,
+          "probability": 0.5147,
+          "rawProbability": 0.4869,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -11886,11 +11970,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.2818,
+          "homeWinProbability": 0.2573,
           "drawProbability": 0.2558,
-          "awayWinProbability": 0.4624,
-          "selectionProbability": 0.4896,
-          "rawSelectionProbability": 0.4624
+          "awayWinProbability": 0.4869,
+          "selectionProbability": 0.5147,
+          "rawSelectionProbability": 0.4869
         }
       }
     }
