@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, estimate_fixture, team_matches, valid_result, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -231,6 +231,65 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["home_all"], 5)
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
+
+    def test_live_probabilities_apply_version_matched_calibration_before_thresholds(self):
+        calibration_report = {
+            "modelVersion": MODEL_VERSION,
+            "recentChronologicalHoldout": {
+                "markets": {
+                    "over_1_5": {
+                        "calibrationMethod": {
+                            "intercept": -1.0,
+                            "slope": 0.5,
+                            "strength": 1.0,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }
+                    },
+                    "team_to_score": {
+                        "calibrationMethod": {
+                            "intercept": -0.5,
+                            "slope": 0.8,
+                            "strength": 1.0,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }
+                    },
+                }
+            },
+        }
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta"}, self.history,
+            calibration_report=calibration_report,
+        )
+        over = result["markets"]["over_1_5"]
+        self.assertTrue(over["calibrationApplied"])
+        self.assertLess(over["probability"], over["rawProbability"])
+        self.assertEqual(over["thresholdMet"], over["probability"] >= over["minimum"])
+        self.assertTrue(result["markets"]["home_team_to_score"]["calibrationApplied"])
+        self.assertTrue(result["markets"]["away_team_to_score"]["calibrationApplied"])
+        self.assertIn("team_to_score", result["calibration"]["appliedMarkets"])
+
+    def test_stale_calibration_version_is_not_applied(self):
+        report = {
+            "modelVersion": "older-model-version",
+            "recentChronologicalHoldout": {
+                "markets": {
+                    "over_1_5": {
+                        "calibrationMethod": {
+                            "intercept": -2.0, "slope": 0.5, "strength": 1.0,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }
+                    }
+                }
+            },
+        }
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta"}, self.history,
+            calibration_report=report,
+        )
+        entry = result["markets"]["over_1_5"]
+        self.assertFalse(entry["calibrationApplied"])
+        self.assertEqual(entry["probability"], entry["rawProbability"])
+        self.assertEqual(entry["calibrationMethod"], "CALIBRATION_MODEL_VERSION_MISMATCH")
 
     def test_home_and_away_team_score_share_combined_approval_gate(self):
         with patch(
