@@ -1,6 +1,7 @@
 import unittest
+import math
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _bivariate_poisson_btts_probability, _shared_goal_component
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -18,6 +19,34 @@ class ProbabilityEngineTests(unittest.TestCase):
         for i in range(4):
             self.history.append({"status":"FT","home":f"Neutral{i}","away":"Alpha","homeGoals":1,"awayGoals":2})
             self.history.append({"status":"FT","home":"Beta","away":f"NeutralAway{i}","homeGoals":1,"awayGoals":1})
+
+
+    def test_bivariate_poisson_btts_increases_with_positive_shared_goal_component(self):
+        independent = _bivariate_poisson_btts_probability(1.4, 1.1, 0.0)
+        dependent = _bivariate_poisson_btts_probability(1.4, 1.1, 0.25)
+        self.assertAlmostEqual(independent, (1 - math.exp(-1.4)) * (1 - math.exp(-1.1)))
+        self.assertGreater(dependent, independent)
+
+    def test_shared_goal_component_uses_same_league_and_shrinks(self):
+        rows = [
+            {"status":"FT","home":"H","away":"A","homeGoals":g,"awayGoals":g,
+             "leagueId":7,"league":"Test League"} for g in range(1,25)
+        ]
+        rows.append({"status":"FT","home":"X","away":"Y","homeGoals":5,"awayGoals":0,
+                     "leagueId":8,"league":"Other"})
+        shared, count = _shared_goal_component(rows, league_id=7)
+        self.assertEqual(count, 24)
+        self.assertGreater(shared, 0)
+        self.assertLess(shared, 1.0)
+
+    def test_bivariate_btts_candidate_is_opt_in_and_reports_diagnostics(self):
+        result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history,
+                                  use_bivariate_btts=True)
+        self.assertTrue(result["marketPriorModel"]["bivariateBttsApplied"])
+        self.assertEqual(result["marketPriorModel"]["bttsProbabilitySource"],
+                         "bivariate_poisson_shared_goal_component")
+        self.assertGreaterEqual(result["marketPriorModel"]["rawBttsProbability"],
+                                result["marketPriorModel"]["independentBttsProbability"])
 
     def test_finished_match_validation(self):
         self.assertTrue(valid_result(self.history[0]))
