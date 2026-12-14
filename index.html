@@ -24,7 +24,7 @@ h2{font-size:19px;margin:0}.date{font-size:12px;color:var(--muted)}
 .tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;padding:10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #edf1ed}
 .empty{text-align:center;padding:28px 14px;color:var(--muted);font-size:13px;line-height:1.6}.empty strong{display:block;color:var(--green);font-size:15px;margin-bottom:5px}
 .rulegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rule{background:#f7faf7;border-radius:10px;padding:13px}.rule strong{display:block;color:var(--green);font-size:14px;margin-bottom:4px}.rule span{font-size:12px;color:var(--muted);line-height:1.45}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:14px}\n.install-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.install-tools button{border:1px solid #d9bd58;background:linear-gradient(135deg,#b6f35c,#e5c45c);color:#07130b;font-weight:800;border-radius:9px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.install-tools button:focus-visible{outline:3px solid #fff;outline-offset:3px}#install-help{font-size:11px;color:#b7c9bb;max-width:240px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.markets{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}.wrap{padding:16px 12px 36px}}
 @media(max-width:390px){.markets{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:19px}}
 
@@ -76,7 +76,7 @@ footer{color:#84988a}
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
-<div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
+<div class="topline"><div><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div><div class="install-tools"><button id="install-app" type="button">Install VITANGI</button><span id="install-help" role="status" aria-live="polite"></span></div></div>
 <div class="notice"><strong>Live data connection:</strong> VITANGI is connected to Sportmonks Football API. Experimental match probabilities are available for research and comparison. They are not approved betting tips; all bet decisions remain NO BET until independent validation passes. Bookmaker odds are not currently supplied.</div>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily accumulator target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
@@ -273,6 +273,38 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  });
 });
 
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+let vbiInstallPrompt=null;
+const installButton=document.getElementById('install-app');
+const installHelp=document.getElementById('install-help');
+function isVbiInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+if(isVbiInstalled()){installButton.hidden=true;installHelp.textContent='VITANGI is installed on this device.';}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ vbiInstallPrompt=event;
+ installButton.hidden=false;
+ installHelp.textContent='Ready to install on this device.';
+});
+window.addEventListener('appinstalled',()=>{
+ vbiInstallPrompt=null;
+ installButton.hidden=true;
+ installHelp.textContent='VITANGI installed successfully.';
+});
+installButton.addEventListener('click',async()=>{
+ if(vbiInstallPrompt){
+  vbiInstallPrompt.prompt();
+  const choice=await vbiInstallPrompt.userChoice;
+  installHelp.textContent=choice.outcome==='accepted'?'Installation accepted.':'Installation cancelled.';
+  vbiInstallPrompt=null;
+ }else{
+  installHelp.textContent='In Chrome, open the ⋮ menu and choose Install app or Add to Home screen.';
+ }
+});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").then(registration=>{
+   registration.update().catch(()=>{});
+  }).catch(()=>{installHelp.textContent='Offline installation is unavailable until the app is opened online.';});
+ });
+}</script>
 </body>
 </html>
