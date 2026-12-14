@@ -4,6 +4,16 @@ from scripts.backtest import _straight_win_outcome, outcomes, _summarize_thresho
 
 
 class BacktestTests(unittest.TestCase):
+    def test_parse_date_normalizes_offsets_to_utc_without_shifting_naive_dates(self):
+        from scripts.backtest import parse_date
+
+        offset_date = parse_date({"date": "2026-01-01T00:30:00+02:00"})
+        utc_date = parse_date({"date": "2025-12-31T22:30:00Z"})
+        naive_date = parse_date({"date": "2026-01-01 00:30:00"})
+        self.assertEqual(offset_date, datetime(2025, 12, 31, 22, 30))
+        self.assertEqual(offset_date, utc_date)
+        self.assertEqual(naive_date, datetime(2026, 1, 1, 0, 30))
+
     def test_chronological_cutoff_uses_distinct_dates_not_fixture_count(self):
         dates = [datetime(2026, 1, day) for day in (1, 2, 3, 4, 5, 5, 5, 6, 7, 8)]
         self.assertEqual(_chronological_cutoff(dates), datetime(2026, 1, 7).date())
