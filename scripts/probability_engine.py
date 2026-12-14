@@ -198,6 +198,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
     # base rates. This is a prior, not a replacement for the team-level model.
     form_evidence = min(len(home_form), len(away_form))
     prior_evidence = min(4.0, float(league.get("matches", 0) or len(valid_history)))
+    outcome_prior_evidence = min(8.0, float(league.get("matches", 0) or len(valid_history)))
     if league.get("matches", 0):
         prior_home_win = league["homeWinRate"]
         prior_draw = league["drawRate"]
@@ -210,10 +211,11 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
         prior_away_win = sum(row["homeGoals"] < row["awayGoals"] for row in valid_history) / history_count
         prior_btts = sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in valid_history) / history_count
     denominator = form_evidence + prior_evidence
+    outcome_denominator = form_evidence + outcome_prior_evidence
     if use_market_priors:
-        home_win = (raw_home_win * form_evidence + prior_home_win * prior_evidence) / denominator
-        draw_probability = (raw_draw_probability * form_evidence + prior_draw * prior_evidence) / denominator
-        away_win = (raw_away_win * form_evidence + prior_away_win * prior_evidence) / denominator
+        home_win = (raw_home_win * form_evidence + prior_home_win * outcome_prior_evidence) / outcome_denominator
+        draw_probability = (raw_draw_probability * form_evidence + prior_draw * outcome_prior_evidence) / outcome_denominator
+        away_win = (raw_away_win * form_evidence + prior_away_win * outcome_prior_evidence) / outcome_denominator
     else:
         home_win, draw_probability, away_win = raw_home_win, raw_draw_probability, raw_away_win
 
@@ -308,6 +310,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True):
             "applied": bool(use_market_priors),
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
+            "outcomePriorMatches": outcome_prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
             "leagueBttsRate": round(prior_btts, 4),
