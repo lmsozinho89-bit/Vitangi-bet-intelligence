@@ -142,6 +142,13 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result[1]["sampleStatus"], "INSUFFICIENT_SAMPLE")
 
 
+
+    def test_platt_strength_zero_preserves_raw_probabilities(self):
+        from scripts.backtest import _apply_platt_scaler
+        rows = [(0.8, 1), (0.4, 0)]
+        scaler = {"intercept": -0.5, "slope": 0.6, "strength": 0.0}
+        self.assertEqual(_apply_platt_scaler(rows, scaler), rows)
+
     def test_rolling_calibration_requires_consistent_improvement_across_folds(self):
         from scripts.backtest import _select_platt_scaler
 
@@ -157,6 +164,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(method, "CHRONOLOGICALLY_VALIDATED_PLATT")
         self.assertGreaterEqual(scaler["innerValidation"]["positiveFolds"], 2)
         self.assertEqual(scaler["innerValidation"]["foldCount"], 3)
+        self.assertIn(scaler["innerValidation"]["strength"], (0.25, 0.5, 0.75, 1.0))
 
     def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
