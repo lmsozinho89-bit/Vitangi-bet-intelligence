@@ -125,6 +125,22 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(scaler)
         self.assertEqual(method, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_VALIDATION")
 
+    def test_threshold_sensitivity_keeps_holdout_separate_and_does_not_change_thresholds(self):
+        from scripts.backtest import _threshold_sensitivity
+
+        rows = [
+            (datetime(2026, 1, 1) + timedelta(days=day - 1),
+             0.82 if day % 2 else 0.68, int(day % 5 != 0))
+            for day in range(1, 301)
+        ]
+        cutoff = datetime(2026, 1, 241).date()
+        result = _threshold_sensitivity(rows, cutoff, thresholds=(0.70, 0.80))
+        self.assertEqual([item["threshold"] for item in result], [0.70, 0.80])
+        self.assertGreater(result[0]["trainingSelections"], result[1]["trainingSelections"])
+        self.assertGreater(result[0]["holdoutSelections"], result[1]["holdoutSelections"])
+        self.assertEqual(result[0]["sampleStatus"], "SUFFICIENT_FOR_REVIEW")
+        self.assertEqual(result[1]["sampleStatus"], "INSUFFICIENT_SAMPLE")
+
     def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
         kickoff = datetime(2026, 12, 1, 15, 0)
