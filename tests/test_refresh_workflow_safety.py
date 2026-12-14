@@ -14,6 +14,11 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("range_start + timedelta(days=99)", source)
 
 
+
+    def test_refresh_script_compiles_without_executing_provider_requests(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        compile(source, "scripts/refresh_fixtures.py", "exec")
+
     def test_provider_status_is_written_for_rate_limit_error_and_success(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         self.assertIn('write_refresh_status("RATE_LIMITED"', source)
