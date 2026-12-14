@@ -1,6 +1,8 @@
 import unittest
+import json
+from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
+from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, evaluate
 
 
 class BacktestTests(unittest.TestCase):
@@ -92,6 +94,24 @@ class BacktestTests(unittest.TestCase):
             "2026-04-01 12:00:00",
             "2026-08-01 12:00:00",
         ])
+
+    def test_expanded_lookback_increases_real_history_evaluation_coverage(self):
+        history_path = Path("data/history.json")
+        if not history_path.exists():
+            self.skipTest("Repository historical dataset is unavailable.")
+        history = json.loads(history_path.read_text(encoding="utf-8")).get("fixtures", [])
+        report = evaluate(history)
+        over15 = report["markets"]["over_1_5"]["observations"]
+        self.assertGreater(over15, 330, "365-day lookback should evaluate more Over 1.5 cases than the former 90-day baseline.")
+        self.assertLess(report["skippedForInsufficientHistory"], 320)
+        self.assertIn("prior 365-day", report["method"])
+        self.assertEqual(report["modelValidation"], "NOT_APPROVED")
+        print("REAL_DATA_BACKTEST:", json.dumps({
+            "historyFixtures": report["historyFixtures"],
+            "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
+            "over_1_5_observations": over15,
+            "markets": {key: value["observations"] for key, value in report["markets"].items()},
+        }, sort_keys=True))
 
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
