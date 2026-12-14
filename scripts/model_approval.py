@@ -58,6 +58,30 @@ def assess_market(market_data):
     }
 
 
+
+def assess_team_to_score_sides(market_data):
+    """Report home/away Team-to-Score evidence independently, never pooling sides."""
+    sides = {}
+    for side in ("home_team_to_score", "away_team_to_score"):
+        row = (market_data or {}).get(side) or {}
+        sides[side] = assess_market({
+            "thresholdSelectionHoldout": {
+                "trainingObservations": row.get("trainingObservations", 0),
+                "observations": row.get("observations", 0),
+                "calibrated": row.get("calibrated"),
+            }
+        })
+    ready = all(
+        result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        for result in sides.values()
+    )
+    return {
+        "status": "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
+        "sides": sides,
+        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other.",
+    }
+
+
 def assess_league(league_data):
     """Assess a league using only its own chronological selected-pick holdouts."""
     market_data = (league_data or {}).get("markets", {})
