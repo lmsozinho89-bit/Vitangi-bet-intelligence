@@ -13,7 +13,7 @@ def make_activation(**overrides):
     return {"schemaVersion": 1, "modelVersion": MODEL_VERSION, "approvedMarkets": [item]}
 
 class MarketActivationTests(unittest.TestCase):
-    def test_team_to_score_activation_requires_both_side_evidence(self):
+    def test_team_to_score_activation_requires_at_least_one_side_evidence(self):
         report = make_report()
         league = report["leagueAssessments"]["82::Bundesliga"]
         league["markets"]["team_to_score"] = {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"}
@@ -27,6 +27,8 @@ class MarketActivationTests(unittest.TestCase):
         activation = make_activation(market="team_to_score")
         self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
         league["teamToScoreSideAssessments"]["sides"]["away_team_to_score"]["status"] = "NOT_READY"
+        self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
+        league["teamToScoreSideAssessments"]["sides"]["home_team_to_score"]["status"] = "NOT_READY"
         self.assertFalse(market_is_approved("team_to_score", 82, activation, report))
 
     def test_away_team_to_score_can_be_reviewed_without_home_side_passing(self):
