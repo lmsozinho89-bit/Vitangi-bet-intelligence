@@ -429,10 +429,10 @@ def evaluate(history):
             threshold_train, threshold_holdout = [], []
         else:
             threshold_train = [
-                (p, y) for date, p, y in threshold_dated if date < holdout_cutoff
+                (p, y) for date, p, y in threshold_dated if _calendar_date(date) < holdout_cutoff
             ]
             threshold_holdout = [
-                (p, y) for date, p, y in threshold_dated if date >= holdout_cutoff
+                (p, y) for date, p, y in threshold_dated if _calendar_date(date) >= holdout_cutoff
             ]
         threshold_reference = (
             sum(y for _, y in threshold_train) / len(threshold_train)
