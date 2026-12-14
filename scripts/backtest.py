@@ -354,7 +354,7 @@ def _deduplicate_history(rows):
     return unique, duplicates
 
 
-def evaluate(history, use_market_priors=True, use_elo=True):
+def evaluate(history):
     eligible = [m for m in history if valid_result(m) and parse_date(m)]
     ordered, duplicate_fixtures_removed = _deduplicate_history(
         sorted(eligible, key=parse_date)
@@ -363,6 +363,8 @@ def evaluate(history, use_market_priors=True, use_elo=True):
     threshold_samples = defaultdict(list)
     baseline_samples = defaultdict(list)
     baseline_threshold_samples = defaultdict(list)
+    candidate_samples = defaultdict(list)
+    candidate_threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_dated_samples = defaultdict(lambda: defaultdict(list))
@@ -374,9 +376,12 @@ def evaluate(history, use_market_priors=True, use_elo=True):
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
         prior = _prior_history(ordered, index, when)
-        prediction = estimate_fixture(actual, prior, use_market_priors=use_market_priors, use_elo=use_elo)
-        baseline_prediction = estimate_fixture(actual, prior, use_market_priors=False, use_elo=False)
-        if prediction.get("status") != "ESTIMATED" or baseline_prediction.get("status") != "ESTIMATED":
+        # The primary report and approval gates always evaluate the current
+        # baseline model. The experimental market-prior + Elo candidate is
+        # measured separately and cannot silently change live predictions.
+        prediction = estimate_fixture(actual, prior, use_market_priors=False, use_elo=False)
+        candidate_prediction = estimate_fixture(actual, prior, use_market_priors=True, use_elo=True)
+        if prediction.get("status") != "ESTIMATED" or candidate_prediction.get("status") != "ESTIMATED":
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
@@ -393,7 +398,7 @@ def evaluate(history, use_market_priors=True, use_elo=True):
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
-            baseline_entry = baseline_prediction.get("markets", {}).get(market)
+            baseline_entry = prediction.get("markets", {}).get(market)
             if baseline_entry and baseline_entry.get("probability") is not None:
                 baseline_probability = float(baseline_entry["probability"])
                 baseline_result = (
@@ -404,6 +409,18 @@ def evaluate(history, use_market_priors=True, use_elo=True):
                 baseline_samples[market].append(baseline_pair)
                 if baseline_probability >= float(baseline_entry.get("minimum", 0.0)):
                     baseline_threshold_samples[market].append(baseline_pair)
+
+            candidate_entry = candidate_prediction.get("markets", {}).get(market)
+            if candidate_entry and candidate_entry.get("probability") is not None:
+                candidate_probability = float(candidate_entry["probability"])
+                candidate_result = (
+                    _straight_win_outcome(actual, candidate_entry.get("selection"))
+                    if market == "straight_win" else actual_outcomes[market]
+                )
+                candidate_pair = (candidate_probability, candidate_result)
+                candidate_samples[market].append(candidate_pair)
+                if candidate_probability >= float(candidate_entry.get("minimum", 0.0)):
+                    candidate_threshold_samples[market].append(candidate_pair)
             minimum = float(entry.get("minimum", 0.0))
             if probability >= minimum:
                 threshold_samples[market].append(pair)
@@ -573,9 +590,10 @@ def evaluate(history, use_market_priors=True, use_elo=True):
                     "thresholdPerformance": _summarize_threshold(baseline_threshold_samples[market]),
                 },
                 "candidate": {
-                    "observations": len(samples[market]),
-                    "brierScore": report[market]["brierScore"],
-                    "thresholdPerformance": report[market]["thresholdPerformance"],
+                    "observations": len(candidate_samples[market]),
+                    "brierScore": round(sum((p - y) ** 2 for p, y in candidate_samples[market]) / len(candidate_samples[market]), 4)
+                        if candidate_samples[market] else None,
+                    "thresholdPerformance": _summarize_threshold(candidate_threshold_samples[market]),
                 },
             }
             for market in MARKET_NAMES
