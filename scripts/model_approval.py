@@ -136,6 +136,7 @@ def build_approval_report(backtest):
         market: assess_market(market_data.get(market))
         for market in REQUIRED_MARKETS
     }
+    team_to_score_sides = assess_team_to_score_sides(market_data)
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = (backtest or {}).get("leagueBreakdown", {})
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
