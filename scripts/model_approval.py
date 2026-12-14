@@ -74,12 +74,19 @@ def assess_team_to_score_sides(market_data):
         sides[side] = assess_market({
             "thresholdSelectionHoldout": selected
         })
-    ready = all(
-        result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-        for result in sides.values()
-    )
+    eligible_sides = [
+        side for side, result in sides.items()
+        if result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+    ]
+    ready = bool(eligible_sides)
     return {
-        "status": "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
+        "status": (
+            "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            if len(eligible_sides) == len(sides) else
+            "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            if ready else "NOT_READY"
+        ),
+        "eligibleSides": eligible_sides,
         "sides": sides,
         "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other.",
     }
@@ -108,7 +115,20 @@ def assess_league(league_data):
         for market, assessment in assessments.items()
     }
     team_to_score_sides = assess_team_to_score_sides(market_data)
-    ready = not missing and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" and all(
+    # Team to Score is a per-fixture choice of ONE side. Requiring both home
+    # and away models to pass would suppress a valid side because the opposite
+    # side is weak; each side remains independently gated and reported.
+    assessments["team_to_score"] = {
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        if team_to_score_sides["eligibleSides"] else "NOT_READY",
+        "checks": {"at_least_one_side_eligible": bool(team_to_score_sides["eligibleSides"])},
+        "failedChecks": [] if team_to_score_sides["eligibleSides"] else ["no_eligible_side"],
+        "trainingSelections": sum(item["trainingSelections"] for item in team_to_score_sides["sides"].values()),
+        "holdoutSelections": sum(item["holdoutSelections"] for item in team_to_score_sides["sides"].values()),
+        "eligibleSides": team_to_score_sides["eligibleSides"],
+        "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration.",
+    }
+    ready = not missing and bool(team_to_score_sides["eligibleSides"]) and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
     )
@@ -141,6 +161,19 @@ def build_approval_report(backtest):
         for market in REQUIRED_MARKETS
     }
     team_to_score_sides = assess_team_to_score_sides(market_data)
+    # The combined market means selecting either the home OR away team.
+    # Its readiness is therefore the union of independently approved sides,
+    # not a pooled metric and not an all-sides requirement.
+    assessments["team_to_score"] = {
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        if team_to_score_sides["eligibleSides"] else "NOT_READY",
+        "checks": {"at_least_one_side_eligible": bool(team_to_score_sides["eligibleSides"])},
+        "failedChecks": [] if team_to_score_sides["eligibleSides"] else ["no_eligible_side"],
+        "trainingSelections": sum(item["trainingSelections"] for item in team_to_score_sides["sides"].values()),
+        "holdoutSelections": sum(item["holdoutSelections"] for item in team_to_score_sides["sides"].values()),
+        "eligibleSides": team_to_score_sides["eligibleSides"],
+        "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration.",
+    }
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = (backtest or {}).get("leagueBreakdown", {})
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
@@ -165,7 +198,7 @@ def build_approval_report(backtest):
     all_ready = (
         not missing
         and all_leagues_ready
-        and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        and bool(team_to_score_sides["eligibleSides"])
         and all(
             item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
             for item in assessments.values()
