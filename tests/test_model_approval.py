@@ -130,6 +130,31 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 1)
         self.assertFalse(report["activationAllowed"])
 
+    def test_market_readiness_is_reported_independently(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        markets["btts"] = {}
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": markets,
+            },
+            "leagueBreakdown": {},
+        })
+        self.assertEqual(
+            report["marketReviewReadiness"]["over_1_5"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        self.assertEqual(
+            report["marketReviewReadiness"]["btts"]["status"], "NOT_READY"
+        )
+        self.assertEqual(
+            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 4
+        )
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
     def test_missing_league_evidence_blocks_global_readiness(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         report = build_approval_report({
