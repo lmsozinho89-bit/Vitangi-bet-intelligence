@@ -60,33 +60,6 @@ def assess_market(market_data):
 
 
 def assess_league(league_data):
-    """Assess each league independently; pooled/global results cannot rescue it."""
-    market_data = (league_data or {}).get("markets", {})
-    assessments = {}
-    missing = [market for market in REQUIRED_MARKETS if market not in market_data]
-    for market in REQUIRED_MARKETS:
-        league_market = market_data.get(market) or {}
-        holdout = league_market.get("chronologicalHoldout") or {}
-        # League reports nest the selected-pick holdout one level deeper.
-        assessments[market] = assess_market({
-            "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
-        })
-    ready = not missing and all(
-        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-        for item in assessments.values()
-    )
-    return {
-        "leagueId": (league_data or {}).get("leagueId"),
-        "league": (league_data or {}).get("league", "Unknown"),
-        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
-        "markets": assessments,
-        "missingMarkets": missing,
-        "note": "League readiness is assessed independently; pooled market evidence cannot substitute for league-specific evidence.",
-    }
-
-
-
-def assess_league(league_data):
     """Assess a league using only its own chronological selected-pick holdouts."""
     market_data = (league_data or {}).get("markets", {})
     assessments = {}
@@ -121,7 +94,7 @@ def build_approval_report(backtest):
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = (backtest or {}).get("leagueBreakdown", {})
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
-    all_leagues_ready = all(item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" for item in league_assessments.values())
+    # Missing league-level evidence must never pass through vacuous all([]).\n    all_leagues_ready = bool(league_assessments) and all(\n        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"\n        for item in league_assessments.values()\n    )
     all_ready = not missing and all_leagues_ready and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
