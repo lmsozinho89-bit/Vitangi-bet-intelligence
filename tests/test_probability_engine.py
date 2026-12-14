@@ -105,6 +105,35 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=4,
         )
 
+    def test_elo_component_is_isolated_to_straight_win_market(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        without_elo = estimate_fixture(
+            fixture, self.history, use_market_priors=False, use_elo=False
+        )
+        with_elo = estimate_fixture(
+            fixture, self.history, use_market_priors=False, use_elo=True
+        )
+        self.assertEqual(with_elo["eloModel"]["affectsMarkets"], ["straight_win"])
+        for market in (
+            "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+            "either_team_to_score", "home_team_to_score",
+            "away_team_to_score", "btts",
+        ):
+            self.assertEqual(
+                with_elo["markets"][market]["probability"],
+                without_elo["markets"][market]["probability"],
+                market,
+            )
+        self.assertNotEqual(
+            with_elo["markets"]["straight_win"]["probability"],
+            without_elo["markets"]["straight_win"]["probability"],
+        )
+        self.assertAlmostEqual(
+            sum(with_elo["matchOutcomeProbabilities"][key]
+                for key in ("homeWin", "draw", "awayWin")),
+            1.0, places=5,
+        )
+
     def test_shrinkage_reduces_extreme_small_sample_rates(self):
         self.assertAlmostEqual(_shrunk_average([4.0], 2.0, prior_matches=4), 2.4)
         self.assertEqual(_shrunk_average([], 1.7), 1.7)
