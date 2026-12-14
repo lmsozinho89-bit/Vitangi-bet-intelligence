@@ -138,7 +138,6 @@ def assess_league(league_data):
         "markets": assessments,
         "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
-        "marketLeagueReviewReadiness": market_league_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(
                 item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
