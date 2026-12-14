@@ -32,6 +32,9 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "AVAILABLE")
         self.assertAlmostEqual(result["homeScoringRate"], 1 / 3, places=3)
         self.assertAlmostEqual(result["awayScoringRate"], 2 / 3, places=3)
+        self.assertAlmostEqual(result["homeWinRate"], 1 / 3, places=3)
+        self.assertAlmostEqual(result["drawRate"], 1 / 3, places=3)
+        self.assertAlmostEqual(result["awayWinRate"], 1 / 3, places=3)
         self.assertEqual(league_baseline(self.history, 999)["matches"], 0)
 
     def test_small_league_rates_are_shrunk_toward_other_competitions(self):
