@@ -375,7 +375,7 @@ def evaluate(history):
         when = parse_date(actual)
         prior = _prior_history(ordered, index, when)
         prediction = estimate_fixture(actual, prior)
-        baseline_prediction = estimate_fixture(actual, prior, use_market_priors=False)
+        baseline_prediction = estimate_fixture(actual, prior, use_market_priors=False, use_elo=False)
         if prediction.get("status") != "ESTIMATED" or baseline_prediction.get("status") != "ESTIMATED":
             skipped += 1
             continue
@@ -564,7 +564,7 @@ def evaluate(history):
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
-        "marketPriorComparison": {
+        "modelVariantComparison": {
             market: {
                 "baseline": {
                     "observations": len(baseline_samples[market]),

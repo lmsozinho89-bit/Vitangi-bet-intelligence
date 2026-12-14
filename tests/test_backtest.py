@@ -139,7 +139,7 @@ class BacktestTests(unittest.TestCase):
         print("REAL_DATA_BACKTEST:", json.dumps({
             "historyFixtures": report["historyFixtures"],
             "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
-            "market_prior_comparison": report["marketPriorComparison"],
+            "model_variant_comparison": report["modelVariantComparison"],
             "markets": {
                 key: {
                     "all_predictions": value["observations"],

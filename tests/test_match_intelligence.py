@@ -1,5 +1,5 @@
 import unittest
-from scripts.match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
+from scripts.match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 
 
 class MatchIntelligenceTests(unittest.TestCase):
@@ -63,6 +63,22 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["matches"], 2)
         self.assertEqual(result["homeWins"], 2)
         self.assertEqual(result["awayWins"], 0)
+
+    def test_elo_ratings_are_chronological_and_competition_scoped(self):
+        history = [
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":2,"awayGoals":0,"date":"2026-01-01","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":3,"awayGoals":0,"date":"2026-01-08","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":1,"awayGoals":0,"date":"2026-01-15","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":2,"awayGoals":1,"date":"2026-01-22","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":2,"awayGoals":0,"date":"2026-01-29","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":4,"awayGoals":0,"date":"2026-02-05","leagueId":8},
+            {"status":"FT","home":"Alpha","away":"Beta","homeGoals":0,"awayGoals":5,"date":"2026-02-06","leagueId":9},
+        ]
+        result = elo_ratings(history, {"home":"Alpha","away":"Beta","leagueId":8})
+        self.assertGreater(result["homeRating"], result["awayRating"])
+        self.assertGreater(result["expectedHomeScore"], 0.5)
+        self.assertEqual(result["homeMatches"], 6)
+        self.assertEqual(result["awayMatches"], 6)
 
     def test_xg_is_matched_by_home_away_and_metric_type(self):
         fixture = {"homeId": 1, "awayId": 2}
