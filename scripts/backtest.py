@@ -390,7 +390,11 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
         ]
         if len(fit_dated) < minimum_training or len(validation_dated) < minimum_validation:
             continue
-        scaler, method = _select_platt_scaler(fit_dated)
+        fit_pairs = [(probability, outcome) for _, probability, outcome in fit_dated]
+        scaler = _fit_platt_scaler(fit_pairs)
+        if scaler is not None:
+            scaler["strength"] = 1.0  # Predeclared OOF strength; no validation-label tuning.
+        method = "FIXED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_FIT_UNAVAILABLE"
         pairs = [(probability, outcome) for _, probability, outcome in validation_dated]
         calibrated_pairs = _apply_platt_scaler(pairs, scaler) if scaler is not None else pairs
         calibrated_rows.extend(
