@@ -27,8 +27,9 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Current enabled league coverage is retained as-is. Expansion is intentionally postponed until subscriber tiers are introduced; no additional leagues are required for the current development stage.
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
 - Historical-form probability engine remains experimental and unvalidated; all selections remain NO BET until approved.
-- Dashboard market sections are exclusive: each fixture is assigned once to the highest-probability qualifying selection across Over 1.5, selected Team to Score, Straight Win and BTTS. Fixtures are never repeated in another section.
-- Section thresholds remain Over 1.5 80%, selected Team to Score 80%, Straight Win 75% and BTTS 75%; ranking happens after market-specific qualification.
+- Dashboard shows up to the two highest-probability qualifying selections per fixture across Over 1.5, selected Team to Score, Straight Win and BTTS. A fixture may appear in two market sections, but never more than twice overall.
+- Section thresholds remain Over 1.5 80%, selected Team to Score 80%, Straight Win 75% and BTTS 75%; each market's own threshold is applied before the per-fixture top-two ranking.
+- If only one market qualifies for a fixture, show one; if none qualify, show NO BET.
 - Dashboard retains NO BET when data is missing or model validation is incomplete.
 - Daily accumulator is not enabled until independent back-testing, calibration and bookmaker-odds integration are complete.
 

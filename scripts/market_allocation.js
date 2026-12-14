@@ -1,5 +1,7 @@
 "use strict";
 
+const MAX_MARKETS_PER_FIXTURE = 2;
+
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
   (Array.isArray(predictions) ? predictions : []).forEach((prediction, index) => {
@@ -52,17 +54,22 @@ function allocateMarkets(predictions, config, thresholds) {
     });
   });
 
-  const bestByFixture = new Map();
+  // Keep the two strongest independently qualifying markets for each fixture.
+  // A fixture can appear once in each of those market sections, but never more
+  // than twice overall. Stable market priority breaks equal-probability ties.
+  const byFixture = new Map();
   candidates.forEach(candidate => {
-    const current = bestByFixture.get(candidate.fixtureKey);
-    if (!current || candidate.probability > current.probability ||
-        (candidate.probability === current.probability && candidate.priority < current.priority)) {
-      bestByFixture.set(candidate.fixtureKey, candidate);
-    }
+    if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, []);
+    byFixture.get(candidate.fixtureKey).push(candidate);
   });
-  return [...bestByFixture.values()];
+
+  return [...byFixture.values()].flatMap(items =>
+    items
+      .sort((a, b) => b.probability - a.probability || a.priority - b.priority)
+      .slice(0, MAX_MARKETS_PER_FIXTURE)
+  );
 }
 
-const api = { allocateMarkets };
+const api = { allocateMarkets, MAX_MARKETS_PER_FIXTURE };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.VitangiMarketAllocation = api;

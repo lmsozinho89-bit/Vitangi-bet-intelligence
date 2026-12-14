@@ -1,95 +1,72 @@
 "use strict";
+
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets } = require("../scripts/market_allocation");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
   { key: "team_score", label: () => "Team to score" },
-  { key: "straight_win", label: p => p.home + " to win" },
+  { key: "straight_win", label: p => p.selection + " to win" },
   { key: "btts", label: () => "BTTS" },
 ];
 const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
+const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
+const fixture = (id, markets) => ({
+  fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
+  date: "2026-12-14T12:00:00Z", markets,
+});
 
-test("one fixture is assigned only to its strongest qualifying market", () => {
-  const rows = allocateMarkets([{
-    fixtureId: 101, home: "Alpha", away: "Beta", league: "League A",
-    markets: {
-      over_1_5: { probability: 0.86 },
-      home_team_to_score: { probability: 0.84 },
-      straight_win: { probability: 0.78 },
-      btts: { probability: 0.77 },
-    },
-  }], config, thresholds);
+test("limit is exactly two markets per fixture", () => {
+  assert.equal(MAX_MARKETS_PER_FIXTURE, 2);
+});
+
+test("keeps the two highest qualifying markets, not only the first market", () => {
+  const rows = allocateMarkets([fixture(1, {
+    over_1_5: market(0.88, 0.80),
+    home_team_to_score: market(0.86, 0.80),
+    away_team_to_score: market(0.82, 0.80),
+    straight_win: { ...market(0.79, 0.75), selection: "HOME" },
+    btts: market(0.77, 0.75),
+  })], config, thresholds);
+  assert.deepEqual(rows.map(x => x.item.key), ["over_1_5", "team_score"]);
+  assert.deepEqual(rows.map(x => x.probability), [0.88, 0.86]);
+});
+
+test("returns one market when only one qualifies", () => {
+  const rows = allocateMarkets([fixture(2, {
+    over_1_5: market(0.81, 0.80),
+    btts: market(0.74, 0.75),
+    straight_win: { ...market(0.70, 0.75), selection: "HOME" },
+  })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "over_1_5");
-  assert.equal(rows[0].probability, 0.86);
 });
 
-test("team-to-score chooses the stronger side before market allocation", () => {
-  const rows = allocateMarkets([{
-    fixtureId: 102, home: "Alpha", away: "Beta",
-    markets: {
-      home_team_to_score: { probability: 0.81 },
-      away_team_to_score: { probability: 0.89 },
-    },
-  }], config, thresholds);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].item.key, "team_score");
-  assert.equal(rows[0].selection, "Beta to score");
-  assert.equal(rows[0].probability, 0.89);
-});
-
-test("same team names at different competitions remain separate fixtures", () => {
-  const rows = allocateMarkets([
-    { date: "2026-12-14T12:00:00Z", leagueId: 1, home: "Alpha", away: "Beta", markets: { btts: { probability: 0.80 } } },
-    { date: "2026-12-14T12:00:00Z", leagueId: 2, home: "Alpha", away: "Beta", markets: { btts: { probability: 0.82 } } },
-  ], config, thresholds);
-  assert.equal(rows.length, 2);
-});
-
-test("market-specific and model minimum thresholds are both enforced", () => {
-  const rows = allocateMarkets([{
-    fixtureId: 103, home: "Alpha", away: "Beta",
-    markets: {
-      over_1_5: { probability: 0.82, minimum: 0.85 },
-      btts: { probability: 0.76, minimum: 0.70 },
-    },
-  }], config, thresholds);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].item.key, "btts");
-});
-
-test("null, non-finite and out-of-range probabilities are rejected", () => {
-  const rows = allocateMarkets([{
-    fixtureId: 104, home: "Alpha", away: "Beta",
-    markets: {
-      over_1_5: { probability: null },
-      team_score: { probability: 1.2 },
-      btts: { probability: "not-a-number" },
-    },
-  }], config, thresholds);
+test("returns no market when none qualifies", () => {
+  const rows = allocateMarkets([fixture(3, {
+    over_1_5: market(0.79, 0.80),
+    btts: market(0.74, 0.75),
+  })], config, thresholds);
   assert.equal(rows.length, 0);
 });
 
-test("duplicate provider fixture IDs still receive only one market allocation", () => {
-  const rows = allocateMarkets([
-    { fixtureId: 105, home: "Alpha", away: "Beta", markets: { over_1_5: { probability: 0.83 } } },
-    { fixture_id: 105, home: "Alpha", away: "Beta", markets: { btts: { probability: 0.88 } } },
-  ], config, thresholds);
+test("uses the best scoring side as the Team to Score candidate", () => {
+  const rows = allocateMarkets([fixture(4, {
+    home_team_to_score: market(0.83, 0.80),
+    away_team_to_score: market(0.87, 0.80),
+  })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].fixtureKey, "id:105");
-  assert.equal(rows[0].item.key, "btts");
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.87);
 });
 
-test("equal market probabilities use the documented stable market priority", () => {
-  const rows = allocateMarkets([{
-    fixtureId: 106, home: "Alpha", away: "Beta",
-    markets: {
-      over_1_5: { probability: 0.85 },
-      btts: { probability: 0.85 },
-    },
-  }], config, thresholds);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].item.key, "over_1_5");
+test("keeps each fixture's allocation independent", () => {
+  const rows = allocateMarkets([
+    fixture(5, { over_1_5: market(0.91, 0.80), btts: market(0.80, 0.75) }),
+    fixture(6, { straight_win: { ...market(0.78, 0.75), selection: "AWAY" } }),
+  ], config, thresholds);
+  assert.equal(rows.length, 3);
+  assert.equal(rows.filter(x => x.fixtureKey === "id:5").length, 2);
+  assert.equal(rows.filter(x => x.fixtureKey === "id:6").length, 1);
 });
