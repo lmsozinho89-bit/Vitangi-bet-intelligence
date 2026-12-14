@@ -17,11 +17,11 @@ const fixture = (id, markets) => ({
   date: "2026-12-14T12:00:00Z", markets,
 });
 
-test("limit is exactly two markets per fixture", () => {
-  assert.equal(MAX_MARKETS_PER_FIXTURE, 2);
+test("limit is exactly one market per fixture", () => {
+  assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
 });
 
-test("keeps the two highest qualifying markets, not only the first market", () => {
+test("keeps only the highest qualifying market when several qualify", () => {
   const rows = allocateMarkets([fixture(1, {
     over_1_5: market(0.88, 0.80),
     home_team_to_score: market(0.86, 0.80),
@@ -29,8 +29,8 @@ test("keeps the two highest qualifying markets, not only the first market", () =
     straight_win: { ...market(0.79, 0.75), selection: "HOME" },
     btts: market(0.77, 0.75),
   })], config, thresholds);
-  assert.deepEqual(rows.map(x => x.item.key), ["over_1_5", "team_score"]);
-  assert.deepEqual(rows.map(x => x.probability), [0.88, 0.86]);
+  assert.deepEqual(rows.map(x => x.item.key), ["over_1_5"]);
+  assert.deepEqual(rows.map(x => x.probability), [0.88]);
 });
 
 test("returns one market when only one qualifies", () => {
@@ -61,12 +61,23 @@ test("uses the best scoring side as the Team to Score candidate", () => {
   assert.equal(rows[0].probability, 0.87);
 });
 
+
+test("duplicate rows for one provider fixture still produce one market allocation", () => {
+  const rows = allocateMarkets([
+    fixture(7, { over_1_5: market(0.84, 0.80) }),
+    fixture(7, { btts: market(0.79, 0.75), straight_win: { ...market(0.77, 0.75), selection: "HOME" } }),
+  ], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].fixtureKey, "id:7");
+  assert.equal(rows[0].item.key, "over_1_5");
+});
+
 test("keeps each fixture's allocation independent", () => {
   const rows = allocateMarkets([
     fixture(5, { over_1_5: market(0.91, 0.80), btts: market(0.80, 0.75) }),
     fixture(6, { straight_win: { ...market(0.78, 0.75), selection: "AWAY" } }),
   ], config, thresholds);
-  assert.equal(rows.length, 3);
-  assert.equal(rows.filter(x => x.fixtureKey === "id:5").length, 2);
+  assert.equal(rows.length, 2);
+  assert.equal(rows.filter(x => x.fixtureKey === "id:5").length, 1);
   assert.equal(rows.filter(x => x.fixtureKey === "id:6").length, 1);
 });
