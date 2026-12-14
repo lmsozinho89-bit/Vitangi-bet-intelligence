@@ -14,7 +14,7 @@ try:
     from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 except ImportError:
     from market_activation import MODEL_VERSION, load_activation_state, market_is_approved
-    from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg
+    from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 
 THRESHOLDS = {
     "over_1_5": 0.80,
