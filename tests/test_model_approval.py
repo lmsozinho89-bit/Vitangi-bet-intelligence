@@ -200,6 +200,45 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 1)
         self.assertFalse(report["activationAllowed"])
 
+    def test_weak_team_to_score_side_blocks_global_readiness(self):
+        weak_side = passing_market()
+        weak_side["thresholdSelectionHoldout"].update({
+            "trainingObservations": 49,
+            "observations": 27,
+            "calibrated": {
+                "brierSkillScore": -0.0284,
+                "absoluteCalibrationGap": 0.0709,
+                "expectedCalibrationError": 0.0709,
+                "maximumCalibrationError": 0.0709,
+            },
+        })
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        markets["home_team_to_score"] = passing_market()
+        markets["away_team_to_score"] = weak_side
+        league_markets = {
+            name: {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }} for name in REQUIRED_MARKETS
+        }
+        league_markets["home_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+        }}
+        league_markets["away_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": weak_side["thresholdSelectionHoldout"]
+        }}
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01", "markets": markets
+            },
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+            }},
+        })
+        self.assertEqual(report["teamToScoreSideAssessments"]["status"], "NOT_READY")
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertFalse(report["activationAllowed"])
+
     def test_market_readiness_is_reported_independently(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         markets["btts"] = {}
