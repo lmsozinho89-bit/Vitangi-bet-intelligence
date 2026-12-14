@@ -20,7 +20,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertFalse(valid_result({"status":"FT","home":"A","away":"B","homeGoals":-1,"awayGoals":0}))
 
     def test_venue_samples_and_market_thresholds(self):
-        result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history)
+        result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history, use_market_priors=True, use_elo=True)
         self.assertEqual(result["status"], "ESTIMATED")
         self.assertLessEqual(result["sample"]["home_all"], 8)
         self.assertLessEqual(result["sample"]["away_all"], 8)
@@ -90,6 +90,13 @@ class ProbabilityEngineTests(unittest.TestCase):
             (prior_model["rawBttsProbability"] * 8 + prior_model["leagueBttsRate"] * 4) / 12,
             places=4,
         )
+
+
+    def test_experimental_market_priors_and_elo_are_disabled_by_default(self):
+        result = estimate_fixture({"home": "Alpha", "away": "Beta"}, self.history)
+        self.assertFalse(result["marketPriorModel"]["applied"])
+        self.assertFalse(result["eloModel"]["applied"])
+        self.assertEqual(result["eloModel"]["blendWeight"], 0.0)
 
     def test_shrinkage_reduces_extreme_small_sample_rates(self):
         self.assertAlmostEqual(_shrunk_average([4.0], 2.0, prior_matches=4), 2.4)
@@ -187,6 +194,15 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["home_all"], 5)
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
+
+
+    def test_direct_script_import_exposes_elo_ratings_fallback(self):
+        import subprocess
+        import sys
+        subprocess.run(
+            [sys.executable, "-c", "import sys; sys.path.insert(0, 'scripts'); import probability_engine; assert callable(probability_engine.elo_ratings)"],
+            check=True,
+        )
 
     def test_team_matches_does_not_count_wrong_venue(self):
         home_only = team_matches(self.history, "Alpha", "home")
