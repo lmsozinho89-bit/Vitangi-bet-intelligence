@@ -14,7 +14,7 @@
   ],
   "requirements": {
     "minimum_training_selections": 100,
-    "minimum_holdout_selections": 50,
+    "minimum_holdout_selections": 100,
     "minimum_brier_skill_score": 0.0,
     "maximum_calibration_gap": 0.05,
     "maximum_expected_calibration_error": 0.05,
@@ -22,17 +22,19 @@
   },
   "markets": {
     "over_1_5": {
-      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "status": "NOT_READY",
       "checks": {
         "training_sample": true,
-        "holdout_sample": true,
+        "holdout_sample": false,
         "calibrated_holdout_available": true,
         "positive_brier_skill": true,
         "calibration_gap": true,
         "expected_calibration_error": true,
         "maximum_calibration_error": true
       },
-      "failedChecks": [],
+      "failedChecks": [
+        "holdout_sample"
+      ],
       "trainingSelections": 145,
       "holdoutSelections": 91,
       "calibratedHoldout": {
@@ -52,7 +54,7 @@
       "status": "NOT_READY",
       "checks": {
         "training_sample": true,
-        "holdout_sample": true,
+        "holdout_sample": false,
         "calibrated_holdout_available": true,
         "positive_brier_skill": false,
         "calibration_gap": false,
@@ -60,6 +62,7 @@
         "maximum_calibration_error": false
       },
       "failedChecks": [
+        "holdout_sample",
         "positive_brier_skill",
         "calibration_gap",
         "expected_calibration_error",
