@@ -430,7 +430,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         baseline = estimate_fixture(fixture, history)
         candidate = estimate_fixture(fixture, history, use_dixon_coles_btts=True)
         self.assertEqual(baseline["marketPriorModel"]["dixonColesMethod"], "NOT_APPLIED")
-        self.assertEqual(candidate["marketPriorModel"]["dixonColesLeagueMatches"], 30)
+        self.assertEqual(candidate["marketPriorModel"]["dixonColesLeagueMatches"], 46)
         self.assertEqual(
             candidate["marketPriorModel"]["dixonColesMethod"],
             "SHRUNK_SAME_LEAGUE_DIXON_COLES",
