@@ -22,34 +22,30 @@
   },
   "markets": {
     "over_1_5": {
-      "status": "NOT_READY",
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
       "checks": {
         "training_sample": true,
         "holdout_sample": true,
         "calibrated_holdout_available": true,
-        "positive_brier_skill": false,
-        "calibration_gap": false,
-        "expected_calibration_error": false,
+        "positive_brier_skill": true,
+        "calibration_gap": true,
+        "expected_calibration_error": true,
         "maximum_calibration_error": true
       },
-      "failedChecks": [
-        "positive_brier_skill",
-        "calibration_gap",
-        "expected_calibration_error"
-      ],
+      "failedChecks": [],
       "trainingSelections": 237,
       "holdoutSelections": 160,
       "calibratedHoldout": {
         "observations": 160,
-        "brierScore": 0.1314,
-        "meanPredictedProbability": 0.7947,
+        "brierScore": 0.1301,
+        "meanPredictedProbability": 0.8152,
         "observedSuccessRate": 0.85,
-        "absoluteCalibrationGap": 0.0553,
-        "expectedCalibrationError": 0.0597,
-        "maximumCalibrationError": 0.0829,
-        "logLoss": 0.4346,
+        "absoluteCalibrationGap": 0.0348,
+        "expectedCalibrationError": 0.0348,
+        "maximumCalibrationError": 0.0853,
+        "logLoss": 0.4304,
         "referenceBrierScore": 0.1307,
-        "brierSkillScore": -0.0048
+        "brierSkillScore": 0.005
       }
     },
     "home_team_to_score": {
