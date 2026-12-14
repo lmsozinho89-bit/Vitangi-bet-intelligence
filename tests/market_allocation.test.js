@@ -61,6 +61,25 @@ test("uses the best scoring side as the Team to Score candidate", () => {
   assert.equal(rows[0].probability, 0.87);
 });
 
+test("prefers an approved qualifying scoring side over a higher unapproved side", () => {
+  const rows = allocateMarkets([fixture(10, {
+    home_team_to_score: {
+      ...market(0.88, 0.75),
+      decision: "NO BET",
+      modelValidated: false,
+    },
+    away_team_to_score: {
+      ...market(0.80, 0.75),
+      decision: "QUALIFIED",
+      modelValidated: true,
+    },
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.80);
+  assert.equal(rows[0].modelValidated, true);
+});
+
 test("duplicate rows for one provider fixture are merged before the two-market limit", () => {
   const rows = allocateMarkets([
     fixture(7, { over_1_5: market(0.84, 0.80) }),
