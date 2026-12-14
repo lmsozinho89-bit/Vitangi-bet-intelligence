@@ -420,7 +420,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             lower_poisson["markets"]["home_team_to_score"]["probability"],
         )
         for market in ("over_1_5", "over_2_5", "under_2_5", "under_3_5",
-                       "either_team_to_score", "btts", "straight_win"):
+                       "btts", "straight_win"):
             self.assertEqual(
                 baseline["markets"][market]["probability"],
                 lower_poisson["markets"][market]["probability"],
@@ -429,6 +429,12 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertNotEqual(
             baseline["markets"]["away_team_to_score"]["rawProbability"],
             lower_poisson["markets"]["away_team_to_score"]["rawProbability"],
+        )
+        # Either-team-to-score is mathematically dependent on the away scoring
+        # probability, so it is expected to move as a downstream market.
+        self.assertNotEqual(
+            baseline["markets"]["either_team_to_score"]["rawProbability"],
+            lower_poisson["markets"]["either_team_to_score"]["rawProbability"],
         )
         self.assertGreaterEqual(lower_poisson["markets"]["away_team_to_score"]["probability"], 0.0)
         self.assertLessEqual(lower_poisson["markets"]["away_team_to_score"]["probability"], 1.0)
