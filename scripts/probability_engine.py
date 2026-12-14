@@ -445,6 +445,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "homeVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in home_scoring_sample]), 4) if home_scoring_sample else None,
             "awayVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in away_scoring_sample]), 4) if away_scoring_sample else None,
             "priorMatches": 4,
+            "awayPoissonBlendWeight": round(max(0.0, min(1.0, float(away_score_poisson_weight))), 3),
         },
         "form": {
             "home": team_profile(history, home, home_id, window=8),
