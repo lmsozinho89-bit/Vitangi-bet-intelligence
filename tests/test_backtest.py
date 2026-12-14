@@ -137,8 +137,10 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["cutoff"], "2026-01-09")
         self.assertEqual(result["trainingObservations"], 8)
         self.assertEqual(result["observations"], 2)
-        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
-        self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
+        self.assertEqual(result["thresholdSelectionHoldout"]["rawTrainingSelections"], 8)
+        self.assertEqual(result["thresholdSelectionHoldout"]["rawHoldoutSelections"], 2)
+        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 0)
+        self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 0)
 
     def test_threshold_holdout_calibration_is_selected_without_using_outer_holdout(self):
         from scripts.backtest import _select_platt_scaler
@@ -149,19 +151,16 @@ class BacktestTests(unittest.TestCase):
         ]
         threshold_rows = [row for row in rows if row[0].day % 2 == 0]
         threshold_training, threshold_holdout, cutoff = _chronological_split(threshold_rows)
-        dated_training = [row for row in threshold_rows if row[0].date() < cutoff]
+        dated_training = [row for row in rows if row[0].date() < cutoff]
         expected_scaler, expected_method = _select_platt_scaler(dated_training)
 
         result = _league_market_holdout(rows, threshold_rows)
         selection = result["thresholdSelectionHoldout"]
 
-        self.assertEqual(selection["trainingObservations"], len(threshold_training))
-        self.assertEqual(selection["calibrated"]["observations"], len(threshold_holdout))
+        self.assertEqual(selection["rawTrainingSelections"], len(threshold_training))
+        self.assertEqual(selection["rawHoldoutSelections"], len(threshold_holdout))
         self.assertIn(expected_method, str(selection["calibrationMethod"]))
-        if expected_scaler is None:
-            self.assertEqual(selection["calibrationMethod"], expected_method)
-        else:
-            self.assertEqual(selection["calibrationMethod"]["selection"], expected_method)
+        self.assertEqual(selection["calibrationMethod"]["selection"], expected_method)
         self.assertEqual(selection["calibrationReview"]["status"], "NOT_READY")
 
     def test_calibrator_is_rejected_when_inner_chronological_validation_does_not_improve(self):
