@@ -61,7 +61,7 @@ class BacktestTests(unittest.TestCase):
     def test_threshold_holdout_uses_its_own_training_only_calibrator(self):
         rows = [
             (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
-            for day in range(1, 151)
+            for day in range(1, 301)
         ]
         threshold_rows = [row for row in rows if row[0].day % 2 == 0]
         threshold_training, threshold_holdout, _ = _chronological_split(threshold_rows)
