@@ -1,8 +1,8 @@
 {
   "provider": "Sportmonks",
-  "status": "RATE_LIMITED",
-  "lastAttemptAt": "2026-12-14T04:19:16Z",
-  "lastSuccessfulRefresh": "2026-12-14T03:43:32.560904+00:00",
-  "snapshotUpdatedAt": "2026-12-14T03:43:32.560904+00:00",
-  "detail": "HTTP 429 was returned by Sportmonks. Existing fixture/history/prediction files were preserved."
+  "status": "HEALTHY",
+  "lastAttemptAt": "2026-12-14T04:45:01.978150+00:00",
+  "lastSuccessfulRefresh": "2026-12-14T04:45:01.971215+00:00",
+  "snapshotUpdatedAt": "2026-12-14T04:45:01.971215+00:00",
+  "detail": null
 }
