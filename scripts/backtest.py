@@ -361,6 +361,8 @@ def evaluate(history):
     )
     samples = defaultdict(list)
     threshold_samples = defaultdict(list)
+    baseline_samples = defaultdict(list)
+    baseline_threshold_samples = defaultdict(list)
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_dated_samples = defaultdict(lambda: defaultdict(list))
@@ -373,7 +375,8 @@ def evaluate(history):
         when = parse_date(actual)
         prior = _prior_history(ordered, index, when)
         prediction = estimate_fixture(actual, prior)
-        if prediction.get("status") != "ESTIMATED":
+        baseline_prediction = estimate_fixture(actual, prior, use_market_priors=False)
+        if prediction.get("status") != "ESTIMATED" or baseline_prediction.get("status") != "ESTIMATED":
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
@@ -390,6 +393,17 @@ def evaluate(history):
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
+            baseline_entry = baseline_prediction.get("markets", {}).get(market)
+            if baseline_entry and baseline_entry.get("probability") is not None:
+                baseline_probability = float(baseline_entry["probability"])
+                baseline_result = (
+                    _straight_win_outcome(actual, baseline_entry.get("selection"))
+                    if market == "straight_win" else actual_outcomes[market]
+                )
+                baseline_pair = (baseline_probability, baseline_result)
+                baseline_samples[market].append(baseline_pair)
+                if baseline_probability >= float(baseline_entry.get("minimum", 0.0)):
+                    baseline_threshold_samples[market].append(baseline_pair)
             minimum = float(entry.get("minimum", 0.0))
             if probability >= minimum:
                 threshold_samples[market].append(pair)
@@ -550,6 +564,22 @@ def evaluate(history):
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
+        "marketPriorComparison": {
+            market: {
+                "baseline": {
+                    "observations": len(baseline_samples[market]),
+                    "brierScore": round(sum((p - y) ** 2 for p, y in baseline_samples[market]) / len(baseline_samples[market]), 4)
+                        if baseline_samples[market] else None,
+                    "thresholdPerformance": _summarize_threshold(baseline_threshold_samples[market]),
+                },
+                "candidate": {
+                    "observations": len(samples[market]),
+                    "brierScore": report[market]["brierScore"],
+                    "thresholdPerformance": report[market]["thresholdPerformance"],
+                },
+            }
+            for market in MARKET_NAMES
+        },
         "recentChronologicalHoldout": {
             "method": "Final 20% of dated history; benchmark event rates come only from the earlier 80%",
             "cutoff": holdout_cutoff.isoformat() if holdout_cutoff else None,

@@ -103,6 +103,9 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20)
             "bttsRate": sum(row["homeGoals"] > 0 and row["awayGoals"] > 0 for row in sample) / count,
             "homeScoringRate": sum(row["homeGoals"] > 0 for row in sample) / count,
             "awayScoringRate": sum(row["awayGoals"] > 0 for row in sample) / count,
+            "homeWinRate": sum(row["homeGoals"] > row["awayGoals"] for row in sample) / count,
+            "drawRate": sum(row["homeGoals"] == row["awayGoals"] for row in sample) / count,
+            "awayWinRate": sum(row["homeGoals"] < row["awayGoals"] for row in sample) / count,
         }
 
     raw = metrics(rows)

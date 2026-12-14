@@ -139,8 +139,20 @@ class BacktestTests(unittest.TestCase):
         print("REAL_DATA_BACKTEST:", json.dumps({
             "historyFixtures": report["historyFixtures"],
             "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
-            "over_1_5_observations": over15,
-            "markets": {key: value["observations"] for key, value in report["markets"].items()},
+            "market_prior_comparison": report["marketPriorComparison"],
+            "markets": {
+                key: {
+                    "all_predictions": value["observations"],
+                    "all_brier": value["brierScore"],
+                    "all_calibration_gap": value["absoluteCalibrationGap"],
+                    "threshold_picks": value["thresholdPerformance"]["observations"],
+                    "threshold_hit_rate": value["thresholdPerformance"]["hitRate"],
+                    "threshold_brier": value["thresholdPerformance"]["brierScore"],
+                    "holdout_train_picks": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["trainingObservations"],
+                    "holdout_test_picks": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["observations"],
+                }
+                for key, value in report["markets"].items()
+            },
         }, sort_keys=True))
 
     def test_market_outcomes(self):

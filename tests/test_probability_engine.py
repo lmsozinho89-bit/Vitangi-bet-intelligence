@@ -60,6 +60,30 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreater(result["expectedGoals"]["away"], 0)
         self.assertIn("venue rates", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
+        prior_model = result["marketPriorModel"]
+        self.assertGreaterEqual(
+            prior_model["adjustedBttsProbability"],
+            min(prior_model["rawBttsProbability"], prior_model["leagueBttsRate"]),
+        )
+        self.assertLessEqual(
+            prior_model["adjustedBttsProbability"],
+            max(prior_model["rawBttsProbability"], prior_model["leagueBttsRate"]),
+        )
+        self.assertEqual(prior_model["formEvidenceMatches"], 8)
+        self.assertEqual(prior_model["leaguePriorMatches"], 4)
+        self.assertEqual(prior_model["outcomePriorMatches"], 8)
+        legacy = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history, use_market_priors=False)
+        self.assertFalse(legacy["marketPriorModel"]["applied"])
+        self.assertAlmostEqual(
+            legacy["markets"]["btts"]["probability"],
+            legacy["marketPriorModel"]["rawBttsProbability"],
+            places=4,
+        )
+        self.assertAlmostEqual(
+            prior_model["adjustedBttsProbability"],
+            (prior_model["rawBttsProbability"] * 8 + prior_model["leagueBttsRate"] * 4) / 12,
+            places=4,
+        )
 
     def test_shrinkage_reduces_extreme_small_sample_rates(self):
         self.assertAlmostEqual(_shrunk_average([4.0], 2.0, prior_matches=4), 2.4)
