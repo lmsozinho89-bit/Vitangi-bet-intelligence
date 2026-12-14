@@ -354,7 +354,7 @@ def _deduplicate_history(rows):
     return unique, duplicates
 
 
-def evaluate(history):
+def evaluate(history, use_market_priors=False):
     eligible = [m for m in history if valid_result(m) and parse_date(m)]
     ordered, duplicate_fixtures_removed = _deduplicate_history(
         sorted(eligible, key=parse_date)
@@ -372,7 +372,7 @@ def evaluate(history):
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
         prior = _prior_history(ordered, index, when)
-        prediction = estimate_fixture(actual, prior)
+        prediction = estimate_fixture(actual, prior, use_market_priors=use_market_priors)
         if prediction.get("status") != "ESTIMATED":
             skipped += 1
             continue
