@@ -7,7 +7,7 @@ diagnostic: it never switches MODEL_VALIDATED on or approves betting selections.
 import json
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -28,7 +28,12 @@ def parse_date(match):
     if not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).replace(tzinfo=None)
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Normalize aware timestamps to UTC before removing tzinfo. Stripping
+        # offsets directly can misorder fixtures near timezone boundaries.
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
+        return parsed
     except (TypeError, ValueError):
         return None
 
