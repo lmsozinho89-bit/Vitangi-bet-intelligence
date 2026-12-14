@@ -389,113 +389,373 @@
     },
     "btts": {
       "observations": 445,
-      "brierScore": 0.2488,
-      "meanPredictedProbability": 0.5775,
+      "brierScore": 0.2455,
+      "meanPredictedProbability": 0.5821,
       "observedSuccessRate": 0.5775,
-      "absoluteCalibrationGap": 0.0,
+      "absoluteCalibrationGap": 0.0046,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 13,
-        "hitRate": 0.4615,
+        "observations": 3,
+        "hitRate": 0.6667,
         "hitRateCI95": [
-          0.2321,
-          0.7086
+          0.2077,
+          0.9385
         ],
-        "brierScore": 0.3465,
-        "meanPredictedProbability": 0.7862,
+        "brierScore": 0.2244,
+        "meanPredictedProbability": 0.7643,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 102,
-          "meanPredicted": 0.4376,
-          "observedRate": 0.5294
+          "observations": 64,
+          "meanPredicted": 0.4646,
+          "observedRate": 0.5156
         },
         {
           "range": "0.5-0.6",
-          "observations": 145,
-          "meanPredicted": 0.5535,
-          "observedRate": 0.6138
+          "observations": 196,
+          "meanPredicted": 0.5562,
+          "observedRate": 0.5765
         },
         {
           "range": "0.6-0.7",
-          "observations": 149,
-          "meanPredicted": 0.6437,
-          "observedRate": 0.5973
+          "observations": 160,
+          "meanPredicted": 0.6392,
+          "observedRate": 0.6125
         },
         {
           "range": "0.7-0.8",
-          "observations": 45,
-          "meanPredicted": 0.7313,
-          "observedRate": 0.4889
-        },
-        {
-          "range": "0.8-0.9",
-          "observations": 4,
-          "meanPredicted": 0.819,
-          "observedRate": 0.75
+          "observations": 25,
+          "meanPredicted": 0.7205,
+          "observedRate": 0.52
         }
       ]
     },
     "straight_win": {
       "observations": 445,
       "brierScore": 0.2499,
-      "meanPredictedProbability": 0.5244,
-      "observedSuccessRate": 0.4494,
-      "absoluteCalibrationGap": 0.075,
+      "meanPredictedProbability": 0.4693,
+      "observedSuccessRate": 0.4674,
+      "absoluteCalibrationGap": 0.0019,
       "status": "INSUFFICIENT_SAMPLE",
       "predictionSampleStatus": "READY_FOR_MANUAL_REVIEW",
       "thresholdPerformance": {
-        "observations": 16,
-        "hitRate": 0.4375,
-        "hitRateCI95": [
-          0.231,
-          0.6682
-        ],
-        "brierScore": 0.3687,
-        "meanPredictedProbability": 0.7971,
+        "observations": 0,
+        "hitRate": null,
+        "hitRateCI95": null,
+        "brierScore": null,
+        "meanPredictedProbability": null,
         "status": "INSUFFICIENT_SAMPLE"
       },
       "calibrationBins": [
         {
           "range": "0.0-0.5",
-          "observations": 212,
-          "meanPredicted": 0.4358,
-          "observedRate": 0.4198
+          "observations": 315,
+          "meanPredicted": 0.4369,
+          "observedRate": 0.454
         },
         {
           "range": "0.5-0.6",
-          "observations": 131,
-          "meanPredicted": 0.5474,
-          "observedRate": 0.4198
+          "observations": 115,
+          "meanPredicted": 0.5373,
+          "observedRate": 0.4957
         },
         {
           "range": "0.6-0.7",
-          "observations": 70,
-          "meanPredicted": 0.641,
-          "observedRate": 0.5286
-        },
-        {
-          "range": "0.7-0.8",
-          "observations": 26,
-          "meanPredicted": 0.7431,
-          "observedRate": 0.5769
-        },
-        {
-          "range": "0.8-0.9",
-          "observations": 5,
-          "meanPredicted": 0.8333,
-          "observedRate": 0.8
-        },
-        {
-          "range": "0.9-1.0",
-          "observations": 1,
-          "meanPredicted": 0.908,
-          "observedRate": 0.0
+          "observations": 15,
+          "meanPredicted": 0.6299,
+          "observedRate": 0.5333
         }
       ]
+    }
+  },
+  "marketPriorComparison": {
+    "over_1_5": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.1533,
+        "thresholdPerformance": {
+          "observations": 236,
+          "hitRate": 0.8178,
+          "hitRateCI95": [
+            0.7636,
+            0.8618
+          ],
+          "brierScore": 0.1534,
+          "meanPredictedProbability": 0.8632,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.1533,
+        "thresholdPerformance": {
+          "observations": 236,
+          "hitRate": 0.8178,
+          "hitRateCI95": [
+            0.7636,
+            0.8618
+          ],
+          "brierScore": 0.1534,
+          "meanPredictedProbability": 0.8632,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      }
+    },
+    "over_2_5": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.2477,
+        "thresholdPerformance": {
+          "observations": 46,
+          "hitRate": 0.6739,
+          "hitRateCI95": [
+            0.5297,
+            0.7913
+          ],
+          "brierScore": 0.2299,
+          "meanPredictedProbability": 0.8053,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.2477,
+        "thresholdPerformance": {
+          "observations": 46,
+          "hitRate": 0.6739,
+          "hitRateCI95": [
+            0.5297,
+            0.7913
+          ],
+          "brierScore": 0.2299,
+          "meanPredictedProbability": 0.8053,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      }
+    },
+    "under_2_5": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.2477,
+        "thresholdPerformance": {
+          "observations": 3,
+          "hitRate": 1.0,
+          "hitRateCI95": [
+            0.4385,
+            1.0
+          ],
+          "brierScore": 0.0423,
+          "meanPredictedProbability": 0.7954,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.2477,
+        "thresholdPerformance": {
+          "observations": 3,
+          "hitRate": 1.0,
+          "hitRateCI95": [
+            0.4385,
+            1.0
+          ],
+          "brierScore": 0.0423,
+          "meanPredictedProbability": 0.7954,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      }
+    },
+    "under_3_5": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.2443,
+        "thresholdPerformance": {
+          "observations": 90,
+          "hitRate": 0.7111,
+          "hitRateCI95": [
+            0.6104,
+            0.7946
+          ],
+          "brierScore": 0.2286,
+          "meanPredictedProbability": 0.8203,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.2443,
+        "thresholdPerformance": {
+          "observations": 90,
+          "hitRate": 0.7111,
+          "hitRateCI95": [
+            0.6104,
+            0.7946
+          ],
+          "brierScore": 0.2286,
+          "meanPredictedProbability": 0.8203,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      }
+    },
+    "either_team_to_score": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.0486,
+        "thresholdPerformance": {
+          "observations": 444,
+          "hitRate": 0.9482,
+          "hitRateCI95": [
+            0.9235,
+            0.9652
+          ],
+          "brierScore": 0.0486,
+          "meanPredictedProbability": 0.9454,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.0486,
+        "thresholdPerformance": {
+          "observations": 444,
+          "hitRate": 0.9482,
+          "hitRateCI95": [
+            0.9235,
+            0.9652
+          ],
+          "brierScore": 0.0486,
+          "meanPredictedProbability": 0.9454,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      }
+    },
+    "home_team_to_score": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.1657,
+        "thresholdPerformance": {
+          "observations": 243,
+          "hitRate": 0.8148,
+          "hitRateCI95": [
+            0.7612,
+            0.8586
+          ],
+          "brierScore": 0.1545,
+          "meanPredictedProbability": 0.8667,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.1657,
+        "thresholdPerformance": {
+          "observations": 243,
+          "hitRate": 0.8148,
+          "hitRateCI95": [
+            0.7612,
+            0.8586
+          ],
+          "brierScore": 0.1545,
+          "meanPredictedProbability": 0.8667,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      }
+    },
+    "away_team_to_score": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.1974,
+        "thresholdPerformance": {
+          "observations": 108,
+          "hitRate": 0.8241,
+          "hitRateCI95": [
+            0.7415,
+            0.8844
+          ],
+          "brierScore": 0.1459,
+          "meanPredictedProbability": 0.847,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.1974,
+        "thresholdPerformance": {
+          "observations": 108,
+          "hitRate": 0.8241,
+          "hitRateCI95": [
+            0.7415,
+            0.8844
+          ],
+          "brierScore": 0.1459,
+          "meanPredictedProbability": 0.847,
+          "status": "READY_FOR_MANUAL_REVIEW"
+        }
+      }
+    },
+    "btts": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.2488,
+        "thresholdPerformance": {
+          "observations": 13,
+          "hitRate": 0.4615,
+          "hitRateCI95": [
+            0.2321,
+            0.7086
+          ],
+          "brierScore": 0.3465,
+          "meanPredictedProbability": 0.7862,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.2455,
+        "thresholdPerformance": {
+          "observations": 3,
+          "hitRate": 0.6667,
+          "hitRateCI95": [
+            0.2077,
+            0.9385
+          ],
+          "brierScore": 0.2244,
+          "meanPredictedProbability": 0.7643,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      }
+    },
+    "straight_win": {
+      "baseline": {
+        "observations": 445,
+        "brierScore": 0.2499,
+        "thresholdPerformance": {
+          "observations": 16,
+          "hitRate": 0.4375,
+          "hitRateCI95": [
+            0.231,
+            0.6682
+          ],
+          "brierScore": 0.3687,
+          "meanPredictedProbability": 0.7971,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      },
+      "candidate": {
+        "observations": 445,
+        "brierScore": 0.2499,
+        "thresholdPerformance": {
+          "observations": 0,
+          "hitRate": null,
+          "hitRateCI95": null,
+          "brierScore": null,
+          "meanPredictedProbability": null,
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      }
     }
   },
   "recentChronologicalHoldout": {
@@ -1039,58 +1299,58 @@
       },
       "btts": {
         "observations": 164,
-        "brierScore": 0.2423,
-        "meanPredictedProbability": 0.5735,
+        "brierScore": 0.2394,
+        "meanPredictedProbability": 0.5764,
         "observedSuccessRate": 0.6037,
-        "absoluteCalibrationGap": 0.0301,
-        "expectedCalibrationError": 0.1007,
-        "maximumCalibrationError": 0.2804,
-        "logLoss": 0.6783,
+        "absoluteCalibrationGap": 0.0272,
+        "expectedCalibrationError": 0.0486,
+        "maximumCalibrationError": 0.2196,
+        "logLoss": 0.6719,
         "referenceBrierScore": 0.241,
-        "brierSkillScore": -0.0054,
+        "brierSkillScore": 0.0066,
         "status": "READY_FOR_REVIEW",
         "trainingObservations": 281,
         "calibrationMethod": {
-          "intercept": 0.197317,
-          "slope": 0.158874,
+          "intercept": 0.166816,
+          "slope": 0.237931,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
           "observations": 164,
-          "brierScore": 0.2399,
-          "meanPredictedProbability": 0.5612,
+          "brierScore": 0.24,
+          "meanPredictedProbability": 0.5601,
           "observedSuccessRate": 0.6037,
-          "absoluteCalibrationGap": 0.0425,
-          "expectedCalibrationError": 0.0425,
-          "maximumCalibrationError": 0.3924,
-          "logLoss": 0.6729,
+          "absoluteCalibrationGap": 0.0436,
+          "expectedCalibrationError": 0.0436,
+          "maximumCalibrationError": 0.0655,
+          "logLoss": 0.673,
           "referenceBrierScore": 0.241,
-          "brierSkillScore": 0.0044
+          "brierSkillScore": 0.0041
         },
         "calibrationReview": {
-          "status": "NOT_READY",
+          "status": "PASS_FOR_MANUAL_REVIEW",
           "checks": {
             "holdout_sample": true,
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 6,
-          "brierScore": 0.323,
-          "meanPredictedProbability": 0.7802,
-          "observedSuccessRate": 0.5,
-          "absoluteCalibrationGap": 0.2802,
-          "expectedCalibrationError": 0.3405,
-          "maximumCalibrationError": 0.3724,
-          "logLoss": 0.865,
-          "referenceBrierScore": 0.2551,
-          "brierSkillScore": -0.266,
-          "trainingObservations": 7,
+          "observations": 0,
+          "brierScore": null,
+          "meanPredictedProbability": null,
+          "observedSuccessRate": null,
+          "absoluteCalibrationGap": null,
+          "expectedCalibrationError": null,
+          "maximumCalibrationError": null,
+          "logLoss": null,
+          "referenceBrierScore": null,
+          "brierSkillScore": null,
+          "trainingObservations": 3,
           "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
           "calibrated": null,
           "calibrationReview": {
@@ -1109,58 +1369,58 @@
       },
       "straight_win": {
         "observations": 164,
-        "brierScore": 0.2506,
-        "meanPredictedProbability": 0.5292,
-        "observedSuccessRate": 0.5,
-        "absoluteCalibrationGap": 0.0292,
-        "expectedCalibrationError": 0.0806,
-        "maximumCalibrationError": 0.908,
-        "logLoss": 0.699,
-        "referenceBrierScore": 0.2564,
-        "brierSkillScore": 0.0226,
+        "brierScore": 0.2484,
+        "meanPredictedProbability": 0.4748,
+        "observedSuccessRate": 0.4939,
+        "absoluteCalibrationGap": 0.0191,
+        "expectedCalibrationError": 0.0332,
+        "maximumCalibrationError": 0.0877,
+        "logLoss": 0.6901,
+        "referenceBrierScore": 0.2517,
+        "brierSkillScore": 0.013,
         "status": "READY_FOR_REVIEW",
         "trainingObservations": 281,
         "calibrationMethod": {
-          "intercept": -0.395947,
-          "slope": 0.706198,
+          "intercept": -0.178045,
+          "slope": 0.107499,
           "method": "regularized_monotonic_platt"
         },
         "calibratedHoldout": {
           "observations": 164,
-          "brierScore": 0.2539,
-          "meanPredictedProbability": 0.4264,
-          "observedSuccessRate": 0.5,
-          "absoluteCalibrationGap": 0.0736,
-          "expectedCalibrationError": 0.1118,
-          "maximumCalibrationError": 0.7722,
-          "logLoss": 0.7015,
-          "referenceBrierScore": 0.2564,
-          "brierSkillScore": 0.0098
+          "brierScore": 0.251,
+          "meanPredictedProbability": 0.4529,
+          "observedSuccessRate": 0.4939,
+          "absoluteCalibrationGap": 0.041,
+          "expectedCalibrationError": 0.041,
+          "maximumCalibrationError": 0.041,
+          "logLoss": 0.6952,
+          "referenceBrierScore": 0.2517,
+          "brierSkillScore": 0.0028
         },
         "calibrationReview": {
-          "status": "NOT_READY",
+          "status": "PASS_FOR_MANUAL_REVIEW",
           "checks": {
             "holdout_sample": true,
             "training_sample": true,
             "positive_brier_skill": true,
-            "calibration_gap": false,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "calibration_gap": true,
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
         "thresholdSelectionHoldout": {
-          "observations": 10,
-          "brierScore": 0.4034,
-          "meanPredictedProbability": 0.8105,
-          "observedSuccessRate": 0.4,
-          "absoluteCalibrationGap": 0.4105,
-          "expectedCalibrationError": 0.4105,
-          "maximumCalibrationError": 0.908,
-          "logLoss": 1.0869,
-          "referenceBrierScore": 0.25,
-          "brierSkillScore": -0.6137,
-          "trainingObservations": 6,
+          "observations": 0,
+          "brierScore": null,
+          "meanPredictedProbability": null,
+          "observedSuccessRate": null,
+          "absoluteCalibrationGap": null,
+          "expectedCalibrationError": null,
+          "maximumCalibrationError": null,
+          "logLoss": null,
+          "referenceBrierScore": null,
+          "brierSkillScore": null,
+          "trainingObservations": 0,
           "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
           "calibrated": null,
           "calibrationReview": {
@@ -1729,33 +1989,30 @@
         },
         "btts": {
           "observations": 98,
-          "brierScore": 0.2457,
-          "meanPredictedProbability": 0.587,
+          "brierScore": 0.2448,
+          "meanPredictedProbability": 0.5886,
           "observedSuccessRate": 0.5816,
-          "absoluteCalibrationGap": 0.0054,
+          "absoluteCalibrationGap": 0.007,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 1,
-            "hitRate": 1.0,
-            "hitRateCI95": [
-              0.2065,
-              1.0
-            ],
-            "brierScore": 0.0586,
-            "meanPredictedProbability": 0.758,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 23,
-            "brierScore": 0.2252,
-            "meanPredictedProbability": 0.6142,
+            "brierScore": 0.2316,
+            "meanPredictedProbability": 0.6081,
             "observedSuccessRate": 0.5652,
-            "absoluteCalibrationGap": 0.049,
-            "expectedCalibrationError": 0.1478,
-            "maximumCalibrationError": 0.521,
-            "logLoss": 0.6394,
+            "absoluteCalibrationGap": 0.0428,
+            "expectedCalibrationError": 0.121,
+            "maximumCalibrationError": 0.2993,
+            "logLoss": 0.6542,
             "referenceBrierScore": 0.2462,
-            "brierSkillScore": 0.0854,
+            "brierSkillScore": 0.0594,
             "cutoff": "2026-11-07",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 75,
@@ -1775,15 +2032,15 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 1,
-              "brierScore": 0.0586,
-              "meanPredictedProbability": 0.758,
-              "observedSuccessRate": 1.0,
-              "absoluteCalibrationGap": 0.242,
-              "expectedCalibrationError": 0.242,
-              "maximumCalibrationError": 0.242,
-              "logLoss": 0.2771,
-              "referenceBrierScore": 0.0,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
               "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
@@ -1807,33 +2064,30 @@
         },
         "straight_win": {
           "observations": 98,
-          "brierScore": 0.24,
-          "meanPredictedProbability": 0.5072,
-          "observedSuccessRate": 0.4184,
-          "absoluteCalibrationGap": 0.0888,
+          "brierScore": 0.2523,
+          "meanPredictedProbability": 0.4472,
+          "observedSuccessRate": 0.4796,
+          "absoluteCalibrationGap": 0.0323,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 2,
-            "hitRate": 0.0,
-            "hitRateCI95": [
-              0.0,
-              0.6576
-            ],
-            "brierScore": 0.5732,
-            "meanPredictedProbability": 0.7571,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 23,
-            "brierScore": 0.2661,
-            "meanPredictedProbability": 0.5241,
-            "observedSuccessRate": 0.5217,
-            "absoluteCalibrationGap": 0.0024,
-            "expectedCalibrationError": 0.2228,
-            "maximumCalibrationError": 0.758,
-            "logLoss": 0.7291,
-            "referenceBrierScore": 0.2678,
-            "brierSkillScore": 0.0063,
+            "brierScore": 0.2456,
+            "meanPredictedProbability": 0.4589,
+            "observedSuccessRate": 0.4348,
+            "absoluteCalibrationGap": 0.0241,
+            "expectedCalibrationError": 0.1394,
+            "maximumCalibrationError": 0.1779,
+            "logLoss": 0.6844,
+            "referenceBrierScore": 0.2492,
+            "brierSkillScore": 0.0142,
             "cutoff": "2026-11-07",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 75,
@@ -1853,15 +2107,15 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 2,
-              "brierScore": 0.5732,
-              "meanPredictedProbability": 0.7571,
-              "observedSuccessRate": 0.0,
-              "absoluteCalibrationGap": 0.7571,
-              "expectedCalibrationError": 0.7571,
-              "maximumCalibrationError": 0.7571,
-              "logLoss": 1.4151,
-              "referenceBrierScore": 0.0,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
               "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
@@ -2434,33 +2688,30 @@
         },
         "btts": {
           "observations": 100,
-          "brierScore": 0.2521,
-          "meanPredictedProbability": 0.5703,
+          "brierScore": 0.2486,
+          "meanPredictedProbability": 0.5701,
           "observedSuccessRate": 0.57,
-          "absoluteCalibrationGap": 0.0003,
+          "absoluteCalibrationGap": 0.0001,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 3,
-            "hitRate": 0.3333,
-            "hitRateCI95": [
-              0.0615,
-              0.7923
-            ],
-            "brierScore": 0.4016,
-            "meanPredictedProbability": 0.7834,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 24,
-            "brierScore": 0.252,
-            "meanPredictedProbability": 0.6123,
+            "brierScore": 0.2453,
+            "meanPredictedProbability": 0.6022,
             "observedSuccessRate": 0.625,
-            "absoluteCalibrationGap": 0.0127,
-            "expectedCalibrationError": 0.1948,
-            "maximumCalibrationError": 0.7287,
-            "logLoss": 0.701,
+            "absoluteCalibrationGap": 0.0228,
+            "expectedCalibrationError": 0.1875,
+            "maximumCalibrationError": 0.4868,
+            "logLoss": 0.6851,
             "referenceBrierScore": 0.2396,
-            "brierSkillScore": -0.0518,
+            "brierSkillScore": -0.0238,
             "cutoff": "2026-11-24",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 76,
@@ -2480,16 +2731,16 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 3,
-              "brierScore": 0.4016,
-              "meanPredictedProbability": 0.7834,
-              "observedSuccessRate": 0.3333,
-              "absoluteCalibrationGap": 0.4501,
-              "expectedCalibrationError": 0.5706,
-              "maximumCalibrationError": 0.7655,
-              "logLoss": 1.0335,
-              "referenceBrierScore": 0.2222,
-              "brierSkillScore": -0.8072,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
+              "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
               "trainingObservations": 0,
@@ -2512,33 +2763,30 @@
         },
         "straight_win": {
           "observations": 100,
-          "brierScore": 0.2409,
-          "meanPredictedProbability": 0.5263,
-          "observedSuccessRate": 0.47,
-          "absoluteCalibrationGap": 0.0563,
+          "brierScore": 0.2468,
+          "meanPredictedProbability": 0.4672,
+          "observedSuccessRate": 0.48,
+          "absoluteCalibrationGap": 0.0128,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 2,
-            "hitRate": 1.0,
-            "hitRateCI95": [
-              0.3424,
-              1.0
-            ],
-            "brierScore": 0.0545,
-            "meanPredictedProbability": 0.7668,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 24,
-            "brierScore": 0.2615,
-            "meanPredictedProbability": 0.5245,
+            "brierScore": 0.2544,
+            "meanPredictedProbability": 0.4693,
             "observedSuccessRate": 0.5,
-            "absoluteCalibrationGap": 0.0245,
-            "expectedCalibrationError": 0.1106,
-            "maximumCalibrationError": 0.3923,
-            "logLoss": 0.7171,
-            "referenceBrierScore": 0.2516,
-            "brierSkillScore": -0.0394,
+            "absoluteCalibrationGap": 0.0307,
+            "expectedCalibrationError": 0.1595,
+            "maximumCalibrationError": 0.3848,
+            "logLoss": 0.7019,
+            "referenceBrierScore": 0.2507,
+            "brierSkillScore": -0.0149,
             "cutoff": "2026-11-24",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 76,
@@ -2558,15 +2806,15 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 2,
-              "brierScore": 0.0545,
-              "meanPredictedProbability": 0.7668,
-              "observedSuccessRate": 1.0,
-              "absoluteCalibrationGap": 0.2332,
-              "expectedCalibrationError": 0.2332,
-              "maximumCalibrationError": 0.2332,
-              "logLoss": 0.2656,
-              "referenceBrierScore": 0.0,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
               "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
@@ -3262,39 +3510,36 @@
         },
         "btts": {
           "observations": 145,
-          "brierScore": 0.2603,
-          "meanPredictedProbability": 0.5367,
+          "brierScore": 0.2539,
+          "meanPredictedProbability": 0.5445,
           "observedSuccessRate": 0.5379,
-          "absoluteCalibrationGap": 0.0013,
+          "absoluteCalibrationGap": 0.0066,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 1,
-            "hitRate": 0.0,
-            "hitRateCI95": [
-              0.0,
-              0.7935
-            ],
-            "brierScore": 0.5991,
-            "meanPredictedProbability": 0.774,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 38,
-            "brierScore": 0.2501,
-            "meanPredictedProbability": 0.5221,
+            "brierScore": 0.2459,
+            "meanPredictedProbability": 0.5267,
             "observedSuccessRate": 0.6053,
-            "absoluteCalibrationGap": 0.0832,
-            "expectedCalibrationError": 0.2604,
-            "maximumCalibrationError": 0.3808,
-            "logLoss": 0.6929,
+            "absoluteCalibrationGap": 0.0786,
+            "expectedCalibrationError": 0.0786,
+            "maximumCalibrationError": 0.1208,
+            "logLoss": 0.6847,
             "referenceBrierScore": 0.2472,
-            "brierSkillScore": -0.0115,
+            "brierSkillScore": 0.0055,
             "cutoff": "2026-11-28",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 107,
             "status": "INSUFFICIENT_SAMPLE",
             "calibrationMethod": {
-              "intercept": 0.077719,
+              "intercept": 0.07755,
               "slope": 0.01,
               "method": "regularized_monotonic_platt"
             },
@@ -3306,9 +3551,9 @@
               "absoluteCalibrationGap": 0.0856,
               "expectedCalibrationError": 0.0856,
               "maximumCalibrationError": 0.0856,
-              "logLoss": 0.6855,
+              "logLoss": 0.6856,
               "referenceBrierScore": 0.2472,
-              "brierSkillScore": 0.0043
+              "brierSkillScore": 0.0042
             },
             "calibrationReview": {
               "status": "NOT_READY",
@@ -3323,15 +3568,15 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 1,
-              "brierScore": 0.5991,
-              "meanPredictedProbability": 0.774,
-              "observedSuccessRate": 0.0,
-              "absoluteCalibrationGap": 0.774,
-              "expectedCalibrationError": 0.774,
-              "maximumCalibrationError": 0.774,
-              "logLoss": 1.4872,
-              "referenceBrierScore": 0.0,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
               "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
@@ -3355,53 +3600,50 @@
         },
         "straight_win": {
           "observations": 145,
-          "brierScore": 0.2569,
-          "meanPredictedProbability": 0.5027,
-          "observedSuccessRate": 0.4069,
-          "absoluteCalibrationGap": 0.0958,
+          "brierScore": 0.2488,
+          "meanPredictedProbability": 0.4608,
+          "observedSuccessRate": 0.4138,
+          "absoluteCalibrationGap": 0.047,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 2,
-            "hitRate": 0.0,
-            "hitRateCI95": [
-              0.0,
-              0.6576
-            ],
-            "brierScore": 0.5857,
-            "meanPredictedProbability": 0.7653,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 38,
-            "brierScore": 0.2434,
-            "meanPredictedProbability": 0.4961,
-            "observedSuccessRate": 0.3947,
-            "absoluteCalibrationGap": 0.1014,
-            "expectedCalibrationError": 0.2367,
-            "maximumCalibrationError": 0.3588,
-            "logLoss": 0.6805,
-            "referenceBrierScore": 0.2392,
-            "brierSkillScore": -0.0176,
+            "brierScore": 0.2305,
+            "meanPredictedProbability": 0.4607,
+            "observedSuccessRate": 0.3421,
+            "absoluteCalibrationGap": 0.1186,
+            "expectedCalibrationError": 0.1314,
+            "maximumCalibrationError": 0.6105,
+            "logLoss": 0.6538,
+            "referenceBrierScore": 0.2345,
+            "brierSkillScore": 0.017,
             "cutoff": "2026-11-28",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 107,
             "status": "INSUFFICIENT_SAMPLE",
             "calibrationMethod": {
-              "intercept": -0.354127,
+              "intercept": -0.396132,
               "slope": 0.01,
               "method": "regularized_monotonic_platt"
             },
             "calibratedHoldout": {
               "observations": 38,
-              "brierScore": 0.2391,
-              "meanPredictedProbability": 0.4124,
-              "observedSuccessRate": 0.3947,
-              "absoluteCalibrationGap": 0.0176,
-              "expectedCalibrationError": 0.0176,
-              "maximumCalibrationError": 0.0176,
-              "logLoss": 0.6711,
-              "referenceBrierScore": 0.2392,
-              "brierSkillScore": 0.0005
+              "brierScore": 0.2285,
+              "meanPredictedProbability": 0.4019,
+              "observedSuccessRate": 0.3421,
+              "absoluteCalibrationGap": 0.0598,
+              "expectedCalibrationError": 0.0598,
+              "maximumCalibrationError": 0.0598,
+              "logLoss": 0.6497,
+              "referenceBrierScore": 0.2345,
+              "brierSkillScore": 0.0255
             },
             "calibrationReview": {
               "status": "NOT_READY",
@@ -3409,22 +3651,22 @@
                 "holdout_sample": false,
                 "training_sample": true,
                 "positive_brier_skill": true,
-                "calibration_gap": true,
-                "expected_calibration_error": true,
+                "calibration_gap": false,
+                "expected_calibration_error": false,
                 "maximum_calibration_error": true
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 2,
-              "brierScore": 0.5857,
-              "meanPredictedProbability": 0.7653,
-              "observedSuccessRate": 0.0,
-              "absoluteCalibrationGap": 0.7653,
-              "expectedCalibrationError": 0.7653,
-              "maximumCalibrationError": 0.7653,
-              "logLoss": 1.4496,
-              "referenceBrierScore": 0.0,
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
               "brierSkillScore": null,
               "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
@@ -4000,33 +4242,33 @@
         },
         "btts": {
           "observations": 102,
-          "brierScore": 0.2321,
-          "meanPredictedProbability": 0.6335,
+          "brierScore": 0.2312,
+          "meanPredictedProbability": 0.6409,
           "observedSuccessRate": 0.6373,
-          "absoluteCalibrationGap": 0.0038,
+          "absoluteCalibrationGap": 0.0037,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 8,
-            "hitRate": 0.5,
+            "observations": 3,
+            "hitRate": 0.6667,
             "hitRateCI95": [
-              0.2152,
-              0.7848
+              0.2077,
+              0.9385
             ],
-            "brierScore": 0.3303,
-            "meanPredictedProbability": 0.7922,
+            "brierScore": 0.2244,
+            "meanPredictedProbability": 0.7643,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 26,
-            "brierScore": 0.207,
-            "meanPredictedProbability": 0.6069,
+            "brierScore": 0.2036,
+            "meanPredictedProbability": 0.6165,
             "observedSuccessRate": 0.7308,
-            "absoluteCalibrationGap": 0.1238,
-            "expectedCalibrationError": 0.1794,
-            "maximumCalibrationError": 0.2848,
-            "logLoss": 0.6072,
+            "absoluteCalibrationGap": 0.1143,
+            "expectedCalibrationError": 0.2047,
+            "maximumCalibrationError": 0.3918,
+            "logLoss": 0.5994,
             "referenceBrierScore": 0.2125,
-            "brierSkillScore": 0.0256,
+            "brierSkillScore": 0.0417,
             "cutoff": "2026-11-28",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 76,
@@ -4046,19 +4288,19 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 2,
-              "brierScore": 0.3292,
-              "meanPredictedProbability": 0.7813,
-              "observedSuccessRate": 0.5,
-              "absoluteCalibrationGap": 0.2813,
-              "expectedCalibrationError": 0.2813,
-              "maximumCalibrationError": 0.2813,
-              "logLoss": 0.8837,
-              "referenceBrierScore": 0.25,
-              "brierSkillScore": -0.3168,
-              "cutoff": "2026-11-29",
+              "observations": 3,
+              "brierScore": 0.2244,
+              "meanPredictedProbability": 0.7643,
+              "observedSuccessRate": 0.6667,
+              "absoluteCalibrationGap": 0.0976,
+              "expectedCalibrationError": 0.0976,
+              "maximumCalibrationError": 0.0976,
+              "logLoss": 0.6405,
+              "referenceBrierScore": 0.2222,
+              "brierSkillScore": -0.0097,
+              "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
-              "trainingObservations": 6,
+              "trainingObservations": 0,
               "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
               "calibrated": null,
               "calibrationReview": {
@@ -4078,33 +4320,30 @@
         },
         "straight_win": {
           "observations": 102,
-          "brierScore": 0.2584,
-          "meanPredictedProbability": 0.57,
+          "brierScore": 0.2524,
+          "meanPredictedProbability": 0.5047,
           "observedSuccessRate": 0.5196,
-          "absoluteCalibrationGap": 0.0504,
+          "absoluteCalibrationGap": 0.0149,
           "status": "INSUFFICIENT_SAMPLE",
           "thresholdPerformance": {
-            "observations": 10,
-            "hitRate": 0.5,
-            "hitRateCI95": [
-              0.2366,
-              0.7634
-            ],
-            "brierScore": 0.3472,
-            "meanPredictedProbability": 0.8175,
+            "observations": 0,
+            "hitRate": null,
+            "hitRateCI95": null,
+            "brierScore": null,
+            "meanPredictedProbability": null,
             "status": "INSUFFICIENT_SAMPLE"
           },
           "chronologicalHoldout": {
             "observations": 26,
-            "brierScore": 0.2786,
-            "meanPredictedProbability": 0.564,
-            "observedSuccessRate": 0.4615,
-            "absoluteCalibrationGap": 0.1024,
-            "expectedCalibrationError": 0.1738,
-            "maximumCalibrationError": 0.6324,
-            "logLoss": 0.7571,
-            "referenceBrierScore": 0.2546,
-            "brierSkillScore": -0.0942,
+            "brierScore": 0.2652,
+            "meanPredictedProbability": 0.5037,
+            "observedSuccessRate": 0.5,
+            "absoluteCalibrationGap": 0.0037,
+            "expectedCalibrationError": 0.253,
+            "maximumCalibrationError": 0.5355,
+            "logLoss": 0.724,
+            "referenceBrierScore": 0.2507,
+            "brierSkillScore": -0.0578,
             "cutoff": "2026-11-28",
             "method": "League-specific final 20% of distinct match dates; training-only benchmark and calibrator",
             "trainingObservations": 76,
@@ -4124,19 +4363,19 @@
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
             "thresholdSelectionHoldout": {
-              "observations": 2,
-              "brierScore": 0.6398,
-              "meanPredictedProbability": 0.7999,
-              "observedSuccessRate": 0.0,
-              "absoluteCalibrationGap": 0.7999,
-              "expectedCalibrationError": 0.7999,
-              "maximumCalibrationError": 0.8026,
-              "logLoss": 1.609,
-              "referenceBrierScore": 0.3906,
-              "brierSkillScore": -0.638,
-              "cutoff": "2026-12-05",
+              "observations": 0,
+              "brierScore": null,
+              "meanPredictedProbability": null,
+              "observedSuccessRate": null,
+              "absoluteCalibrationGap": null,
+              "expectedCalibrationError": null,
+              "maximumCalibrationError": null,
+              "logLoss": null,
+              "referenceBrierScore": null,
+              "brierSkillScore": null,
+              "cutoff": null,
               "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
-              "trainingObservations": 8,
+              "trainingObservations": 0,
               "calibrationMethod": "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
               "calibrated": null,
               "calibrationReview": {

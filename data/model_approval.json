@@ -124,8 +124,8 @@
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 7,
-      "holdoutSelections": 6,
+      "trainingSelections": 3,
+      "holdoutSelections": 0,
       "calibratedHoldout": null
     },
     "straight_win": {
@@ -148,8 +148,8 @@
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 6,
-      "holdoutSelections": 10,
+      "trainingSelections": 0,
+      "holdoutSelections": 0,
       "calibratedHoldout": null
     }
   },
@@ -253,7 +253,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 1,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -277,7 +277,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 2,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         }
       },
@@ -382,7 +382,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 3,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -406,7 +406,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 2,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         }
       },
@@ -511,7 +511,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 1,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -535,7 +535,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 2,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         }
       },
@@ -639,8 +639,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 6,
-          "holdoutSelections": 2,
+          "trainingSelections": 0,
+          "holdoutSelections": 3,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -663,8 +663,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 8,
-          "holdoutSelections": 2,
+          "trainingSelections": 0,
+          "holdoutSelections": 0,
           "calibratedHoldout": null
         }
       },
