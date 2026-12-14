@@ -140,6 +140,7 @@ class BacktestTests(unittest.TestCase):
                     "threshold_brier": value["thresholdPerformance"]["brierScore"],
                     "holdout_threshold_train": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["trainingObservations"],
                     "holdout_threshold_test": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["observations"],
+                    "all_market_calibrated_holdout": report["recentChronologicalHoldout"]["markets"][key]["calibratedHoldout"],
                     "holdout_calibrated": report["recentChronologicalHoldout"]["markets"][key]["thresholdSelectionHoldout"]["calibrated"],
                 }
                 for key, value in report["markets"].items()
