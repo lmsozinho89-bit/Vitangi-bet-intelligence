@@ -223,6 +223,31 @@ def _apply_platt_scaler(rows, scaler):
     ]
 
 
+def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
+                         minimum_validation=30, minimum_brier_improvement=0.0005):
+    """Select calibration using an inner chronological split of training data only.
+
+    The untouched outer holdout is never used to decide whether calibration is
+    applied. If Platt scaling does not improve inner-validation Brier score,
+    retain the original probabilities rather than forcing a worse transform.
+    """
+    inner_training, validation, cutoff = _chronological_split(dated_training_rows)
+    if len(inner_training) < minimum_inner_training or len(validation) < minimum_validation:
+        return None, "IDENTITY_INSUFFICIENT_INNER_VALIDATION"
+    candidate = _fit_platt_scaler(inner_training)
+    if candidate is None:
+        return None, "IDENTITY_CALIBRATOR_UNAVAILABLE"
+    raw_brier = sum((p - y) ** 2 for p, y in validation) / len(validation)
+    calibrated = _apply_platt_scaler(validation, candidate)
+    calibrated_brier = sum((p - y) ** 2 for p, y in calibrated) / len(calibrated)
+    if raw_brier - calibrated_brier <= minimum_brier_improvement:
+        return None, "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_VALIDATION"
+    final_scaler = _fit_platt_scaler([(p, y) for _, p, y in dated_training_rows])
+    if final_scaler is None:
+        return None, "IDENTITY_FINAL_CALIBRATOR_UNAVAILABLE"
+    return final_scaler, "CHRONOLOGICALLY_VALIDATED_PLATT"
+
+
 def _calendar_date(value):
     """Normalize kickoff timestamps to calendar dates for leakage-safe splits."""
     return value.date() if isinstance(value, datetime) else value
@@ -268,11 +293,14 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         "trainingObservations": len(training),
         "status": "READY_FOR_REVIEW" if len(holdout) >= 50 else "INSUFFICIENT_SAMPLE",
     })
-    scaler = _fit_platt_scaler(training)
-    diagnostics["calibrationMethod"] = scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
-    diagnostics["calibratedHoldout"] = (
-        _calibration_diagnostics(_apply_platt_scaler(holdout, scaler), reference_rate=reference_rate)
-        if scaler is not None else None
+    dated_training = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) < cutoff]
+    scaler, calibration_method = _select_platt_scaler(dated_training)
+    diagnostics["calibrationMethod"] = (
+        {**scaler, "selection": calibration_method} if scaler is not None else calibration_method
+    )
+    selected_holdout = _apply_platt_scaler(holdout, scaler) if scaler is not None else holdout
+    diagnostics["calibratedHoldout"] = _calibration_diagnostics(
+        selected_holdout, reference_rate=reference_rate
     )
     diagnostics["calibrationReview"] = _calibration_review(diagnostics)
 
@@ -284,12 +312,19 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
     # Fit a separate calibrator using only earlier threshold-qualified picks.
     # Reusing the all-predictions scaler can misrepresent the selected market
     # population, even though it does not expose the holdout labels.
-    threshold_scaler = _fit_platt_scaler(threshold_training)
-    calibrated_threshold = (
-        _calibration_diagnostics(
-            _apply_platt_scaler(threshold_holdout, threshold_scaler),
-            reference_rate=threshold_reference,
-        ) if threshold_scaler is not None else None
+    dated_threshold_training = [
+        row for row in threshold_dated_rows
+        if threshold_cutoff is not None and _calendar_date(row[0]) < threshold_cutoff
+    ]
+    threshold_scaler, threshold_calibration_method = _select_platt_scaler(
+        dated_threshold_training
+    )
+    selected_threshold_holdout = (
+        _apply_platt_scaler(threshold_holdout, threshold_scaler)
+        if threshold_scaler is not None else threshold_holdout
+    )
+    calibrated_threshold = _calibration_diagnostics(
+        selected_threshold_holdout, reference_rate=threshold_reference
     )
     threshold_diagnostics = _calibration_diagnostics(
         threshold_holdout, reference_rate=threshold_reference
@@ -298,7 +333,7 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
         "cutoff": threshold_cutoff.isoformat() if threshold_cutoff else None,
         "method": "League-specific threshold-qualified picks; distinct-date chronological holdout",
         "trainingObservations": len(threshold_training),
-        "calibrationMethod": threshold_scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA",
+        "calibrationMethod": ({**threshold_scaler, "selection": threshold_calibration_method}\n            if threshold_scaler is not None else threshold_calibration_method),
         "calibrated": calibrated_threshold,
         "calibrationReview": _calibration_review({
             "observations": len(threshold_holdout),
@@ -471,15 +506,21 @@ def evaluate(history):
         diagnostics["trainingObservations"] = len(train_rows)
         # Fit only on the earlier chronological training segment; assess once
         # on the untouched final 20% holdout.
-        scaler = _fit_platt_scaler(train_rows)
-        diagnostics["calibrationMethod"] = "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
-        diagnostics["calibratedHoldout"] = None
-        if scaler is not None:
-            diagnostics["calibrationMethod"] = scaler
-            diagnostics["calibratedHoldout"] = _calibration_diagnostics(
-                _apply_platt_scaler(holdout_rows, scaler),
-                reference_rate=training_rate,
-            )
+        dated_training_rows = [
+            (date, probability, result) for date, probability, result in dated
+            if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
+        ]
+        scaler, calibration_method = _select_platt_scaler(dated_training_rows)
+        diagnostics["calibrationMethod"] = (
+            {**scaler, "selection": calibration_method}
+            if scaler is not None else calibration_method
+        )
+        selected_holdout_rows = (
+            _apply_platt_scaler(holdout_rows, scaler) if scaler is not None else holdout_rows
+        )
+        diagnostics["calibratedHoldout"] = _calibration_diagnostics(
+            selected_holdout_rows, reference_rate=training_rate
+        )
         diagnostics["calibrationReview"] = _calibration_review(diagnostics)
 
         # Separately evaluate the picks that would actually reach the dashboard.
@@ -505,15 +546,23 @@ def evaluate(history):
         threshold_diagnostics["trainingObservations"] = len(threshold_train)
         # Fit on earlier threshold-qualified picks only; never reuse a scaler
         # trained on the broader population for the selected-pick holdout.
-        threshold_scaler = _fit_platt_scaler(threshold_train)
-        threshold_diagnostics["calibrationMethod"] = (
-            threshold_scaler or "NOT_FIT_INSUFFICIENT_TRAINING_DATA"
+        dated_threshold_training = [
+            (date, probability, result) for date, probability, result in threshold_dated
+            if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
+        ]
+        threshold_scaler, threshold_calibration_method = _select_platt_scaler(
+            dated_threshold_training
         )
-        threshold_diagnostics["calibrated"] = (
-            _calibration_diagnostics(
-                _apply_platt_scaler(threshold_holdout, threshold_scaler),
-                reference_rate=threshold_reference,
-            ) if threshold_scaler is not None else None
+        threshold_diagnostics["calibrationMethod"] = (
+            {**threshold_scaler, "selection": threshold_calibration_method}
+            if threshold_scaler is not None else threshold_calibration_method
+        )
+        selected_threshold_holdout = (
+            _apply_platt_scaler(threshold_holdout, threshold_scaler)
+            if threshold_scaler is not None else threshold_holdout
+        )
+        threshold_diagnostics["calibrated"] = _calibration_diagnostics(
+            selected_threshold_holdout, reference_rate=threshold_reference
         )
         threshold_diagnostics["calibrationReview"] = _calibration_review(
             {
