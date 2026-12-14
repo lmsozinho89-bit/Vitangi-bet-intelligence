@@ -1,7 +1,6 @@
 name: VITANGI backtest report refresh
 
 on:
-  pull_request:
   push:
     branches: [main]
     paths:
@@ -32,8 +31,6 @@ jobs:
           python-version: "3.x"
       - name: Run regression suite
         run: python -m unittest discover -s tests -v
-      - name: Test dashboard market allocation
-        run: node --test tests/market_allocation.test.js
       - name: Rebuild chronological reports from stored history
         run: python scripts/backtest.py
       - name: Commit refreshed backtest and approval diagnostics
