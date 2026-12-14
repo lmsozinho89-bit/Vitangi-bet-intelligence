@@ -77,7 +77,7 @@ footer{color:#84988a}
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
 <div class="topline"><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div>
-<div class="notice"><strong>Live data connection:</strong> VITANGI is connected to Sportmonks Football API. Fixture and historical coverage updates automatically. Experimental probabilities remain marked NO BET until the model passes validation; bookmaker odds are not currently supplied.</div>
+<div class="notice"><strong>Live data connection:</strong> VITANGI is connected to Sportmonks Football API. Experimental match probabilities are available for research and comparison. They are not approved betting tips; all bet decisions remain NO BET until independent validation passes. Bookmaker odds are not currently supplied.</div>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily accumulator target</small><strong>4–5 Odds</strong><em>Target only — never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75%+</strong><em>Markets below 75% are hidden</em></div>
@@ -105,6 +105,7 @@ footer{color:#84988a}
 <div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
+<section class="section"><div class="sectionhead"><h2>Experimental Model Estimates</h2><span class="pill">Research only · not approved bets</span></div><p class="muted">Probabilities below are model estimates, not validated forecasts. They are shown so you can inspect the model while independent testing continues. A high estimate does not mean a selection is approved.</p><div id="experimental-estimates" class="empty">Loading experimental estimates…</div></section>
 <section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Highest probabilities first</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Team to Score</h2><span class="pill">Best scoring side per match</span></div><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Home or away win</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
@@ -183,6 +184,19 @@ fetch('./data/fixtures.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
  const predictions=Array.isArray(data.predictions)?data.predictions:[];
+ const experimentalHost=document.getElementById('experimental-estimates');
+ const experimentalRows=predictions.filter(p=>p.status==='ESTIMATED');
+ const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toFixed(1)+'%':'—';
+ if(experimentalRows.length){
+  experimentalHost.className='tablewrap';
+  experimentalHost.innerHTML='<table><thead><tr><th>Match</th><th>League</th><th>Over 1.5</th><th>Home to score</th><th>Away to score</th><th>BTTS</th><th>Expected goals</th><th>Form sample</th></tr></thead><tbody>'+experimentalRows.map(p=>{
+   const m=p.markets||{},g=p.expectedGoals||{},s=p.sample||{};
+   return '<tr><td><strong>'+escapeHtml(p.home)+'</strong> vs <strong>'+escapeHtml(p.away)+'</strong><br><small>'+escapeHtml(p.date||'')+'</small></td><td>'+escapeHtml(p.league||'—')+'</td><td>'+pct(m.over_1_5?.probability)+'</td><td>'+pct(m.home_team_to_score?.probability)+'</td><td>'+pct(m.away_team_to_score?.probability)+'</td><td>'+pct(m.btts?.probability)+'</td><td>'+pct(g.home?g.home:null)+' / '+pct(g.away?g.away:null)+' goals</td><td>'+escapeHtml((s.home_all??'—')+'/'+(s.away_all??'—'))+'</td></tr>';
+  }).join('')+'</tbody></table>';
+ }else{
+  experimentalHost.className='empty';
+  experimentalHost.innerHTML='<strong>No experimental estimates available</strong>Fixtures need enough valid historical data before the model can estimate probabilities.';
+ }
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
   {id:'market-team-score',key:'team_score',title:'Team to Score',label:p=>p.team+' to score'},
@@ -255,7 +269,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  config.forEach(render);
  document.getElementById('model-status')?.remove();
 }).catch(()=>{
- ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
+ const experimentalHost=document.getElementById('experimental-estimates');if(experimentalHost){experimentalHost.className='empty';experimentalHost.innerHTML='<strong>Experimental model data unavailable</strong>Refresh the verified Sportmonks feed before displaying estimates.';}\n ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
   const host=document.getElementById(id);if(host){host.className='empty';host.innerHTML='<strong>NO BET — waiting for model data</strong>Market probabilities will appear after the next successful verified data refresh.';}
  });
 });
