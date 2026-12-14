@@ -94,7 +94,11 @@ def build_approval_report(backtest):
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = (backtest or {}).get("leagueBreakdown", {})
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
-    # Missing league-level evidence must never pass through vacuous all([]).\n    all_leagues_ready = bool(league_assessments) and all(\n        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"\n        for item in league_assessments.values()\n    )
+    # Missing league-level evidence must never pass through vacuous all([]).
+    all_leagues_ready = bool(league_assessments) and all(
+        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        for item in league_assessments.values()
+    )
     all_ready = not missing and all_leagues_ready and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
