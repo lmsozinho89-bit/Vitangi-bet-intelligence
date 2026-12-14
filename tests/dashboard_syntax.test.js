@@ -30,3 +30,9 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.doesNotMatch(html, /BTTS · 75%\+/);
   assert.doesNotMatch(html, /Straight Win · 75%\+/);
 });
+
+
+test("runtime market allocation thresholds match the agreed policy", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.70,straight_win:0\.70,btts:0\.70\};/);
+});
