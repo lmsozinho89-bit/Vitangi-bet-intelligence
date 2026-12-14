@@ -11,9 +11,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 try:
-    from .probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+    from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
+    from .market_activation import MODEL_VERSION
 except ImportError:
-    from probability_engine import FINISHED_STATUSES, estimate_fixture, valid_result
+    from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
+    from market_activation import MODEL_VERSION
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
