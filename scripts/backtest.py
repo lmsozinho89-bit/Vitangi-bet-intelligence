@@ -613,6 +613,12 @@ def evaluate(history):
             "poisson_plus_market_priors": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False),
             "poisson_plus_elo": estimate_fixture(actual, prior, use_market_priors=False, use_elo=True),
             "poisson_market_priors_and_elo": prediction,
+            "poisson_outcome_priors": estimate_fixture(
+                actual, prior, use_market_priors=False, use_elo=False, use_outcome_priors=True
+            ),
+            "poisson_outcome_priors_and_elo": estimate_fixture(
+                actual, prior, use_market_priors=False, use_elo=True, use_outcome_priors=True
+            ),
         }
         if (prediction.get("status") != "ESTIMATED"
                 or baseline_prediction.get("status") != "ESTIMATED"
