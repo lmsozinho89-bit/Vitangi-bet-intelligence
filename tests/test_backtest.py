@@ -141,6 +141,9 @@ class BacktestTests(unittest.TestCase):
             "skippedForInsufficientHistory": report["skippedForInsufficientHistory"],
             "markets": {
                 key: {
+                    "all_predictions": value["observations"],
+                    "all_brier": value["brierScore"],
+                    "all_calibration_gap": value["absoluteCalibrationGap"],
                     "threshold_picks": value["thresholdPerformance"]["observations"],
                     "threshold_hit_rate": value["thresholdPerformance"]["hitRate"],
                     "threshold_brier": value["thresholdPerformance"]["brierScore"],
