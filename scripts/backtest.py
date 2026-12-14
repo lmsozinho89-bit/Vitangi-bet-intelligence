@@ -523,6 +523,15 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    try:
+        from .model_approval import build_approval_report
+    except ImportError:
+        from model_approval import build_approval_report
+    approval_report = build_approval_report(result)
+    Path("data/model_approval.json").write_text(
+        json.dumps(approval_report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps({
         "historyFixtures": result["historyFixtures"],
         "skippedForInsufficientHistory": result["skippedForInsufficientHistory"],
