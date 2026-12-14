@@ -60,12 +60,16 @@ function allocateMarkets(predictions, config, thresholds) {
   // Stable market priority breaks exact probability ties.
   const byFixture = new Map();
   candidates.forEach(candidate => {
-    if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, []);
-    byFixture.get(candidate.fixtureKey).push(candidate);
+    if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, new Map());
+    const byMarket = byFixture.get(candidate.fixtureKey);
+    const existing = byMarket.get(candidate.item.key);
+    if (!existing || candidate.probability > existing.probability) {
+      byMarket.set(candidate.item.key, candidate);
+    }
   });
 
-  return [...byFixture.values()].flatMap(items =>
-    items
+  return [...byFixture.values()].flatMap(byMarket =>
+    [...byMarket.values()]
       .sort((a, b) => b.probability - a.probability || a.priority - b.priority)
       .slice(0, MAX_MARKETS_PER_FIXTURE)
   );
