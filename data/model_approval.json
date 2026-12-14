@@ -22,50 +22,63 @@
   },
   "markets": {
     "over_1_5": {
-      "status": "NOT_READY",
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
       "checks": {
-        "training_sample": false,
+        "training_sample": true,
         "holdout_sample": true,
-        "calibrated_holdout_available": false,
-        "positive_brier_skill": false,
-        "calibration_gap": false,
-        "expected_calibration_error": false,
-        "maximum_calibration_error": false
+        "calibrated_holdout_available": true,
+        "positive_brier_skill": true,
+        "calibration_gap": true,
+        "expected_calibration_error": true,
+        "maximum_calibration_error": true
       },
-      "failedChecks": [
-        "training_sample",
-        "calibrated_holdout_available",
-        "positive_brier_skill",
-        "calibration_gap",
-        "expected_calibration_error",
-        "maximum_calibration_error"
-      ],
-      "trainingSelections": 73,
-      "holdoutSelections": 93,
-      "calibratedHoldout": null
+      "failedChecks": [],
+      "trainingSelections": 145,
+      "holdoutSelections": 91,
+      "calibratedHoldout": {
+        "observations": 91,
+        "brierScore": 0.1303,
+        "meanPredictedProbability": 0.8583,
+        "observedSuccessRate": 0.8462,
+        "absoluteCalibrationGap": 0.0122,
+        "expectedCalibrationError": 0.0122,
+        "maximumCalibrationError": 0.0122,
+        "logLoss": 0.4298,
+        "referenceBrierScore": 0.1323,
+        "brierSkillScore": 0.0151
+      }
     },
     "home_team_to_score": {
       "status": "NOT_READY",
       "checks": {
-        "training_sample": false,
+        "training_sample": true,
         "holdout_sample": true,
-        "calibrated_holdout_available": false,
+        "calibrated_holdout_available": true,
         "positive_brier_skill": false,
         "calibration_gap": false,
         "expected_calibration_error": false,
         "maximum_calibration_error": false
       },
       "failedChecks": [
-        "training_sample",
-        "calibrated_holdout_available",
         "positive_brier_skill",
         "calibration_gap",
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 70,
-      "holdoutSelections": 88,
-      "calibratedHoldout": null
+      "trainingSelections": 154,
+      "holdoutSelections": 89,
+      "calibratedHoldout": {
+        "observations": 89,
+        "brierScore": 0.1281,
+        "meanPredictedProbability": 0.7891,
+        "observedSuccessRate": 0.8652,
+        "absoluteCalibrationGap": 0.0761,
+        "expectedCalibrationError": 0.1487,
+        "maximumCalibrationError": 0.1569,
+        "logLoss": 0.4301,
+        "referenceBrierScore": 0.123,
+        "brierSkillScore": -0.0417
+      }
     },
     "away_team_to_score": {
       "status": "NOT_READY",
@@ -87,8 +100,8 @@
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 43,
-      "holdoutSelections": 41,
+      "trainingSelections": 72,
+      "holdoutSelections": 36,
       "calibratedHoldout": null
     },
     "btts": {
@@ -111,8 +124,8 @@
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 3,
-      "holdoutSelections": 5,
+      "trainingSelections": 7,
+      "holdoutSelections": 6,
       "calibratedHoldout": null
     },
     "straight_win": {
@@ -135,8 +148,8 @@
         "expected_calibration_error",
         "maximum_calibration_error"
       ],
-      "trainingSelections": 3,
-      "holdoutSelections": 11,
+      "trainingSelections": 6,
+      "holdoutSelections": 10,
       "calibratedHoldout": null
     }
   },
@@ -167,8 +180,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 29,
-          "holdoutSelections": 8,
+          "trainingSelections": 37,
+          "holdoutSelections": 14,
           "calibratedHoldout": null
         },
         "home_team_to_score": {
@@ -191,8 +204,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 26,
-          "holdoutSelections": 8,
+          "trainingSelections": 34,
+          "holdoutSelections": 10,
           "calibratedHoldout": null
         },
         "away_team_to_score": {
@@ -215,8 +228,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 16,
-          "holdoutSelections": 4,
+          "trainingSelections": 23,
+          "holdoutSelections": 5,
           "calibratedHoldout": null
         },
         "btts": {
@@ -264,7 +277,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 1,
+          "holdoutSelections": 2,
           "calibratedHoldout": null
         }
       },
@@ -296,8 +309,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 23,
-          "holdoutSelections": 7,
+          "trainingSelections": 34,
+          "holdoutSelections": 13,
           "calibratedHoldout": null
         },
         "home_team_to_score": {
@@ -320,8 +333,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 21,
-          "holdoutSelections": 5,
+          "trainingSelections": 32,
+          "holdoutSelections": 10,
           "calibratedHoldout": null
         },
         "away_team_to_score": {
@@ -344,7 +357,7 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 17,
+          "trainingSelections": 23,
           "holdoutSelections": 8,
           "calibratedHoldout": null
         },
@@ -369,7 +382,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 2,
+          "holdoutSelections": 3,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -393,7 +406,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 1,
+          "holdoutSelections": 2,
           "calibratedHoldout": null
         }
       },
@@ -425,8 +438,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 33,
-          "holdoutSelections": 8,
+          "trainingSelections": 43,
+          "holdoutSelections": 9,
           "calibratedHoldout": null
         },
         "home_team_to_score": {
@@ -449,8 +462,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 31,
-          "holdoutSelections": 10,
+          "trainingSelections": 53,
+          "holdoutSelections": 15,
           "calibratedHoldout": null
         },
         "away_team_to_score": {
@@ -473,8 +486,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 15,
-          "holdoutSelections": 4,
+          "trainingSelections": 14,
+          "holdoutSelections": 6,
           "calibratedHoldout": null
         },
         "btts": {
@@ -498,7 +511,7 @@
             "maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0,
+          "holdoutSelections": 1,
           "calibratedHoldout": null
         },
         "straight_win": {
@@ -554,8 +567,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 45,
-          "holdoutSelections": 13,
+          "trainingSelections": 65,
+          "holdoutSelections": 21,
           "calibratedHoldout": null
         },
         "home_team_to_score": {
@@ -578,8 +591,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 43,
-          "holdoutSelections": 14,
+          "trainingSelections": 68,
+          "holdoutSelections": 21,
           "calibratedHoldout": null
         },
         "away_team_to_score": {
@@ -602,8 +615,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 16,
-          "holdoutSelections": 4,
+          "trainingSelections": 23,
+          "holdoutSelections": 6,
           "calibratedHoldout": null
         },
         "btts": {
@@ -626,8 +639,8 @@
             "expected_calibration_error",
             "maximum_calibration_error"
           ],
-          "trainingSelections": 4,
-          "holdoutSelections": 1,
+          "trainingSelections": 6,
+          "holdoutSelections": 2,
           "calibratedHoldout": null
         },
         "straight_win": {
