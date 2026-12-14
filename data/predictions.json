@@ -10,292 +10,13 @@
     "head_to_head_context",
     "provider_data_availability"
   ],
-  "fixtureCount": 42,
+  "fixtureCount": 41,
   "historyCount": 2235,
   "calibrationModelVersion": "vbi-poisson-2026-12-14.2",
   "predictions": [
     {
-      "fixtureId": 19722058,
-      "date": "2026-12-14 20:00:00",
-      "league": "Premier League",
-      "country": null,
-      "home": "Hull City",
-      "away": "Tottenham Hotspur",
-      "status": "ESTIMATED",
-      "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.2",
-        "appliedMarkets": [
-          "over_1_5",
-          "over_2_5",
-          "under_2_5",
-          "under_3_5",
-          "either_team_to_score",
-          "away_team_to_score",
-          "btts",
-          "straight_win"
-        ],
-        "uncalibratedMarkets": [
-          "home_team_to_score"
-        ]
-      },
-      "sample": {
-        "home_all": 8,
-        "away_all": 8,
-        "home_at_home": 5,
-        "away_away": 5
-      },
-      "expectedGoals": {
-        "home": 0.923,
-        "away": 1.085
-      },
-      "matchOutcomeProbabilities": {
-        "homeWin": 0.415504,
-        "draw": 0.285692,
-        "awayWin": 0.298804,
-        "sum": 1.0
-      },
-      "eloModel": {
-        "homeRating": 1532.28,
-        "awayRating": 1474.84,
-        "ratingDifference": 57.43,
-        "expectedHomeScore": 0.662846,
-        "homeMatches": 14,
-        "awayMatches": 75,
-        "competition": 8,
-        "method": "league-scoped chronological Elo; K=20; 60-point home advantage",
-        "applied": true,
-        "affectsMarkets": [
-          "straight_win"
-        ],
-        "blendWeight": 0.35,
-        "homeWinComponent": 0.52,
-        "awayWinComponent": 0.194308
-      },
-      "marketPriorModel": {
-        "method": "team-form Poisson blended with league outcome and BTTS base rates",
-        "applied": true,
-        "outcomePriorsApplied": true,
-        "formEvidenceMatches": 8,
-        "leaguePriorMatches": 4.0,
-        "outcomePriorMatches": 8.0,
-        "rawBttsProbability": 0.399,
-        "adjustedBttsProbability": 0.4473,
-        "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
-        "teamBttsFormRate": 0.45,
-        "teamBttsFormApplied": false,
-        "leagueBttsRate": 0.544,
-        "rawHomeWinProbability": 0.3045,
-        "adjustedHomeWinProbability": 0.4155,
-        "leagueHomeWinRate": 0.414
-      },
-      "teamScoringModel": {
-        "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
-        "leaguePriorSource": "competition",
-        "leagueHomeGoalsAverage": 1.509,
-        "leagueAwayGoalsAverage": 1.299,
-        "homePoissonProbability": 0.6026,
-        "awayPoissonProbability": 0.6621,
-        "homeVenueScoringRate": 1.0,
-        "awayVenueScoringRate": 0.6,
-        "priorMatches": 4
-      },
-      "form": {
-        "home": {
-          "matches": 8,
-          "goalsForAvg": 1.375,
-          "goalsAgainstAvg": 1.0,
-          "over15Rate": 0.75,
-          "over25Rate": 0.25,
-          "bttsRate": 0.5,
-          "cleanSheetRate": 0.25,
-          "failedToScoreRate": 0.25
-        },
-        "away": {
-          "matches": 8,
-          "goalsForAvg": 1.625,
-          "goalsAgainstAvg": 0.5,
-          "over15Rate": 0.875,
-          "over25Rate": 0.125,
-          "bttsRate": 0.375,
-          "cleanSheetRate": 0.5,
-          "failedToScoreRate": 0.125
-        },
-        "homeAtHome": {
-          "matches": 5,
-          "goalsForAvg": 1.6,
-          "goalsAgainstAvg": 1.2,
-          "over15Rate": 1.0,
-          "over25Rate": 0.4,
-          "bttsRate": 0.8,
-          "cleanSheetRate": 0.2,
-          "failedToScoreRate": 0.0
-        },
-        "awayAway": {
-          "matches": 5,
-          "goalsForAvg": 1.0,
-          "goalsAgainstAvg": 0.4,
-          "over15Rate": 0.6,
-          "over25Rate": 0.0,
-          "bttsRate": 0.2,
-          "cleanSheetRate": 0.6,
-          "failedToScoreRate": 0.4
-        }
-      },
-      "leagueBaseline": {
-        "matches": 760,
-        "goalsPerMatch": 2.808,
-        "homeGoalsPerMatch": 1.509,
-        "awayGoalsPerMatch": 1.299,
-        "over15Rate": 0.794,
-        "over25Rate": 0.544,
-        "bttsRate": 0.544,
-        "homeScoringRate": 0.751,
-        "awayScoringRate": 0.731,
-        "homeWinRate": 0.414,
-        "drawRate": 0.265,
-        "awayWinRate": 0.321,
-        "rawRates": {
-          "goalsPerMatch": 2.8,
-          "homeGoalsPerMatch": 1.504,
-          "awayGoalsPerMatch": 1.296,
-          "over15Rate": 0.793,
-          "over25Rate": 0.542,
-          "bttsRate": 0.543,
-          "homeScoringRate": 0.75,
-          "awayScoringRate": 0.732,
-          "homeWinRate": 0.413,
-          "drawRate": 0.266,
-          "awayWinRate": 0.321
-        },
-        "comparisonMatches": 1475,
-        "priorMatches": 20.0,
-        "shrinkageWeight": 0.0256,
-        "baselineMethod": "competition rates shrunk toward leave-one-league-out global rates",
-        "status": "AVAILABLE"
-      },
-      "headToHead": {
-        "matches": 0,
-        "status": "NO_RECENT_H2H"
-      },
-      "dataAvailability": {
-        "statistics": false,
-        "statisticsCount": 0,
-        "xg": false,
-        "expectedLineups": false,
-        "expectedLineupsCount": 0,
-        "teamNews": false,
-        "sidelined": true,
-        "sidelinedCount": 8,
-        "lineups": true,
-        "lineupsCount": 22
-      },
-      "advancedStats": {
-        "homeXg": null,
-        "awayXg": null,
-        "homeXgot": null,
-        "awayXgot": null
-      },
-      "markets": {
-        "over_1_5": {
-          "probability": 0.7701,
-          "rawProbability": 0.5961,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.8,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "over_2_5": {
-          "probability": 0.5509,
-          "rawProbability": 0.3254,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_2_5": {
-          "probability": 0.4491,
-          "rawProbability": 0.6746,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "under_3_5": {
-          "probability": 0.6899,
-          "rawProbability": 0.8557,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "either_team_to_score": {
-          "probability": 0.9304,
-          "rawProbability": 0.8992,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.8,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "home_team_to_score": {
-          "probability": 0.703,
-          "rawProbability": 0.703,
-          "calibrationApplied": false,
-          "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.7,
-          "thresholdMet": true,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "away_team_to_score": {
-          "probability": 0.697,
-          "rawProbability": 0.6607,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "btts": {
-          "probability": 0.5255,
-          "rawProbability": 0.4473,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET"
-        },
-        "straight_win": {
-          "probability": 0.4224,
-          "rawProbability": 0.4155,
-          "calibrationApplied": true,
-          "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
-          "thresholdMet": false,
-          "modelValidated": false,
-          "decision": "NO BET",
-          "selection": "HOME",
-          "homeWinProbability": 0.4155,
-          "drawProbability": 0.2857,
-          "awayWinProbability": 0.2988,
-          "selectionProbability": 0.4224,
-          "rawSelectionProbability": 0.4155
-        }
-      }
-    },
-    {
       "fixtureId": 19735080,
+      "timestamp": 1797622200,
       "date": "2026-12-18 19:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -582,6 +303,7 @@
     },
     {
       "fixtureId": 19722051,
+      "timestamp": 1797683400,
       "date": "2026-12-19 12:30:00",
       "league": "Premier League",
       "country": null,
@@ -868,6 +590,7 @@
     },
     {
       "fixtureId": 19735072,
+      "timestamp": 1797690600,
       "date": "2026-12-19 14:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -1148,6 +871,7 @@
     },
     {
       "fixtureId": 19735075,
+      "timestamp": 1797690600,
       "date": "2026-12-19 14:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -1434,6 +1158,7 @@
     },
     {
       "fixtureId": 19735076,
+      "timestamp": 1797690600,
       "date": "2026-12-19 14:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -1714,6 +1439,7 @@
     },
     {
       "fixtureId": 19735078,
+      "timestamp": 1797690600,
       "date": "2026-12-19 14:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -2000,6 +1726,7 @@
     },
     {
       "fixtureId": 19722046,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -2280,6 +2007,7 @@
     },
     {
       "fixtureId": 19722048,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -2566,6 +2294,7 @@
     },
     {
       "fixtureId": 19722053,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -2846,6 +2575,7 @@
     },
     {
       "fixtureId": 19722710,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -3132,6 +2862,7 @@
     },
     {
       "fixtureId": 19722712,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -3418,6 +3149,7 @@
     },
     {
       "fixtureId": 19722713,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -3704,6 +3436,7 @@
     },
     {
       "fixtureId": 19722714,
+      "timestamp": 1797692400,
       "date": "2026-12-19 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -3990,6 +3723,7 @@
     },
     {
       "fixtureId": 19722047,
+      "timestamp": 1797701400,
       "date": "2026-12-19 17:30:00",
       "league": "Premier League",
       "country": null,
@@ -4276,6 +4010,7 @@
     },
     {
       "fixtureId": 19735079,
+      "timestamp": 1797701400,
       "date": "2026-12-19 17:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -4562,6 +4297,7 @@
     },
     {
       "fixtureId": 19722715,
+      "timestamp": 1797768000,
       "date": "2026-12-20 12:00:00",
       "league": "Premiership",
       "country": null,
@@ -4848,6 +4584,7 @@
     },
     {
       "fixtureId": 19722044,
+      "timestamp": 1797775200,
       "date": "2026-12-20 14:00:00",
       "league": "Premier League",
       "country": null,
@@ -5134,6 +4871,7 @@
     },
     {
       "fixtureId": 19722045,
+      "timestamp": 1797775200,
       "date": "2026-12-20 14:00:00",
       "league": "Premier League",
       "country": null,
@@ -5420,6 +5158,7 @@
     },
     {
       "fixtureId": 19722050,
+      "timestamp": 1797775200,
       "date": "2026-12-20 14:00:00",
       "league": "Premier League",
       "country": null,
@@ -5706,6 +5445,7 @@
     },
     {
       "fixtureId": 19722711,
+      "timestamp": 1797777000,
       "date": "2026-12-20 14:30:00",
       "league": "Premiership",
       "country": null,
@@ -5992,6 +5732,7 @@
     },
     {
       "fixtureId": 19735077,
+      "timestamp": 1797777000,
       "date": "2026-12-20 14:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -6278,6 +6019,7 @@
     },
     {
       "fixtureId": 19722052,
+      "timestamp": 1797784200,
       "date": "2026-12-20 16:30:00",
       "league": "Premier League",
       "country": null,
@@ -6564,6 +6306,7 @@
     },
     {
       "fixtureId": 19735074,
+      "timestamp": 1797784200,
       "date": "2026-12-20 16:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -6850,6 +6593,7 @@
     },
     {
       "fixtureId": 19735073,
+      "timestamp": 1797791400,
       "date": "2026-12-20 18:30:00",
       "league": "Bundesliga",
       "country": null,
@@ -7130,6 +6874,7 @@
     },
     {
       "fixtureId": 19722049,
+      "timestamp": 1797883200,
       "date": "2026-12-21 20:00:00",
       "league": "Premier League",
       "country": null,
@@ -7416,6 +7161,7 @@
     },
     {
       "fixtureId": 19722043,
+      "timestamp": 1798288200,
       "date": "2026-12-26 12:30:00",
       "league": "Premier League",
       "country": null,
@@ -7702,6 +7448,7 @@
     },
     {
       "fixtureId": 19722034,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -7988,6 +7735,7 @@
     },
     {
       "fixtureId": 19722037,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -8274,6 +8022,7 @@
     },
     {
       "fixtureId": 19722039,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -8560,6 +8309,7 @@
     },
     {
       "fixtureId": 19722040,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premier League",
       "country": null,
@@ -8846,6 +8596,7 @@
     },
     {
       "fixtureId": 19722704,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -9132,6 +8883,7 @@
     },
     {
       "fixtureId": 19722707,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -9418,6 +9170,7 @@
     },
     {
       "fixtureId": 19722708,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -9704,6 +9457,7 @@
     },
     {
       "fixtureId": 19722709,
+      "timestamp": 1798297200,
       "date": "2026-12-26 15:00:00",
       "league": "Premiership",
       "country": null,
@@ -9990,6 +9744,7 @@
     },
     {
       "fixtureId": 19722038,
+      "timestamp": 1798306200,
       "date": "2026-12-26 17:30:00",
       "league": "Premier League",
       "country": null,
@@ -10270,6 +10025,7 @@
     },
     {
       "fixtureId": 19722705,
+      "timestamp": 1798307100,
       "date": "2026-12-26 17:45:00",
       "league": "Premiership",
       "country": null,
@@ -10556,6 +10312,7 @@
     },
     {
       "fixtureId": 19722035,
+      "timestamp": 1798315200,
       "date": "2026-12-26 20:00:00",
       "league": "Premier League",
       "country": null,
@@ -10842,6 +10599,7 @@
     },
     {
       "fixtureId": 19722706,
+      "timestamp": 1798372800,
       "date": "2026-12-27 12:00:00",
       "league": "Premiership",
       "country": null,
@@ -11128,6 +10886,7 @@
     },
     {
       "fixtureId": 19722042,
+      "timestamp": 1798380000,
       "date": "2026-12-27 14:00:00",
       "league": "Premier League",
       "country": null,
@@ -11408,6 +11167,7 @@
     },
     {
       "fixtureId": 19722036,
+      "timestamp": 1798389000,
       "date": "2026-12-27 16:30:00",
       "league": "Premier League",
       "country": null,
@@ -11694,6 +11454,7 @@
     },
     {
       "fixtureId": 19722041,
+      "timestamp": 1798398000,
       "date": "2026-12-27 19:00:00",
       "league": "Premier League",
       "country": null,
