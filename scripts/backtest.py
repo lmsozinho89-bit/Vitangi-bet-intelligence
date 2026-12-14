@@ -604,6 +604,22 @@ def evaluate(history):
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
     skipped = 0
+
+    # Register every competition represented in the valid historical feed
+    # before attempting predictions. A sparse league may have no estimable
+    # fixtures yet, but it must remain visible to approval as NOT_READY rather
+    # than disappearing from the league denominator.
+    for historical_match in ordered:
+        league_key = (
+            historical_match.get("leagueId"),
+            historical_match.get("league") or "Unknown",
+        )
+        league_metadata.setdefault(league_key, {
+            "leagueId": league_key[0],
+            "league": league_key[1],
+        })
+        league_samples[league_key]  # materialize an empty per-league report
+
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
         prior = _prior_history(ordered, index, when)
