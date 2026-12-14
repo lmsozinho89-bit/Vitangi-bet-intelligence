@@ -147,6 +147,16 @@ def build_approval_report(backtest):
         "requiredMarkets": list(REQUIRED_MARKETS),
         "requirements": dict(REQUIREMENTS),
         "markets": assessments,
+        "marketReviewReadiness": market_review_readiness,
+        "marketSummary": {
+            "marketsEligibleForIndependentHumanReview": sum(
+                item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for item in assessments.values()
+            ),
+            "marketsNotReady": sum(
+                item["status"] == "NOT_READY" for item in assessments.values()
+            ),
+        },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,
         "leagueSummary": {
