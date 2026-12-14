@@ -420,6 +420,7 @@ def _threshold_for_market(market):
 
 def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, market, scaler):
     """Apply the same training-only market calibrator before its threshold."""
+    cutoff = _calendar_date(cutoff) if cutoff is not None else None
     training_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) < cutoff]
     holdout_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) >= cutoff]
     oof_training, fold_reports = _rolling_oof_calibrated_rows(training_dated)
@@ -528,7 +529,7 @@ def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.55, 0.60, 0.65, 0.7
     return report
 
 
-def _league_market_holdout(dated_rows, threshold_dated_rows, market):
+def _league_market_holdout(dated_rows, threshold_dated_rows, market="over_1_5"):
     """Evaluate league/market probabilities using calibration-before-threshold."""
     training, holdout, cutoff = _chronological_split(dated_rows)
     reference_rate = (sum(y for _, y in training) / len(training)) if training else None
