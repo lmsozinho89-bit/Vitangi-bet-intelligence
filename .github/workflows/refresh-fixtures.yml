@@ -1,5 +1,6 @@
 name: Refresh VBI football fixtures
 on:
+  # Editing this workflow on main also triggers an immediate provider refresh.
   push:
     branches: [main]
     paths:
