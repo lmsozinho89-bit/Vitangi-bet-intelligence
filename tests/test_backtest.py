@@ -2,10 +2,26 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _best_team_score_entry, _team_score_outcome, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
+from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
 class BacktestTests(unittest.TestCase):
+
+    def test_market_threshold_is_applied_after_training_only_calibration(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day), 0.82, 1 if day % 4 else 0)
+            for day in range(60)
+        ]
+        raw_threshold_rows = list(dated)
+        cutoff = start + timedelta(days=48)
+        scaler = {"intercept": -2.0, "slope": 0.5, "strength": 1.0}
+        evidence = _calibrated_threshold_evidence(
+            dated, raw_threshold_rows, cutoff, "over_1_5", scaler
+        )
+        self.assertGreater(evidence["rawHoldoutSelections"], 0)
+        self.assertEqual(evidence["holdout"], [])
+        self.assertEqual(evidence["threshold"], 0.80)
 
     def test_best_team_score_entry_selects_highest_probability_side(self):
         entry = _best_team_score_entry({
