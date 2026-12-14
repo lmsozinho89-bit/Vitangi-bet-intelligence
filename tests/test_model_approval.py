@@ -25,6 +25,13 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["failedChecks"], [])
 
 
+
+    def test_team_to_score_is_one_required_market_for_model_review(self):
+        from scripts.model_approval import REQUIRED_MARKETS
+        self.assertIn("team_to_score", REQUIRED_MARKETS)
+        self.assertNotIn("home_team_to_score", REQUIRED_MARKETS)
+        self.assertNotIn("away_team_to_score", REQUIRED_MARKETS)
+
     def test_ninety_nine_holdout_selections_are_not_enough(self):
         market = passing_market()
         market["thresholdSelectionHoldout"]["observations"] = 99
