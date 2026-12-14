@@ -107,6 +107,22 @@ def _recency_key(match):
     return float("-inf")
 
 
+def is_upcoming_fixture(fixture, now_timestamp=None):
+    """Fail closed for stale NS/TBD fixtures using the provider's kickoff epoch."""
+    if not isinstance(fixture, dict) or fixture.get("status") not in PREMATCH_STATUSES:
+        return False
+    timestamp = fixture.get("timestamp")
+    if not isinstance(timestamp, (int, float)) or isinstance(timestamp, bool) or not math.isfinite(timestamp):
+        timestamp = _recency_key(fixture)
+    if timestamp == float("-inf"):
+        return False
+    if now_timestamp is None:
+        now_timestamp = datetime.now(timezone.utc).timestamp()
+    if not isinstance(now_timestamp, (int, float)) or isinstance(now_timestamp, bool) or not math.isfinite(now_timestamp):
+        raise ValueError("now_timestamp must be a finite Unix timestamp.")
+    return float(timestamp) > float(now_timestamp)
+
+
 def team_matches(history, team, venue=None, team_id=None):
     found = []
     for match in history:
@@ -481,8 +497,9 @@ def main():
             calibration_report = {}
     results = []
     for fixture in fixtures:
-        # Never publish pre-match probabilities for fixtures already live or finished.
-        if fixture.get("status") in PREMATCH_STATUSES:
+        # Provider status can be stale between scheduled refreshes. Also enforce
+        # kickoff time so yesterday's NS fixture is never shown as an upcoming pick.
+        if is_upcoming_fixture(fixture):
             results.append({
                 "fixtureId": fixture.get("id"),
                 "date": fixture.get("date"),
