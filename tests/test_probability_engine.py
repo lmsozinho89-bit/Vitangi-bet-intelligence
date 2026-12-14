@@ -401,5 +401,37 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreaterEqual(outcomes["draw"], 0.0)
         self.assertGreaterEqual(outcomes["awayWin"], 0.0)
 
+    def test_away_team_score_blend_experiment_only_changes_away_market(self):
+        fixture = {"home": "Alpha", "away": "Beta"}
+        baseline = estimate_fixture(fixture, self.history, use_market_priors=True, use_elo=True)
+        lower_poisson = estimate_fixture(
+            fixture, self.history, use_market_priors=True, use_elo=True,
+            away_score_poisson_weight=0.50,
+        )
+        higher_poisson = estimate_fixture(
+            fixture, self.history, use_market_priors=True, use_elo=True,
+            away_score_poisson_weight=0.80,
+        )
+        self.assertEqual(baseline["teamScoringModel"]["awayPoissonBlendWeight"], 0.65)
+        self.assertEqual(lower_poisson["teamScoringModel"]["awayPoissonBlendWeight"], 0.50)
+        self.assertEqual(higher_poisson["teamScoringModel"]["awayPoissonBlendWeight"], 0.80)
+        self.assertEqual(
+            baseline["markets"]["home_team_to_score"]["probability"],
+            lower_poisson["markets"]["home_team_to_score"]["probability"],
+        )
+        for market in ("over_1_5", "over_2_5", "under_2_5", "under_3_5",
+                       "either_team_to_score", "btts", "straight_win"):
+            self.assertEqual(
+                baseline["markets"][market]["probability"],
+                lower_poisson["markets"][market]["probability"],
+                market,
+            )
+        self.assertNotEqual(
+            baseline["markets"]["away_team_to_score"]["rawProbability"],
+            lower_poisson["markets"]["away_team_to_score"]["rawProbability"],
+        )
+        self.assertGreaterEqual(lower_poisson["markets"]["away_team_to_score"]["probability"], 0.0)
+        self.assertLessEqual(lower_poisson["markets"]["away_team_to_score"]["probability"], 1.0)
+
 if __name__ == "__main__":
     unittest.main()
