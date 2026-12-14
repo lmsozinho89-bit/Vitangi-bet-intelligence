@@ -61,6 +61,20 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIn("venue rates", result["teamScoringModel"]["method"])
         self.assertEqual(result["teamScoringModel"]["priorMatches"], 4)
         prior_model = result["marketPriorModel"]
+        # BTTS is calculated from the joint scoreline distribution, not from
+        # venue-adjusted Team-to-Score marginals.
+        home_dist = poisson_probabilities(result["expectedGoals"]["home"])
+        away_dist = poisson_probabilities(result["expectedGoals"]["away"])
+        joint_btts = sum(
+            home_dist[i] * away_dist[j]
+            for i in range(1, len(home_dist))
+            for j in range(1, len(away_dist))
+        )
+        self.assertAlmostEqual(prior_model["rawBttsProbability"], joint_btts, places=4)
+        self.assertEqual(
+            prior_model["bttsProbabilitySource"],
+            "joint_independent_poisson_scoreline_distribution",
+        )
         self.assertGreaterEqual(
             prior_model["adjustedBttsProbability"],
             min(prior_model["rawBttsProbability"], prior_model["leagueBttsRate"]),
