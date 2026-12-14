@@ -9,6 +9,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/backtest-tests.yml"
+      - ".github/workflows/backtest-report.yml"
   pull_request:
     paths:
       - "scripts/**"
