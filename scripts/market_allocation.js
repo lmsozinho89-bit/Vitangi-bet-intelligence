@@ -1,6 +1,6 @@
 "use strict";
 
-const MAX_MARKETS_PER_FIXTURE = 1;
+const MAX_MARKETS_PER_FIXTURE = 2;
 
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
@@ -54,8 +54,10 @@ function allocateMarkets(predictions, config, thresholds) {
     });
   });
 
-  // Keep only the single strongest qualifying market for each fixture.
-  // Stable market priority breaks equal-probability ties.
+  // Merge duplicate fixture rows, then keep the two strongest distinct market
+  // candidates. Each candidate must pass its own configured and market minimum.
+  // Team to Score contributes only the higher-probability scoring side.
+  // Stable market priority breaks exact probability ties.
   const byFixture = new Map();
   candidates.forEach(candidate => {
     if (!byFixture.has(candidate.fixtureKey)) byFixture.set(candidate.fixtureKey, []);
