@@ -55,7 +55,8 @@ class ModelApprovalTests(unittest.TestCase):
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
             },
         }}})
-        self.assertEqual(result["status"], "NOT_READY")
+        self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(result["eligibleSides"], ["home_team_to_score"])
         self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
 
     def test_team_to_score_is_one_required_market(self):
@@ -267,7 +268,7 @@ class ModelApprovalTests(unittest.TestCase):
             report["marketReviewReadiness"]["btts"]["status"], "NOT_READY"
         )
         self.assertEqual(
-            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 3
+            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 2
         )
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
