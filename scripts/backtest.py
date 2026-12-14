@@ -636,6 +636,7 @@ def evaluate(history):
     variant_samples = {
         "poisson_plus_market_priors": defaultdict(list),
         "poisson_plus_elo": defaultdict(list),
+        "poisson_goal_priors_plus_elo_without_outcome_priors": defaultdict(list),
         "poisson_market_priors_and_elo": defaultdict(list),
     }
     variant_threshold_samples = {
