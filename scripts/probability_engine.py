@@ -287,7 +287,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     for market, probability in values.items():
         threshold = THRESHOLDS[market]
         threshold_met = probability >= threshold
-        model_validated = market_is_approved(market, fixture.get("leagueId"), activation or {}, approval_report or {})
+        approval_market = "team_to_score" if market in {"home_team_to_score", "away_team_to_score"} else market
+        model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
         qualified = threshold_met and model_validated
         entry = {
             "probability": round(probability, 4),
