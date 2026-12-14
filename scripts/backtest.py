@@ -82,6 +82,25 @@ def _wilson_interval(successes, observations, z=1.96):
     return [round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4)]
 
 
+def _variant_holdout_summary(dated_rows, threshold_dated_rows):
+    """Score each ablation on a date-disjoint final holdout using training-only base rate."""
+    training, holdout, cutoff = _chronological_split(dated_rows)
+    training_rate = sum(y for _, y in training) / len(training) if training else None
+    diagnostics = _calibration_diagnostics(holdout, reference_rate=training_rate)
+    threshold_holdout = [
+        (probability, outcome)
+        for date, probability, outcome in threshold_dated_rows
+        if cutoff is not None and _calendar_date(date) >= cutoff
+    ]
+    return {
+        "cutoff": cutoff.isoformat() if cutoff is not None else None,
+        "trainingObservations": len(training),
+        "holdout": diagnostics,
+        "thresholdHoldout": _summarize_threshold(threshold_holdout),
+        "status": "EVALUATED" if cutoff is not None else "INSUFFICIENT_DISTINCT_DATES",
+    }
+
+
 def _summarize_threshold(rows):
     """Summarize only historical predictions that met their market threshold."""
     count = len(rows)
@@ -526,6 +545,12 @@ def evaluate(history):
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
     }
+    variant_dated_samples = {
+        name: defaultdict(list) for name in variant_samples
+    }
+    variant_dated_threshold_samples = {
+        name: defaultdict(list) for name in variant_samples
+    }
     league_samples = defaultdict(lambda: defaultdict(list))
     league_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_dated_samples = defaultdict(lambda: defaultdict(list))
@@ -574,8 +599,14 @@ def evaluate(history):
                 )
                 variant_pair = (variant_probability, variant_result)
                 variant_samples[variant_name][market].append(variant_pair)
+                variant_dated_samples[variant_name][market].append(
+                    (when, variant_probability, variant_result)
+                )
                 if variant_probability >= float(variant_entry.get("minimum", 0.0)):
                     variant_threshold_samples[variant_name][market].append(variant_pair)
+                    variant_dated_threshold_samples[variant_name][market].append(
+                        (when, variant_probability, variant_result)
+                    )
             baseline_entry = baseline_prediction.get("markets", {}).get(market)
             if baseline_entry and baseline_entry.get("probability") is not None:
                 baseline_probability = float(baseline_entry["probability"])
@@ -773,6 +804,10 @@ def evaluate(history):
                         ) if variant_samples[variant_name][market] else None,
                         "thresholdPerformance": _summarize_threshold(
                             variant_threshold_samples[variant_name][market]
+                        ),
+                        "chronologicalHoldout": _variant_holdout_summary(
+                            variant_dated_samples[variant_name][market],
+                            variant_dated_threshold_samples[variant_name][market],
                         ),
                     }
                     for variant_name in variant_samples
