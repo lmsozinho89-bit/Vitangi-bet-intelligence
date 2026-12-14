@@ -71,3 +71,25 @@ test("null, non-finite and out-of-range probabilities are rejected", () => {
   }], config, thresholds);
   assert.equal(rows.length, 0);
 });
+
+test("duplicate provider fixture IDs still receive only one market allocation", () => {
+  const rows = allocateMarkets([
+    { fixtureId: 105, home: "Alpha", away: "Beta", markets: { over_1_5: { probability: 0.83 } } },
+    { fixture_id: 105, home: "Alpha", away: "Beta", markets: { btts: { probability: 0.88 } } },
+  ], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].fixtureKey, "id:105");
+  assert.equal(rows[0].item.key, "btts");
+});
+
+test("equal market probabilities use the documented stable market priority", () => {
+  const rows = allocateMarkets([{
+    fixtureId: 106, home: "Alpha", away: "Beta",
+    markets: {
+      over_1_5: { probability: 0.85 },
+      btts: { probability: 0.85 },
+    },
+  }], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+});
