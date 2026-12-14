@@ -260,9 +260,9 @@ def estimate_fixture(fixture, history, enrichment=None):
             "away": round(away_lambda, 3),
         },
         "matchOutcomeProbabilities": {
-            "homeWin": round(home_win, 4),
-            "draw": round(draw_probability, 4),
-            "awayWin": round(away_win, 4),
+            "homeWin": round(home_win, 6),
+            "draw": round(draw_probability, 6),
+            "awayWin": round(away_win, 6),
             "sum": round(home_win + draw_probability + away_win, 6),
         },
         "teamScoringModel": {
