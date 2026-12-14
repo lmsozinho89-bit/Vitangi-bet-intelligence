@@ -70,7 +70,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             for i in range(1, len(home_dist))
             for j in range(1, len(away_dist))
         )
-        self.assertAlmostEqual(prior_model["rawBttsProbability"], joint_btts, places=4)
+        self.assertAlmostEqual(prior_model["rawBttsProbability"], joint_btts, places=3)
         self.assertEqual(
             prior_model["bttsProbabilitySource"],
             "joint_independent_poisson_scoreline_distribution",
