@@ -12,7 +12,7 @@
   ],
   "fixtureCount": 42,
   "historyCount": 2235,
-  "calibrationModelVersion": "vbi-poisson-2026-12-14.1",
+  "calibrationModelVersion": "vbi-poisson-2026-12-14.2",
   "predictions": [
     {
       "fixtureId": 19722058,
@@ -23,7 +23,7 @@
       "away": "Tottenham Hotspur",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -69,7 +69,7 @@
         ],
         "blendWeight": 0.35,
         "homeWinComponent": 0.52,
-        "awayWinComponent": 0.1943
+        "awayWinComponent": 0.194308
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -251,8 +251,8 @@
           "rawProbability": 0.703,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -261,7 +261,7 @@
           "rawProbability": 0.6607,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -271,7 +271,7 @@
           "rawProbability": 0.4473,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -303,7 +303,7 @@
       "away": "Werder Bremen",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -348,8 +348,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.7675,
-        "awayWinComponent": 0.0265
+        "homeWinComponent": 0.767523,
+        "awayWinComponent": 0.026517
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -537,7 +537,7 @@
           "rawProbability": 0.9179,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -547,8 +547,8 @@
           "rawProbability": 0.6973,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -557,13 +557,13 @@
           "rawProbability": 0.6018,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6921,
+          "probability": 0.692,
           "rawProbability": 0.6298,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -575,7 +575,7 @@
           "homeWinProbability": 0.6298,
           "drawProbability": 0.206,
           "awayWinProbability": 0.1642,
-          "selectionProbability": 0.6921,
+          "selectionProbability": 0.692,
           "rawSelectionProbability": 0.6298
         }
       }
@@ -589,7 +589,7 @@
       "away": "Newcastle United",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -634,8 +634,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5263,
-        "awayWinComponent": 0.2074
+        "homeWinComponent": 0.526327,
+        "awayWinComponent": 0.207351
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -823,7 +823,7 @@
           "rawProbability": 0.794,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -833,8 +833,8 @@
           "rawProbability": 0.753,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -843,7 +843,7 @@
           "rawProbability": 0.5202,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -875,7 +875,7 @@
       "away": "Hamburger SV",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -920,8 +920,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5546,
-        "awayWinComponent": 0.2362
+        "homeWinComponent": 0.554608,
+        "awayWinComponent": 0.236212
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1103,7 +1103,7 @@
           "rawProbability": 0.8851,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1113,8 +1113,8 @@
           "rawProbability": 0.7348,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -1123,13 +1123,13 @@
           "rawProbability": 0.6788,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5747,
+          "probability": 0.5746,
           "rawProbability": 0.5339,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1141,7 +1141,7 @@
           "homeWinProbability": 0.5339,
           "drawProbability": 0.2092,
           "awayWinProbability": 0.2569,
-          "selectionProbability": 0.5747,
+          "selectionProbability": 0.5746,
           "rawSelectionProbability": 0.5339
         }
       }
@@ -1155,7 +1155,7 @@
       "away": "FC Köln",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -1200,8 +1200,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5112,
-        "awayWinComponent": 0.2473
+        "homeWinComponent": 0.511248,
+        "awayWinComponent": 0.24732
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1389,7 +1389,7 @@
           "rawProbability": 0.8355,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1399,8 +1399,8 @@
           "rawProbability": 0.7343,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -1409,7 +1409,7 @@
           "rawProbability": 0.6082,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1441,7 +1441,7 @@
       "away": "Paderborn",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -1486,8 +1486,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5085,
-        "awayWinComponent": 0.2635
+        "homeWinComponent": 0.508469,
+        "awayWinComponent": 0.263509
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1669,7 +1669,7 @@
           "rawProbability": 0.8738,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1679,7 +1679,7 @@
           "rawProbability": 0.5072,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1689,13 +1689,13 @@
           "rawProbability": 0.5079,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5606,
+          "probability": 0.5605,
           "rawProbability": 0.5228,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1707,7 +1707,7 @@
           "homeWinProbability": 0.5228,
           "drawProbability": 0.228,
           "awayWinProbability": 0.2492,
-          "selectionProbability": 0.5606,
+          "selectionProbability": 0.5605,
           "rawSelectionProbability": 0.5228
         }
       }
@@ -1721,7 +1721,7 @@
       "away": "Eintracht Frankfurt",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -1766,8 +1766,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6235,
-        "awayWinComponent": 0.178
+        "homeWinComponent": 0.623547,
+        "awayWinComponent": 0.177985
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -1955,7 +1955,7 @@
           "rawProbability": 0.9305,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -1965,8 +1965,8 @@
           "rawProbability": 0.6831,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -1975,13 +1975,13 @@
           "rawProbability": 0.6341,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6397,
+          "probability": 0.6396,
           "rawProbability": 0.5861,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1993,7 +1993,7 @@
           "homeWinProbability": 0.5861,
           "drawProbability": 0.1985,
           "awayWinProbability": 0.2154,
-          "selectionProbability": 0.6397,
+          "selectionProbability": 0.6396,
           "rawSelectionProbability": 0.5861
         }
       }
@@ -2007,7 +2007,7 @@
       "away": "Hull City",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -2052,8 +2052,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6154,
-        "awayWinComponent": 0.1258
+        "homeWinComponent": 0.615351,
+        "awayWinComponent": 0.125783
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2235,7 +2235,7 @@
           "rawProbability": 0.7745,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2245,8 +2245,8 @@
           "rawProbability": 0.7028,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -2255,13 +2255,13 @@
           "rawProbability": 0.5557,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5121,
+          "probability": 0.512,
           "rawProbability": 0.4849,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2273,7 +2273,7 @@
           "homeWinProbability": 0.4849,
           "drawProbability": 0.2589,
           "awayWinProbability": 0.2563,
-          "selectionProbability": 0.5121,
+          "selectionProbability": 0.512,
           "rawSelectionProbability": 0.4849
         }
       }
@@ -2287,7 +2287,7 @@
       "away": "Fulham",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -2332,8 +2332,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5365,
-        "awayWinComponent": 0.1787
+        "homeWinComponent": 0.536478,
+        "awayWinComponent": 0.178692
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2521,8 +2521,8 @@
           "rawProbability": 0.722,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -2531,7 +2531,7 @@
           "rawProbability": 0.6559,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2541,7 +2541,7 @@
           "rawProbability": 0.4281,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2573,7 +2573,7 @@
       "away": "Coventry City",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -2618,8 +2618,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6078,
-        "awayWinComponent": 0.1482
+        "homeWinComponent": 0.607823,
+        "awayWinComponent": 0.148173
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2801,7 +2801,7 @@
           "rawProbability": 0.7734,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2811,7 +2811,7 @@
           "rawProbability": 0.5727,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2821,7 +2821,7 @@
           "rawProbability": 0.4399,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -2853,7 +2853,7 @@
       "away": "Falkirk",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -2879,10 +2879,10 @@
         "away": 2.445
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.313743,
-        "draw": 0.200289,
-        "awayWin": 0.485643,
-        "sum": 0.999675
+        "homeWin": 0.313845,
+        "draw": 0.200354,
+        "awayWin": 0.485801,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1421.13,
@@ -2898,8 +2898,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3527,
-        "awayWinComponent": 0.447
+        "homeWinComponent": 0.352673,
+        "awayWinComponent": 0.447037
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -2915,7 +2915,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.1356,
-        "adjustedHomeWinProbability": 0.3137,
+        "adjustedHomeWinProbability": 0.3138,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3087,7 +3087,7 @@
           "rawProbability": 0.6504,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3097,7 +3097,7 @@
           "rawProbability": 0.8563,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3107,14 +3107,14 @@
           "rawProbability": 0.5637,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5131,
-          "rawProbability": 0.4856,
+          "probability": 0.5133,
+          "rawProbability": 0.4858,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3122,11 +3122,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.3137,
-          "drawProbability": 0.2003,
-          "awayWinProbability": 0.4856,
-          "selectionProbability": 0.5131,
-          "rawSelectionProbability": 0.4856
+          "homeWinProbability": 0.3138,
+          "drawProbability": 0.2004,
+          "awayWinProbability": 0.4858,
+          "selectionProbability": 0.5133,
+          "rawSelectionProbability": 0.4858
         }
       }
     },
@@ -3139,7 +3139,7 @@
       "away": "Dundee",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -3165,10 +3165,10 @@
         "away": 0.892
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.507209,
-        "draw": 0.243023,
-        "awayWin": 0.249443,
-        "sum": 0.999675
+        "homeWin": 0.507374,
+        "draw": 0.243102,
+        "awayWin": 0.249524,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1494.55,
@@ -3184,8 +3184,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5463,
-        "awayWinComponent": 0.2107
+        "homeWinComponent": 0.546303,
+        "awayWinComponent": 0.210675
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3201,7 +3201,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.5223,
-        "adjustedHomeWinProbability": 0.5072,
+        "adjustedHomeWinProbability": 0.5074,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3373,8 +3373,8 @@
           "rawProbability": 0.7497,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -3383,7 +3383,7 @@
           "rawProbability": 0.6463,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3393,14 +3393,14 @@
           "rawProbability": 0.4879,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5407,
-          "rawProbability": 0.5072,
+          "probability": 0.5409,
+          "rawProbability": 0.5074,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3408,11 +3408,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5072,
-          "drawProbability": 0.243,
-          "awayWinProbability": 0.2494,
-          "selectionProbability": 0.5407,
-          "rawSelectionProbability": 0.5072
+          "homeWinProbability": 0.5074,
+          "drawProbability": 0.2431,
+          "awayWinProbability": 0.2495,
+          "selectionProbability": 0.5409,
+          "rawSelectionProbability": 0.5074
         }
       }
     },
@@ -3425,7 +3425,7 @@
       "away": "St. Johnstone",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -3451,10 +3451,10 @@
         "away": 2.482
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.439769,
-        "draw": 0.209197,
-        "awayWin": 0.350709,
-        "sum": 0.999675
+        "homeWin": 0.439912,
+        "draw": 0.209265,
+        "awayWin": 0.350823,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1500.59,
@@ -3470,8 +3470,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5651,
-        "awayWinComponent": 0.2257
+        "homeWinComponent": 0.565148,
+        "awayWinComponent": 0.225654
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3487,7 +3487,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2945,
-        "adjustedHomeWinProbability": 0.4398,
+        "adjustedHomeWinProbability": 0.4399,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3659,7 +3659,7 @@
           "rawProbability": 0.8302,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3669,7 +3669,7 @@
           "rawProbability": 0.8584,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3679,14 +3679,14 @@
           "rawProbability": 0.6974,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4538,
-          "rawProbability": 0.4398,
+          "probability": 0.454,
+          "rawProbability": 0.4399,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3694,11 +3694,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4398,
-          "drawProbability": 0.2092,
-          "awayWinProbability": 0.3507,
-          "selectionProbability": 0.4538,
-          "rawSelectionProbability": 0.4398
+          "homeWinProbability": 0.4399,
+          "drawProbability": 0.2093,
+          "awayWinProbability": 0.3508,
+          "selectionProbability": 0.454,
+          "rawSelectionProbability": 0.4399
         }
       }
     },
@@ -3711,7 +3711,7 @@
       "away": "Kilmarnock",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -3737,10 +3737,10 @@
         "away": 1.825
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.431133,
-        "draw": 0.227255,
-        "awayWin": 0.341287,
-        "sum": 0.999675
+        "homeWin": 0.431274,
+        "draw": 0.227329,
+        "awayWin": 0.341398,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1476.58,
@@ -3756,8 +3756,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5203,
-        "awayWinComponent": 0.2524
+        "homeWinComponent": 0.520299,
+        "awayWinComponent": 0.252447
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -3773,7 +3773,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.3162,
-        "adjustedHomeWinProbability": 0.4311,
+        "adjustedHomeWinProbability": 0.4313,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -3945,7 +3945,7 @@
           "rawProbability": 0.7826,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -3955,8 +3955,8 @@
           "rawProbability": 0.769,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -3965,14 +3965,14 @@
           "rawProbability": 0.6125,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4426,
-          "rawProbability": 0.4311,
+          "probability": 0.4428,
+          "rawProbability": 0.4313,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -3980,11 +3980,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4311,
+          "homeWinProbability": 0.4313,
           "drawProbability": 0.2273,
-          "awayWinProbability": 0.3413,
-          "selectionProbability": 0.4426,
-          "rawSelectionProbability": 0.4311
+          "awayWinProbability": 0.3414,
+          "selectionProbability": 0.4428,
+          "rawSelectionProbability": 0.4313
         }
       }
     },
@@ -3997,7 +3997,7 @@
       "away": "Tottenham Hotspur",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -4042,8 +4042,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5733,
-        "awayWinComponent": 0.1206
+        "homeWinComponent": 0.573309,
+        "awayWinComponent": 0.120583
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4231,7 +4231,7 @@
           "rawProbability": 0.6252,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -4241,7 +4241,7 @@
           "rawProbability": 0.5567,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -4251,7 +4251,7 @@
           "rawProbability": 0.383,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -4283,7 +4283,7 @@
       "away": "Borussia Dortmund",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -4328,8 +4328,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.317,
-        "awayWinComponent": 0.4452
+        "homeWinComponent": 0.316991,
+        "awayWinComponent": 0.445219
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4517,7 +4517,7 @@
           "rawProbability": 0.8597,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -4527,8 +4527,8 @@
           "rawProbability": 0.6799,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -4537,13 +4537,13 @@
           "rawProbability": 0.5478,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4396,
+          "probability": 0.4397,
           "rawProbability": 0.4288,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -4555,7 +4555,7 @@
           "homeWinProbability": 0.4288,
           "drawProbability": 0.2378,
           "awayWinProbability": 0.3334,
-          "selectionProbability": 0.4396,
+          "selectionProbability": 0.4397,
           "rawSelectionProbability": 0.4288
         }
       }
@@ -4569,7 +4569,7 @@
       "away": "Celtic",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -4595,10 +4595,10 @@
         "away": 1.651
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.279471,
-        "draw": 0.234802,
-        "awayWin": 0.485402,
-        "sum": 0.999675
+        "homeWin": 0.279562,
+        "draw": 0.234878,
+        "awayWin": 0.48556,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1417.94,
@@ -4614,8 +4614,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.1042,
-        "awayWinComponent": 0.661
+        "homeWinComponent": 0.104163,
+        "awayWinComponent": 0.661035
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -4631,7 +4631,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2977,
-        "adjustedHomeWinProbability": 0.2795,
+        "adjustedHomeWinProbability": 0.2796,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -4803,8 +4803,8 @@
           "rawProbability": 0.7101,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -4813,7 +4813,7 @@
           "rawProbability": 0.788,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -4823,14 +4823,14 @@
           "rawProbability": 0.5689,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5128,
-          "rawProbability": 0.4854,
+          "probability": 0.5129,
+          "rawProbability": 0.4856,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -4838,11 +4838,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.2795,
-          "drawProbability": 0.2348,
-          "awayWinProbability": 0.4854,
-          "selectionProbability": 0.5128,
-          "rawSelectionProbability": 0.4854
+          "homeWinProbability": 0.2796,
+          "drawProbability": 0.2349,
+          "awayWinProbability": 0.4856,
+          "selectionProbability": 0.5129,
+          "rawSelectionProbability": 0.4856
         }
       }
     },
@@ -4855,7 +4855,7 @@
       "away": "Crystal Palace",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -4900,8 +4900,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5126,
-        "awayWinComponent": 0.2295
+        "homeWinComponent": 0.512643,
+        "awayWinComponent": 0.229451
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5089,8 +5089,8 @@
           "rawProbability": 0.7073,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -5099,8 +5099,8 @@
           "rawProbability": 0.6829,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -5109,7 +5109,7 @@
           "rawProbability": 0.5474,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5141,7 +5141,7 @@
       "away": "Everton",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -5186,8 +5186,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4583,
-        "awayWinComponent": 0.2831
+        "homeWinComponent": 0.458282,
+        "awayWinComponent": 0.283124
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5375,8 +5375,8 @@
           "rawProbability": 0.7106,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -5385,7 +5385,7 @@
           "rawProbability": 0.5866,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5395,7 +5395,7 @@
           "rawProbability": 0.4714,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5427,7 +5427,7 @@
       "away": "Ipswich Town",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -5472,8 +5472,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.7208,
-        "awayWinComponent": 0.0723
+        "homeWinComponent": 0.720833,
+        "awayWinComponent": 0.072327
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5661,7 +5661,7 @@
           "rawProbability": 0.8698,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5671,7 +5671,7 @@
           "rawProbability": 0.5567,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5681,13 +5681,13 @@
           "rawProbability": 0.489,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.7004,
+          "probability": 0.7003,
           "rawProbability": 0.6368,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -5699,7 +5699,7 @@
           "homeWinProbability": 0.6368,
           "drawProbability": 0.2068,
           "awayWinProbability": 0.1563,
-          "selectionProbability": 0.7004,
+          "selectionProbability": 0.7003,
           "rawSelectionProbability": 0.6368
         }
       }
@@ -5713,7 +5713,7 @@
       "away": "Hearts",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -5739,10 +5739,10 @@
         "away": 1.935
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.487237,
-        "draw": 0.211492,
-        "awayWin": 0.300945,
-        "sum": 0.999675
+        "homeWin": 0.487395,
+        "draw": 0.211561,
+        "awayWin": 0.301043,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1692.65,
@@ -5758,8 +5758,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5252,
-        "awayWinComponent": 0.2633
+        "homeWinComponent": 0.525199,
+        "awayWinComponent": 0.263309
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -5775,7 +5775,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4836,
-        "adjustedHomeWinProbability": 0.4872,
+        "adjustedHomeWinProbability": 0.4874,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -5947,7 +5947,7 @@
           "rawProbability": 0.9077,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5957,7 +5957,7 @@
           "rawProbability": 0.8578,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -5967,14 +5967,14 @@
           "rawProbability": 0.6969,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5151,
-          "rawProbability": 0.4872,
+          "probability": 0.5153,
+          "rawProbability": 0.4874,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -5982,11 +5982,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4872,
-          "drawProbability": 0.2115,
-          "awayWinProbability": 0.3009,
-          "selectionProbability": 0.5151,
-          "rawSelectionProbability": 0.4872
+          "homeWinProbability": 0.4874,
+          "drawProbability": 0.2116,
+          "awayWinProbability": 0.301,
+          "selectionProbability": 0.5153,
+          "rawSelectionProbability": 0.4874
         }
       }
     },
@@ -5999,7 +5999,7 @@
       "away": "VfB Stuttgart",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -6044,8 +6044,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4787,
-        "awayWinComponent": 0.2805
+        "homeWinComponent": 0.478653,
+        "awayWinComponent": 0.280477
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6233,7 +6233,7 @@
           "rawProbability": 0.8365,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -6243,8 +6243,8 @@
           "rawProbability": 0.7373,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -6253,13 +6253,13 @@
           "rawProbability": 0.6113,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4457,
+          "probability": 0.4458,
           "rawProbability": 0.4336,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6271,7 +6271,7 @@
           "homeWinProbability": 0.4336,
           "drawProbability": 0.2409,
           "awayWinProbability": 0.3256,
-          "selectionProbability": 0.4457,
+          "selectionProbability": 0.4458,
           "rawSelectionProbability": 0.4336
         }
       }
@@ -6285,7 +6285,7 @@
       "away": "Manchester United",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -6330,8 +6330,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.709,
-        "awayWinComponent": 0.0772
+        "homeWinComponent": 0.70895,
+        "awayWinComponent": 0.077246
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6519,7 +6519,7 @@
           "rawProbability": 0.9008,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -6529,7 +6529,7 @@
           "rawProbability": 0.5628,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -6539,13 +6539,13 @@
           "rawProbability": 0.4906,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6856,
+          "probability": 0.6855,
           "rawProbability": 0.6242,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6557,7 +6557,7 @@
           "homeWinProbability": 0.6242,
           "drawProbability": 0.2138,
           "awayWinProbability": 0.162,
-          "selectionProbability": 0.6856,
+          "selectionProbability": 0.6855,
           "rawSelectionProbability": 0.6242
         }
       }
@@ -6571,7 +6571,7 @@
       "away": "TSG Hoffenheim",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -6616,8 +6616,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.2947,
-        "awayWinComponent": 0.4426
+        "homeWinComponent": 0.294666,
+        "awayWinComponent": 0.442606
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -6805,8 +6805,8 @@
           "rawProbability": 0.7279,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -6815,8 +6815,8 @@
           "rawProbability": 0.6763,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -6825,7 +6825,7 @@
           "rawProbability": 0.5127,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -6857,7 +6857,7 @@
       "away": "Borussia Mönchengladbach",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -6902,8 +6902,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5201,
-        "awayWinComponent": 0.2152
+        "homeWinComponent": 0.520085,
+        "awayWinComponent": 0.215191
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7085,7 +7085,7 @@
           "rawProbability": 0.5339,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7095,8 +7095,8 @@
           "rawProbability": 0.7705,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -7105,7 +7105,7 @@
           "rawProbability": 0.4963,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7137,7 +7137,7 @@
       "away": "Aston Villa",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -7182,8 +7182,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.405,
-        "awayWinComponent": 0.3675
+        "homeWinComponent": 0.405012,
+        "awayWinComponent": 0.367514
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7371,7 +7371,7 @@
           "rawProbability": 0.7927,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7381,7 +7381,7 @@
           "rawProbability": 0.9024,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7391,7 +7391,7 @@
           "rawProbability": 0.6692,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7423,7 +7423,7 @@
       "away": "Leeds United",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -7468,8 +7468,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.48,
-        "awayWinComponent": 0.2455
+        "homeWinComponent": 0.480034,
+        "awayWinComponent": 0.245544
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7657,8 +7657,8 @@
           "rawProbability": 0.7393,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -7667,7 +7667,7 @@
           "rawProbability": 0.5583,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7677,7 +7677,7 @@
           "rawProbability": 0.4803,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7709,7 +7709,7 @@
       "away": "AFC Bournemouth",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -7754,8 +7754,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3382,
-        "awayWinComponent": 0.4263
+        "homeWinComponent": 0.33823,
+        "awayWinComponent": 0.42628
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -7943,7 +7943,7 @@
           "rawProbability": 0.8813,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7953,8 +7953,8 @@
           "rawProbability": 0.743,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -7963,7 +7963,7 @@
           "rawProbability": 0.5725,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -7995,7 +7995,7 @@
       "away": "Brentford",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -8040,8 +8040,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.1768,
-        "awayWinComponent": 0.5801
+        "homeWinComponent": 0.176832,
+        "awayWinComponent": 0.580106
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8229,8 +8229,8 @@
           "rawProbability": 0.7031,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -8239,7 +8239,7 @@
           "rawProbability": 0.8235,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8249,7 +8249,7 @@
           "rawProbability": 0.558,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8281,7 +8281,7 @@
       "away": "Brighton & Hove Albion",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -8326,8 +8326,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.2863,
-        "awayWinComponent": 0.3972
+        "homeWinComponent": 0.286297,
+        "awayWinComponent": 0.397239
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8515,7 +8515,7 @@
           "rawProbability": 0.6373,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8525,7 +8525,7 @@
           "rawProbability": 0.4664,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8535,7 +8535,7 @@
           "rawProbability": 0.362,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8567,7 +8567,7 @@
       "away": "Sunderland",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -8612,8 +8612,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4762,
-        "awayWinComponent": 0.2543
+        "homeWinComponent": 0.476178,
+        "awayWinComponent": 0.254252
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8801,7 +8801,7 @@
           "rawProbability": 0.7605,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8811,7 +8811,7 @@
           "rawProbability": 0.6086,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8821,7 +8821,7 @@
           "rawProbability": 0.4727,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -8853,7 +8853,7 @@
       "away": "Aberdeen",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -8879,10 +8879,10 @@
         "away": 1.909
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.449563,
-        "draw": 0.220312,
-        "awayWin": 0.3298,
-        "sum": 0.999675
+        "homeWin": 0.449709,
+        "draw": 0.220384,
+        "awayWin": 0.329907,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1437.77,
@@ -8898,8 +8898,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5027,
-        "awayWinComponent": 0.2769
+        "homeWinComponent": 0.502743,
+        "awayWinComponent": 0.276945
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -8915,7 +8915,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.3919,
-        "adjustedHomeWinProbability": 0.4496,
+        "adjustedHomeWinProbability": 0.4497,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9087,7 +9087,7 @@
           "rawProbability": 0.871,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9097,7 +9097,7 @@
           "rawProbability": 0.8164,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9107,14 +9107,14 @@
           "rawProbability": 0.6626,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4665,
-          "rawProbability": 0.4496,
+          "probability": 0.4667,
+          "rawProbability": 0.4497,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9122,11 +9122,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4496,
-          "drawProbability": 0.2203,
-          "awayWinProbability": 0.3298,
-          "selectionProbability": 0.4665,
-          "rawSelectionProbability": 0.4496
+          "homeWinProbability": 0.4497,
+          "drawProbability": 0.2204,
+          "awayWinProbability": 0.3299,
+          "selectionProbability": 0.4667,
+          "rawSelectionProbability": 0.4497
         }
       }
     },
@@ -9139,7 +9139,7 @@
       "away": "Dundee United",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -9165,10 +9165,10 @@
         "away": 0.972
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.486019,
-        "draw": 0.244777,
-        "awayWin": 0.268879,
-        "sum": 0.999675
+        "homeWin": 0.486177,
+        "draw": 0.244857,
+        "awayWin": 0.268966,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1514.01,
@@ -9184,8 +9184,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.5143,
-        "awayWinComponent": 0.241
+        "homeWinComponent": 0.514262,
+        "awayWinComponent": 0.24096
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9201,7 +9201,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4916,
-        "adjustedHomeWinProbability": 0.486,
+        "adjustedHomeWinProbability": 0.4862,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9373,7 +9373,7 @@
           "rawProbability": 0.7826,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9383,7 +9383,7 @@
           "rawProbability": 0.6668,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9393,14 +9393,14 @@
           "rawProbability": 0.5005,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5136,
-          "rawProbability": 0.486,
+          "probability": 0.5137,
+          "rawProbability": 0.4862,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9408,11 +9408,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.486,
-          "drawProbability": 0.2448,
-          "awayWinProbability": 0.2689,
-          "selectionProbability": 0.5136,
-          "rawSelectionProbability": 0.486
+          "homeWinProbability": 0.4862,
+          "drawProbability": 0.2449,
+          "awayWinProbability": 0.269,
+          "selectionProbability": 0.5137,
+          "rawSelectionProbability": 0.4862
         }
       }
     },
@@ -9425,7 +9425,7 @@
       "away": "St. Mirren",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -9451,10 +9451,10 @@
         "away": 2.398
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.401734,
-        "draw": 0.210556,
-        "awayWin": 0.387385,
-        "sum": 0.999675
+        "homeWin": 0.401865,
+        "draw": 0.210624,
+        "awayWin": 0.387511,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1433.24,
@@ -9470,8 +9470,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.497,
-        "awayWinComponent": 0.2924
+        "homeWinComponent": 0.497028,
+        "awayWinComponent": 0.292416
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9487,7 +9487,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2508,
-        "adjustedHomeWinProbability": 0.4017,
+        "adjustedHomeWinProbability": 0.4019,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9659,7 +9659,7 @@
           "rawProbability": 0.7969,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9669,7 +9669,7 @@
           "rawProbability": 0.8536,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9679,14 +9679,14 @@
           "rawProbability": 0.6622,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4046,
-          "rawProbability": 0.4017,
+          "probability": 0.4048,
+          "rawProbability": 0.4019,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9694,11 +9694,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.4017,
+          "homeWinProbability": 0.4019,
           "drawProbability": 0.2106,
-          "awayWinProbability": 0.3874,
-          "selectionProbability": 0.4046,
-          "rawSelectionProbability": 0.4017
+          "awayWinProbability": 0.3875,
+          "selectionProbability": 0.4048,
+          "rawSelectionProbability": 0.4019
         }
       }
     },
@@ -9711,7 +9711,7 @@
       "away": "Motherwell",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -9737,10 +9737,10 @@
         "away": 1.085
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.657278,
-        "draw": 0.175399,
-        "awayWin": 0.166998,
-        "sum": 0.999675
+        "homeWin": 0.657492,
+        "draw": 0.175456,
+        "awayWin": 0.167053,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1696.23,
@@ -9756,8 +9756,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.7308,
-        "awayWinComponent": 0.0938
+        "homeWinComponent": 0.730825,
+        "awayWinComponent": 0.093777
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -9773,7 +9773,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.7854,
-        "adjustedHomeWinProbability": 0.6573,
+        "adjustedHomeWinProbability": 0.6575,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -9945,7 +9945,7 @@
           "rawProbability": 0.9419,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -9955,8 +9955,8 @@
           "rawProbability": 0.693,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -9965,14 +9965,14 @@
           "rawProbability": 0.6031,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.724,
-          "rawProbability": 0.6573,
+          "probability": 0.7241,
+          "rawProbability": 0.6575,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -9980,11 +9980,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.6573,
-          "drawProbability": 0.1754,
-          "awayWinProbability": 0.167,
-          "selectionProbability": 0.724,
-          "rawSelectionProbability": 0.6573
+          "homeWinProbability": 0.6575,
+          "drawProbability": 0.1755,
+          "awayWinProbability": 0.1671,
+          "selectionProbability": 0.7241,
+          "rawSelectionProbability": 0.6575
         }
       }
     },
@@ -9997,7 +9997,7 @@
       "away": "Liverpool",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -10042,8 +10042,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3803,
-        "awayWinComponent": 0.3577
+        "homeWinComponent": 0.380274,
+        "awayWinComponent": 0.357708
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10225,7 +10225,7 @@
           "rawProbability": 0.7981,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -10235,8 +10235,8 @@
           "rawProbability": 0.7417,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -10245,13 +10245,13 @@
           "rawProbability": 0.5443,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3951,
+          "probability": 0.3952,
           "rawProbability": 0.3944,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10263,7 +10263,7 @@
           "homeWinProbability": 0.3944,
           "drawProbability": 0.262,
           "awayWinProbability": 0.3436,
-          "selectionProbability": 0.3951,
+          "selectionProbability": 0.3952,
           "rawSelectionProbability": 0.3944
         }
       }
@@ -10277,7 +10277,7 @@
       "away": "Rangers",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -10303,10 +10303,10 @@
         "away": 2.33
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.285502,
-        "draw": 0.212722,
-        "awayWin": 0.501451,
-        "sum": 0.999675
+        "homeWin": 0.285595,
+        "draw": 0.212791,
+        "awayWin": 0.501614,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1441.2,
@@ -10322,8 +10322,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.143,
-        "awayWinComponent": 0.6443
+        "homeWinComponent": 0.142986,
+        "awayWinComponent": 0.644292
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10339,7 +10339,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.2745,
-        "adjustedHomeWinProbability": 0.2855,
+        "adjustedHomeWinProbability": 0.2856,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -10511,7 +10511,7 @@
           "rawProbability": 0.8451,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -10521,7 +10521,7 @@
           "rawProbability": 0.8883,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -10531,14 +10531,14 @@
           "rawProbability": 0.6674,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5334,
-          "rawProbability": 0.5015,
+          "probability": 0.5336,
+          "rawProbability": 0.5016,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -10546,11 +10546,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "AWAY",
-          "homeWinProbability": 0.2855,
-          "drawProbability": 0.2127,
-          "awayWinProbability": 0.5015,
-          "selectionProbability": 0.5334,
-          "rawSelectionProbability": 0.5015
+          "homeWinProbability": 0.2856,
+          "drawProbability": 0.2128,
+          "awayWinProbability": 0.5016,
+          "selectionProbability": 0.5336,
+          "rawSelectionProbability": 0.5016
         }
       }
     },
@@ -10563,7 +10563,7 @@
       "away": "Manchester City",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -10608,8 +10608,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.2603,
-        "awayWinComponent": 0.4752
+        "homeWinComponent": 0.260278,
+        "awayWinComponent": 0.47523
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10797,7 +10797,7 @@
           "rawProbability": 0.6393,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -10807,7 +10807,7 @@
           "rawProbability": 0.7985,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -10817,13 +10817,13 @@
           "rawProbability": 0.5254,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4146,
+          "probability": 0.4147,
           "rawProbability": 0.4095,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10835,7 +10835,7 @@
           "homeWinProbability": 0.326,
           "drawProbability": 0.2645,
           "awayWinProbability": 0.4095,
-          "selectionProbability": 0.4146,
+          "selectionProbability": 0.4147,
           "rawSelectionProbability": 0.4095
         }
       }
@@ -10849,7 +10849,7 @@
       "away": "Hibernian",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -10875,10 +10875,10 @@
         "away": 1.641
       },
       "matchOutcomeProbabilities": {
-        "homeWin": 0.527373,
-        "draw": 0.222612,
-        "awayWin": 0.24969,
-        "sum": 0.999675
+        "homeWin": 0.527544,
+        "draw": 0.222685,
+        "awayWin": 0.249771,
+        "sum": 1.0
       },
       "eloModel": {
         "homeRating": 1659.49,
@@ -10894,8 +10894,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.6677,
-        "awayWinComponent": 0.1097
+        "homeWinComponent": 0.667731,
+        "awayWinComponent": 0.109657
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -10911,7 +10911,7 @@
         "teamBttsFormApplied": false,
         "leagueBttsRate": 0.539,
         "rawHomeWinProbability": 0.4536,
-        "adjustedHomeWinProbability": 0.5274,
+        "adjustedHomeWinProbability": 0.5275,
         "leagueHomeWinRate": 0.45
       },
       "teamScoringModel": {
@@ -11083,7 +11083,7 @@
           "rawProbability": 0.8757,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -11093,8 +11093,8 @@
           "rawProbability": 0.7479,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -11103,14 +11103,14 @@
           "rawProbability": 0.6407,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5664,
-          "rawProbability": 0.5274,
+          "probability": 0.5666,
+          "rawProbability": 0.5275,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
           "minimum": 0.7,
@@ -11118,11 +11118,11 @@
           "modelValidated": false,
           "decision": "NO BET",
           "selection": "HOME",
-          "homeWinProbability": 0.5274,
-          "drawProbability": 0.2226,
-          "awayWinProbability": 0.2497,
-          "selectionProbability": 0.5664,
-          "rawSelectionProbability": 0.5274
+          "homeWinProbability": 0.5275,
+          "drawProbability": 0.2227,
+          "awayWinProbability": 0.2498,
+          "selectionProbability": 0.5666,
+          "rawSelectionProbability": 0.5275
         }
       }
     },
@@ -11135,7 +11135,7 @@
       "away": "Chelsea",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -11180,8 +11180,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.3621,
-        "awayWinComponent": 0.3959
+        "homeWinComponent": 0.362103,
+        "awayWinComponent": 0.395855
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11363,7 +11363,7 @@
           "rawProbability": 0.7804,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -11373,8 +11373,8 @@
           "rawProbability": 0.7687,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -11383,13 +11383,13 @@
           "rawProbability": 0.6459,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3939,
+          "probability": 0.394,
           "rawProbability": 0.3935,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11401,7 +11401,7 @@
           "homeWinProbability": 0.3935,
           "drawProbability": 0.242,
           "awayWinProbability": 0.3645,
-          "selectionProbability": 0.3939,
+          "selectionProbability": 0.394,
           "rawSelectionProbability": 0.3935
         }
       }
@@ -11415,7 +11415,7 @@
       "away": "Nottingham Forest",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -11460,8 +11460,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.4802,
-        "awayWinComponent": 0.2703
+        "homeWinComponent": 0.480166,
+        "awayWinComponent": 0.27025
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11649,7 +11649,7 @@
           "rawProbability": 0.7538,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -11659,8 +11659,8 @@
           "rawProbability": 0.7479,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -11669,7 +11669,7 @@
           "rawProbability": 0.6062,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
@@ -11701,7 +11701,7 @@
       "away": "Arsenal",
       "status": "ESTIMATED",
       "calibration": {
-        "modelVersion": "vbi-poisson-2026-12-14.1",
+        "modelVersion": "vbi-poisson-2026-12-14.2",
         "appliedMarkets": [
           "over_1_5",
           "over_2_5",
@@ -11746,8 +11746,8 @@
           "straight_win"
         ],
         "blendWeight": 0.35,
-        "homeWinComponent": 0.0983,
-        "awayWinComponent": 0.6459
+        "homeWinComponent": 0.098275,
+        "awayWinComponent": 0.645899
       },
       "marketPriorModel": {
         "method": "team-form Poisson blended with league outcome and BTTS base rates",
@@ -11935,8 +11935,8 @@
           "rawProbability": 0.7171,
           "calibrationApplied": false,
           "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
-          "minimum": 0.75,
-          "thresholdMet": false,
+          "minimum": 0.7,
+          "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
         },
@@ -11945,7 +11945,7 @@
           "rawProbability": 0.8291,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.75,
+          "minimum": 0.7,
           "thresholdMet": true,
           "modelValidated": false,
           "decision": "NO BET"
@@ -11955,7 +11955,7 @@
           "rawProbability": 0.5469,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
-          "minimum": 0.7,
+          "minimum": 0.65,
           "thresholdMet": false,
           "modelValidated": false,
           "decision": "NO BET"
