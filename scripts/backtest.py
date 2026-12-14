@@ -21,6 +21,7 @@ MARKET_NAMES = (
     "away_team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
+BACKTEST_LOOKBACK_DAYS = 365
 
 
 def parse_date(match):
@@ -304,6 +305,15 @@ def _league_market_holdout(dated_rows, threshold_dated_rows):
     return diagnostics
 
 
+
+def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
+    """Return strictly pre-kickoff results inside the configured rolling window."""
+    cutoff = when - timedelta(days=lookback_days)
+    return [
+        row for row in ordered[:index]
+        if cutoff <= parse_date(row) < when
+    ]
+
 def evaluate(history):
     ordered = sorted(
         (m for m in history if valid_result(m) and parse_date(m)),
@@ -321,10 +331,7 @@ def evaluate(history):
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
-        prior = [
-            row for row in ordered[:index]
-            if when - timedelta(days=90) <= parse_date(row) < when
-        ]
+        prior = _prior_history(ordered, index, when)
         prediction = estimate_fixture(actual, prior)
         if prediction.get("status") != "ESTIMATED":
             skipped += 1
@@ -497,7 +504,7 @@ def evaluate(history):
         league_report[f"{metadata['leagueId'] or 'unknown'}::{metadata['league']}"] = league_entry
 
     return {
-        "method": "Chronological walk-forward; each prediction uses only prior 90-day results",
+        "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
