@@ -1,9 +1,29 @@
 import unittest
 from datetime import datetime, timedelta
-from scripts.backtest import _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
+from scripts.backtest import _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout
 
 
 class BacktestTests(unittest.TestCase):
+    def test_duplicate_fixture_ids_do_not_inflate_backtest_history(self):
+        first = {
+            "id": 123, "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha", "away": "Beta",
+        }
+        duplicate = dict(first, homeGoals=9, awayGoals=0)
+        legacy = {
+            "leagueId": 8, "date": "2026-01-02T12:00:00Z",
+            "homeId": 1, "awayId": 2, "home": "Alpha", "away": "Beta",
+        }
+        legacy_duplicate = dict(legacy)
+        unique, removed = _deduplicate_history(
+            [first, duplicate, legacy, legacy_duplicate]
+        )
+        self.assertEqual(len(unique), 2)
+        self.assertEqual(removed, 2)
+        # Keep the first occurrence deterministically; do not silently replace
+        # its outcome with a conflicting duplicate later in the feed.
+        self.assertNotIn("homeGoals", unique[0])
+
     def test_parse_date_normalizes_offsets_to_utc_without_shifting_naive_dates(self):
         from scripts.backtest import parse_date
 
