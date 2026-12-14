@@ -79,6 +79,16 @@ def assess_league(league_data):
         "league": (league_data or {}).get("league", "Unknown"),
         "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
         "markets": assessments,
+        "marketReviewReadiness": market_review_readiness,
+        "marketSummary": {
+            "marketsEligibleForIndependentHumanReview": sum(
+                item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for item in assessments.values()
+            ),
+            "marketsNotReady": sum(
+                item["status"] == "NOT_READY" for item in assessments.values()
+            ),
+        },
         "missingMarkets": missing,
         "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence.",
     }
@@ -99,6 +109,19 @@ def build_approval_report(backtest):
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in league_assessments.values()
     )
+    # Keep global model sign-off strict, but expose independent market
+    # readiness so one weak market cannot hide a market that is reviewable.
+    # League-level evidence remains separately visible and cannot be inferred
+    # from pooled evidence.
+    market_review_readiness = {
+        market: {
+            "status": assessment["status"],
+            "failedChecks": assessment["failedChecks"],
+            "trainingSelections": assessment["trainingSelections"],
+            "holdoutSelections": assessment["holdoutSelections"],
+        }
+        for market, assessment in assessments.items()
+    }
     all_ready = not missing and all_leagues_ready and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
