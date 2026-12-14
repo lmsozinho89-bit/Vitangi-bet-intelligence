@@ -10,9 +10,9 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 
 - Daily Safe Bet target: 4–5 combined odds, never forced.
 - Over 1.5 Goals: minimum estimated probability 80%.
-- Team to Score (the higher-probability scoring side): minimum estimated probability 80%.
-- Both Teams to Score: minimum estimated probability 75%.
-- Straight Win: minimum estimated probability 75%.
+- Team to Score (the higher-probability scoring side): minimum estimated probability 75%.
+- Both Teams to Score: minimum estimated probability 70%.
+- Straight Win: minimum estimated probability 70%.
 - Other markets remain NO BET until their individual thresholds are agreed.
 - Under-18 and Under-19 competitions are excluded. Currently enabled Sportmonks competitions are retained; league expansion is reserved for the subscriber stage.
 - Show at most two distinct qualifying market options per fixture. If only one passes its market threshold, show one; if none pass, show none. Never fill a slot with a weak market.
@@ -29,7 +29,8 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - The probability engine applies only version-matched, training-only calibration from the latest chronological backtest before checking market thresholds. Missing or stale calibration is explicitly marked and does not enable a market. The model remains experimental and unvalidated; all selections remain NO BET until model approval.
 - The dashboard compares qualifying Over 1.5, Team to Score, Straight Win and BTTS candidates, then allocates the two highest-probability distinct markets to each fixture. Configured market order breaks exact probability ties.
 - Duplicate rows for the same provider fixture ID (or the same complete legacy fixture key) are grouped before allocation.
-- Section thresholds remain Over 1.5 80%, Team to Score 80%, Straight Win 75% and BTTS 75%. Each market's own threshold is applied before fixture-level ranking.
+- Section thresholds are Over 1.5 80%, Team to Score 75%, Straight Win 70% and BTTS 70%. Each market's own threshold is applied before fixture-level ranking.
+- Team to Score approval evidence is assessed independently for home and away selections; one side cannot borrow sample size or calibration skill from the other.
 - If no market qualifies, the fixture produces no selection. Missing data or incomplete model validation keeps the decision at NO BET.
 - Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 4–5 combined-odds target is not a reason to force selections.
 
