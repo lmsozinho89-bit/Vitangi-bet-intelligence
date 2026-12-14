@@ -199,7 +199,10 @@ def _shared_goal_component(history, league_id=None, league_name=None, window=120
     home = [float(row["homeGoals"]) for row in rows]
     away = [float(row["awayGoals"]) for row in rows]
     covariance = mean([(h - mean(home)) * (a - mean(away)) for h, a in zip(home, away)])
-    return max(0.0, covariance) * len(rows) / (len(rows) + prior_strength), len(rows)
+    shrunk = max(0.0, covariance) * len(rows) / (len(rows) + prior_strength)
+    # The shared Poisson component cannot exceed half either team's mean rate.
+    cap = 0.5 * min(mean(home), mean(away))
+    return min(shrunk, cap), len(rows)
 
 def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_bivariate_btts=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
