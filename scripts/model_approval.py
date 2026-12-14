@@ -64,12 +64,11 @@ def assess_team_to_score_sides(market_data):
     sides = {}
     for side in ("home_team_to_score", "away_team_to_score"):
         row = (market_data or {}).get(side) or {}
+        # recentChronologicalHoldout stores selected-pick evidence under
+        # each market's thresholdSelectionHoldout object.
+        selected = row.get("thresholdSelectionHoldout") or {}
         sides[side] = assess_market({
-            "thresholdSelectionHoldout": {
-                "trainingObservations": row.get("trainingObservations", 0),
-                "observations": row.get("observations", 0),
-                "calibrated": row.get("calibrated"),
-            }
+            "thresholdSelectionHoldout": selected
         })
     ready = all(
         result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
