@@ -66,7 +66,11 @@ def assess_team_to_score_sides(market_data):
         row = (market_data or {}).get(side) or {}
         # recentChronologicalHoldout stores selected-pick evidence under
         # each market's thresholdSelectionHoldout object.
-        selected = row.get("thresholdSelectionHoldout") or {}
+        selected = (
+            row.get("thresholdSelectionHoldout")
+            or (row.get("chronologicalHoldout") or {}).get("thresholdSelectionHoldout")
+            or {}
+        )
         sides[side] = assess_market({
             "thresholdSelectionHoldout": selected
         })
