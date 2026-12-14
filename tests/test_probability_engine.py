@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from scripts.probability_engine import estimate_fixture, team_matches, valid_result, _scoring_probability, poisson_probabilities, _shrunk_average
 
 
@@ -187,6 +188,19 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["home_all"], 5)
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
+
+
+    def test_home_and_away_team_score_use_one_shared_activation_gate(self):
+        with patch(
+            "scripts.probability_engine.market_is_approved",
+            side_effect=lambda market, *args, **kwargs: market == "team_to_score",
+        ):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                activation={}, approval_report={},
+            )
+        self.assertTrue(result["markets"]["home_team_to_score"]["modelValidated"])
+        self.assertTrue(result["markets"]["away_team_to_score"]["modelValidated"])
 
     def test_team_matches_does_not_count_wrong_venue(self):
         home_only = team_matches(self.history, "Alpha", "home")
