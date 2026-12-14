@@ -132,7 +132,7 @@ class BacktestTests(unittest.TestCase):
         self.assertIsNone(result["cutoff"])
 
     def test_league_holdout_uses_only_earlier_dates_for_reference(self):
-        rows = [(datetime(2026, 1, day), 0.7, int(day < 9)) for day in range(1, 11)]
+        rows = [(datetime(2026, 1, day), 0.82, int(day < 9)) for day in range(1, 11)]
         result = _league_market_holdout(rows, rows)
         self.assertEqual(result["cutoff"], "2026-01-09")
         self.assertEqual(result["trainingObservations"], 8)
@@ -146,10 +146,10 @@ class BacktestTests(unittest.TestCase):
         from scripts.backtest import _select_platt_scaler
 
         rows = [
-            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.72 if day % 3 else 0.61, int(day % 4 != 0))
+            (datetime(2026, 1, 1) + timedelta(days=day - 1), 0.82 if day % 2 == 0 else 0.61, int(day % 4 != 0))
             for day in range(1, 301)
         ]
-        threshold_rows = [row for row in rows if row[0].day % 2 == 0]
+        threshold_rows = [row for row in rows if row[1] >= 0.80]
         threshold_training, threshold_holdout, cutoff = _chronological_split(threshold_rows)
         dated_training = [row for row in rows if row[0].date() < cutoff]
         expected_scaler, expected_method = _select_platt_scaler(dated_training)
