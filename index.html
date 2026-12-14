@@ -127,10 +127,11 @@ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':
 function renderFixtures(){
  const term=document.getElementById('search').value.trim().toLowerCase();
  const category=document.getElementById('competition').value;
- const list=fixtureData.filter(f=>(category==='all'||f.type===category)&&[f.home,f.away,f.league,f.country].join(' ').toLowerCase().includes(term));
+ const nowSeconds=Date.now()/1000;
+ const list=fixtureData.filter(f=>['NS','TBD'].includes(f.status)&&Number.isFinite(Number(f.timestamp))&&Number(f.timestamp)>nowSeconds&&(category==='all'||f.type===category)&&[f.home,f.away,f.league,f.country].join(' ').toLowerCase().includes(term));
  if(!list.length){fixtureHost.className='empty';fixtureHost.innerHTML='<strong>No matching verified fixtures</strong>Try another competition filter or check again after the next data refresh.';return;}
  fixtureHost.className='tablewrap';
- fixtureHost.innerHTML='<table><thead><tr><th>Kick-off (SA)</th><th>Competition</th><th>Match</th><th>Status</th></tr></thead><tbody>'+list.map(f=>{const d=new Date(f.date);const when=d.toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});return '<tr><td>'+when+'</td><td>'+escapeHtml(f.league)+'<br><small>'+escapeHtml(f.country||'')+'</small></td><td><strong>'+escapeHtml(f.home||'TBC')+'</strong><br>vs<br><strong>'+escapeHtml(f.away||'TBC')+'</strong></td><td>'+escapeHtml(f.statusLong||'Scheduled')+'</td></tr>';}).join('')+'</tbody></table>';
+ fixtureHost.innerHTML='<table><thead><tr><th>Kick-off (SA)</th><th>Competition</th><th>Match</th><th>Status</th></tr></thead><tbody>'+list.map(f=>{const d=new Date(Number(f.timestamp)*1000);const when=d.toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});return '<tr><td>'+when+'</td><td>'+escapeHtml(f.league)+'<br><small>'+escapeHtml(f.country||'')+'</small></td><td><strong>'+escapeHtml(f.home||'TBC')+'</strong><br>vs<br><strong>'+escapeHtml(f.away||'TBC')+'</strong></td><td>'+escapeHtml(f.statusLong||'Scheduled')+'</td></tr>';}).join('')+'</tbody></table>';
 }
 document.getElementById('search').addEventListener('input',renderFixtures);
 document.getElementById('competition').addEventListener('change',renderFixtures);
@@ -212,6 +213,8 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const seenFixtures=new Set();
  let duplicatePredictionsRemoved=0;
  const predictions=rawPredictions.filter((p,index)=>{
+  const kickoff=Number(p.timestamp);
+  if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
   const providerId=p.fixtureId??p.fixture_id??p.id;
   const identity=[p.date,p.leagueId??p.league,p.home,p.away]
    .map(v=>String(v??'').trim().toLowerCase());
