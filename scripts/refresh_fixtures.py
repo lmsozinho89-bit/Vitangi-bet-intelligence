@@ -5,6 +5,47 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+STATUS_PATH = Path("data/refresh_status.json")
+Path("data").mkdir(exist_ok=True)
+
+
+def write_refresh_status(status, detail=None, success=False, snapshot_updated_at=None):
+    previous = {}
+    try:
+        previous = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    last_success = snapshot_updated_at if success else previous.get("lastSuccessfulRefresh")
+    snapshot_time = snapshot_updated_at or previous.get("snapshotUpdatedAt")
+    if not snapshot_time:
+        try:
+            fixture_data = json.loads(Path("data/fixtures.json").read_text(encoding="utf-8"))
+            snapshot_time = fixture_data.get("updatedAt")
+        except (OSError, json.JSONDecodeError):
+            snapshot_time = None
+    if not last_success:
+        last_success = snapshot_time
+    payload = {
+        "provider": "Sportmonks",
+        "status": status,
+        "lastAttemptAt": datetime.now(timezone.utc).isoformat(),
+        "lastSuccessfulRefresh": last_success,
+        "snapshotUpdatedAt": snapshot_time,
+        "detail": detail,
+    }
+    if success:
+        payload["lastSuccessfulRefresh"] = snapshot_updated_at or payload["lastAttemptAt"]
+        payload["snapshotUpdatedAt"] = snapshot_updated_at
+    STATUS_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+# Mark the feed as checking immediately. If the process fails part-way through,
+# the workflow persists this non-healthy state and the dashboard fails closed.
+write_refresh_status("CHECKING")
+
 TOKEN = os.environ.get("SPORTMONKS_API_TOKEN", "").strip()
 # Accept a copied token with an optional Bearer prefix or surrounding quotes.
 # Sportmonks expects the raw token in the Authorization header.
@@ -13,6 +54,7 @@ if TOKEN[:7].lower() == "bearer ":
 if len(TOKEN) >= 2 and TOKEN[0] == TOKEN[-1] and TOKEN[0] in ("'", '"'):
     TOKEN = TOKEN[1:-1].strip()
 if not TOKEN:
+    write_refresh_status("ERROR", "Missing SPORTMONKS_API_TOKEN secret.")
     print("Missing SPORTMONKS_API_TOKEN GitHub Actions secret; no data was changed.")
     sys.exit(2)
 
@@ -158,15 +200,18 @@ except urllib.error.HTTPError as exc:
     if exc.code == 429:
         # A provider quota reset is temporary, not a code failure. Tell the
         # workflow to skip downstream generation and keep all existing data.
+        write_refresh_status("RATE_LIMITED", f"HTTP 429: {detail}")
         output_path = os.environ.get("GITHUB_OUTPUT")
         if output_path:
             with open(output_path, "a", encoding="utf-8") as output:
                 output.write("rate_limited=true\n")
         print(f"::warning::Sportmonks rate limit reached. Existing fixture, history and prediction data preserved; refresh will retry on the next scheduled run. Provider detail: {detail}")
         sys.exit(0)
+    write_refresh_status("ERROR", f"HTTP {exc.code}: {detail}")
     print(f"Sportmonks refresh failed: HTTP {exc.code}. Provider response: {detail}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
 except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, ValueError) as exc:
+    write_refresh_status("ERROR", f"{type(exc).__name__}: {exc}")
     print(f"Sportmonks refresh failed: {exc}. Existing data preserved.", file=sys.stderr)
     sys.exit(3)
 
@@ -310,4 +355,5 @@ coverage = {
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"coverage":enrichment_coverage,"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+write_refresh_status("HEALTHY", success=True, snapshot_updated_at=updated)
 print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")

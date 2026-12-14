@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add data/fixtures.json data/history.json data/predictions.json data/backtest.json data/model_approval.json data/league_coverage.json data/enrichment.json
+          git add data/fixtures.json data/history.json data/predictions.json data/backtest.json data/model_approval.json data/league_coverage.json data/enrichment.json data/refresh_status.json
           if git diff --cached --quiet; then
             echo "No fixture changes."
           else
@@ -61,3 +61,19 @@ jobs:
             git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi
+
+      - name: Persist provider status even when refresh is blocked
+        if: always()
+        run: |
+          if [ ! -f data/refresh_status.json ]; then
+            echo "No provider status file was produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/refresh_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Sportmonks provider refresh status"
+          fi
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main

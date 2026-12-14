@@ -13,6 +13,28 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("HISTORY_LOOKBACK_DAYS = 365", source)
         self.assertIn("range_start + timedelta(days=99)", source)
 
+
+
+    def test_refresh_script_compiles_without_executing_provider_requests(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        compile(source, "scripts/refresh_fixtures.py", "exec")
+
+    def test_provider_status_is_written_for_rate_limit_error_and_success(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn('write_refresh_status("RATE_LIMITED"', source)
+        self.assertIn('write_refresh_status("ERROR"', source)
+        self.assertIn('write_refresh_status("HEALTHY"', source)
+
+    def test_dashboard_suppresses_predictions_without_a_healthy_refresh(self):
+        dashboard = Path("index.html").read_text(encoding="utf-8")
+        self.assertIn("refresh_status.json", dashboard)
+        self.assertIn("refresh.status!=='HEALTHY'", dashboard)
+
+    def test_workflow_persists_provider_status_even_after_refresh_failure(self):
+        workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
+        self.assertIn("if: always()", workflow)
+        self.assertIn("git add data/refresh_status.json", workflow)
+
     def test_development_code_pushes_do_not_trigger_provider_requests(self):
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
         push = workflow.split("  push:", 1)[1].split("  workflow_dispatch:", 1)[0]
