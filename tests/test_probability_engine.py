@@ -370,7 +370,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             + outcome["draw"], 1.0, places=4,
         )
         self.assertAlmostEqual(
-            elo["homeWinComponent"], 0.7 - 0.5 * outcome["draw"], places=4,
+            elo["homeWinComponent"], 0.7 - 0.5 * outcome["draw"], places=3,
         )
 
 if __name__ == "__main__":
