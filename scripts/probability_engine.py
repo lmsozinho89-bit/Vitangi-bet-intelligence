@@ -10,8 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 try:
+    from .market_activation import load_activation_state, market_is_approved
     from .match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 except ImportError:
+    from market_activation import load_activation_state, market_is_approved
     from match_intelligence import team_profile, league_baseline, head_to_head, enrichment_availability, extract_xg, elo_ratings
 
 THRESHOLDS = {
@@ -29,8 +31,6 @@ MIN_MATCHES = 5
 FORM_WINDOW = 8
 VENUE_WINDOW = 5
 ELO_BLEND_WEIGHT = 0.35
-# Keep every market NO BET until an out-of-sample backtest and calibration review pass.
-MODEL_VALIDATED = False
 FINISHED_STATUSES = {"FT", "AET", "PEN"}
 PREMATCH_STATUSES = {"NS", "TBD"}
 POISSON_TAIL_TOLERANCE = 1e-12
@@ -129,7 +129,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None):
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -279,12 +279,13 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     for market, probability in values.items():
         threshold = THRESHOLDS[market]
         threshold_met = probability >= threshold
-        qualified = threshold_met and MODEL_VALIDATED
+        model_validated = market_is_approved(market, fixture.get("leagueId"), activation or {}, approval_report or {})
+        qualified = threshold_met and model_validated
         entry = {
             "probability": round(probability, 4),
             "minimum": threshold,
             "thresholdMet": threshold_met,
-            "modelValidated": MODEL_VALIDATED,
+            "modelValidated": model_validated,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
         if market == "straight_win":
@@ -369,6 +370,7 @@ def main():
     enrichment_path = Path("data/enrichment.json")
     enrichment_rows = json.loads(enrichment_path.read_text(encoding="utf-8")).get("fixtures", []) if enrichment_path.exists() else []
     enrichment_by_id = {str(row.get("fixtureId")): row for row in enrichment_rows if row.get("fixtureId") is not None}
+    activation, approval_report = load_activation_state()
     results = []
     for fixture in fixtures:
         # Never publish pre-match probabilities for fixtures already live or finished.
@@ -380,12 +382,12 @@ def main():
                 "country": fixture.get("country"),
                 "home": fixture.get("home"),
                 "away": fixture.get("away"),
-                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id")))),
+                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id"))), activation=activation, approval_report=approval_report),
             })
     output = {
         "source": "VBI experimental Poisson model",
         "method": "League-relative attack/defence Poisson with four-match venue shrinkage and independent score probabilities",
-        "warning": "Experimental, uncalibrated estimates; not guarantees. Model validation is disabled, so all markets remain NO BET. No bookmaker odds are supplied.",
+        "warning": "Experimental estimates; no market activates without current league-specific holdout eligibility and explicit version-matched human approval. No bookmaker odds are supplied.",
         "analysisLayers": ["recent_form", "goal_patterns", "league_relative_attack_defence", "venue_sample_shrinkage", "head_to_head_context", "provider_data_availability"],
         "fixtureCount": len(results),
         "historyCount": len(history),
