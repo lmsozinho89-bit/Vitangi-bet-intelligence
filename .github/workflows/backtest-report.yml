@@ -8,6 +8,7 @@ on:
       - "scripts/backtest.py"
       - "scripts/probability_engine.py"
       - "scripts/model_approval.py"
+      - "tests/**"
   workflow_dispatch:
 
 permissions:
