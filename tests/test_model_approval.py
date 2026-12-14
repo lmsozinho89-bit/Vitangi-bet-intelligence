@@ -62,6 +62,58 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
+    def test_league_readiness_uses_its_own_threshold_holdout(self):
+        league_markets = {}
+        for name in REQUIRED_MARKETS:
+            league_markets[name] = {
+                "chronologicalHoldout": {
+                    "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+                }
+            }
+        backtest = {
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+            },
+            "leagueBreakdown": {
+                "82::Bundesliga": {
+                    "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+                }
+            },
+        }
+        report = build_approval_report(backtest)
+        league = report["leagueAssessments"]["82::Bundesliga"]
+        self.assertEqual(league["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(report["leagueSummary"]["leaguesReadyForIndependentHumanReview"], 1)
+
+    def test_pooled_market_strength_cannot_rescue_weak_league(self):
+        weak_markets = {
+            name: {
+                "chronologicalHoldout": {
+                    "thresholdSelectionHoldout": {
+                        "trainingObservations": 12, "observations": 4, "calibrated": None
+                    }
+                }
+            } for name in REQUIRED_MARKETS
+        }
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+            },
+            "leagueBreakdown": {
+                "271::Superliga": {
+                    "leagueId": 271, "league": "Superliga", "markets": weak_markets
+                }
+            },
+        })
+        self.assertEqual(report["readiness"], "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF")
+        self.assertEqual(report["leagueAssessments"]["271::Superliga"]["status"], "NOT_READY")
+        self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 1)
+        self.assertFalse(report["activationAllowed"])
+
     def test_one_weak_required_market_blocks_global_readiness(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         markets["btts"] = {}
