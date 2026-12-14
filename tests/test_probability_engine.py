@@ -71,6 +71,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         )
         self.assertEqual(prior_model["formEvidenceMatches"], 8)
         self.assertEqual(prior_model["leaguePriorMatches"], 4)
+        self.assertEqual(prior_model["outcomePriorMatches"], 8)
         legacy = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history, use_market_priors=False)
         self.assertFalse(legacy["marketPriorModel"]["applied"])
         self.assertAlmostEqual(
