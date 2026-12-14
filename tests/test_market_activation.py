@@ -15,6 +15,18 @@ def make_activation(**overrides):
 class MarketActivationTests(unittest.TestCase):
     def test_requires_explicit_approval_and_current_league_evidence(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
+
+    def test_team_to_score_activation_uses_combined_market_key(self):
+        activation = make_activation(market="team_to_score")
+        report = {
+            "schemaVersion": 1,
+            "leagueAssessments": {"82::Bundesliga": {
+                "leagueId": 82,
+                "markets": {"team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"}},
+            }},
+        }
+        self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
+
     def test_unapproved_market_stays_disabled(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(approved=False), make_report()))
     def test_missing_approval_stays_disabled(self):
