@@ -176,6 +176,61 @@
       }
     }
   },
+  "marketReviewReadiness": {
+    "over_1_5": {
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "failedChecks": [],
+      "trainingSelections": 237,
+      "holdoutSelections": 160
+    },
+    "home_team_to_score": {
+      "status": "NOT_READY",
+      "failedChecks": [
+        "positive_brier_skill"
+      ],
+      "trainingSelections": 282,
+      "holdoutSelections": 149
+    },
+    "away_team_to_score": {
+      "status": "NOT_READY",
+      "failedChecks": [
+        "holdout_sample",
+        "positive_brier_skill",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 126,
+      "holdoutSelections": 71
+    },
+    "btts": {
+      "status": "NOT_READY",
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 2,
+      "holdoutSelections": 1
+    },
+    "straight_win": {
+      "status": "NOT_READY",
+      "failedChecks": [
+        "training_sample",
+        "holdout_sample",
+        "positive_brier_skill",
+        "calibration_gap",
+        "expected_calibration_error",
+        "maximum_calibration_error"
+      ],
+      "trainingSelections": 0,
+      "holdoutSelections": 0
+    }
+  },
+  "marketSummary": {
+    "marketsEligibleForIndependentHumanReview": 1,
+    "marketsNotReady": 4
+  },
   "missingMarkets": [],
   "leagueAssessments": {
     "271::Superliga": {
@@ -350,6 +405,74 @@
             "brierSkillScore": null
           }
         }
+      },
+      "marketReviewReadiness": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 52,
+          "holdoutSelections": 16
+        },
+        "home_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 47,
+          "holdoutSelections": 14
+        },
+        "away_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 36,
+          "holdoutSelections": 7
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        }
+      },
+      "marketSummary": {
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 5
       },
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
@@ -527,6 +650,74 @@
           }
         }
       },
+      "marketReviewReadiness": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "expected_calibration_error"
+          ],
+          "trainingSelections": 56,
+          "holdoutSelections": 23
+        },
+        "home_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 79,
+          "holdoutSelections": 23
+        },
+        "away_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 30,
+          "holdoutSelections": 9
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        }
+      },
+      "marketSummary": {
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 5
+      },
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
     },
@@ -697,6 +888,68 @@
           }
         }
       },
+      "marketReviewReadiness": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample"
+          ],
+          "trainingSelections": 69,
+          "holdoutSelections": 27
+        },
+        "home_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 82,
+          "holdoutSelections": 22
+        },
+        "away_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample"
+          ],
+          "trainingSelections": 38,
+          "holdoutSelections": 13
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        }
+      },
+      "marketSummary": {
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 5
+      },
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
     },
@@ -863,6 +1116,65 @@
             "brierSkillScore": null
           }
         }
+      },
+      "marketReviewReadiness": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "holdout_sample"
+          ],
+          "trainingSelections": 118,
+          "holdoutSelections": 36
+        },
+        "home_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "holdout_sample",
+            "positive_brier_skill",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 127,
+          "holdoutSelections": 37
+        },
+        "away_team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample"
+          ],
+          "trainingSelections": 52,
+          "holdoutSelections": 12
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 3
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        }
+      },
+      "marketSummary": {
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 5
       },
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
