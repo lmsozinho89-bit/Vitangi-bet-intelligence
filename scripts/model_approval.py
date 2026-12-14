@@ -103,7 +103,8 @@ def assess_league(league_data):
         }
         for market, assessment in assessments.items()
     }
-    ready = not missing and all(
+    team_to_score_sides = assess_team_to_score_sides(market_data)
+    ready = not missing and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
         for item in assessments.values()
     )
@@ -112,6 +113,7 @@ def assess_league(league_data):
         "league": (league_data or {}).get("league", "Unknown"),
         "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
         "markets": assessments,
+        "teamToScoreSideAssessments": team_to_score_sides,
         "marketReviewReadiness": market_review_readiness,
         "marketSummary": {
             "marketsEligibleForIndependentHumanReview": sum(
@@ -156,9 +158,14 @@ def build_approval_report(backtest):
         }
         for market, assessment in assessments.items()
     }
-    all_ready = not missing and all_leagues_ready and all(
-        item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-        for item in assessments.values()
+    all_ready = (
+        not missing
+        and all_leagues_ready
+        and team_to_score_sides["status"] == "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        and all(
+            item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            for item in assessments.values()
+        )
     )
     return {
         "schemaVersion": 1,
