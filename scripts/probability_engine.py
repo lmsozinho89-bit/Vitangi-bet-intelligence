@@ -171,7 +171,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -291,10 +291,24 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         for i in range(1, len(hp))
         for j in range(1, len(ap))
     )
-    btts = (
-        (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
-        if use_market_priors else raw_btts
-    )
+    home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
+    away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
+    team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
+    if use_btts_team_form and use_market_priors:
+        # Modest effective sample weight for each side's recent BTTS frequency.
+        btts_weight = float(form_evidence)
+        team_form_weight = 4.0
+        league_btts_weight = float(prior_evidence)
+        btts = (
+            raw_btts * btts_weight
+            + team_btts_form_rate * team_form_weight
+            + prior_btts * league_btts_weight
+        ) / (btts_weight + team_form_weight + league_btts_weight)
+    else:
+        btts = (
+            (raw_btts * form_evidence + prior_btts * prior_evidence) / denominator
+            if use_market_priors else raw_btts
+        )
     total_probs = [
         sum(
             hp[i] * ap[total - i]
@@ -310,8 +324,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     over25 = 1 - under25
 
     elo = elo_ratings(history, fixture)
-    elo_home_win = elo["expectedHomeScore"] * (1 - draw_probability)
-    elo_away_win = (1 - elo["expectedHomeScore"]) * (1 - draw_probability)
+    # Elo expected score is P(win) + 0.5*P(draw). Convert to win probability
+    # by allocating half the draw probability to each side.
+    elo_home_win = max(0.0, min(1.0, elo["expectedHomeScore"] - 0.5 * draw_probability))
+    elo_away_win = max(0.0, min(1.0, (1 - elo["expectedHomeScore"]) - 0.5 * draw_probability))
     if use_elo:
         home_win = (1 - ELO_BLEND_WEIGHT) * home_win + ELO_BLEND_WEIGHT * elo_home_win
         away_win = (1 - ELO_BLEND_WEIGHT) * away_win + ELO_BLEND_WEIGHT * elo_away_win
@@ -399,7 +415,9 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "outcomePriorMatches": outcome_prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_scoreline_distribution",
+            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "teamBttsFormRate": round(team_btts_form_rate, 4),
+            "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
