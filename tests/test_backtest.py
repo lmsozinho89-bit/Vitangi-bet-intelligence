@@ -265,21 +265,26 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(scaler["innerValidation"]["foldCount"], 3)
         self.assertIn(scaler["innerValidation"]["strength"], (0.25, 0.5, 0.75, 1.0))
 
-    def test_prior_history_uses_longer_rolling_window_without_future_or_same_day_leakage(self):
+    def test_prior_history_uses_exact_rolling_window_and_prior_same_day_kickoffs(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS
         kickoff = datetime(2026, 12, 1, 15, 0)
         rows = [
             {"date": "2025-11-30 15:00:00"},
+            {"date": "2025-12-01 14:59:00"},
             {"date": "2026-04-01 12:00:00"},
             {"date": "2026-08-01 12:00:00"},
             {"date": "2026-12-01 09:00:00"},
+            {"date": "2026-12-01 15:00:00"},
+            {"date": "2026-12-01 16:00:00"},
             {"date": "2026-12-02 09:00:00"},
         ]
         selected = _prior_history(rows, len(rows), kickoff)
         self.assertEqual(BACKTEST_LOOKBACK_DAYS, 365)
         self.assertEqual([row["date"] for row in selected], [
+            "2025-12-01 14:59:00",
             "2026-04-01 12:00:00",
             "2026-08-01 12:00:00",
+            "2026-12-01 09:00:00",
         ])
 
     def test_expanded_lookback_increases_real_history_evaluation_coverage(self):
