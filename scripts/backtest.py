@@ -59,7 +59,11 @@ def _best_team_score_entry(markets):
     ]
     choices = [
         (side, entry) for side, entry in choices
-        if isinstance(entry, dict) and entry.get("probability") is not None
+        if isinstance(entry, dict)
+        and isinstance(entry.get("probability"), (int, float))
+        and not isinstance(entry.get("probability"), bool)
+        and math.isfinite(entry["probability"])
+        and 0 <= entry["probability"] <= 1
     ]
     if not choices:
         return None
