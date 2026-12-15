@@ -24,6 +24,9 @@ MARKET_NAMES = (
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
 BACKTEST_LOOKBACK_DAYS = 365
+# Fine-grained low-strength candidates help diagnose markets where full Platt
+# adjustment is too aggressive. These remain diagnostic and never change live probabilities.
+CALIBRATION_CHALLENGER_STRENGTHS = (0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00)
 
 
 def parse_date(match):
@@ -543,12 +546,13 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
             "method": "non_overlapping_rolling_origin_folds",
             "foldCount": len(fold_inputs),
             "candidateStrengths": [],
+            "strengthsTested": list(CALIBRATION_CHALLENGER_STRENGTHS),
             "selectedStrength": None,
             "outerHoldoutUsedForSelection": False,
         }
 
     candidates = []
-    for strength in (0.25, 0.5, 0.75, 1.0):
+    for strength in CALIBRATION_CHALLENGER_STRENGTHS:
         fold_results = []
         for fit_rows, validation_rows, candidate in fold_inputs:
             raw_brier = sum((p - y) ** 2 for p, y in validation_rows) / len(validation_rows)
@@ -601,6 +605,7 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
         "method": "non_overlapping_rolling_origin_folds",
         "foldCount": len(fold_inputs),
         "candidateStrengths": candidates,
+        "strengthsTested": list(CALIBRATION_CHALLENGER_STRENGTHS),
         "selectedStrength": selected,
         "outerHoldoutUsedForSelection": False,
     }

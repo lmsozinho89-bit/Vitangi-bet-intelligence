@@ -19,12 +19,14 @@ class Over15CalibrationChallengerTests(unittest.TestCase):
                 ))
 
         report = _compare_calibration_strengths(rows)
+        expected_strengths = [0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00]
 
         self.assertEqual(report["method"], "non_overlapping_rolling_origin_folds")
         self.assertEqual(report["foldCount"], 3)
+        self.assertEqual(report["strengthsTested"], expected_strengths)
         self.assertEqual(
             [candidate["strength"] for candidate in report["candidateStrengths"]],
-            [0.25, 0.5, 0.75, 1.0],
+            expected_strengths,
         )
         self.assertFalse(report["outerHoldoutUsedForSelection"])
         for candidate in report["candidateStrengths"]:
@@ -42,6 +44,10 @@ class Over15CalibrationChallengerTests(unittest.TestCase):
         report = _compare_calibration_strengths(rows)
         self.assertEqual(report["status"], "INSUFFICIENT_ROLLING_VALIDATION")
         self.assertEqual(report["candidateStrengths"], [])
+        self.assertEqual(
+            report["strengthsTested"],
+            [0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00],
+        )
         self.assertIsNone(report["selectedStrength"])
         self.assertFalse(report["outerHoldoutUsedForSelection"])
 
