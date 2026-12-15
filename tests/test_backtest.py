@@ -573,3 +573,17 @@ class BacktestTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             _binary_log_loss([(0.7, 2)])
+
+    def test_binary_log_loss_rejects_fractional_outcomes(self):
+        from scripts.backtest import _binary_log_loss
+
+        with self.assertRaises(ValueError):
+            _binary_log_loss([(0.7, 1.2)])
+
+    def test_binary_log_loss_rejects_invalid_probabilities(self):
+        from scripts.backtest import _binary_log_loss
+
+        for probability in (-0.1, 1.1, float("nan"), float("inf")):
+            with self.subTest(probability=probability):
+                with self.assertRaises(ValueError):
+                    _binary_log_loss([(probability, 1)])
