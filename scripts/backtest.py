@@ -546,6 +546,7 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
             "method": "non_overlapping_rolling_origin_folds",
             "foldCount": len(fold_inputs),
             "candidateStrengths": [],
+            "strengthsTested": list(CALIBRATION_CHALLENGER_STRENGTHS),
             "selectedStrength": None,
             "outerHoldoutUsedForSelection": False,
         }
