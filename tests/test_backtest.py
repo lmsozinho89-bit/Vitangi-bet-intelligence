@@ -410,6 +410,8 @@ class BacktestTests(unittest.TestCase):
             "calibratedHoldout": {
                 "brierSkillScore": 0.03, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03, "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.04,
+                "equalFrequencyMaximumCalibrationError": 0.09,
             },
         }
         result = _calibration_review(passing)
@@ -438,6 +440,24 @@ class BacktestTests(unittest.TestCase):
                 "maximumCalibrationError": 0.0162,
                 "equalFrequencyExpectedCalibrationError": 0.0614,
                 "equalFrequencyMaximumCalibrationError": 0.1399,
+            },
+        }
+        result = _calibration_review(diagnostics)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertFalse(result["checks"]["expected_calibration_error"])
+        self.assertFalse(result["checks"]["maximum_calibration_error"])
+
+    def test_missing_equal_frequency_calibration_fails_closed(self):
+        diagnostics = {
+            "observations": 250,
+            "trainingObservations": 400,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.03,
+                "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.03,
+                "maximumCalibrationError": 0.08,
+                # Legacy reports may omit equal-frequency metrics. They must
+                # not pass approval using only fixed-width calibration bins.
             },
         }
         result = _calibration_review(diagnostics)
