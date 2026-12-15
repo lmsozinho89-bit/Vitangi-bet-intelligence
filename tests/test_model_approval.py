@@ -13,6 +13,8 @@ def passing_market():
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
                 "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.03,
+                "equalFrequencyMaximumCalibrationError": 0.08,
             },
         }
     }
@@ -27,6 +29,8 @@ class ModelApprovalTests(unittest.TestCase):
                 "calibrated": {
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
+                    "equalFrequencyExpectedCalibrationError": 0.0475,
+                    "equalFrequencyMaximumCalibrationError": 0.0656,
                 },
             }},
             "away_team_to_score": {"thresholdSelectionHoldout": {
@@ -53,6 +57,8 @@ class ModelApprovalTests(unittest.TestCase):
             "calibrated": {
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
+                "equalFrequencyExpectedCalibrationError": 0.02,
+                "equalFrequencyMaximumCalibrationError": 0.04,
             },
         }}})
         self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
@@ -69,6 +75,27 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].update({
+            "equalFrequencyExpectedCalibrationError": 0.0614,
+            "equalFrequencyMaximumCalibrationError": 0.1399,
+        })
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("equal_frequency_expected_calibration_error", result["failedChecks"])
+        self.assertIn("equal_frequency_maximum_calibration_error", result["failedChecks"])
+
+    def test_missing_equal_frequency_diagnostics_fail_closed(self):
+        market = passing_market()
+        calibrated = market["thresholdSelectionHoldout"]["calibrated"]
+        calibrated.pop("equalFrequencyExpectedCalibrationError")
+        calibrated.pop("equalFrequencyMaximumCalibrationError")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("equal_frequency_expected_calibration_error", result["failedChecks"])
+        self.assertIn("equal_frequency_maximum_calibration_error", result["failedChecks"])
 
 
     def test_ninety_nine_holdout_selections_are_not_enough(self):
@@ -98,6 +125,8 @@ class ModelApprovalTests(unittest.TestCase):
             "absoluteCalibrationGap": 0.12,
             "expectedCalibrationError": 0.09,
             "maximumCalibrationError": 0.2,
+            "equalFrequencyExpectedCalibrationError": 0.2,
+            "equalFrequencyMaximumCalibrationError": 0.2,
         })
         result = assess_market(market)
         self.assertEqual(result["status"], "NOT_READY")
@@ -211,6 +240,8 @@ class ModelApprovalTests(unittest.TestCase):
                 "absoluteCalibrationGap": 0.0709,
                 "expectedCalibrationError": 0.0709,
                 "maximumCalibrationError": 0.0709,
+                "equalFrequencyExpectedCalibrationError": 0.0709,
+                "equalFrequencyMaximumCalibrationError": 0.0709,
             },
         })
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
@@ -284,6 +315,8 @@ class ModelApprovalTests(unittest.TestCase):
                     "absoluteCalibrationGap": 0.12,
                     "expectedCalibrationError": 0.12,
                     "maximumCalibrationError": 0.2,
+                    "equalFrequencyExpectedCalibrationError": 0.2,
+                    "equalFrequencyMaximumCalibrationError": 0.2,
                 },
             }
         }
