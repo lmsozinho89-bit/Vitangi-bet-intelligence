@@ -214,7 +214,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5921,
+          "probability": 0.5922,
           "rawProbability": 0.6974,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -224,7 +224,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4079,
+          "probability": 0.4078,
           "rawProbability": 0.3026,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -244,7 +244,7 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9574,
+          "probability": 0.9575,
           "rawProbability": 0.9752,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -284,7 +284,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6982,
+          "probability": 0.6969,
           "rawProbability": 0.6302,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -296,7 +296,7 @@
           "homeWinProbability": 0.6302,
           "drawProbability": 0.2066,
           "awayWinProbability": 0.1633,
-          "selectionProbability": 0.6982,
+          "selectionProbability": 0.6969,
           "rawSelectionProbability": 0.6302
         }
       }
@@ -501,7 +501,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5695,
+          "probability": 0.5694,
           "rawProbability": 0.459,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -511,7 +511,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4305,
+          "probability": 0.4306,
           "rawProbability": 0.541,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -571,7 +571,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4703,
+          "probability": 0.4711,
           "rawProbability": 0.4541,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -583,7 +583,7 @@
           "homeWinProbability": 0.4541,
           "drawProbability": 0.2658,
           "awayWinProbability": 0.28,
-          "selectionProbability": 0.4703,
+          "selectionProbability": 0.4711,
           "rawSelectionProbability": 0.4541
         }
       }
@@ -842,7 +842,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6202,
+          "probability": 0.6201,
           "rawProbability": 0.6791,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -852,7 +852,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5762,
+          "probability": 0.5759,
           "rawProbability": 0.5337,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -864,7 +864,7 @@
           "homeWinProbability": 0.5337,
           "drawProbability": 0.2098,
           "awayWinProbability": 0.2566,
-          "selectionProbability": 0.5762,
+          "selectionProbability": 0.5759,
           "rawSelectionProbability": 0.5337
         }
       }
@@ -1139,7 +1139,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4581,
+          "probability": 0.459,
           "rawProbability": 0.445,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1151,7 +1151,7 @@
           "homeWinProbability": 0.445,
           "drawProbability": 0.242,
           "awayWinProbability": 0.313,
-          "selectionProbability": 0.4581,
+          "selectionProbability": 0.459,
           "rawSelectionProbability": 0.445
         }
       }
@@ -1410,7 +1410,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5518,
+          "probability": 0.5517,
           "rawProbability": 0.5082,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1420,7 +1420,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5624,
+          "probability": 0.5623,
           "rawProbability": 0.5232,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1432,7 +1432,7 @@
           "homeWinProbability": 0.5232,
           "drawProbability": 0.2286,
           "awayWinProbability": 0.2482,
-          "selectionProbability": 0.5624,
+          "selectionProbability": 0.5623,
           "rawSelectionProbability": 0.5232
         }
       }
@@ -1707,7 +1707,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6425,
+          "probability": 0.6416,
           "rawProbability": 0.5851,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -1719,7 +1719,7 @@
           "homeWinProbability": 0.5851,
           "drawProbability": 0.1991,
           "awayWinProbability": 0.2158,
-          "selectionProbability": 0.6425,
+          "selectionProbability": 0.6416,
           "rawSelectionProbability": 0.5851
         }
       }
@@ -1988,7 +1988,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5076,
+          "probability": 0.5081,
           "rawProbability": 0.482,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2000,7 +2000,7 @@
           "homeWinProbability": 0.482,
           "drawProbability": 0.2584,
           "awayWinProbability": 0.2597,
-          "selectionProbability": 0.5076,
+          "selectionProbability": 0.5081,
           "rawSelectionProbability": 0.482
         }
       }
@@ -2275,7 +2275,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4924,
+          "probability": 0.493,
           "rawProbability": 0.4706,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2287,7 +2287,7 @@
           "homeWinProbability": 0.4706,
           "drawProbability": 0.2843,
           "awayWinProbability": 0.2451,
-          "selectionProbability": 0.4924,
+          "selectionProbability": 0.493,
           "rawSelectionProbability": 0.4706
         }
       }
@@ -2556,7 +2556,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.609,
+          "probability": 0.6084,
           "rawProbability": 0.5589,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2568,7 +2568,7 @@
           "homeWinProbability": 0.5589,
           "drawProbability": 0.2435,
           "awayWinProbability": 0.1976,
-          "selectionProbability": 0.609,
+          "selectionProbability": 0.6084,
           "rawSelectionProbability": 0.5589
         }
       }
@@ -2773,7 +2773,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5891,
+          "probability": 0.5892,
           "rawProbability": 0.6687,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2783,7 +2783,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4109,
+          "probability": 0.4108,
           "rawProbability": 0.3313,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2823,7 +2823,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7921,
+          "probability": 0.7922,
           "rawProbability": 0.8564,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2843,7 +2843,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5133,
+          "probability": 0.5137,
           "rawProbability": 0.4862,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -2855,7 +2855,7 @@
           "homeWinProbability": 0.3127,
           "drawProbability": 0.2011,
           "awayWinProbability": 0.4862,
-          "selectionProbability": 0.5133,
+          "selectionProbability": 0.5137,
           "rawSelectionProbability": 0.4862
         }
       }
@@ -3130,7 +3130,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5402,
+          "probability": 0.5403,
           "rawProbability": 0.5064,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3142,7 +3142,7 @@
           "homeWinProbability": 0.5064,
           "drawProbability": 0.244,
           "awayWinProbability": 0.2496,
-          "selectionProbability": 0.5402,
+          "selectionProbability": 0.5403,
           "rawSelectionProbability": 0.5064
         }
       }
@@ -3367,7 +3367,7 @@
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.5396,
+          "probability": 0.5395,
           "rawProbability": 0.3651,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3407,7 +3407,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6278,
+          "probability": 0.6277,
           "rawProbability": 0.6967,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3417,7 +3417,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4472,
+          "probability": 0.4483,
           "rawProbability": 0.4369,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3429,7 +3429,7 @@
           "homeWinProbability": 0.4369,
           "drawProbability": 0.2101,
           "awayWinProbability": 0.353,
-          "selectionProbability": 0.4472,
+          "selectionProbability": 0.4483,
           "rawSelectionProbability": 0.4369
         }
       }
@@ -3704,7 +3704,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4392,
+          "probability": 0.4403,
           "rawProbability": 0.4309,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3716,7 +3716,7 @@
           "homeWinProbability": 0.4309,
           "drawProbability": 0.2282,
           "awayWinProbability": 0.3409,
-          "selectionProbability": 0.4392,
+          "selectionProbability": 0.4403,
           "rawSelectionProbability": 0.4309
         }
       }
@@ -3951,7 +3951,7 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.921,
+          "probability": 0.9209,
           "rawProbability": 0.8573,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3971,7 +3971,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.653,
+          "probability": 0.6529,
           "rawProbability": 0.5567,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -3991,7 +3991,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5225,
+          "probability": 0.5228,
           "rawProbability": 0.4931,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -4003,7 +4003,7 @@
           "homeWinProbability": 0.4931,
           "drawProbability": 0.2877,
           "awayWinProbability": 0.2192,
-          "selectionProbability": 0.5225,
+          "selectionProbability": 0.5228,
           "rawSelectionProbability": 0.4931
         }
       }
@@ -4278,7 +4278,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.436,
+          "probability": 0.4371,
           "rawProbability": 0.4285,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -4290,7 +4290,7 @@
           "homeWinProbability": 0.4285,
           "drawProbability": 0.2384,
           "awayWinProbability": 0.3331,
-          "selectionProbability": 0.436,
+          "selectionProbability": 0.4371,
           "rawSelectionProbability": 0.4285
         }
       }
@@ -4565,7 +4565,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5122,
+          "probability": 0.5126,
           "rawProbability": 0.4854,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -4577,7 +4577,7 @@
           "homeWinProbability": 0.2789,
           "drawProbability": 0.2357,
           "awayWinProbability": 0.4854,
-          "selectionProbability": 0.5122,
+          "selectionProbability": 0.5126,
           "rawSelectionProbability": 0.4854
         }
       }
@@ -4852,7 +4852,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4818,
+          "probability": 0.4825,
           "rawProbability": 0.4627,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -4864,7 +4864,7 @@
           "homeWinProbability": 0.4627,
           "drawProbability": 0.2574,
           "awayWinProbability": 0.2799,
-          "selectionProbability": 0.4818,
+          "selectionProbability": 0.4825,
           "rawSelectionProbability": 0.4627
         }
       }
@@ -5139,7 +5139,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5007,
+          "probability": 0.5012,
           "rawProbability": 0.4768,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -5151,7 +5151,7 @@
           "homeWinProbability": 0.4768,
           "drawProbability": 0.2581,
           "awayWinProbability": 0.2652,
-          "selectionProbability": 0.5007,
+          "selectionProbability": 0.5012,
           "rawSelectionProbability": 0.4768
         }
       }
@@ -5406,7 +5406,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.653,
+          "probability": 0.6529,
           "rawProbability": 0.5567,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -5426,7 +5426,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.7078,
+          "probability": 0.7063,
           "rawProbability": 0.6381,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -5438,7 +5438,7 @@
           "homeWinProbability": 0.6381,
           "drawProbability": 0.2063,
           "awayWinProbability": 0.1556,
-          "selectionProbability": 0.7078,
+          "selectionProbability": 0.7063,
           "rawSelectionProbability": 0.6381
         }
       }
@@ -5713,7 +5713,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5141,
+          "probability": 0.5144,
           "rawProbability": 0.4868,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -5725,7 +5725,7 @@
           "homeWinProbability": 0.4868,
           "drawProbability": 0.2124,
           "awayWinProbability": 0.3008,
-          "selectionProbability": 0.5141,
+          "selectionProbability": 0.5144,
           "rawSelectionProbability": 0.4868
         }
       }
@@ -6000,7 +6000,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4422,
+          "probability": 0.4433,
           "rawProbability": 0.4332,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6012,7 +6012,7 @@
           "homeWinProbability": 0.4332,
           "drawProbability": 0.2415,
           "awayWinProbability": 0.3254,
-          "selectionProbability": 0.4422,
+          "selectionProbability": 0.4433,
           "rawSelectionProbability": 0.4332
         }
       }
@@ -6287,7 +6287,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.6912,
+          "probability": 0.6899,
           "rawProbability": 0.6244,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6299,7 +6299,7 @@
           "homeWinProbability": 0.6244,
           "drawProbability": 0.2133,
           "awayWinProbability": 0.1623,
-          "selectionProbability": 0.6912,
+          "selectionProbability": 0.6899,
           "rawSelectionProbability": 0.6244
         }
       }
@@ -6574,7 +6574,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3708,
+          "probability": 0.3725,
           "rawProbability": 0.3796,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6586,7 +6586,7 @@
           "homeWinProbability": 0.357,
           "drawProbability": 0.2633,
           "awayWinProbability": 0.3796,
-          "selectionProbability": 0.3708,
+          "selectionProbability": 0.3725,
           "rawSelectionProbability": 0.3796
         }
       }
@@ -6815,7 +6815,7 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.929,
+          "probability": 0.9289,
           "rawProbability": 0.893,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6845,7 +6845,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5473,
+          "probability": 0.5472,
           "rawProbability": 0.4967,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6855,7 +6855,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4181,
+          "probability": 0.4194,
           "rawProbability": 0.4152,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -6867,7 +6867,7 @@
           "homeWinProbability": 0.4152,
           "drawProbability": 0.2653,
           "awayWinProbability": 0.3195,
-          "selectionProbability": 0.4181,
+          "selectionProbability": 0.4194,
           "rawSelectionProbability": 0.4152
         }
       }
@@ -7062,7 +7062,7 @@
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.8314,
+          "probability": 0.8315,
           "rawProbability": 0.9133,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7132,7 +7132,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6159,
+          "probability": 0.6158,
           "rawProbability": 0.6689,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7142,7 +7142,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4201,
+          "probability": 0.4214,
           "rawProbability": 0.4167,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7154,7 +7154,7 @@
           "homeWinProbability": 0.3563,
           "drawProbability": 0.227,
           "awayWinProbability": 0.4167,
-          "selectionProbability": 0.4201,
+          "selectionProbability": 0.4214,
           "rawSelectionProbability": 0.4167
         }
       }
@@ -7429,7 +7429,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.455,
+          "probability": 0.456,
           "rawProbability": 0.4427,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7441,7 +7441,7 @@
           "homeWinProbability": 0.4427,
           "drawProbability": 0.2739,
           "awayWinProbability": 0.2834,
-          "selectionProbability": 0.455,
+          "selectionProbability": 0.456,
           "rawSelectionProbability": 0.4427
         }
       }
@@ -7716,7 +7716,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4573,
+          "probability": 0.4582,
           "rawProbability": 0.4444,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7728,7 +7728,7 @@
           "homeWinProbability": 0.4444,
           "drawProbability": 0.235,
           "awayWinProbability": 0.3206,
-          "selectionProbability": 0.4573,
+          "selectionProbability": 0.4582,
           "rawSelectionProbability": 0.4444
         }
       }
@@ -7983,7 +7983,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.7732,
+          "probability": 0.7733,
           "rawProbability": 0.8235,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -7993,7 +7993,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.5711,
+          "probability": 0.571,
           "rawProbability": 0.5577,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8003,7 +8003,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5233,
+          "probability": 0.5235,
           "rawProbability": 0.4937,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8015,7 +8015,7 @@
           "homeWinProbability": 0.2638,
           "drawProbability": 0.2426,
           "awayWinProbability": 0.4937,
-          "selectionProbability": 0.5233,
+          "selectionProbability": 0.5235,
           "rawSelectionProbability": 0.4937
         }
       }
@@ -8220,7 +8220,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5394,
+          "probability": 0.5393,
           "rawProbability": 0.1869,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8230,7 +8230,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4606,
+          "probability": 0.4607,
           "rawProbability": 0.8131,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8270,7 +8270,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6149,
+          "probability": 0.6148,
           "rawProbability": 0.4664,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8290,7 +8290,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3359,
+          "probability": 0.3379,
           "rawProbability": 0.3531,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8302,7 +8302,7 @@
           "homeWinProbability": 0.3531,
           "drawProbability": 0.316,
           "awayWinProbability": 0.3309,
-          "selectionProbability": 0.3359,
+          "selectionProbability": 0.3379,
           "rawSelectionProbability": 0.3531
         }
       }
@@ -8507,7 +8507,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5634,
+          "probability": 0.5633,
           "rawProbability": 0.394,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8517,7 +8517,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4366,
+          "probability": 0.4367,
           "rawProbability": 0.606,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8557,7 +8557,7 @@
           "decision": "NO BET"
         },
         "away_team_to_score": {
-          "probability": 0.6746,
+          "probability": 0.6745,
           "rawProbability": 0.6086,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8577,7 +8577,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.479,
+          "probability": 0.4797,
           "rawProbability": 0.4606,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8589,7 +8589,7 @@
           "homeWinProbability": 0.4606,
           "drawProbability": 0.2691,
           "awayWinProbability": 0.2704,
-          "selectionProbability": 0.479,
+          "selectionProbability": 0.4797,
           "rawSelectionProbability": 0.4606
         }
       }
@@ -8864,7 +8864,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4662,
+          "probability": 0.467,
           "rawProbability": 0.451,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -8876,7 +8876,7 @@
           "homeWinProbability": 0.451,
           "drawProbability": 0.2213,
           "awayWinProbability": 0.3277,
-          "selectionProbability": 0.4662,
+          "selectionProbability": 0.467,
           "rawSelectionProbability": 0.451
         }
       }
@@ -9151,7 +9151,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5121,
+          "probability": 0.5125,
           "rawProbability": 0.4853,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9163,7 +9163,7 @@
           "homeWinProbability": 0.4853,
           "drawProbability": 0.2458,
           "awayWinProbability": 0.269,
-          "selectionProbability": 0.5121,
+          "selectionProbability": 0.5125,
           "rawSelectionProbability": 0.4853
         }
       }
@@ -9388,7 +9388,7 @@
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.5663,
+          "probability": 0.5662,
           "rawProbability": 0.4348,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9438,7 +9438,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4,
+          "probability": 0.4015,
           "rawProbability": 0.4016,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9450,7 +9450,7 @@
           "homeWinProbability": 0.4016,
           "drawProbability": 0.2115,
           "awayWinProbability": 0.3869,
-          "selectionProbability": 0.4,
+          "selectionProbability": 0.4015,
           "rawSelectionProbability": 0.4016
         }
       }
@@ -9645,7 +9645,7 @@
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.8364,
+          "probability": 0.8365,
           "rawProbability": 0.9278,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9725,7 +9725,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.7303,
+          "probability": 0.7288,
           "rawProbability": 0.6572,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9737,7 +9737,7 @@
           "homeWinProbability": 0.6572,
           "drawProbability": 0.1762,
           "awayWinProbability": 0.1665,
-          "selectionProbability": 0.7303,
+          "selectionProbability": 0.7288,
           "rawSelectionProbability": 0.6572
         }
       }
@@ -9936,7 +9936,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.568,
+          "probability": 0.5679,
           "rawProbability": 0.4428,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -9946,7 +9946,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.432,
+          "probability": 0.4321,
           "rawProbability": 0.5572,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10006,7 +10006,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4167,
+          "probability": 0.418,
           "rawProbability": 0.4141,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10018,7 +10018,7 @@
           "homeWinProbability": 0.4141,
           "drawProbability": 0.2666,
           "awayWinProbability": 0.3193,
-          "selectionProbability": 0.4167,
+          "selectionProbability": 0.418,
           "rawSelectionProbability": 0.4141
         }
       }
@@ -10243,7 +10243,7 @@
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.566,
+          "probability": 0.5659,
           "rawProbability": 0.434,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10293,7 +10293,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5335,
+          "probability": 0.5337,
           "rawProbability": 0.5014,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10305,7 +10305,7 @@
           "homeWinProbability": 0.285,
           "drawProbability": 0.2136,
           "awayWinProbability": 0.5014,
-          "selectionProbability": 0.5335,
+          "selectionProbability": 0.5337,
           "rawSelectionProbability": 0.5014
         }
       }
@@ -10540,7 +10540,7 @@
           "decision": "NO BET"
         },
         "either_team_to_score": {
-          "probability": 0.9382,
+          "probability": 0.9381,
           "rawProbability": 0.9273,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10580,7 +10580,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4118,
+          "probability": 0.4132,
           "rawProbability": 0.4105,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10592,7 +10592,7 @@
           "homeWinProbability": 0.3255,
           "drawProbability": 0.264,
           "awayWinProbability": 0.4105,
-          "selectionProbability": 0.4118,
+          "selectionProbability": 0.4132,
           "rawSelectionProbability": 0.4105
         }
       }
@@ -10867,7 +10867,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5677,
+          "probability": 0.5675,
           "rawProbability": 0.5272,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -10879,7 +10879,7 @@
           "homeWinProbability": 0.5272,
           "drawProbability": 0.2236,
           "awayWinProbability": 0.2492,
-          "selectionProbability": 0.5677,
+          "selectionProbability": 0.5675,
           "rawSelectionProbability": 0.5272
         }
       }
@@ -11138,7 +11138,7 @@
           "decision": "NO BET"
         },
         "btts": {
-          "probability": 0.6062,
+          "probability": 0.6061,
           "rawProbability": 0.6456,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11148,7 +11148,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.3892,
+          "probability": 0.3908,
           "rawProbability": 0.3935,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11160,7 +11160,7 @@
           "homeWinProbability": 0.3935,
           "drawProbability": 0.2415,
           "awayWinProbability": 0.3649,
-          "selectionProbability": 0.3892,
+          "selectionProbability": 0.3908,
           "rawSelectionProbability": 0.3935
         }
       }
@@ -11385,7 +11385,7 @@
           "decision": "NO BET"
         },
         "under_3_5": {
-          "probability": 0.6266,
+          "probability": 0.6265,
           "rawProbability": 0.602,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11435,7 +11435,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4367,
+          "probability": 0.4378,
           "rawProbability": 0.4291,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11447,7 +11447,7 @@
           "homeWinProbability": 0.4291,
           "drawProbability": 0.2491,
           "awayWinProbability": 0.3219,
-          "selectionProbability": 0.4367,
+          "selectionProbability": 0.4378,
           "rawSelectionProbability": 0.4291
         }
       }
@@ -11642,7 +11642,7 @@
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7991,
+          "probability": 0.799,
           "rawProbability": 0.7637,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11722,7 +11722,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.5149,
+          "probability": 0.5153,
           "rawProbability": 0.4874,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -11734,7 +11734,7 @@
           "homeWinProbability": 0.2573,
           "drawProbability": 0.2553,
           "awayWinProbability": 0.4874,
-          "selectionProbability": 0.5149,
+          "selectionProbability": 0.5153,
           "rawSelectionProbability": 0.4874
         }
       }
@@ -12009,7 +12009,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4163,
+          "probability": 0.4177,
           "rawProbability": 0.4139,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12021,7 +12021,7 @@
           "homeWinProbability": 0.4139,
           "drawProbability": 0.2838,
           "awayWinProbability": 0.3023,
-          "selectionProbability": 0.4163,
+          "selectionProbability": 0.4177,
           "rawSelectionProbability": 0.4139
         }
       }
@@ -12210,7 +12210,7 @@
       },
       "markets": {
         "over_1_5": {
-          "probability": 0.7774,
+          "probability": 0.7773,
           "rawProbability": 0.6129,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12220,7 +12220,7 @@
           "decision": "NO BET"
         },
         "over_2_5": {
-          "probability": 0.5583,
+          "probability": 0.5582,
           "rawProbability": 0.3425,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12230,7 +12230,7 @@
           "decision": "NO BET"
         },
         "under_2_5": {
-          "probability": 0.4417,
+          "probability": 0.4418,
           "rawProbability": 0.6575,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12290,7 +12290,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.452,
+          "probability": 0.453,
           "rawProbability": 0.4405,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12302,7 +12302,7 @@
           "homeWinProbability": 0.4405,
           "drawProbability": 0.2775,
           "awayWinProbability": 0.282,
-          "selectionProbability": 0.452,
+          "selectionProbability": 0.453,
           "rawSelectionProbability": 0.4405
         }
       }
@@ -12577,7 +12577,7 @@
           "decision": "NO BET"
         },
         "straight_win": {
-          "probability": 0.4,
+          "probability": 0.4015,
           "rawProbability": 0.4017,
           "calibrationApplied": true,
           "calibrationMethod": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -12589,7 +12589,7 @@
           "homeWinProbability": 0.3426,
           "drawProbability": 0.2557,
           "awayWinProbability": 0.4017,
-          "selectionProbability": 0.4,
+          "selectionProbability": 0.4015,
           "rawSelectionProbability": 0.4017
         }
       }
