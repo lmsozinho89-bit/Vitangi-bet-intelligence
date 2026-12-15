@@ -365,10 +365,22 @@ def _binary_log_loss(rows):
         return None
     total = 0.0
     for probability, outcome in rows:
+        if (
+            not isinstance(probability, (int, float))
+            or isinstance(probability, bool)
+            or not math.isfinite(probability)
+            or not 0 <= probability <= 1
+        ):
+            raise ValueError("Calibration probabilities must be finite values in [0, 1].")
+        if (
+            not isinstance(outcome, (int, float))
+            or isinstance(outcome, bool)
+            or not math.isfinite(outcome)
+            or outcome not in (0, 1)
+        ):
+            raise ValueError("Calibration outcomes must be numeric binary values (0 or 1).")
         p = max(1e-9, min(1 - 1e-9, float(probability)))
         y = int(outcome)
-        if y not in (0, 1):
-            raise ValueError("Calibration outcomes must be binary.")
         total -= y * math.log(p) + (1 - y) * math.log(1 - p)
     return total / len(rows)
 
