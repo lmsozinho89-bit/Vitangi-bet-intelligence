@@ -42,6 +42,7 @@ class ModelApprovalTests(unittest.TestCase):
             [{"brierImprovement": 0.01, "logLossImprovement": float("inf")}],
             [{"brierImprovement": "0.01", "logLossImprovement": 0.01}],
             [{"brierImprovement": 0.01}],
+            [{"brierImprovement": 10 ** 1000, "logLossImprovement": 0.01}],
         ]
         for folds in invalid_folds:
             with self.subTest(folds=folds):
