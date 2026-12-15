@@ -501,6 +501,110 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
     return final_scaler, "CHRONOLOGICALLY_VALIDATED_PLATT"
 
 
+
+def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=100,
+                                   minimum_validation=30, minimum_brier_improvement=0.0005,
+                                   minimum_log_loss_improvement=0.0001):
+    """Compare fixed Platt strengths on rolling-origin training folds only.
+
+    This diagnostic never reads the outer holdout. It reports every tested
+    strength, including failures, so calibration selection remains auditable.
+    """
+    ordered = sorted(dated_training_rows, key=lambda row: row[0])
+    distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
+    fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
+    fold_inputs = []
+    for fit_fraction, validation_end_fraction in fold_specs:
+        date_count = len(distinct_dates)
+        if date_count < 5:
+            break
+        fit_index = max(1, min(date_count - 1, int(date_count * fit_fraction)))
+        end_index = min(date_count, max(fit_index + 1, int(date_count * validation_end_fraction)))
+        fit_cutoff = distinct_dates[fit_index]
+        end_cutoff = distinct_dates[end_index] if end_index < date_count else None
+        fit_rows = [
+            (probability, outcome) for date, probability, outcome in ordered
+            if _calendar_date(date) < fit_cutoff
+        ]
+        validation_rows = [
+            (probability, outcome) for date, probability, outcome in ordered
+            if _calendar_date(date) >= fit_cutoff
+            and (end_cutoff is None or _calendar_date(date) < end_cutoff)
+        ]
+        if len(fit_rows) < minimum_inner_training or len(validation_rows) < minimum_validation:
+            continue
+        candidate = _fit_platt_scaler(fit_rows, minimum_observations=minimum_inner_training)
+        if candidate is not None:
+            fold_inputs.append((fit_rows, validation_rows, candidate))
+
+    if len(fold_inputs) < 2:
+        return {
+            "status": "INSUFFICIENT_ROLLING_VALIDATION",
+            "method": "non_overlapping_rolling_origin_folds",
+            "foldCount": len(fold_inputs),
+            "candidateStrengths": [],
+            "selectedStrength": None,
+            "outerHoldoutUsedForSelection": False,
+        }
+
+    candidates = []
+    for strength in (0.25, 0.5, 0.75, 1.0):
+        fold_results = []
+        for fit_rows, validation_rows, candidate in fold_inputs:
+            raw_brier = sum((p - y) ** 2 for p, y in validation_rows) / len(validation_rows)
+            raw_log_loss = _binary_log_loss(validation_rows)
+            calibrated_rows = _apply_platt_scaler(
+                validation_rows, {**candidate, "strength": strength}
+            )
+            calibrated_brier = sum((p - y) ** 2 for p, y in calibrated_rows) / len(calibrated_rows)
+            calibrated_log_loss = _binary_log_loss(calibrated_rows)
+            fold_results.append({
+                "fitObservations": len(fit_rows),
+                "validationObservations": len(validation_rows),
+                "rawBrierScore": round(raw_brier, 6),
+                "calibratedBrierScore": round(calibrated_brier, 6),
+                "brierImprovement": round(raw_brier - calibrated_brier, 6),
+                "rawLogLoss": round(raw_log_loss, 6),
+                "calibratedLogLoss": round(calibrated_log_loss, 6),
+                "logLossImprovement": round(raw_log_loss - calibrated_log_loss, 6),
+            })
+        positive_brier = sum(
+            fold["brierImprovement"] >= minimum_brier_improvement for fold in fold_results
+        )
+        positive_log_loss = sum(
+            fold["logLossImprovement"] >= minimum_log_loss_improvement for fold in fold_results
+        )
+        mean_brier = sum(fold["brierImprovement"] for fold in fold_results) / len(fold_results)
+        mean_log_loss = sum(fold["logLossImprovement"] for fold in fold_results) / len(fold_results)
+        eligible = (
+            positive_brier >= 2 and positive_log_loss >= 2
+            and mean_brier > minimum_brier_improvement
+            and mean_log_loss > minimum_log_loss_improvement
+        )
+        candidates.append({
+            "strength": strength,
+            "eligible": eligible,
+            "positiveBrierFolds": positive_brier,
+            "positiveLogLossFolds": positive_log_loss,
+            "meanBrierImprovement": round(mean_brier, 6),
+            "meanLogLossImprovement": round(mean_log_loss, 6),
+            "folds": fold_results,
+        })
+
+    eligible_candidates = [candidate for candidate in candidates if candidate["eligible"]]
+    eligible_candidates.sort(
+        key=lambda candidate: (-candidate["meanBrierImprovement"], candidate["strength"])
+    )
+    selected = eligible_candidates[0]["strength"] if eligible_candidates else None
+    return {
+        "status": "CANDIDATE_SELECTED" if selected is not None else "NO_STRENGTH_PASSED",
+        "method": "non_overlapping_rolling_origin_folds",
+        "foldCount": len(fold_inputs),
+        "candidateStrengths": candidates,
+        "selectedStrength": selected,
+        "outerHoldoutUsedForSelection": False,
+    }
+
 def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_validation=30):
     """Create training-only calibrated probabilities for threshold sample counts."""
     ordered = sorted(dated_rows, key=lambda row: row[0])
@@ -979,6 +1083,8 @@ def evaluate(history):
             if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
         ]
         scaler, calibration_method = _select_platt_scaler(dated_training_rows)
+        if market == "over_1_5":
+            diagnostics["calibrationChallenger"] = _compare_calibration_strengths(dated_training_rows)
         diagnostics["calibrationMethod"] = (
             {**scaler, "selection": calibration_method}
             if scaler is not None else calibration_method
