@@ -358,8 +358,36 @@ def _apply_platt_scaler(rows, scaler):
     return adjusted
 
 
+
+def _binary_log_loss(rows):
+    """Return mean binary log loss with clipping for numerical stability."""
+    if not rows:
+        return None
+    total = 0.0
+    for probability, outcome in rows:
+        if (
+            not isinstance(probability, (int, float))
+            or isinstance(probability, bool)
+            or not math.isfinite(probability)
+            or not 0 <= probability <= 1
+        ):
+            raise ValueError("Calibration probabilities must be finite values in [0, 1].")
+        if (
+            not isinstance(outcome, (int, float))
+            or isinstance(outcome, bool)
+            or not math.isfinite(outcome)
+            or outcome not in (0, 1)
+        ):
+            raise ValueError("Calibration outcomes must be numeric binary values (0 or 1).")
+        p = max(1e-9, min(1 - 1e-9, float(probability)))
+        y = int(outcome)
+        total -= y * math.log(p) + (1 - y) * math.log(1 - p)
+    return total / len(rows)
+
+
 def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
-                         minimum_validation=30, minimum_brier_improvement=0.0005):
+                         minimum_validation=30, minimum_brier_improvement=0.0005,
+                         minimum_log_loss_improvement=0.0001):
     """Select a conservative calibration strength across rolling-origin folds.
 
     The outer holdout is never used to choose calibration. A transform is
@@ -402,25 +430,51 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
         fold_results = []
         for fit_rows, validation_rows, candidate in fold_inputs:
             raw_brier = sum((p - y) ** 2 for p, y in validation_rows) / len(validation_rows)
+            raw_log_loss = _binary_log_loss(validation_rows)
             calibrated_rows = _apply_platt_scaler(validation_rows, {**candidate, "strength": strength})
             calibrated_brier = sum((p - y) ** 2 for p, y in calibrated_rows) / len(calibrated_rows)
+            calibrated_log_loss = _binary_log_loss(calibrated_rows)
             fold_results.append({
                 "fitObservations": len(fit_rows),
                 "validationObservations": len(validation_rows),
                 "rawBrierScore": round(raw_brier, 6),
                 "calibratedBrierScore": round(calibrated_brier, 6),
                 "brierImprovement": round(raw_brier - calibrated_brier, 6),
+                "rawLogLoss": round(raw_log_loss, 6),
+                "calibratedLogLoss": round(calibrated_log_loss, 6),
+                "logLossImprovement": round(raw_log_loss - calibrated_log_loss, 6),
             })
-        positive_folds = sum(
+        positive_brier_folds = sum(
             fold["brierImprovement"] >= minimum_brier_improvement
             for fold in fold_results
         )
-        mean_improvement = sum(fold["brierImprovement"] for fold in fold_results) / len(fold_results)
-        if positive_folds >= 2 and mean_improvement > minimum_brier_improvement:
+        positive_log_loss_folds = sum(
+            fold["logLossImprovement"] >= minimum_log_loss_improvement
+            for fold in fold_results
+        )
+        mean_brier_improvement = sum(
+            fold["brierImprovement"] for fold in fold_results
+        ) / len(fold_results)
+        mean_log_loss_improvement = sum(
+            fold["logLossImprovement"] for fold in fold_results
+        ) / len(fold_results)
+        # A calibrator must improve both proper scoring rules on at least
+        # two chronological validation windows. This avoids selecting a
+        # transform that improves average squared error while worsening
+        # probability-tail penalties in log loss.
+        if (
+            positive_brier_folds >= 2
+            and positive_log_loss_folds >= 2
+            and mean_brier_improvement > minimum_brier_improvement
+            and mean_log_loss_improvement > minimum_log_loss_improvement
+        ):
             strength_results.append({
                 "strength": strength,
-                "positiveFolds": positive_folds,
-                "meanBrierImprovement": mean_improvement,
+                "positiveFolds": positive_brier_folds,
+                "positiveBrierFolds": positive_brier_folds,
+                "positiveLogLossFolds": positive_log_loss_folds,
+                "meanBrierImprovement": mean_brier_improvement,
+                "meanLogLossImprovement": mean_log_loss_improvement,
                 "folds": fold_results,
             })
 

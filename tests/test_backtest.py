@@ -558,3 +558,32 @@ class BacktestTests(unittest.TestCase):
     def test_draw_is_not_a_straight_win(self):
         result = outcomes({"homeGoals": 1, "awayGoals": 1})
         self.assertEqual(result["straight_win"], 0)
+
+
+    def test_binary_log_loss_penalizes_confident_wrong_predictions(self):
+        from scripts.backtest import _binary_log_loss
+
+        confident_wrong = _binary_log_loss([(0.99, 0), (0.01, 1)])
+        uncertain = _binary_log_loss([(0.50, 0), (0.50, 1)])
+        self.assertGreater(confident_wrong, uncertain)
+        self.assertAlmostEqual(uncertain, 0.693147, places=5)
+
+    def test_binary_log_loss_rejects_non_binary_outcomes(self):
+        from scripts.backtest import _binary_log_loss
+
+        with self.assertRaises(ValueError):
+            _binary_log_loss([(0.7, 2)])
+
+    def test_binary_log_loss_rejects_fractional_outcomes(self):
+        from scripts.backtest import _binary_log_loss
+
+        with self.assertRaises(ValueError):
+            _binary_log_loss([(0.7, 1.2)])
+
+    def test_binary_log_loss_rejects_invalid_probabilities(self):
+        from scripts.backtest import _binary_log_loss
+
+        for probability in (-0.1, 1.1, float("nan"), float("inf")):
+            with self.subTest(probability=probability):
+                with self.assertRaises(ValueError):
+                    _binary_log_loss([(probability, 1)])
