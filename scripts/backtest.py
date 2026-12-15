@@ -245,17 +245,9 @@ def _calibration_review(diagnostics, minimum_observations=100, minimum_training=
                         maximum_gap=0.05, maximum_ece=0.05, maximum_mce=0.10):
     """Conservative review gate; passing it still never enables live betting."""
     calibrated = diagnostics.get("calibratedHoldout") or {}
-    # Equal-frequency bins prevent sparse fixed-width bins from hiding local
-    # overconfidence. Older stored reports without these fields retain the
-    # original diagnostics until regenerated; new reports must pass both views.
-    equal_frequency_ece = calibrated.get("equalFrequencyExpectedCalibrationError")
-    equal_frequency_mce = calibrated.get("equalFrequencyMaximumCalibrationError")
-    ece_values = [calibrated.get("expectedCalibrationError")]
-    mce_values = [calibrated.get("maximumCalibrationError")]
-    if equal_frequency_ece is not None:
-        ece_values.append(equal_frequency_ece)
-    if equal_frequency_mce is not None:
-        mce_values.append(equal_frequency_mce)
+    # Both reliability views are mandatory. Missing equal-frequency
+    # diagnostics must fail closed rather than silently reverting to the
+    # potentially sparse fixed-width bins.
     checks = {
         "holdout_sample": diagnostics.get("observations", 0) >= minimum_observations,
         "training_sample": diagnostics.get("trainingObservations", 0) >= minimum_training,
@@ -263,10 +255,16 @@ def _calibration_review(diagnostics, minimum_observations=100, minimum_training=
             and calibrated.get("brierSkillScore", -1) > 0,
         "calibration_gap": calibrated.get("absoluteCalibrationGap") is not None
             and calibrated.get("absoluteCalibrationGap", 1) <= maximum_gap,
-        "expected_calibration_error": all(value is not None and value <= maximum_ece
-                                          for value in ece_values),
-        "maximum_calibration_error": all(value is not None and value <= maximum_mce
-                                          for value in mce_values),
+        "expected_calibration_error": calibrated.get("expectedCalibrationError") is not None
+            and calibrated.get("expectedCalibrationError", 1) <= maximum_ece,
+        "maximum_calibration_error": calibrated.get("maximumCalibrationError") is not None
+            and calibrated.get("maximumCalibrationError", 1) <= maximum_mce,
+        "equal_frequency_expected_calibration_error":
+            calibrated.get("equalFrequencyExpectedCalibrationError") is not None
+            and calibrated.get("equalFrequencyExpectedCalibrationError", 1) <= maximum_ece,
+        "equal_frequency_maximum_calibration_error":
+            calibrated.get("equalFrequencyMaximumCalibrationError") is not None
+            and calibrated.get("equalFrequencyMaximumCalibrationError", 1) <= maximum_mce,
     }
     return {
         "status": "PASS_FOR_MANUAL_REVIEW" if all(checks.values()) else "NOT_READY",
