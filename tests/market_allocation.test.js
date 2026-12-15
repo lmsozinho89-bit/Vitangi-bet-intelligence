@@ -117,3 +117,15 @@ test("does not merge different kick-off times or reversed home-away fixtures", (
   const rows = allocateMarkets([first, later, reversed], config, thresholds);
   assert.equal(rows.length, 3);
 });
+
+
+test("deduplicates same kickoff and teams when league metadata is missing", () => {
+  const first = fixture(401, { over_1_5: market(0.86, 0.80) });
+  const second = fixture(402, { btts: market(0.78, 0.70) });
+  delete first.league;
+  delete second.league;
+  const rows = allocateMarkets([first, second], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+  assert.match(rows[0].fixtureKey, /unknown-league/);
+});
