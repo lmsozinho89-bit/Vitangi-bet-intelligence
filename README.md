@@ -15,7 +15,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Team to Score is one market; choose the higher-probability scoring side for that fixture.
 - Each fixture appears in only one market section. Daily selections can be mixed across all four sections when supported by qualifying evidence.
 - If no market passes its own threshold, or model approval is missing, the fixture is NO BET. Never force a pick.
-- Daily Safe Tips mixed-market target: decimal odds 3.00–4.00, never forced.
+- Daily Safe Tips mixed-market target: decimal odds 4.00–5.00, never forced.
 - Market shortlist guide: aim for 4 distinct Over 1.5 fixtures, 4–5 distinct Team to Score fixtures, 3–4 distinct Straight Win fixtures, and only independently qualifying BTTS fixtures. These are coverage goals, not quotas; no weak match is added to fill a list.
 - Include men's and women's competitions and U21 competitions wherever the Sportmonks account exposes the fixtures and usable data. Exclude U18/U19 competitions; never imply worldwide coverage beyond the leagues enabled by the data-provider subscription.
 - Under-18 and Under-19 competitions are excluded. Current enabled Sportmonks competitions are retained; league expansion is reserved for the subscriber stage.
