@@ -939,25 +939,46 @@ def _deduplicate_history(rows):
     duplicates = 0
     for row in rows:
         fixture_id = row.get("id")
-        if fixture_id is not None:
-            key = ("fixture_id", str(fixture_id))
-        else:
-            kickoff = parse_date(row)
-            if kickoff is None:
-                # Undated rows are excluded by evaluate; retain a deterministic
-                # fallback for direct callers of this helper.
-                kickoff = row.get("date")
-            key = (
-                "fixture_identity",
-                str(row.get("leagueId") or ""),
+        kickoff = parse_date(row)
+        if kickoff is None:
+            # Undated rows are excluded by evaluate; retain a deterministic
+            # fallback for direct callers of this helper.
+            kickoff = row.get("date")
+        # Provider IDs catch exact re-imports. A second, provider-independent
+        # identity catches the same fixture when feeds assign different IDs.
+        # Names are normalized conservatively (case + whitespace only) to
+        # avoid fuzzy matching unrelated clubs.
+        def normalized(value):
+            return " ".join(str(value or "").split()).casefold()
+
+        identity_key = (
+            "fixture_identity",
+            normalized(row.get("leagueId") or row.get("league")),
+            str(kickoff),
+            normalized(row.get("home")),
+            normalized(row.get("away")),
+        )
+        provider_key = (
+            ("fixture_id", str(fixture_id))
+            if fixture_id is not None else None
+        )
+        # If names are unavailable, fall back to stable team identifiers.
+        if not identity_key[3] or not identity_key[4]:
+            identity_key = (
+                "fixture_identity_ids",
+                normalized(row.get("leagueId") or row.get("league")),
                 str(kickoff),
-                str(row.get("homeId") or row.get("home") or "").casefold(),
-                str(row.get("awayId") or row.get("away") or "").casefold(),
+                normalized(row.get("homeId")),
+                normalized(row.get("awayId")),
             )
-        if key in seen:
+        if identity_key in seen or (
+            provider_key is not None and provider_key in seen
+        ):
             duplicates += 1
             continue
-        seen.add(key)
+        seen.add(identity_key)
+        if provider_key is not None:
+            seen.add(provider_key)
         unique.append(row)
     return unique, duplicates
 
