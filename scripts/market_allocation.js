@@ -5,7 +5,7 @@ const MAX_MARKETS_PER_FIXTURE = 1;
 function normalizeFixtureDate(prediction) {
   const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
   if (raw === "") return "";
-  if (typeof raw === "number" || /^\\d+(\\.\\d+)?$/.test(String(raw))) {
+  if (typeof raw === "number" || /^\d+(\.\d+)?$/.test(String(raw))) {
     const numeric = Number(raw);
     const milliseconds = numeric < 1e12 ? numeric * 1000 : numeric;
     return Number.isFinite(milliseconds) ? String(Math.floor(milliseconds / 60000)) : "";
@@ -15,7 +15,7 @@ function normalizeFixtureDate(prediction) {
 }
 
 function normalizeTeam(value) {
-  return String(value ?? "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
@@ -39,16 +39,7 @@ function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
   (Array.isArray(predictions) ? predictions : []).forEach((prediction, index) => {
     const markets = prediction.markets || {};
-    const providerId = prediction.fixtureId ?? prediction.fixture_id ?? prediction.id;
-    const fallback = [
-      prediction.date,
-      prediction.leagueId ?? prediction.league,
-      prediction.home,
-      prediction.away,
-    ].map(value => String(value ?? "").trim().toLowerCase()).join("|");
-    const fixtureKey = providerId != null
-      ? "id:" + String(providerId)
-      : (fallback.replace(/\|/g, "") ? "legacy:" + fallback : "unidentified:" + index);
+    const fixtureKey = getFixtureKey(prediction, index);
 
     config.forEach((item, priority) => {
       let market = null;
@@ -87,9 +78,8 @@ function allocateMarkets(predictions, config, thresholds) {
     });
   });
 
-  // Deduplicate fixture rows, then assign exactly one highest-probability
-  // qualifying market to each fixture. Stable market priority breaks ties.
-  // Team to Score competes as one market, using its stronger scoring side.
+  // One strongest qualifying market per canonical fixture, including duplicate
+  // feed rows with different or missing provider IDs.
   const byFixture = new Map();
   candidates.forEach(candidate => {
     const existing = byFixture.get(candidate.fixtureKey);
