@@ -1,4 +1,4 @@
-const CACHE_NAME = "vbi-shell-v7";
+const CACHE_NAME = "vbi-shell-v8";
 const APP_FILES = [
   "./",
   "./index.html",
