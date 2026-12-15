@@ -742,6 +742,216 @@
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
     },
+    "513::Premiership Play-Offs": {
+      "leagueId": 513,
+      "league": "Premiership Play-Offs",
+      "status": "NOT_READY",
+      "markets": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "checks": {
+            "training_sample": false,
+            "holdout_sample": false,
+            "calibrated_holdout_available": false,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0,
+          "calibratedHoldout": null
+        },
+        "team_to_score": {
+          "status": "NOT_READY",
+          "checks": {
+            "at_least_one_side_eligible": false
+          },
+          "failedChecks": [
+            "no_eligible_side"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0,
+          "eligibleSides": [],
+          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "checks": {
+            "training_sample": false,
+            "holdout_sample": false,
+            "calibrated_holdout_available": false,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0,
+          "calibratedHoldout": null
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "checks": {
+            "training_sample": false,
+            "holdout_sample": false,
+            "calibrated_holdout_available": false,
+            "positive_brier_skill": false,
+            "calibration_gap": false,
+            "expected_calibration_error": false,
+            "maximum_calibration_error": false
+          },
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0,
+          "calibratedHoldout": null
+        }
+      },
+      "teamToScoreSideAssessments": {
+        "status": "NOT_READY",
+        "eligibleSides": [],
+        "sides": {
+          "home_team_to_score": {
+            "status": "NOT_READY",
+            "checks": {
+              "training_sample": false,
+              "holdout_sample": false,
+              "calibrated_holdout_available": false,
+              "positive_brier_skill": false,
+              "calibration_gap": false,
+              "expected_calibration_error": false,
+              "maximum_calibration_error": false
+            },
+            "failedChecks": [
+              "training_sample",
+              "holdout_sample",
+              "calibrated_holdout_available",
+              "positive_brier_skill",
+              "calibration_gap",
+              "expected_calibration_error",
+              "maximum_calibration_error"
+            ],
+            "trainingSelections": 0,
+            "holdoutSelections": 0,
+            "calibratedHoldout": null
+          },
+          "away_team_to_score": {
+            "status": "NOT_READY",
+            "checks": {
+              "training_sample": false,
+              "holdout_sample": false,
+              "calibrated_holdout_available": false,
+              "positive_brier_skill": false,
+              "calibration_gap": false,
+              "expected_calibration_error": false,
+              "maximum_calibration_error": false
+            },
+            "failedChecks": [
+              "training_sample",
+              "holdout_sample",
+              "calibrated_holdout_available",
+              "positive_brier_skill",
+              "calibration_gap",
+              "expected_calibration_error",
+              "maximum_calibration_error"
+            ],
+            "trainingSelections": 0,
+            "holdoutSelections": 0,
+            "calibratedHoldout": null
+          }
+        },
+        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+      },
+      "marketReviewReadiness": {
+        "over_1_5": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "team_to_score": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "no_eligible_side"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "btts": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        },
+        "straight_win": {
+          "status": "NOT_READY",
+          "failedChecks": [
+            "training_sample",
+            "holdout_sample",
+            "calibrated_holdout_available",
+            "positive_brier_skill",
+            "calibration_gap",
+            "expected_calibration_error",
+            "maximum_calibration_error"
+          ],
+          "trainingSelections": 0,
+          "holdoutSelections": 0
+        }
+      },
+      "marketSummary": {
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 4
+      },
+      "missingMarkets": [
+        "over_1_5",
+        "team_to_score",
+        "btts",
+        "straight_win"
+      ],
+      "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
+    },
     "8::Premier League": {
       "leagueId": 8,
       "league": "Premier League",
@@ -1209,9 +1419,9 @@
     }
   },
   "leagueSummary": {
-    "leaguesEvaluated": 4,
+    "leaguesEvaluated": 5,
     "leaguesReadyForIndependentHumanReview": 0,
-    "leaguesNotReady": 4
+    "leaguesNotReady": 5
   },
   "decision": "Some market/league pairs are eligible for independent review, but other required evidence is still missing. Do not approve or activate.",
   "safety": [
