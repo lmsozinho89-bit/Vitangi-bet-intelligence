@@ -38,23 +38,35 @@ function getFixtureKey(prediction, index) {
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
   (Array.isArray(predictions) ? predictions : []).forEach((prediction, index) => {
-    const markets = prediction.markets || {};
+    // Provider feeds can contain nulls or malformed rows. Ignore them rather
+    // than allowing one bad record to break the entire daily allocation.
+    if (!prediction || typeof prediction !== "object" || Array.isArray(prediction)) return;
+    const markets = prediction.markets && typeof prediction.markets === "object" &&
+      !Array.isArray(prediction.markets) ? prediction.markets : {};
     const fixtureKey = getFixtureKey(prediction, index);
 
-    config.forEach((item, priority) => {
+    (Array.isArray(config) ? config : []).forEach((item, priority) => {
+      if (!item || typeof item !== "object" || typeof item.key !== "string") return;
       let market = null;
       let selection = "";
       if (item.key === "team_score") {
         const choices = [
-          markets.home_team_to_score && { ...markets.home_team_to_score, team: prediction.home, side: "HOME" },
-          markets.away_team_to_score && { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
+          markets.home_team_to_score && typeof markets.home_team_to_score === "object" &&
+            !Array.isArray(markets.home_team_to_score) &&
+            { ...markets.home_team_to_score, team: prediction.home, side: "HOME" },
+          markets.away_team_to_score && typeof markets.away_team_to_score === "object" &&
+            !Array.isArray(markets.away_team_to_score) &&
+            { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
         ].filter(Boolean);
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
         if (market) selection = market.team + " to score";
       } else {
-        market = markets[item.key] || null;
-        if (market) selection = item.label({ ...market, home: prediction.home, away: prediction.away });
+        market = markets[item.key] && typeof markets[item.key] === "object" &&
+          !Array.isArray(markets[item.key]) ? markets[item.key] : null;
+        if (market) selection = typeof item.label === "function"
+          ? item.label({ ...market, home: prediction.home, away: prediction.away })
+          : "";
       }
       if (!market || market.probability == null || market.probability === "") return;
       const probability = Number(market.probability);
