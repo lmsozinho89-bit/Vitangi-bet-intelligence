@@ -8,6 +8,12 @@ on:
       - "scripts/backtest.py"
       - "scripts/probability_engine.py"
       - "scripts/model_approval.py"
+      - "scripts/match_intelligence.py"
+      - "scripts/market_activation.py"
+      - "scripts/market_allocation.js"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
       - "tests/**"
   workflow_dispatch:
 
