@@ -6,7 +6,7 @@ Green-and-gold football analysis dashboard for disciplined football research.
 Sportmonks Football API v3 is the live-data provider. API-Football has been retired from this project. The importer uses the private GitHub Actions secret SPORTMONKS_API_TOKEN; the token is never stored in the repository.
 
 ## Agreed selection rules
-- Each fixture receives **exactly one** selection: the single strongest qualifying option after comparing all four markets.
+- Each fixture receives **at most one** selection: the single strongest qualifying option after comparing all four markets. If none qualifies, the fixture is NO BET.
 - The four competing markets are Over 1.5 Goals, BTTS, Straight Win and Team to Score.
 - Over 1.5 Goals minimum estimated probability: 80%.
 - Team to Score minimum estimated probability: 70%.
@@ -32,7 +32,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - The model remains experimental and unvalidated until independent holdout approval passes. No market is represented as an approved betting tip before that gate passes.
 - The allocator compares all four markets for each fixture and assigns exactly one highest-probability qualifying market. It never duplicates a fixture across market sections.
 - Team to Score is treated as one market and chooses the higher-probability home or away scoring side.
-- Duplicate rows are grouped by canonical kickoff + competition + home/away identity, even when provider IDs differ or are missing; provider ID is a fallback only when match identity is incomplete.
+- Duplicate rows are grouped by normalized kickoff + home-team + away-team identity, regardless of missing or conflicting competition metadata or differing provider IDs; provider ID is a fallback only when match identity is incomplete.
 - Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 4–5 combined-odds target is not a reason to force selections.
 
 See API_SETUP.md for setup instructions.
