@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "modelApproval": "NOT_APPROVED",
   "activationAllowed": false,
-  "readiness": "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW",
+  "readiness": "NOT_READY",
   "holdoutCutoff": "2026-07-27",
   "historyFixtures": 2224,
   "requiredMarkets": [
@@ -29,10 +29,14 @@
         "positive_brier_skill": false,
         "calibration_gap": true,
         "expected_calibration_error": true,
-        "maximum_calibration_error": true
+        "maximum_calibration_error": true,
+        "equal_frequency_expected_calibration_error": false,
+        "equal_frequency_maximum_calibration_error": false
       },
       "failedChecks": [
-        "positive_brier_skill"
+        "positive_brier_skill",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 308,
       "holdoutSelections": 287,
@@ -114,16 +118,16 @@
       }
     },
     "team_to_score": {
-      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "status": "NOT_READY",
       "checks": {
-        "at_least_one_side_eligible": true
+        "at_least_one_side_eligible": false
       },
-      "failedChecks": [],
+      "failedChecks": [
+        "no_eligible_side"
+      ],
       "trainingSelections": 1246,
       "holdoutSelections": 667,
-      "eligibleSides": [
-        "away_team_to_score"
-      ],
+      "eligibleSides": [],
       "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
     },
     "btts": {
@@ -135,7 +139,9 @@
         "positive_brier_skill": false,
         "calibration_gap": false,
         "expected_calibration_error": false,
-        "maximum_calibration_error": false
+        "maximum_calibration_error": false,
+        "equal_frequency_expected_calibration_error": false,
+        "equal_frequency_maximum_calibration_error": false
       },
       "failedChecks": [
         "training_sample",
@@ -143,7 +149,9 @@
         "positive_brier_skill",
         "calibration_gap",
         "expected_calibration_error",
-        "maximum_calibration_error"
+        "maximum_calibration_error",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 0,
       "holdoutSelections": 0,
@@ -172,11 +180,15 @@
         "positive_brier_skill": true,
         "calibration_gap": true,
         "expected_calibration_error": true,
-        "maximum_calibration_error": true
+        "maximum_calibration_error": true,
+        "equal_frequency_expected_calibration_error": false,
+        "equal_frequency_maximum_calibration_error": false
       },
       "failedChecks": [
         "training_sample",
-        "holdout_sample"
+        "holdout_sample",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 13,
       "holdoutSelections": 9,
@@ -253,10 +265,8 @@
     }
   },
   "teamToScoreSideAssessments": {
-    "status": "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
-    "eligibleSides": [
-      "away_team_to_score"
-    ],
+    "status": "NOT_READY",
+    "eligibleSides": [],
     "sides": {
       "home_team_to_score": {
         "status": "NOT_READY",
@@ -267,10 +277,14 @@
           "positive_brier_skill": false,
           "calibration_gap": true,
           "expected_calibration_error": true,
-          "maximum_calibration_error": true
+          "maximum_calibration_error": true,
+          "equal_frequency_expected_calibration_error": false,
+          "equal_frequency_maximum_calibration_error": false
         },
         "failedChecks": [
-          "positive_brier_skill"
+          "positive_brier_skill",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
         ],
         "trainingSelections": 748,
         "holdoutSelections": 370,
@@ -352,7 +366,7 @@
         }
       },
       "away_team_to_score": {
-        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        "status": "NOT_READY",
         "checks": {
           "training_sample": true,
           "holdout_sample": true,
@@ -360,9 +374,14 @@
           "positive_brier_skill": true,
           "calibration_gap": true,
           "expected_calibration_error": true,
-          "maximum_calibration_error": true
+          "maximum_calibration_error": true,
+          "equal_frequency_expected_calibration_error": false,
+          "equal_frequency_maximum_calibration_error": false
         },
-        "failedChecks": [],
+        "failedChecks": [
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
         "trainingSelections": 498,
         "holdoutSelections": 297,
         "calibratedHoldout": {
@@ -449,14 +468,18 @@
     "over_1_5": {
       "status": "NOT_READY",
       "failedChecks": [
-        "positive_brier_skill"
+        "positive_brier_skill",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 308,
       "holdoutSelections": 287
     },
     "team_to_score": {
-      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
-      "failedChecks": [],
+      "status": "NOT_READY",
+      "failedChecks": [
+        "no_eligible_side"
+      ],
       "trainingSelections": 1246,
       "holdoutSelections": 667
     },
@@ -468,7 +491,9 @@
         "positive_brier_skill",
         "calibration_gap",
         "expected_calibration_error",
-        "maximum_calibration_error"
+        "maximum_calibration_error",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 0,
       "holdoutSelections": 0
@@ -477,7 +502,9 @@
       "status": "NOT_READY",
       "failedChecks": [
         "training_sample",
-        "holdout_sample"
+        "holdout_sample",
+        "equal_frequency_expected_calibration_error",
+        "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 13,
       "holdoutSelections": 9
@@ -485,15 +512,9 @@
   },
   "marketLeagueReviewReadiness": {
     "over_1_5": {
-      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
-      "eligibleLeagues": [
-        {
-          "leagueKey": "8::Premier League",
-          "leagueId": 8,
-          "league": "Premier League"
-        }
-      ],
-      "eligibleLeagueCount": 1
+      "status": "NOT_READY",
+      "eligibleLeagues": [],
+      "eligibleLeagueCount": 0
     },
     "team_to_score": {
       "status": "NOT_READY",
@@ -512,8 +533,8 @@
     }
   },
   "marketSummary": {
-    "marketsEligibleForIndependentHumanReview": 1,
-    "marketsNotReady": 3
+    "marketsEligibleForIndependentHumanReview": 0,
+    "marketsNotReady": 4
   },
   "missingMarkets": [],
   "leagueAssessments": {
@@ -531,11 +552,15 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 76,
           "holdoutSelections": 47,
@@ -638,7 +663,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -646,7 +673,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 1,
           "holdoutSelections": 0,
@@ -675,7 +704,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -683,7 +714,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -717,11 +750,15 @@
               "positive_brier_skill": false,
               "calibration_gap": true,
               "expected_calibration_error": true,
-              "maximum_calibration_error": true
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "holdout_sample",
-              "positive_brier_skill"
+              "positive_brier_skill",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 132,
             "holdoutSelections": 66,
@@ -811,10 +848,14 @@
               "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": true,
-              "maximum_calibration_error": true
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
-              "holdout_sample"
+              "holdout_sample",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 136,
             "holdoutSelections": 66,
@@ -903,7 +944,9 @@
           "status": "NOT_READY",
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 76,
           "holdoutSelections": 47
@@ -924,7 +967,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 1,
           "holdoutSelections": 0
@@ -937,7 +982,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -964,11 +1011,15 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 40,
           "holdoutSelections": 26,
@@ -1071,14 +1122,18 @@
             "positive_brier_skill": true,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
             "holdout_sample",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 5,
           "holdoutSelections": 1,
@@ -1114,14 +1169,18 @@
             "positive_brier_skill": true,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
             "holdout_sample",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 12,
           "holdoutSelections": 7,
@@ -1198,14 +1257,18 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "holdout_sample",
               "positive_brier_skill",
               "calibration_gap",
               "expected_calibration_error",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 151,
             "holdoutSelections": 72,
@@ -1295,13 +1358,17 @@
               "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "training_sample",
               "holdout_sample",
               "expected_calibration_error",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 33,
             "holdoutSelections": 57,
@@ -1390,7 +1457,9 @@
           "status": "NOT_READY",
           "failedChecks": [
             "training_sample",
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 40,
           "holdoutSelections": 26
@@ -1410,7 +1479,9 @@
             "holdout_sample",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 5,
           "holdoutSelections": 1
@@ -1422,7 +1493,9 @@
             "holdout_sample",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 12,
           "holdoutSelections": 7
@@ -1449,7 +1522,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -1458,7 +1533,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -1486,7 +1563,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -1495,7 +1574,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -1510,7 +1591,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -1519,7 +1602,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -1539,7 +1624,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "training_sample",
@@ -1548,7 +1635,9 @@
               "positive_brier_skill",
               "calibration_gap",
               "expected_calibration_error",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 0,
             "holdoutSelections": 0,
@@ -1563,7 +1652,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "training_sample",
@@ -1572,7 +1663,9 @@
               "positive_brier_skill",
               "calibration_gap",
               "expected_calibration_error",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 0,
             "holdoutSelections": 0,
@@ -1591,7 +1684,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -1613,7 +1708,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -1627,7 +1724,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -1651,7 +1750,7 @@
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {
-          "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+          "status": "NOT_READY",
           "checks": {
             "training_sample": true,
             "holdout_sample": true,
@@ -1659,9 +1758,14 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
-          "failedChecks": [],
+          "failedChecks": [
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
+          ],
           "trainingSelections": 204,
           "holdoutSelections": 133,
           "calibratedHoldout": {
@@ -1763,7 +1867,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -1771,7 +1877,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -1800,7 +1908,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -1808,7 +1918,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 20,
           "holdoutSelections": 0,
@@ -1842,11 +1954,15 @@
               "positive_brier_skill": false,
               "calibration_gap": true,
               "expected_calibration_error": false,
-              "maximum_calibration_error": true
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "positive_brier_skill",
-              "expected_calibration_error"
+              "expected_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 239,
             "holdoutSelections": 118,
@@ -1936,10 +2052,14 @@
               "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": true,
-              "maximum_calibration_error": true
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
-              "holdout_sample"
+              "holdout_sample",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 188,
             "holdoutSelections": 83,
@@ -2025,8 +2145,11 @@
       },
       "marketReviewReadiness": {
         "over_1_5": {
-          "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
-          "failedChecks": [],
+          "status": "NOT_READY",
+          "failedChecks": [
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
+          ],
           "trainingSelections": 204,
           "holdoutSelections": 133
         },
@@ -2046,7 +2169,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -2059,15 +2184,17 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 20,
           "holdoutSelections": 0
         }
       },
       "marketSummary": {
-        "marketsEligibleForIndependentHumanReview": 1,
-        "marketsNotReady": 3
+        "marketsEligibleForIndependentHumanReview": 0,
+        "marketsNotReady": 4
       },
       "missingMarkets": [],
       "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence."
@@ -2086,10 +2213,14 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 120,
           "holdoutSelections": 97,
@@ -2192,7 +2323,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -2200,7 +2333,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0,
@@ -2229,7 +2364,9 @@
             "positive_brier_skill": false,
             "calibration_gap": false,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "failedChecks": [
             "training_sample",
@@ -2237,7 +2374,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 2,
@@ -2284,13 +2423,17 @@
               "positive_brier_skill": false,
               "calibration_gap": true,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "holdout_sample",
               "positive_brier_skill",
               "expected_calibration_error",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 217,
             "holdoutSelections": 93,
@@ -2380,11 +2523,15 @@
               "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": true,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "failedChecks": [
               "holdout_sample",
-              "maximum_calibration_error"
+              "maximum_calibration_error",
+              "equal_frequency_expected_calibration_error",
+              "equal_frequency_maximum_calibration_error"
             ],
             "trainingSelections": 162,
             "holdoutSelections": 85,
@@ -2472,7 +2619,9 @@
         "over_1_5": {
           "status": "NOT_READY",
           "failedChecks": [
-            "holdout_sample"
+            "holdout_sample",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 120,
           "holdoutSelections": 97
@@ -2493,7 +2642,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 0
@@ -2506,7 +2657,9 @@
             "positive_brier_skill",
             "calibration_gap",
             "expected_calibration_error",
-            "maximum_calibration_error"
+            "maximum_calibration_error",
+            "equal_frequency_expected_calibration_error",
+            "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
           "holdoutSelections": 2
@@ -2525,7 +2678,7 @@
     "leaguesReadyForIndependentHumanReview": 0,
     "leaguesNotReady": 5
   },
-  "decision": "Some market/league pairs are eligible for independent review, but other required evidence is still missing. Do not approve or activate.",
+  "decision": "Do not approve or activate. No market/league pair has sufficient independent evidence.",
   "safety": [
     "This report is a readiness assessment, not model approval.",
     "A software test pass or high historical hit rate cannot approve the model.",
