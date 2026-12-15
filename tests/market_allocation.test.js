@@ -95,3 +95,25 @@ test("returns no selection when none of the four markets reaches its threshold",
   })], config, thresholds);
   assert.equal(rows.length, 0);
 });
+
+test("collapses duplicate records even when provider IDs differ or are missing", () => {
+  const first = fixture(101, { over_1_5: market(0.84, 0.80) });
+  const second = fixture(202, { btts: market(0.79, 0.70) });
+  const third = fixture(null, { straight_win: { ...market(0.76, 0.70), selection: "HOME" } });
+  delete third.fixtureId;
+  const rows = allocateMarkets([first, second, third], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+  assert.equal(rows[0].probability, 0.84);
+});
+
+test("does not merge different kick-off times or reversed home-away fixtures", () => {
+  const first = fixture(301, { over_1_5: market(0.84, 0.80) });
+  const later = fixture(302, { btts: market(0.79, 0.70) });
+  later.date = "2026-12-14T15:00:00Z";
+  const reversed = fixture(303, { straight_win: { ...market(0.76, 0.70), selection: "HOME" } });
+  reversed.home = "Beta";
+  reversed.away = "Alpha";
+  const rows = allocateMarkets([first, later, reversed], config, thresholds);
+  assert.equal(rows.length, 3);
+});
