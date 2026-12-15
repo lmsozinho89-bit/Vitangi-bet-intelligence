@@ -181,3 +181,63 @@ test("handles a non-array prediction or configuration input safely", () => {
     over_1_5: market(0.99, 0.80),
   })], null, thresholds), []);
 });
+
+test("rejects malformed probabilities without coercing strings or booleans", () => {
+  const rows = allocateMarkets([
+    fixture(990, {
+      over_1_5: market("0.99", 0.80),
+      btts: market(true, 0.70),
+      straight_win: { ...market(NaN, 0.70), selection: "HOME" },
+    }),
+    fixture(991, {
+      over_1_5: market(1.01, 0.80),
+      btts: market(0.75, 0.70),
+    }),
+  ], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "btts");
+  assert.equal(rows[0].probability, 0.75);
+});
+
+test("rejects malformed Team to Score side and keeps the valid opposing side", () => {
+  const rows = allocateMarkets([fixture(992, {
+    home_team_to_score: market("0.99", 0.70),
+    away_team_to_score: market(0.76, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.76);
+});
+
+test("rejects malformed market thresholds rather than coercing them", () => {
+  const rows = allocateMarkets([fixture(993, {
+    over_1_5: market(0.99, "0.80"),
+  })], config, thresholds);
+  assert.equal(rows.length, 0);
+});
+
+
+test("does not allocate a market when fixture identity cannot be established", () => {
+  const rows = allocateMarkets([{
+    markets: { over_1_5: market(0.99, 0.80) },
+  }], config, thresholds);
+  assert.equal(rows.length, 0);
+});
+
+
+test("a malformed higher-probability Team to Score side cannot hide a valid opposing side", () => {
+  const rows = allocateMarkets([fixture(994, {
+    home_team_to_score: market(0.90, "0.70"),
+    away_team_to_score: market(0.76, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.76);
+});
+
+test("does not allocate when a required market threshold is missing", () => {
+  const rows = allocateMarkets([fixture(995, {
+    over_1_5: market(0.99, 0.80),
+  })], config, {});
+  assert.equal(rows.length, 0);
+});
