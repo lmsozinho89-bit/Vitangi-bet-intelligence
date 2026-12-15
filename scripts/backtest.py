@@ -519,6 +519,33 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
 
 
 
+def _fold_robustness_summary(folds):
+    """Quantify temporal fragility without changing candidate eligibility.
+
+    Positive mean gains can conceal a damaging regime. These diagnostics make
+    the worst chronological window and fold-to-fold dispersion explicit.
+    """
+    if not folds:
+        return {
+            "worstBrierImprovement": None,
+            "worstLogLossImprovement": None,
+            "brierImprovementRange": None,
+            "logLossImprovementRange": None,
+            "brierSignConsistency": None,
+            "logLossSignConsistency": None,
+        }
+    brier = [float(fold["brierImprovement"]) for fold in folds]
+    log_loss = [float(fold["logLossImprovement"]) for fold in folds]
+    return {
+        "worstBrierImprovement": round(min(brier), 6),
+        "worstLogLossImprovement": round(min(log_loss), 6),
+        "brierImprovementRange": round(max(brier) - min(brier), 6),
+        "logLossImprovementRange": round(max(log_loss) - min(log_loss), 6),
+        "brierSignConsistency": round(sum(value > 0 for value in brier) / len(brier), 4),
+        "logLossSignConsistency": round(sum(value > 0 for value in log_loss) / len(log_loss), 4),
+    }
+
+
 def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=100,
                                    minimum_validation=30, minimum_brier_improvement=0.0005,
                                    minimum_log_loss_improvement=0.0001):
@@ -606,6 +633,7 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
             "positiveLogLossFolds": positive_log_loss,
             "meanBrierImprovement": round(mean_brier, 6),
             "meanLogLossImprovement": round(mean_log_loss, 6),
+            "temporalRobustness": _fold_robustness_summary(fold_results),
             "folds": fold_results,
         })
 
