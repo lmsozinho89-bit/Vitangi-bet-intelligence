@@ -54,20 +54,32 @@ def _straight_win_outcome(match, selection):
     raise ValueError("Straight-win selection must be HOME or AWAY.")
 
 
+def _valid_probability(value):
+    """Accept only finite numeric probabilities in the closed interval [0, 1]."""
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        and 0 <= value <= 1
+    )
+
+
 def _best_team_score_entry(markets):
-    """Select the higher-probability side exactly as the dashboard does."""
+    """Select the highest valid Team-to-Score side; malformed values fail closed."""
+    if not isinstance(markets, dict):
+        return None
     choices = [
         ("HOME", markets.get("home_team_to_score")),
         ("AWAY", markets.get("away_team_to_score")),
     ]
     choices = [
         (side, entry) for side, entry in choices
-        if isinstance(entry, dict) and entry.get("probability") is not None
+        if isinstance(entry, dict) and _valid_probability(entry.get("probability"))
     ]
     if not choices:
         return None
     # Stable tie-break: HOME is listed first and wins an exact tie.
-    side, entry = max(choices, key=lambda item: float(item[1]["probability"]))
+    side, entry = max(choices, key=lambda item: item[1]["probability"])
     return {**entry, "selection": side}
 
 
