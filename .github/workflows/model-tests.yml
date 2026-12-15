@@ -30,5 +30,11 @@ jobs:
           python-version: "3.12"
       - name: Compile model and tests
         run: python -m compileall -q scripts tests
-      - name: Run model regression suite
+      - name: Run Python model regression suite
         run: python -m unittest discover -s tests -v
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run JavaScript market allocation and dashboard tests
+        run: node --test tests/*.test.js
