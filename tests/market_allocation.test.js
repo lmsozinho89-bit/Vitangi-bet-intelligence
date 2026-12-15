@@ -286,3 +286,35 @@ test("filters each Team to Score side against the shared threshold before choosi
   assert.equal(rows[0].selection, "Beta to score");
   assert.equal(rows[0].probability, 0.72);
 });
+
+
+test("canonical dashboard deduplication collapses different provider IDs for the same kickoff and teams", () => {
+  const first = fixture(1201, { over_1_5: market(0.86, 0.80) });
+  first.date = "2026-12-14T12:00:00+02:00";
+  const second = fixture(1202, { btts: market(0.78, 0.70) });
+  second.date = "2026-12-14T10:00:00Z";
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([first, second]);
+  assert.equal(result.predictions.length, 1);
+  assert.equal(result.duplicatesRemoved, 1);
+  assert.equal(result.unidentifiedRemoved, 0);
+});
+
+test("canonical dashboard deduplication collapses mixed provider-ID and legacy records", () => {
+  const first = fixture(1203, { over_1_5: market(0.86, 0.80) });
+  const second = fixture(null, { btts: market(0.78, 0.70) });
+  delete second.fixtureId;
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([first, second]);
+  assert.equal(result.predictions.length, 1);
+  assert.equal(result.duplicatesRemoved, 1);
+});
+
+test("canonical dashboard deduplication fails closed on unidentified and malformed rows", () => {
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([
+    null,
+    [],
+    { markets: { over_1_5: market(0.99, 0.80) } },
+    fixture(1204, { over_1_5: market(0.86, 0.80) }),
+  ]);
+  assert.equal(result.predictions.length, 1);
+  assert.equal(result.unidentifiedRemoved, 3);
+});
