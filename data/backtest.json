@@ -3151,6 +3151,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8182,
+            "holdoutBrierScore": 0.1481,
+            "trainingBaseRate": 0.8084,
+            "holdoutReferenceBrierScore": 0.1489,
+            "holdoutBrierSkillScore": 0.0049,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8182,
+            "holdoutBrierScore": 0.1481,
+            "trainingBaseRate": 0.8084,
+            "holdoutReferenceBrierScore": 0.1489,
+            "holdoutBrierSkillScore": 0.0049,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 809,
             "holdoutSelections": 429,
@@ -3229,6 +3251,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1539,
+            "holdoutSelections": 428,
+            "holdoutHitRate": 0.8178,
+            "holdoutBrierScore": 0.1521,
+            "trainingBaseRate": 0.8025,
+            "holdoutReferenceBrierScore": 0.1493,
+            "holdoutBrierSkillScore": -0.0187,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1531,
+            "holdoutSelections": 425,
+            "holdoutHitRate": 0.8235,
+            "holdoutBrierScore": 0.1516,
+            "trainingBaseRate": 0.8021,
+            "holdoutReferenceBrierScore": 0.1458,
+            "holdoutBrierSkillScore": -0.0396,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1510,
@@ -3448,6 +3492,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.6037,
+            "holdoutBrierScore": 0.2386,
+            "trainingBaseRate": 0.5822,
+            "holdoutReferenceBrierScore": 0.2397,
+            "holdoutBrierSkillScore": 0.0046,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.6037,
+            "holdoutBrierScore": 0.2386,
+            "trainingBaseRate": 0.5822,
+            "holdoutReferenceBrierScore": 0.2397,
+            "holdoutBrierSkillScore": 0.0046,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 692,
             "holdoutSelections": 421,
@@ -3526,6 +3592,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1184,
+            "holdoutSelections": 348,
+            "holdoutHitRate": 0.6293,
+            "holdoutBrierScore": 0.2438,
+            "trainingBaseRate": 0.5743,
+            "holdoutReferenceBrierScore": 0.2363,
+            "holdoutBrierSkillScore": -0.0316,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 979,
+            "holdoutSelections": 311,
+            "holdoutHitRate": 0.6302,
+            "holdoutBrierScore": 0.2429,
+            "trainingBaseRate": 0.5761,
+            "holdoutReferenceBrierScore": 0.236,
+            "holdoutBrierSkillScore": -0.0292,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 767,
@@ -3745,6 +3833,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 117,
+            "holdoutSelections": 8,
+            "holdoutHitRate": 0.75,
+            "holdoutBrierScore": 0.2733,
+            "trainingBaseRate": 0.4017,
+            "holdoutReferenceBrierScore": 0.3088,
+            "holdoutBrierSkillScore": 0.1151,
+            "sampleStatus": "INSUFFICIENT_SAMPLE"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 0,
+            "holdoutSelections": 0,
+            "holdoutHitRate": null,
+            "holdoutBrierScore": null,
+            "trainingBaseRate": null,
+            "holdoutReferenceBrierScore": null,
+            "holdoutBrierSkillScore": null,
+            "sampleStatus": "INSUFFICIENT_SAMPLE"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 0,
             "holdoutSelections": 0,
@@ -3823,6 +3933,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 774,
+            "holdoutSelections": 164,
+            "holdoutHitRate": 0.4268,
+            "holdoutBrierScore": 0.2546,
+            "trainingBaseRate": 0.4264,
+            "holdoutReferenceBrierScore": 0.2446,
+            "holdoutBrierSkillScore": -0.0409,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 562,
+            "holdoutSelections": 118,
+            "holdoutHitRate": 0.4661,
+            "holdoutBrierScore": 0.2599,
+            "trainingBaseRate": 0.4181,
+            "holdoutReferenceBrierScore": 0.2512,
+            "holdoutBrierSkillScore": -0.0349,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 357,
@@ -4042,6 +4174,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.6019,
+            "holdoutBrierScore": 0.24,
+            "trainingBaseRate": 0.6514,
+            "holdoutReferenceBrierScore": 0.2421,
+            "holdoutBrierSkillScore": 0.0087,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 423,
+            "holdoutHitRate": 0.6028,
+            "holdoutBrierScore": 0.2399,
+            "trainingBaseRate": 0.6514,
+            "holdoutReferenceBrierScore": 0.2418,
+            "holdoutBrierSkillScore": 0.0078,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 809,
             "holdoutSelections": 403,
@@ -4120,6 +4274,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1422,
+            "holdoutSelections": 381,
+            "holdoutHitRate": 0.6115,
+            "holdoutBrierScore": 0.2474,
+            "trainingBaseRate": 0.6519,
+            "holdoutReferenceBrierScore": 0.2392,
+            "holdoutBrierSkillScore": -0.0344,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1338,
+            "holdoutSelections": 355,
+            "holdoutHitRate": 0.6056,
+            "holdoutBrierScore": 0.2463,
+            "trainingBaseRate": 0.654,
+            "holdoutReferenceBrierScore": 0.2412,
+            "holdoutBrierSkillScore": -0.0211,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1235,
@@ -4339,6 +4515,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.9464,
+            "holdoutBrierScore": 0.0503,
+            "trainingBaseRate": 0.9394,
+            "holdoutReferenceBrierScore": 0.0508,
+            "holdoutBrierSkillScore": 0.0103,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.9464,
+            "holdoutBrierScore": 0.0503,
+            "trainingBaseRate": 0.9394,
+            "holdoutReferenceBrierScore": 0.0508,
+            "holdoutBrierSkillScore": 0.0103,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 809,
             "holdoutSelections": 429,
@@ -4417,6 +4615,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1541,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.9464,
+            "holdoutBrierScore": 0.0501,
+            "trainingBaseRate": 0.9435,
+            "holdoutReferenceBrierScore": 0.0507,
+            "holdoutBrierSkillScore": 0.012,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1541,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.9464,
+            "holdoutBrierScore": 0.0501,
+            "trainingBaseRate": 0.9435,
+            "holdoutReferenceBrierScore": 0.0507,
+            "holdoutBrierSkillScore": 0.012,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1541,
@@ -4600,6 +4820,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.7892,
+            "holdoutBrierScore": 0.1644,
+            "trainingBaseRate": 0.8035,
+            "holdoutReferenceBrierScore": 0.1666,
+            "holdoutBrierSkillScore": 0.0126,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.7892,
+            "holdoutBrierScore": 0.1644,
+            "trainingBaseRate": 0.8035,
+            "holdoutReferenceBrierScore": 0.1666,
+            "holdoutBrierSkillScore": 0.0126,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 809,
             "holdoutSelections": 421,
@@ -4678,6 +4920,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1535,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.7892,
+            "holdoutBrierScore": 0.1644,
+            "trainingBaseRate": 0.7889,
+            "holdoutReferenceBrierScore": 0.1663,
+            "holdoutBrierSkillScore": 0.0114,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1527,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.7892,
+            "holdoutBrierScore": 0.1644,
+            "trainingBaseRate": 0.7891,
+            "holdoutReferenceBrierScore": 0.1663,
+            "holdoutBrierSkillScore": 0.0114,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1502,
@@ -4897,6 +5161,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.7343,
+            "holdoutBrierScore": 0.1922,
+            "trainingBaseRate": 0.7194,
+            "holdoutReferenceBrierScore": 0.1953,
+            "holdoutBrierSkillScore": 0.0162,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.7343,
+            "holdoutBrierScore": 0.1922,
+            "trainingBaseRate": 0.7194,
+            "holdoutReferenceBrierScore": 0.1953,
+            "holdoutBrierSkillScore": 0.0162,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 806,
             "holdoutSelections": 429,
@@ -4975,6 +5261,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1525,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.7354,
+            "holdoutBrierScore": 0.1942,
+            "trainingBaseRate": 0.7285,
+            "holdoutReferenceBrierScore": 0.1947,
+            "holdoutBrierSkillScore": 0.0023,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1489,
+            "holdoutSelections": 420,
+            "holdoutHitRate": 0.7357,
+            "holdoutBrierScore": 0.1931,
+            "trainingBaseRate": 0.7347,
+            "holdoutReferenceBrierScore": 0.1944,
+            "holdoutBrierSkillScore": 0.0067,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1441,
@@ -5158,6 +5466,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8205,
+            "holdoutBrierScore": 0.1473,
+            "trainingBaseRate": 0.8171,
+            "holdoutReferenceBrierScore": 0.1473,
+            "holdoutBrierSkillScore": 0.0,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8205,
+            "holdoutBrierScore": 0.1473,
+            "trainingBaseRate": 0.8171,
+            "holdoutReferenceBrierScore": 0.1473,
+            "holdoutBrierSkillScore": 0.0,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 809,
             "holdoutSelections": 428,
@@ -5236,6 +5566,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1541,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8205,
+            "holdoutBrierScore": 0.1473,
+            "trainingBaseRate": 0.8014,
+            "holdoutReferenceBrierScore": 0.1476,
+            "holdoutBrierSkillScore": 0.0024,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1540,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.8205,
+            "holdoutBrierScore": 0.1473,
+            "trainingBaseRate": 0.8019,
+            "holdoutReferenceBrierScore": 0.1476,
+            "holdoutBrierSkillScore": 0.0023,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 1538,
@@ -5455,6 +5807,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 809,
+            "holdoutSelections": 429,
+            "holdoutHitRate": 0.5758,
+            "holdoutBrierScore": 0.2434,
+            "trainingBaseRate": 0.5834,
+            "holdoutReferenceBrierScore": 0.2443,
+            "holdoutBrierSkillScore": 0.0038,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 780,
+            "holdoutSelections": 427,
+            "holdoutHitRate": 0.5761,
+            "holdoutBrierScore": 0.2434,
+            "trainingBaseRate": 0.5923,
+            "holdoutReferenceBrierScore": 0.2445,
+            "holdoutBrierSkillScore": 0.0044,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 422,
             "holdoutSelections": 341,
@@ -5533,6 +5907,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 1403,
+            "holdoutSelections": 397,
+            "holdoutHitRate": 0.5869,
+            "holdoutBrierScore": 0.2459,
+            "trainingBaseRate": 0.5766,
+            "holdoutReferenceBrierScore": 0.2426,
+            "holdoutBrierSkillScore": -0.0137,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 1157,
+            "holdoutSelections": 352,
+            "holdoutHitRate": 0.5938,
+            "holdoutBrierScore": 0.2453,
+            "trainingBaseRate": 0.5791,
+            "holdoutReferenceBrierScore": 0.2414,
+            "holdoutBrierSkillScore": -0.0159,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 793,
@@ -5752,6 +6148,28 @@
         },
         "thresholdSensitivity": [
           {
+            "threshold": 0.45,
+            "trainingSelections": 490,
+            "holdoutSelections": 251,
+            "holdoutHitRate": 0.5418,
+            "holdoutBrierScore": 0.244,
+            "trainingBaseRate": 0.5612,
+            "holdoutReferenceBrierScore": 0.2486,
+            "holdoutBrierSkillScore": 0.0185,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 316,
+            "holdoutSelections": 165,
+            "holdoutHitRate": 0.5636,
+            "holdoutBrierScore": 0.2405,
+            "trainingBaseRate": 0.5665,
+            "holdoutReferenceBrierScore": 0.246,
+            "holdoutBrierSkillScore": 0.0222,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
             "threshold": 0.55,
             "trainingSelections": 189,
             "holdoutSelections": 107,
@@ -5830,6 +6248,28 @@
           }
         ],
         "rawThresholdSensitivity": [
+          {
+            "threshold": 0.45,
+            "trainingSelections": 783,
+            "holdoutSelections": 227,
+            "holdoutHitRate": 0.5595,
+            "holdoutBrierScore": 0.2453,
+            "trainingBaseRate": 0.5556,
+            "holdoutReferenceBrierScore": 0.2465,
+            "holdoutBrierSkillScore": 0.0046,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
+          {
+            "threshold": 0.5,
+            "trainingSelections": 407,
+            "holdoutSelections": 125,
+            "holdoutHitRate": 0.592,
+            "holdoutBrierScore": 0.2388,
+            "trainingBaseRate": 0.5971,
+            "holdoutReferenceBrierScore": 0.2416,
+            "holdoutBrierSkillScore": 0.0115,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+          },
           {
             "threshold": 0.55,
             "trainingSelections": 168,
@@ -6078,6 +6518,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8485,
+                "holdoutBrierScore": 0.1343,
+                "trainingBaseRate": 0.8118,
+                "holdoutReferenceBrierScore": 0.1299,
+                "holdoutBrierSkillScore": -0.0337,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 270,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8485,
+                "holdoutBrierScore": 0.1343,
+                "trainingBaseRate": 0.8111,
+                "holdoutReferenceBrierScore": 0.13,
+                "holdoutBrierSkillScore": -0.0333,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 269,
                 "holdoutSelections": 65,
@@ -6318,6 +6780,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 225,
+                "holdoutSelections": 59,
+                "holdoutHitRate": 0.6271,
+                "holdoutBrierScore": 0.2556,
+                "trainingBaseRate": 0.5956,
+                "holdoutReferenceBrierScore": 0.2348,
+                "holdoutBrierSkillScore": -0.0882,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 190,
+                "holdoutSelections": 52,
+                "holdoutHitRate": 0.5962,
+                "holdoutBrierScore": 0.255,
+                "trainingBaseRate": 0.6105,
+                "holdoutReferenceBrierScore": 0.241,
+                "holdoutBrierSkillScore": -0.0581,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 159,
@@ -6560,6 +7044,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 112,
+                "holdoutSelections": 22,
+                "holdoutHitRate": 0.3636,
+                "holdoutBrierScore": 0.245,
+                "trainingBaseRate": 0.4554,
+                "holdoutReferenceBrierScore": 0.2398,
+                "holdoutBrierSkillScore": -0.0215,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 81,
+                "holdoutSelections": 14,
+                "holdoutHitRate": 0.3571,
+                "holdoutBrierScore": 0.25,
+                "trainingBaseRate": 0.4198,
+                "holdoutReferenceBrierScore": 0.2335,
+                "holdoutBrierSkillScore": -0.0705,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 46,
                 "holdoutSelections": 7,
@@ -6800,6 +7306,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 247,
+                "holdoutSelections": 60,
+                "holdoutHitRate": 0.6,
+                "holdoutBrierScore": 0.2496,
+                "trainingBaseRate": 0.6478,
+                "holdoutReferenceBrierScore": 0.2423,
+                "holdoutBrierSkillScore": -0.03,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 216,
+                "holdoutSelections": 54,
+                "holdoutHitRate": 0.5926,
+                "holdoutBrierScore": 0.2471,
+                "trainingBaseRate": 0.6435,
+                "holdoutReferenceBrierScore": 0.244,
+                "holdoutBrierSkillScore": -0.0125,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 190,
@@ -7042,6 +7570,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.9242,
+                "holdoutBrierScore": 0.0682,
+                "trainingBaseRate": 0.9446,
+                "holdoutReferenceBrierScore": 0.0704,
+                "holdoutBrierSkillScore": 0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 271,
                 "holdoutSelections": 66,
@@ -7282,6 +7832,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7879,
+                "holdoutBrierScore": 0.1725,
+                "trainingBaseRate": 0.8007,
+                "holdoutReferenceBrierScore": 0.1673,
+                "holdoutBrierSkillScore": -0.031,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 270,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7879,
+                "holdoutBrierScore": 0.1725,
+                "trainingBaseRate": 0.8,
+                "holdoutReferenceBrierScore": 0.1673,
+                "holdoutBrierSkillScore": -0.0311,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 269,
@@ -7524,6 +8096,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 270,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7424,
+                "holdoutBrierScore": 0.1865,
+                "trainingBaseRate": 0.737,
+                "holdoutReferenceBrierScore": 0.1913,
+                "holdoutBrierSkillScore": 0.0249,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 268,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.7424,
+                "holdoutBrierScore": 0.1865,
+                "trainingBaseRate": 0.7388,
+                "holdoutReferenceBrierScore": 0.1912,
+                "holdoutBrierSkillScore": 0.0248,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 264,
                 "holdoutSelections": 64,
@@ -7728,6 +8322,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.786,
+                "holdoutReferenceBrierScore": 0.1498,
+                "holdoutBrierSkillScore": 0.0057,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 271,
+                "holdoutSelections": 66,
+                "holdoutHitRate": 0.8182,
+                "holdoutBrierScore": 0.1489,
+                "trainingBaseRate": 0.786,
+                "holdoutReferenceBrierScore": 0.1498,
+                "holdoutBrierSkillScore": 0.0057,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 271,
@@ -7970,6 +8586,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 266,
+                "holdoutSelections": 64,
+                "holdoutHitRate": 0.6094,
+                "holdoutBrierScore": 0.2374,
+                "trainingBaseRate": 0.594,
+                "holdoutReferenceBrierScore": 0.2383,
+                "holdoutBrierSkillScore": 0.0036,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 250,
+                "holdoutSelections": 62,
+                "holdoutHitRate": 0.629,
+                "holdoutBrierScore": 0.2377,
+                "trainingBaseRate": 0.596,
+                "holdoutReferenceBrierScore": 0.2344,
+                "holdoutBrierSkillScore": -0.014,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 197,
                 "holdoutSelections": 52,
@@ -8171,6 +8809,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 138,
+                "holdoutSelections": 28,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.2621,
+                "trainingBaseRate": 0.5217,
+                "holdoutReferenceBrierScore": 0.2505,
+                "holdoutBrierSkillScore": -0.0466,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 59,
+                "holdoutSelections": 17,
+                "holdoutHitRate": 0.4118,
+                "holdoutBrierScore": 0.2631,
+                "trainingBaseRate": 0.6271,
+                "holdoutReferenceBrierScore": 0.2886,
+                "holdoutBrierSkillScore": 0.0882,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 20,
@@ -10558,6 +11218,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 327,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.8191,
+                "holdoutBrierScore": 0.1531,
+                "trainingBaseRate": 0.7798,
+                "holdoutReferenceBrierScore": 0.1497,
+                "holdoutBrierSkillScore": -0.0229,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 324,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.8191,
+                "holdoutBrierScore": 0.1531,
+                "trainingBaseRate": 0.7809,
+                "holdoutReferenceBrierScore": 0.1496,
+                "holdoutBrierSkillScore": -0.0235,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 317,
                 "holdoutSelections": 93,
@@ -10798,6 +11480,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 234,
+                "holdoutSelections": 80,
+                "holdoutHitRate": 0.6625,
+                "holdoutBrierScore": 0.2389,
+                "trainingBaseRate": 0.5342,
+                "holdoutReferenceBrierScore": 0.2401,
+                "holdoutBrierSkillScore": 0.005,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 169,
+                "holdoutSelections": 72,
+                "holdoutHitRate": 0.6528,
+                "holdoutBrierScore": 0.2369,
+                "trainingBaseRate": 0.5089,
+                "holdoutReferenceBrierScore": 0.2474,
+                "holdoutBrierSkillScore": 0.0421,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 126,
@@ -11040,6 +11744,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 202,
+                "holdoutSelections": 39,
+                "holdoutHitRate": 0.2821,
+                "holdoutBrierScore": 0.2688,
+                "trainingBaseRate": 0.4307,
+                "holdoutReferenceBrierScore": 0.2246,
+                "holdoutBrierSkillScore": -0.1968,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 159,
+                "holdoutSelections": 22,
+                "holdoutHitRate": 0.3182,
+                "holdoutBrierScore": 0.2959,
+                "trainingBaseRate": 0.4214,
+                "holdoutReferenceBrierScore": 0.2276,
+                "holdoutBrierSkillScore": -0.3003,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 94,
                 "holdoutSelections": 14,
@@ -11281,6 +12007,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 308,
+                "holdoutSelections": 84,
+                "holdoutHitRate": 0.619,
+                "holdoutBrierScore": 0.2523,
+                "trainingBaseRate": 0.6786,
+                "holdoutReferenceBrierScore": 0.2394,
+                "holdoutBrierSkillScore": -0.054,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 301,
+                "holdoutSelections": 82,
+                "holdoutHitRate": 0.622,
+                "holdoutBrierScore": 0.2524,
+                "trainingBaseRate": 0.6777,
+                "holdoutReferenceBrierScore": 0.2382,
+                "holdoutBrierSkillScore": -0.0596,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 278,
                 "holdoutSelections": 77,
@@ -11485,6 +12233,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 328,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.936,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.025,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 328,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.9681,
+                "holdoutBrierScore": 0.0327,
+                "trainingBaseRate": 0.936,
+                "holdoutReferenceBrierScore": 0.0319,
+                "holdoutBrierSkillScore": -0.025,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 328,
@@ -11691,6 +12461,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 328,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7553,
+                "holdoutBrierScore": 0.1923,
+                "trainingBaseRate": 0.7957,
+                "holdoutReferenceBrierScore": 0.1864,
+                "holdoutBrierSkillScore": -0.0314,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 326,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7553,
+                "holdoutBrierScore": 0.1923,
+                "trainingBaseRate": 0.8006,
+                "holdoutReferenceBrierScore": 0.1869,
+                "holdoutBrierSkillScore": -0.0291,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 322,
                 "holdoutSelections": 91,
@@ -11895,6 +12687,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 316,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7872,
+                "holdoutBrierScore": 0.1793,
+                "trainingBaseRate": 0.6741,
+                "holdoutReferenceBrierScore": 0.1803,
+                "holdoutBrierSkillScore": 0.0056,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 301,
+                "holdoutSelections": 92,
+                "holdoutHitRate": 0.7826,
+                "holdoutBrierScore": 0.1774,
+                "trainingBaseRate": 0.691,
+                "holdoutReferenceBrierScore": 0.1785,
+                "holdoutBrierSkillScore": 0.0064,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 278,
@@ -12101,6 +12915,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 328,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7766,
+                "holdoutBrierScore": 0.1801,
+                "trainingBaseRate": 0.7927,
+                "holdoutReferenceBrierScore": 0.1738,
+                "holdoutBrierSkillScore": -0.0365,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 327,
+                "holdoutSelections": 94,
+                "holdoutHitRate": 0.7766,
+                "holdoutBrierScore": 0.1801,
+                "trainingBaseRate": 0.7951,
+                "holdoutReferenceBrierScore": 0.1738,
+                "holdoutBrierSkillScore": -0.036,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 326,
                 "holdoutSelections": 94,
@@ -12305,6 +13141,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 279,
+                "holdoutSelections": 88,
+                "holdoutHitRate": 0.5909,
+                "holdoutBrierScore": 0.2494,
+                "trainingBaseRate": 0.552,
+                "holdoutReferenceBrierScore": 0.2433,
+                "holdoutBrierSkillScore": -0.0254,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 200,
+                "holdoutSelections": 76,
+                "holdoutHitRate": 0.6053,
+                "holdoutBrierScore": 0.2497,
+                "trainingBaseRate": 0.555,
+                "holdoutReferenceBrierScore": 0.2414,
+                "holdoutBrierSkillScore": -0.034,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 106,
@@ -12543,6 +13401,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 179,
+                "holdoutSelections": 56,
+                "holdoutHitRate": 0.5714,
+                "holdoutBrierScore": 0.2423,
+                "trainingBaseRate": 0.5922,
+                "holdoutReferenceBrierScore": 0.2453,
+                "holdoutBrierSkillScore": 0.0122,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 105,
+                "holdoutSelections": 31,
+                "holdoutHitRate": 0.6129,
+                "holdoutBrierScore": 0.2322,
+                "trainingBaseRate": 0.6381,
+                "holdoutReferenceBrierScore": 0.2379,
+                "holdoutBrierSkillScore": 0.024,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 52,
@@ -14927,6 +15807,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 542,
+                "holdoutSelections": 132,
+                "holdoutHitRate": 0.8106,
+                "holdoutBrierScore": 0.1583,
+                "trainingBaseRate": 0.7934,
+                "holdoutReferenceBrierScore": 0.1538,
+                "holdoutBrierSkillScore": -0.0292,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 540,
+                "holdoutSelections": 130,
+                "holdoutHitRate": 0.8231,
+                "holdoutBrierScore": 0.1572,
+                "trainingBaseRate": 0.7926,
+                "holdoutReferenceBrierScore": 0.1466,
+                "holdoutBrierSkillScore": -0.0724,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 529,
                 "holdoutSelections": 126,
@@ -15167,6 +16069,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 377,
+                "holdoutSelections": 84,
+                "holdoutHitRate": 0.5357,
+                "holdoutBrierScore": 0.2598,
+                "trainingBaseRate": 0.5332,
+                "holdoutReferenceBrierScore": 0.2487,
+                "holdoutBrierSkillScore": -0.0444,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 304,
+                "holdoutSelections": 71,
+                "holdoutHitRate": 0.5493,
+                "holdoutBrierScore": 0.2627,
+                "trainingBaseRate": 0.5296,
+                "holdoutReferenceBrierScore": 0.248,
+                "holdoutBrierSkillScore": -0.0596,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 233,
@@ -15409,6 +16333,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 310,
+                "holdoutSelections": 78,
+                "holdoutHitRate": 0.5256,
+                "holdoutBrierScore": 0.25,
+                "trainingBaseRate": 0.429,
+                "holdoutReferenceBrierScore": 0.2587,
+                "holdoutBrierSkillScore": 0.0334,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 239,
+                "holdoutSelections": 62,
+                "holdoutHitRate": 0.5484,
+                "holdoutBrierScore": 0.2496,
+                "trainingBaseRate": 0.4226,
+                "holdoutReferenceBrierScore": 0.2635,
+                "holdoutBrierSkillScore": 0.0525,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 166,
                 "holdoutSelections": 49,
@@ -15650,6 +16596,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 522,
+                "holdoutSelections": 129,
+                "holdoutHitRate": 0.6744,
+                "holdoutBrierScore": 0.2352,
+                "trainingBaseRate": 0.7011,
+                "holdoutReferenceBrierScore": 0.2203,
+                "holdoutBrierSkillScore": -0.0678,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 500,
+                "holdoutSelections": 121,
+                "holdoutHitRate": 0.6694,
+                "holdoutBrierScore": 0.2336,
+                "trainingBaseRate": 0.702,
+                "holdoutReferenceBrierScore": 0.2224,
+                "holdoutBrierSkillScore": -0.0506,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 477,
                 "holdoutSelections": 110,
@@ -15854,6 +16822,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 543,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.9323,
+                "holdoutBrierScore": 0.0617,
+                "trainingBaseRate": 0.9448,
+                "holdoutReferenceBrierScore": 0.0632,
+                "holdoutBrierSkillScore": 0.0248,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 543,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.9323,
+                "holdoutBrierScore": 0.0617,
+                "trainingBaseRate": 0.9448,
+                "holdoutReferenceBrierScore": 0.0632,
+                "holdoutBrierSkillScore": 0.0248,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 543,
@@ -16096,6 +17086,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 537,
+                "holdoutSelections": 132,
+                "holdoutHitRate": 0.7424,
+                "holdoutBrierScore": 0.1957,
+                "trainingBaseRate": 0.7709,
+                "holdoutReferenceBrierScore": 0.192,
+                "holdoutBrierSkillScore": -0.0192,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 533,
+                "holdoutSelections": 132,
+                "holdoutHitRate": 0.7424,
+                "holdoutBrierScore": 0.1957,
+                "trainingBaseRate": 0.7692,
+                "holdoutReferenceBrierScore": 0.1919,
+                "holdoutBrierSkillScore": -0.0197,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 517,
                 "holdoutSelections": 129,
@@ -16336,6 +17348,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 541,
+                "holdoutSelections": 131,
+                "holdoutHitRate": 0.7328,
+                "holdoutBrierScore": 0.1949,
+                "trainingBaseRate": 0.7357,
+                "holdoutReferenceBrierScore": 0.1958,
+                "holdoutBrierSkillScore": 0.0044,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 529,
+                "holdoutSelections": 128,
+                "holdoutHitRate": 0.7344,
+                "holdoutBrierScore": 0.1936,
+                "trainingBaseRate": 0.7429,
+                "holdoutReferenceBrierScore": 0.1951,
+                "holdoutBrierSkillScore": 0.0081,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 516,
@@ -16578,6 +17612,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 543,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.782,
+                "holdoutBrierScore": 0.1746,
+                "trainingBaseRate": 0.7993,
+                "holdoutReferenceBrierScore": 0.1708,
+                "holdoutBrierSkillScore": -0.022,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 543,
+                "holdoutSelections": 133,
+                "holdoutHitRate": 0.782,
+                "holdoutBrierScore": 0.1746,
+                "trainingBaseRate": 0.7993,
+                "holdoutReferenceBrierScore": 0.1708,
+                "holdoutBrierSkillScore": -0.022,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 542,
                 "holdoutSelections": 132,
@@ -16819,6 +17875,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 476,
+                "holdoutSelections": 111,
+                "holdoutHitRate": 0.5586,
+                "holdoutBrierScore": 0.2559,
+                "trainingBaseRate": 0.5588,
+                "holdoutReferenceBrierScore": 0.2466,
+                "holdoutBrierSkillScore": -0.038,
+                "sampleStatus": "SUFFICIENT_FOR_REVIEW"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 362,
+                "holdoutSelections": 85,
+                "holdoutHitRate": 0.5412,
+                "holdoutBrierScore": 0.2571,
+                "trainingBaseRate": 0.5635,
+                "holdoutReferenceBrierScore": 0.2488,
+                "holdoutBrierSkillScore": -0.0335,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 224,
                 "holdoutSelections": 57,
@@ -17020,6 +18098,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 260,
+                "holdoutSelections": 62,
+                "holdoutHitRate": 0.4516,
+                "holdoutBrierScore": 0.2451,
+                "trainingBaseRate": 0.5731,
+                "holdoutReferenceBrierScore": 0.2624,
+                "holdoutBrierSkillScore": 0.0658,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 131,
+                "holdoutSelections": 24,
+                "holdoutHitRate": 0.5417,
+                "holdoutBrierScore": 0.2444,
+                "trainingBaseRate": 0.6107,
+                "holdoutReferenceBrierScore": 0.253,
+                "holdoutBrierSkillScore": 0.0343,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 46,
@@ -19410,6 +20510,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 437,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8265,
+                "holdoutBrierScore": 0.1365,
+                "trainingBaseRate": 0.8215,
+                "holdoutReferenceBrierScore": 0.1434,
+                "holdoutBrierSkillScore": 0.048,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 435,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.8351,
+                "holdoutBrierScore": 0.1358,
+                "trainingBaseRate": 0.8207,
+                "holdoutReferenceBrierScore": 0.1379,
+                "holdoutBrierSkillScore": 0.0153,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 433,
                 "holdoutSelections": 97,
@@ -19650,6 +20772,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 380,
+                "holdoutSelections": 93,
+                "holdoutHitRate": 0.7527,
+                "holdoutBrierScore": 0.2103,
+                "trainingBaseRate": 0.6158,
+                "holdoutReferenceBrierScore": 0.2049,
+                "holdoutBrierSkillScore": -0.0265,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 342,
+                "holdoutSelections": 90,
+                "holdoutHitRate": 0.7444,
+                "holdoutBrierScore": 0.2081,
+                "trainingBaseRate": 0.6228,
+                "holdoutReferenceBrierScore": 0.205,
+                "holdoutBrierSkillScore": -0.0147,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 273,
@@ -19892,6 +21036,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 164,
+                "holdoutSelections": 11,
+                "holdoutHitRate": 0.4545,
+                "holdoutBrierScore": 0.2194,
+                "trainingBaseRate": 0.3902,
+                "holdoutReferenceBrierScore": 0.2521,
+                "holdoutBrierSkillScore": 0.1295,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 95,
+                "holdoutSelections": 8,
+                "holdoutHitRate": 0.5,
+                "holdoutBrierScore": 0.2095,
+                "trainingBaseRate": 0.4,
+                "holdoutReferenceBrierScore": 0.26,
+                "holdoutBrierSkillScore": 0.1944,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 57,
                 "holdoutSelections": 5,
@@ -20133,6 +21299,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 379,
+                "holdoutSelections": 74,
+                "holdoutHitRate": 0.4324,
+                "holdoutBrierScore": 0.273,
+                "trainingBaseRate": 0.5752,
+                "holdoutReferenceBrierScore": 0.2658,
+                "holdoutBrierSkillScore": -0.0269,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 351,
+                "holdoutSelections": 68,
+                "holdoutHitRate": 0.4265,
+                "holdoutBrierScore": 0.2748,
+                "trainingBaseRate": 0.5783,
+                "holdoutReferenceBrierScore": 0.2677,
+                "holdoutBrierSkillScore": -0.0267,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 315,
                 "holdoutSelections": 57,
@@ -20338,6 +21526,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 437,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9497,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 437,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.949,
+                "holdoutBrierScore": 0.0476,
+                "trainingBaseRate": 0.9497,
+                "holdoutReferenceBrierScore": 0.0484,
+                "holdoutBrierSkillScore": 0.0171,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 437,
                 "holdoutSelections": 98,
@@ -20542,6 +21752,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 437,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.866,
+                "holdoutBrierScore": 0.1033,
+                "trainingBaseRate": 0.8032,
+                "holdoutReferenceBrierScore": 0.12,
+                "holdoutBrierSkillScore": 0.1394,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 436,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.866,
+                "holdoutBrierScore": 0.1033,
+                "trainingBaseRate": 0.8028,
+                "holdoutReferenceBrierScore": 0.1201,
+                "holdoutBrierSkillScore": 0.1398,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 432,
@@ -20784,6 +22016,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 436,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.7347,
+                "holdoutBrierScore": 0.1933,
+                "trainingBaseRate": 0.7431,
+                "holdoutReferenceBrierScore": 0.195,
+                "holdoutBrierSkillScore": 0.0087,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 429,
+                "holdoutSelections": 96,
+                "holdoutHitRate": 0.7396,
+                "holdoutBrierScore": 0.192,
+                "trainingBaseRate": 0.7413,
+                "holdoutReferenceBrierScore": 0.1926,
+                "holdoutBrierSkillScore": 0.0032,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 421,
                 "holdoutSelections": 93,
@@ -20988,6 +22242,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 437,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8878,
+                "holdoutBrierScore": 0.0976,
+                "trainingBaseRate": 0.8284,
+                "holdoutReferenceBrierScore": 0.1032,
+                "holdoutBrierSkillScore": 0.0537,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 437,
+                "holdoutSelections": 98,
+                "holdoutHitRate": 0.8878,
+                "holdoutBrierScore": 0.0976,
+                "trainingBaseRate": 0.8284,
+                "holdoutReferenceBrierScore": 0.1032,
+                "holdoutBrierSkillScore": 0.0537,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 437,
@@ -21230,6 +22506,28 @@
             },
             "thresholdSensitivity": [
               {
+                "threshold": 0.45,
+                "trainingSelections": 419,
+                "holdoutSelections": 97,
+                "holdoutHitRate": 0.6495,
+                "holdoutBrierScore": 0.2297,
+                "trainingBaseRate": 0.5919,
+                "holdoutReferenceBrierScore": 0.231,
+                "holdoutBrierSkillScore": 0.0056,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 379,
+                "holdoutSelections": 95,
+                "holdoutHitRate": 0.6632,
+                "holdoutBrierScore": 0.2294,
+                "trainingBaseRate": 0.5831,
+                "holdoutReferenceBrierScore": 0.2298,
+                "holdoutBrierSkillScore": 0.0017,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
                 "threshold": 0.55,
                 "trainingSelections": 291,
                 "holdoutSelections": 85,
@@ -21434,6 +22732,28 @@
               }
             },
             "thresholdSensitivity": [
+              {
+                "threshold": 0.45,
+                "trainingSelections": 224,
+                "holdoutSelections": 63,
+                "holdoutHitRate": 0.5714,
+                "holdoutBrierScore": 0.247,
+                "trainingBaseRate": 0.558,
+                "holdoutReferenceBrierScore": 0.2451,
+                "holdoutBrierSkillScore": -0.0077,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
+              {
+                "threshold": 0.5,
+                "trainingSelections": 124,
+                "holdoutSelections": 41,
+                "holdoutHitRate": 0.5854,
+                "holdoutBrierScore": 0.2443,
+                "trainingBaseRate": 0.5645,
+                "holdoutReferenceBrierScore": 0.2431,
+                "holdoutBrierSkillScore": -0.0047,
+                "sampleStatus": "INSUFFICIENT_SAMPLE"
+              },
               {
                 "threshold": 0.55,
                 "trainingSelections": 57,
