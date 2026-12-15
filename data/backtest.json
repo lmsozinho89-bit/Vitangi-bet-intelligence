@@ -6408,8 +6408,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -6599,8 +6601,10 @@
               "training_sample": true,
               "positive_brier_skill": false,
               "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "expected_calibration_error": true,
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -7005,8 +7009,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -7075,7 +7081,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -7480,8 +7488,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -7550,7 +7560,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -7956,7 +7968,9 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": false,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -8147,7 +8161,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -8553,7 +8569,9 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": true,
+            "equal_frequency_maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -8744,7 +8762,9 @@
               "positive_brier_skill": true,
               "calibration_gap": true,
               "expected_calibration_error": true,
-              "maximum_calibration_error": true
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": true,
+              "equal_frequency_maximum_calibration_error": true
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -9113,8 +9133,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -9304,8 +9326,10 @@
               "training_sample": true,
               "positive_brier_skill": false,
               "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "expected_calibration_error": true,
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -9711,7 +9735,9 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": false
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": true,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -9901,8 +9927,10 @@
               "training_sample": true,
               "positive_brier_skill": true,
               "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "expected_calibration_error": true,
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -10272,7 +10300,9 @@
             "positive_brier_skill": true,
             "calibration_gap": true,
             "expected_calibration_error": true,
-            "maximum_calibration_error": true
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": true,
+            "equal_frequency_maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -10462,8 +10492,10 @@
               "training_sample": true,
               "positive_brier_skill": false,
               "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "expected_calibration_error": true,
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -10868,8 +10900,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": false
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": false
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -10938,7 +10972,9 @@
               "positive_brier_skill": false,
               "calibration_gap": false,
               "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "maximum_calibration_error": false,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -11343,8 +11379,10 @@
             "training_sample": true,
             "positive_brier_skill": true,
             "calibration_gap": true,
-            "expected_calibration_error": false,
-            "maximum_calibration_error": true
+            "expected_calibration_error": true,
+            "maximum_calibration_error": true,
+            "equal_frequency_expected_calibration_error": false,
+            "equal_frequency_maximum_calibration_error": true
           },
           "note": "A pass permits manual review only; it does not approve or activate the model."
         },
@@ -11522,8 +11560,10 @@
               "training_sample": false,
               "positive_brier_skill": true,
               "calibration_gap": true,
-              "expected_calibration_error": false,
-              "maximum_calibration_error": false
+              "expected_calibration_error": true,
+              "maximum_calibration_error": true,
+              "equal_frequency_expected_calibration_error": false,
+              "equal_frequency_maximum_calibration_error": false
             },
             "note": "A pass permits manual review only; it does not approve or activate the model."
           }
@@ -11955,8 +11995,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -12148,8 +12190,10 @@
                   "training_sample": false,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -12475,7 +12519,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -12546,7 +12592,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -12872,7 +12920,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -12943,7 +12993,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -13269,7 +13321,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -13340,7 +13394,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -13665,8 +13721,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -13858,8 +13916,10 @@
                   "training_sample": true,
                   "positive_brier_skill": false,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -14184,8 +14244,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -14377,8 +14439,10 @@
                   "training_sample": true,
                   "positive_brier_skill": false,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -14703,8 +14767,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -14896,8 +14962,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -15186,8 +15254,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -15379,8 +15449,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -15705,8 +15777,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -15777,7 +15851,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -16064,7 +16140,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -16135,7 +16213,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -21805,8 +21885,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -21998,8 +22080,10 @@
                   "training_sample": false,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -22325,7 +22409,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -22396,7 +22482,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -22722,7 +22810,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -22793,7 +22883,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -23119,7 +23211,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -23204,7 +23298,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -23493,8 +23589,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -23686,8 +23784,10 @@
                   "training_sample": true,
                   "positive_brier_skill": false,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -23977,7 +24077,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -24170,7 +24272,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -24460,7 +24564,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -24653,7 +24759,9 @@
                   "positive_brier_skill": true,
                   "calibration_gap": true,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -24943,7 +25051,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -25136,7 +25246,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -25426,7 +25538,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -25511,7 +25625,9 @@
                   "positive_brier_skill": true,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -25834,7 +25950,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -25991,7 +26109,9 @@
                   "positive_brier_skill": true,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -31664,8 +31784,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -31857,8 +31979,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -32183,8 +32307,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -32255,7 +32381,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -32580,8 +32708,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -32652,7 +32782,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -32977,8 +33109,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -33049,7 +33183,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -33339,7 +33475,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": true,
                 "expected_calibration_error": true,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": true,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -33532,7 +33670,9 @@
                   "positive_brier_skill": true,
                   "calibration_gap": true,
                   "expected_calibration_error": true,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": true,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -33858,7 +33998,9 @@
                 "positive_brier_skill": false,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -34051,7 +34193,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": true,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -34376,8 +34520,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -34569,8 +34715,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -34895,8 +35043,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -35088,8 +35238,10 @@
                   "training_sample": true,
                   "positive_brier_skill": false,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -35414,8 +35566,10 @@
                 "training_sample": true,
                 "positive_brier_skill": false,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -35486,7 +35640,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -35772,8 +35928,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -35844,7 +36002,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -41517,8 +41677,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -41710,8 +41872,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": true,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -42037,7 +42201,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -42108,7 +42274,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -42434,7 +42602,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -42505,7 +42675,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -42831,7 +43003,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": false,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -42902,7 +43076,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -43192,7 +43368,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": true,
                 "expected_calibration_error": true,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": true,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -43385,7 +43563,9 @@
                   "positive_brier_skill": true,
                   "calibration_gap": true,
                   "expected_calibration_error": true,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": true,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -43675,7 +43855,9 @@
                 "positive_brier_skill": true,
                 "calibration_gap": true,
                 "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -43868,7 +44050,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": true,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -44193,8 +44377,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -44386,8 +44572,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -44676,8 +44864,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -44869,8 +45059,10 @@
                   "training_sample": true,
                   "positive_brier_skill": true,
                   "calibration_gap": true,
-                  "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "expected_calibration_error": true,
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -45195,8 +45387,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": true,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -45267,7 +45461,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
@@ -45556,8 +45752,10 @@
                 "training_sample": true,
                 "positive_brier_skill": true,
                 "calibration_gap": true,
-                "expected_calibration_error": false,
-                "maximum_calibration_error": false
+                "expected_calibration_error": true,
+                "maximum_calibration_error": false,
+                "equal_frequency_expected_calibration_error": false,
+                "equal_frequency_maximum_calibration_error": false
               },
               "note": "A pass permits manual review only; it does not approve or activate the model."
             },
@@ -45654,7 +45852,9 @@
                   "positive_brier_skill": false,
                   "calibration_gap": false,
                   "expected_calibration_error": false,
-                  "maximum_calibration_error": false
+                  "maximum_calibration_error": false,
+                  "equal_frequency_expected_calibration_error": false,
+                  "equal_frequency_maximum_calibration_error": false
                 },
                 "note": "A pass permits manual review only; it does not approve or activate the model."
               }
