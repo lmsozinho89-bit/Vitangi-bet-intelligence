@@ -76,6 +76,28 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(entry["selection"], "AWAY")
         self.assertEqual(entry["probability"], 0.88)
 
+    def test_best_team_score_rejects_malformed_probabilities_before_ranking(self):
+        from scripts.backtest import _best_team_score_entry
+
+        malformed = [
+            "0.99", True, float("nan"), float("inf"), float("-inf"), -0.01, 1.01,
+        ]
+        for value in malformed:
+            with self.subTest(value=value):
+                self.assertIsNone(_best_team_score_entry({
+                    "home_team_to_score": {"probability": value},
+                }))
+                selected = _best_team_score_entry({
+                    "home_team_to_score": {"probability": value},
+                    "away_team_to_score": {"probability": 0.76},
+                })
+                self.assertEqual(selected["selection"], "AWAY")
+                self.assertEqual(selected["probability"], 0.76)
+
+        self.assertIsNone(_best_team_score_entry(None))
+        self.assertIsNone(_best_team_score_entry([]))
+
+
     def test_best_team_score_tie_breaks_to_home_and_scores_selected_side(self):
         entry = _best_team_score_entry({
             "home_team_to_score": {"probability": 0.85},
