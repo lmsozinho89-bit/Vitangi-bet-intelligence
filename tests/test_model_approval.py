@@ -13,7 +13,7 @@ def passing_market():
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
                 "maximumCalibrationError": 0.08,
-                "equalFrequencyExpectedCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.03,
                 "equalFrequencyMaximumCalibrationError": 0.08,
             },
         }
