@@ -62,7 +62,7 @@ test("returns one strongest option when duplicate rows exist for the same fixtur
     fixture(7, { btts: market(0.79, 0.70), straight_win: { ...market(0.77, 0.70), selection: "HOME" } }),
   ], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].fixtureKey, "id:7");
+  assert.match(rows[0].fixtureKey, /^match:/);
   assert.equal(rows[0].item.key, "over_1_5");
   assert.equal(rows[0].probability, 0.84);
 });
@@ -70,11 +70,11 @@ test("returns one strongest option when duplicate rows exist for the same fixtur
 test("keeps each fixture's one-market allocation independent", () => {
   const rows = allocateMarkets([
     fixture(5, { over_1_5: market(0.91, 0.80), btts: market(0.80, 0.70) }),
-    fixture(6, { straight_win: { ...market(0.78, 0.70), selection: "AWAY" } }),
+    { ...fixture(6, { straight_win: { ...market(0.78, 0.70), selection: "AWAY" } }), home: "Gamma" },
   ], config, thresholds);
   assert.equal(rows.length, 2);
-  assert.equal(rows.filter(x => x.fixtureKey === "id:5").length, 1);
-  assert.equal(rows.filter(x => x.fixtureKey === "id:6").length, 1);
+  assert.equal(rows.filter(x => x.home === "Alpha" && x.away === "Beta").length, 1);
+  assert.equal(rows.filter(x => x.home === "Gamma" && x.away === "Beta").length, 1);
 });
 
 test("does not select a market below its own threshold", () => {
