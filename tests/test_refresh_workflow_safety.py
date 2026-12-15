@@ -20,6 +20,14 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
 
 
 
+    def test_enrichment_is_expanded_and_distributed_across_leagues(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn('ENRICHMENT_FIXTURE_LIMIT = int(os.environ.get("ENRICHMENT_FIXTURE_LIMIT", "12"))', source)
+        self.assertIn("def select_enrichment_fixtures(fixtures, limit=12):", source)
+        self.assertIn("by_league.setdefault(league_key, []).append(fixture)", source)
+        self.assertIn("for fixture in select_enrichment_fixtures(upcoming, ENRICHMENT_FIXTURE_LIMIT):", source)
+        self.assertNotIn(')[:4]:', source)
+
     def test_refresh_script_compiles_without_executing_provider_requests(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         compile(source, "scripts/refresh_fixtures.py", "exec")
