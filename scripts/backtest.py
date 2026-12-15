@@ -519,6 +519,14 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
 
 
 
+def _finite_fold_value(value):
+    """Return whether a numeric fold metric is finite, including huge ints."""
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 def _fold_robustness_summary(folds):
     """Summarize chronological fold gains; reject malformed evidence fail-closed.
 
@@ -553,7 +561,7 @@ def _fold_robustness_summary(folds):
         if any(
             isinstance(value, bool)
             or not isinstance(value, (int, float))
-            or not math.isfinite(value)
+            or not _finite_fold_value(value)
             for value in values
         ):
             empty["status"] = "INVALID_FOLD_DATA"
