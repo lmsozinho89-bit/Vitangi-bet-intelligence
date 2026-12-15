@@ -187,7 +187,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, btts_method="joint_poisson"):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -302,11 +302,16 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # the goal model. Venue-adjusted marginal Team-to-Score probabilities are
     # intentionally not multiplied here: doing so mixes two different models
     # and can distort the joint event probability.
-    raw_btts = sum(
-        hp[i] * ap[j]
-        for i in range(1, len(hp))
-        for j in range(1, len(ap))
-    )
+    if btts_method == "venue_adjusted_marginals":
+        raw_btts = home_team_to_score * away_team_to_score
+    elif btts_method == "joint_poisson":
+        raw_btts = sum(
+            hp[i] * ap[j]
+            for i in range(1, len(hp))
+            for j in range(1, len(ap))
+        )
+    else:
+        raise ValueError("Unsupported BTTS method: " + str(btts_method))
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
     team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
@@ -441,7 +446,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "outcomePriorMatches": outcome_prior_evidence,
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "bttsMethod": btts_method,
+            "bttsProbabilitySource": "venue_adjusted_marginal_product" if btts_method == "venue_adjusted_marginals" else ("joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution"),
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
             "leagueBttsRate": round(prior_btts, 4),
