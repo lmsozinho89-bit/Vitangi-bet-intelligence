@@ -34,6 +34,24 @@ class BacktestTests(unittest.TestCase):
         )
         self.assertFalse(approval["activationAllowed"])
 
+    def test_equal_frequency_calibration_uses_balanced_bins(self):
+        from scripts.backtest import _equal_frequency_calibration
+
+        rows = [(0.5, index % 2) for index in range(100)]
+        result = _equal_frequency_calibration(rows, bins=10)
+        self.assertEqual(len(result["bins"]), 10)
+        self.assertEqual([item["observations"] for item in result["bins"]], [10] * 10)
+        self.assertEqual(result["expectedCalibrationError"], 0.0)
+        self.assertEqual(result["maximumCalibrationError"], 0.0)
+
+    def test_equal_frequency_calibration_handles_small_and_empty_samples(self):
+        from scripts.backtest import _equal_frequency_calibration
+
+        self.assertEqual(_equal_frequency_calibration([])["bins"], [])
+        result = _equal_frequency_calibration([(0.7, 1), (0.6, 0)], bins=10)
+        self.assertEqual(len(result["bins"]), 2)
+        self.assertEqual(sum(item["observations"] for item in result["bins"]), 2)
+
     def test_market_threshold_is_applied_after_training_only_calibration(self):
         start = datetime(2026, 1, 1)
         dated = [
