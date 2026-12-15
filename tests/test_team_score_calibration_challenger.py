@@ -50,6 +50,11 @@ class TeamScoreCalibrationChallengerTests(unittest.TestCase):
         self.assertEqual(away["method"], "non_overlapping_rolling_origin_folds")
         self.assertEqual(home["foldCount"], 3)
         self.assertEqual(away["foldCount"], 3)
+        expected_strengths = [0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00]
+        self.assertEqual(home["strengthsTested"], expected_strengths)
+        self.assertEqual(away["strengthsTested"], expected_strengths)
+        self.assertEqual([item["strength"] for item in home["candidateStrengths"]], expected_strengths)
+        self.assertEqual([item["strength"] for item in away["candidateStrengths"]], expected_strengths)
         self.assertNotEqual(
             home["candidateStrengths"][0]["folds"][0]["rawBrierScore"],
             away["candidateStrengths"][0]["folds"][0]["rawBrierScore"],
