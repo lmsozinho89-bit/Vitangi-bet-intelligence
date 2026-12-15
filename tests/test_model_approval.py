@@ -29,6 +29,8 @@ class ModelApprovalTests(unittest.TestCase):
                 "calibrated": {
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
+                    "equalFrequencyExpectedCalibrationError": 0.0475,
+                    "equalFrequencyMaximumCalibrationError": 0.0656,
                 },
             }},
             "away_team_to_score": {"thresholdSelectionHoldout": {
@@ -55,6 +57,8 @@ class ModelApprovalTests(unittest.TestCase):
             "calibrated": {
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
+                "equalFrequencyExpectedCalibrationError": 0.02,
+                "equalFrequencyMaximumCalibrationError": 0.04,
             },
         }}})
         self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
