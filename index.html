@@ -107,7 +107,7 @@ footer{color:#84988a}
 <div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
-<section class="section"><div class="sectionhead"><h2>Experimental Model Estimates</h2><span class="pill">Research only · not approved bets</span></div><p class="muted">Probabilities below are model estimates, not validated forecasts. They are shown so you can inspect the model while independent testing continues. A high estimate does not mean a selection is approved.</p><div id="experimental-estimates" class="empty">Loading experimental estimates…</div></section>
+<section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">VITANGI compares the four market estimates internally, then displays each fixture under only its single strongest qualifying market below. Raw cross-market estimates are hidden here so the same match is never presented as multiple betting options.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
 <section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Highest probabilities first</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Team to Score</h2><span class="pill">Best scoring side per match</span></div><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Home or away win</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
@@ -226,23 +226,14 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  });
  const experimentalHost=document.getElementById('experimental-estimates');
  const experimentalRows=predictions.filter(p=>p.status==='ESTIMATED');
- const pct=value=>value===null||value===undefined||value===''||!Number.isFinite(Number(value))||Number(value)<0||Number(value)>1?'—':(Number(value)*100).toFixed(1)+'%';
  if(duplicatePredictionsRemoved){
   const note=document.createElement('p');
   note.className='muted';
   note.textContent=duplicatePredictionsRemoved+' duplicate fixture record(s) excluded from dashboard display.';
   experimentalHost.before(note);
  }
- if(experimentalRows.length){
-  experimentalHost.className='tablewrap';
-  experimentalHost.innerHTML='<table><thead><tr><th>Match</th><th>League</th><th>Over 1.5</th><th>Home to score</th><th>Away to score</th><th>BTTS</th><th>Expected goals</th><th>Form sample</th></tr></thead><tbody>'+experimentalRows.map(p=>{
-   const m=p.markets||{},g=p.expectedGoals||{},s=p.sample||{};
-   return '<tr><td><strong>'+escapeHtml(p.home)+'</strong> vs <strong>'+escapeHtml(p.away)+'</strong><br><small>'+escapeHtml(p.date||'')+'</small></td><td>'+escapeHtml(p.league||'—')+'</td><td>'+pct(m.over_1_5?.probability)+'</td><td>'+pct(m.home_team_to_score?.probability)+'</td><td>'+pct(m.away_team_to_score?.probability)+'</td><td>'+pct(m.btts?.probability)+'</td><td>'+pct(g.home?g.home:null)+' / '+pct(g.away?g.away:null)+' goals</td><td>'+escapeHtml((s.home_all??'—')+'/'+(s.away_all??'—'))+'</td></tr>';
-  }).join('')+'</tbody></table>';
- }else{
-  experimentalHost.className='empty';
-  experimentalHost.innerHTML='<strong>No experimental estimates available</strong>Fixtures need enough valid historical data before the model can estimate probabilities.';
- }
+ experimentalHost.className='empty';
+ experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Each fixture is assigned to at most one strongest qualifying market. See the four unique-market shortlists below; a match cannot appear in another market.';
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
   {id:'market-team-score',key:'team_score',title:'Team to Score',label:p=>p.team+' to score'},
