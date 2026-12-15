@@ -480,12 +480,14 @@ def _chronological_split(dated_rows, train_fraction=0.8, minimum_dates=5):
     return training, holdout, cutoff
 
 
-def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85),
+def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85),
                           minimum_training=100, minimum_holdout=100):
     """Audit fixed probability thresholds on a chronological, untouched holdout.
 
-    This is diagnostic only: it never changes production thresholds or selects
-    a threshold from holdout outcomes.
+    The 0.45 and 0.50 diagnostic points expose whether conservative markets
+    such as BTTS and Straight Win are being starved of qualifying selections.
+    This audit never changes production thresholds or selects a threshold
+    from holdout outcomes; the production gate remains separately enforced.
     """
     report = []
     for threshold in thresholds:
