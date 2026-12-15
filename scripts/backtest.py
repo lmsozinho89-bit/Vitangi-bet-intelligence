@@ -245,17 +245,19 @@ def _calibration_review(diagnostics, minimum_observations=100, minimum_training=
                         maximum_gap=0.05, maximum_ece=0.05, maximum_mce=0.10):
     """Conservative review gate; passing it still never enables live betting."""
     calibrated = diagnostics.get("calibratedHoldout") or {}
-    # Equal-frequency bins prevent sparse fixed-width bins from hiding local
-    # overconfidence. Older stored reports without these fields retain the
-    # original diagnostics until regenerated; new reports must pass both views.
+    # Both calibration views are mandatory. Missing fields in legacy or
+    # partially generated reports must fail closed rather than silently
+    # falling back to fixed-width bins.
     equal_frequency_ece = calibrated.get("equalFrequencyExpectedCalibrationError")
     equal_frequency_mce = calibrated.get("equalFrequencyMaximumCalibrationError")
-    ece_values = [calibrated.get("expectedCalibrationError")]
-    mce_values = [calibrated.get("maximumCalibrationError")]
-    if equal_frequency_ece is not None:
-        ece_values.append(equal_frequency_ece)
-    if equal_frequency_mce is not None:
-        mce_values.append(equal_frequency_mce)
+    ece_values = [
+        calibrated.get("expectedCalibrationError"),
+        equal_frequency_ece,
+    ]
+    mce_values = [
+        calibrated.get("maximumCalibrationError"),
+        equal_frequency_mce,
+    ]
     checks = {
         "holdout_sample": diagnostics.get("observations", 0) >= minimum_observations,
         "training_sample": diagnostics.get("trainingObservations", 0) >= minimum_training,
