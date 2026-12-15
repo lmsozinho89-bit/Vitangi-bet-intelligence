@@ -468,6 +468,66 @@ class BacktestTests(unittest.TestCase):
         self.assertFalse(result["checks"]["equal_frequency_expected_calibration_error"])
         self.assertFalse(result["checks"]["equal_frequency_maximum_calibration_error"])
 
+    def test_calibration_review_rejects_malformed_and_non_finite_metrics(self):
+        from copy import deepcopy
+        from math import inf, nan
+
+        valid = {
+            "observations": 120,
+            "trainingObservations": 300,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.03,
+                "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.03,
+                "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.04,
+                "equalFrequencyMaximumCalibrationError": 0.09,
+            },
+        }
+        invalid_cases = (
+            ("expectedCalibrationError", nan, "expected_calibration_error"),
+            ("maximumCalibrationError", inf, "maximum_calibration_error"),
+            ("equalFrequencyExpectedCalibrationError", "0.01",
+             "equal_frequency_expected_calibration_error"),
+            ("equalFrequencyMaximumCalibrationError", True,
+             "equal_frequency_maximum_calibration_error"),
+            ("absoluteCalibrationGap", -0.01, "calibration_gap"),
+            ("brierSkillScore", inf, "positive_brier_skill"),
+        )
+        for field, value, check in invalid_cases:
+            with self.subTest(field=field, value=value):
+                diagnostics = deepcopy(valid)
+                diagnostics["calibratedHoldout"][field] = value
+                result = _calibration_review(diagnostics)
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertFalse(result["checks"][check])
+
+    def test_calibration_review_rejects_malformed_sample_counts(self):
+        from copy import deepcopy
+
+        valid = {
+            "observations": 120,
+            "trainingObservations": 300,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.03,
+                "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.03,
+                "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.04,
+                "equalFrequencyMaximumCalibrationError": 0.09,
+            },
+        }
+        for field, value in (("observations", True), ("trainingObservations", "300"),
+                             ("observations", 120.5)):
+            with self.subTest(field=field, value=value):
+                diagnostics = deepcopy(valid)
+                diagnostics[field] = value
+                result = _calibration_review(diagnostics)
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertFalse(result["checks"][
+                    "holdout_sample" if field == "observations" else "training_sample"
+                ])
+
     def test_empty_calibration_diagnostics_is_explicit(self):
         result = _calibration_diagnostics([])
         self.assertEqual(result["observations"], 0)
