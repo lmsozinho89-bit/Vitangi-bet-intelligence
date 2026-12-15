@@ -57,7 +57,11 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && typeof markets.away_team_to_score === "object" &&
             !Array.isArray(markets.away_team_to_score) &&
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
-        ].filter(Boolean);
+        ].filter(choice => {
+          if (!choice) return false;
+          const probability = Number(choice.probability);
+          return Number.isFinite(probability) && probability >= 0 && probability <= 1;
+        });
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
         if (market) selection = market.team + " to score";
