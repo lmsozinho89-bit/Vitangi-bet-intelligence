@@ -241,30 +241,59 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
 
 
 
+def _finite_metric(value, maximum):
+    """Accept only finite, non-boolean calibration metrics in [0, maximum]."""
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        and 0 <= value <= maximum
+    )
+
+
+def _meets_sample_minimum(value, minimum):
+    """Reject strings, booleans and fractional counts instead of coercing them."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= minimum
+
+
 def _calibration_review(diagnostics, minimum_observations=100, minimum_training=100,
                         maximum_gap=0.05, maximum_ece=0.05, maximum_mce=0.10):
     """Conservative review gate; passing it still never enables live betting."""
-    calibrated = diagnostics.get("calibratedHoldout") or {}
-    # Both reliability views are mandatory. Missing equal-frequency
-    # diagnostics must fail closed rather than silently reverting to the
-    # potentially sparse fixed-width bins.
+    diagnostics = diagnostics if isinstance(diagnostics, dict) else {}
+    calibrated = diagnostics.get("calibratedHoldout")
+    calibrated = calibrated if isinstance(calibrated, dict) else {}
+    # Both reliability views are mandatory. Missing, malformed, non-finite,
+    # or out-of-range diagnostics fail closed rather than silently reverting
+    # to potentially sparse fixed-width bins.
+    brier_skill = calibrated.get("brierSkillScore")
     checks = {
-        "holdout_sample": diagnostics.get("observations", 0) >= minimum_observations,
-        "training_sample": diagnostics.get("trainingObservations", 0) >= minimum_training,
-        "positive_brier_skill": calibrated.get("brierSkillScore") is not None
-            and calibrated.get("brierSkillScore", -1) > 0,
-        "calibration_gap": calibrated.get("absoluteCalibrationGap") is not None
-            and calibrated.get("absoluteCalibrationGap", 1) <= maximum_gap,
-        "expected_calibration_error": calibrated.get("expectedCalibrationError") is not None
-            and calibrated.get("expectedCalibrationError", 1) <= maximum_ece,
-        "maximum_calibration_error": calibrated.get("maximumCalibrationError") is not None
-            and calibrated.get("maximumCalibrationError", 1) <= maximum_mce,
-        "equal_frequency_expected_calibration_error":
-            calibrated.get("equalFrequencyExpectedCalibrationError") is not None
-            and calibrated.get("equalFrequencyExpectedCalibrationError", 1) <= maximum_ece,
-        "equal_frequency_maximum_calibration_error":
-            calibrated.get("equalFrequencyMaximumCalibrationError") is not None
-            and calibrated.get("equalFrequencyMaximumCalibrationError", 1) <= maximum_mce,
+        "holdout_sample": _meets_sample_minimum(
+            diagnostics.get("observations"), minimum_observations
+        ),
+        "training_sample": _meets_sample_minimum(
+            diagnostics.get("trainingObservations"), minimum_training
+        ),
+        "positive_brier_skill": (
+            isinstance(brier_skill, (int, float))
+            and not isinstance(brier_skill, bool)
+            and math.isfinite(brier_skill)
+            and 0 < brier_skill <= 1
+        ),
+        "calibration_gap": _finite_metric(
+            calibrated.get("absoluteCalibrationGap"), maximum_gap
+        ),
+        "expected_calibration_error": _finite_metric(
+            calibrated.get("expectedCalibrationError"), maximum_ece
+        ),
+        "maximum_calibration_error": _finite_metric(
+            calibrated.get("maximumCalibrationError"), maximum_mce
+        ),
+        "equal_frequency_expected_calibration_error": _finite_metric(
+            calibrated.get("equalFrequencyExpectedCalibrationError"), maximum_ece
+        ),
+        "equal_frequency_maximum_calibration_error": _finite_metric(
+            calibrated.get("equalFrequencyMaximumCalibrationError"), maximum_mce
+        ),
     }
     return {
         "status": "PASS_FOR_MANUAL_REVIEW" if all(checks.values()) else "NOT_READY",
