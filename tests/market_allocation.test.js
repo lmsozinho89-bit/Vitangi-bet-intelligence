@@ -241,3 +241,37 @@ test("does not allocate when a required market threshold is missing", () => {
   })], config, {});
   assert.equal(rows.length, 0);
 });
+
+
+test("resolves equal-probability market candidates by configured market priority", () => {
+  const rows = allocateMarkets([fixture(1101, {
+    btts: market(0.82, 0.70),
+    over_1_5: market(0.82, 0.80),
+    straight_win: { ...market(0.82, 0.70), selection: "HOME" },
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+  assert.equal(rows[0].probability, 0.82);
+});
+
+test("resolves equal-probability Team to Score sides consistently without pooling", () => {
+  const rows = allocateMarkets([fixture(1102, {
+    home_team_to_score: market(0.81, 0.70),
+    away_team_to_score: market(0.81, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "team_score");
+  assert.equal(rows[0].selection, "Alpha to score");
+  assert.equal(rows[0].probability, 0.81);
+});
+
+test("applies Home and Away Team to Score minimums independently", () => {
+  const rows = allocateMarkets([fixture(1103, {
+    home_team_to_score: market(0.84, 0.85),
+    away_team_to_score: market(0.76, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.76);
+  assert.equal(rows[0].minimum, 0.70);
+});
