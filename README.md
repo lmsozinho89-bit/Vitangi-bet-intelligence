@@ -30,7 +30,7 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
 - The probability engine applies only version-matched, training-only calibration from the latest chronological backtest before checking market thresholds. Missing or stale calibration is explicitly marked and does not enable a market.
 - The model remains experimental and unvalidated until independent holdout approval passes. No market is represented as an approved betting tip before that gate passes.
-- The allocator compares all four markets for each fixture and assigns exactly one highest-probability qualifying market. It never duplicates a fixture across market sections.
+- The allocator compares all four markets for each fixture and assigns at most one highest-probability qualifying market; fixtures with no qualifying market remain NO BET. It never duplicates a fixture across market sections.
 - Team to Score is treated as one market and chooses the higher-probability home or away scoring side.
 - Duplicate rows are grouped by normalized kickoff + home-team + away-team identity, regardless of missing or conflicting competition metadata or differing provider IDs; provider ID is a fallback only when match identity is incomplete.
 - Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 4–5 combined-odds target is not a reason to force selections.
