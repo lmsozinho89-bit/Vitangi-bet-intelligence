@@ -71,6 +71,43 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["failedChecks"], [])
 
 
+    def test_threshold_sensitivity_is_exposed_but_never_changes_approval(self):
+        market = passing_market()
+        market["thresholdSensitivity"] = [{
+            "threshold": 0.55,
+            "trainingSelections": 806,
+            "holdoutSelections": 263,
+            "holdoutBrierSkillScore": -0.0142,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW",
+        }]
+        result = assess_market(market)
+        self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertTrue(result["thresholdSensitivityIsDiagnosticOnly"])
+        self.assertEqual(result["thresholdSensitivity"][0]["threshold"], 0.55)
+
+    def test_league_threshold_sensitivity_is_preserved(self):
+        league_markets = {
+            name: {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"],
+                "thresholdSensitivity": [{"threshold": 0.55, "holdoutSelections": 120}],
+            }} for name in REQUIRED_MARKETS
+        }
+        result = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+            },
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+            }},
+        })
+        self.assertEqual(
+            result["leagueAssessments"]["82::Bundesliga"]["markets"]["btts"]["thresholdSensitivity"][0]["threshold"],
+            0.55,
+        )
+        self.assertFalse(result["activationAllowed"])
+
     def test_ninety_nine_holdout_selections_are_not_enough(self):
         market = passing_market()
         market["thresholdSelectionHoldout"]["observations"] = 99
