@@ -181,3 +181,24 @@ test("handles a non-array prediction or configuration input safely", () => {
     over_1_5: market(0.99, 0.80),
   })], null, thresholds), []);
 });
+
+test("ignores malformed Team to Score side probability and selects the valid opposing side", () => {
+  const rows = allocateMarkets([fixture(905, {
+    home_team_to_score: market("not-a-probability", 0.70),
+    away_team_to_score: market(0.76, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "team_score");
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.76);
+});
+
+test("ignores out-of-range Team to Score side probability when the other side is valid", () => {
+  const rows = allocateMarkets([fixture(906, {
+    home_team_to_score: market(1.2, 0.70),
+    away_team_to_score: market(0.74, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.74);
+});
