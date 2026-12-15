@@ -202,3 +202,22 @@ test("ignores out-of-range Team to Score side probability when the other side is
   assert.equal(rows[0].selection, "Beta to score");
   assert.equal(rows[0].probability, 0.74);
 });
+
+
+test("rejects numeric-string and boolean Team to Score probabilities", () => {
+  const rows = allocateMarkets([fixture(907, {
+    home_team_to_score: market("0.99", 0.70),
+    away_team_to_score: market(true, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 0);
+});
+
+test("uses the valid numeric side when the opposing side is a numeric string", () => {
+  const rows = allocateMarkets([fixture(908, {
+    home_team_to_score: market("0.99", 0.70),
+    away_team_to_score: market(0.73, 0.70),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.73);
+});
