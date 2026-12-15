@@ -6305,21 +6305,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.164864,
                 "calibratedBrierScore": 0.155562,
-                "brierImprovement": 0.009303
+                "brierImprovement": 0.009303,
+                "rawLogLoss": 0.512277,
+                "calibratedLogLoss": 0.490008,
+                "logLossImprovement": 0.022269
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.175338,
                 "calibratedBrierScore": 0.173576,
-                "brierImprovement": 0.001762
+                "brierImprovement": 0.001762,
+                "rawLogLoss": 0.537614,
+                "calibratedLogLoss": 0.530703,
+                "logLossImprovement": 0.00691
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.1534,
                 "calibratedBrierScore": 0.138603,
-                "brierImprovement": 0.014797
+                "brierImprovement": 0.014797,
+                "rawLogLoss": 0.490307,
+                "calibratedLogLoss": 0.45201,
+                "logLossImprovement": 0.038297
               }
             ]
           },
@@ -6906,21 +6915,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.268205,
                 "calibratedBrierScore": 0.248228,
-                "brierImprovement": 0.019978
+                "brierImprovement": 0.019978,
+                "rawLogLoss": 0.734581,
+                "calibratedLogLoss": 0.68967,
+                "logLossImprovement": 0.044912
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.259688,
                 "calibratedBrierScore": 0.24845,
-                "brierImprovement": 0.011238
+                "brierImprovement": 0.011238,
+                "rawLogLoss": 0.717249,
+                "calibratedLogLoss": 0.690037,
+                "logLossImprovement": 0.027212
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.25556,
                 "calibratedBrierScore": 0.234697,
-                "brierImprovement": 0.020863
+                "brierImprovement": 0.020863,
+                "rawLogLoss": 0.706485,
+                "calibratedLogLoss": 0.662381,
+                "logLossImprovement": 0.044104
               }
             ]
           },
@@ -7385,21 +7403,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.268205,
                 "calibratedBrierScore": 0.248228,
-                "brierImprovement": 0.019978
+                "brierImprovement": 0.019978,
+                "rawLogLoss": 0.734581,
+                "calibratedLogLoss": 0.68967,
+                "logLossImprovement": 0.044912
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.259688,
                 "calibratedBrierScore": 0.24845,
-                "brierImprovement": 0.011238
+                "brierImprovement": 0.011238,
+                "rawLogLoss": 0.717249,
+                "calibratedLogLoss": 0.690037,
+                "logLossImprovement": 0.027212
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.25556,
                 "calibratedBrierScore": 0.234697,
-                "brierImprovement": 0.020863
+                "brierImprovement": 0.020863,
+                "rawLogLoss": 0.706485,
+                "calibratedLogLoss": 0.662381,
+                "logLossImprovement": 0.044104
               }
             ]
           },
@@ -7864,21 +7891,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.239392,
                 "calibratedBrierScore": 0.227032,
-                "brierImprovement": 0.01236
+                "brierImprovement": 0.01236,
+                "rawLogLoss": 0.679505,
+                "calibratedLogLoss": 0.646745,
+                "logLossImprovement": 0.03276
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.222954,
                 "calibratedBrierScore": 0.214455,
-                "brierImprovement": 0.008498
+                "brierImprovement": 0.008498,
+                "rawLogLoss": 0.64582,
+                "calibratedLogLoss": 0.620689,
+                "logLossImprovement": 0.025131
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.244653,
                 "calibratedBrierScore": 0.236311,
-                "brierImprovement": 0.008341
+                "brierImprovement": 0.008341,
+                "rawLogLoss": 0.688278,
+                "calibratedLogLoss": 0.665534,
+                "logLossImprovement": 0.022745
               }
             ]
           },
@@ -8465,21 +8501,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.070778,
                 "calibratedBrierScore": 0.070068,
-                "brierImprovement": 0.00071
+                "brierImprovement": 0.00071,
+                "rawLogLoss": 0.277016,
+                "calibratedLogLoss": 0.272369,
+                "logLossImprovement": 0.004647
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.059077,
                 "calibratedBrierScore": 0.058943,
-                "brierImprovement": 0.000134
+                "brierImprovement": 0.000134,
+                "rawLogLoss": 0.239723,
+                "calibratedLogLoss": 0.23446,
+                "logLossImprovement": 0.005263
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.039408,
                 "calibratedBrierScore": 0.038128,
-                "brierImprovement": 0.00128
+                "brierImprovement": 0.00128,
+                "rawLogLoss": 0.171432,
+                "calibratedLogLoss": 0.168406,
+                "logLossImprovement": 0.003025
               }
             ]
           },
@@ -9631,21 +9676,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.217854,
                 "calibratedBrierScore": 0.213755,
-                "brierImprovement": 0.004099
+                "brierImprovement": 0.004099,
+                "rawLogLoss": 0.632044,
+                "calibratedLogLoss": 0.61973,
+                "logLossImprovement": 0.012314
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.19386,
                 "calibratedBrierScore": 0.190581,
-                "brierImprovement": 0.003279
+                "brierImprovement": 0.003279,
+                "rawLogLoss": 0.576259,
+                "calibratedLogLoss": 0.568602,
+                "logLossImprovement": 0.007657
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.195241,
                 "calibratedBrierScore": 0.191046,
-                "brierImprovement": 0.004195
+                "brierImprovement": 0.004195,
+                "rawLogLoss": 0.578234,
+                "calibratedLogLoss": 0.569245,
+                "logLossImprovement": 0.008988
               }
             ]
           },
@@ -10797,21 +10851,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.249796,
                 "calibratedBrierScore": 0.246964,
-                "brierImprovement": 0.002832
+                "brierImprovement": 0.002832,
+                "rawLogLoss": 0.692614,
+                "calibratedLogLoss": 0.687034,
+                "logLossImprovement": 0.00558
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.244477,
                 "calibratedBrierScore": 0.242619,
-                "brierImprovement": 0.001859
+                "brierImprovement": 0.001859,
+                "rawLogLoss": 0.682138,
+                "calibratedLogLoss": 0.678348,
+                "logLossImprovement": 0.00379
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.23994,
                 "calibratedBrierScore": 0.237748,
-                "brierImprovement": 0.002193
+                "brierImprovement": 0.002193,
+                "rawLogLoss": 0.672582,
+                "calibratedLogLoss": 0.668441,
+                "logLossImprovement": 0.004141
               }
             ]
           },
@@ -11276,21 +11339,30 @@
                 "validationObservations": 333,
                 "rawBrierScore": 0.242651,
                 "calibratedBrierScore": 0.241085,
-                "brierImprovement": 0.001566
+                "brierImprovement": 0.001566,
+                "rawLogLoss": 0.678262,
+                "calibratedLogLoss": 0.675085,
+                "logLossImprovement": 0.003177
               },
               {
                 "fitObservations": 1065,
                 "validationObservations": 222,
                 "rawBrierScore": 0.239133,
                 "calibratedBrierScore": 0.239397,
-                "brierImprovement": -0.000264
+                "brierImprovement": -0.000264,
+                "rawLogLoss": 0.671215,
+                "calibratedLogLoss": 0.671857,
+                "logLossImprovement": -0.000642
               },
               {
                 "fitObservations": 1287,
                 "validationObservations": 254,
                 "rawBrierScore": 0.243116,
                 "calibratedBrierScore": 0.242008,
-                "brierImprovement": 0.001108
+                "brierImprovement": 0.001108,
+                "rawLogLoss": 0.679175,
+                "calibratedLogLoss": 0.676738,
+                "logLossImprovement": 0.002437
               }
             ]
           },
@@ -11892,21 +11964,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.162113,
                     "calibratedBrierScore": 0.159753,
-                    "brierImprovement": 0.00236
+                    "brierImprovement": 0.00236,
+                    "rawLogLoss": 0.501396,
+                    "calibratedLogLoss": 0.497179,
+                    "logLossImprovement": 0.004217
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.151499,
                     "calibratedBrierScore": 0.144695,
-                    "brierImprovement": 0.006804
+                    "brierImprovement": 0.006804,
+                    "rawLogLoss": 0.477841,
+                    "calibratedLogLoss": 0.462841,
+                    "logLossImprovement": 0.015
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.220813,
                     "calibratedBrierScore": 0.207792,
-                    "brierImprovement": 0.013022
+                    "brierImprovement": 0.013022,
+                    "rawLogLoss": 0.658876,
+                    "calibratedLogLoss": 0.62452,
+                    "logLossImprovement": 0.034357
                   }
                 ]
               },
@@ -12415,21 +12496,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.26149,
                     "calibratedBrierScore": 0.249394,
-                    "brierImprovement": 0.012096
+                    "brierImprovement": 0.012096,
+                    "rawLogLoss": 0.720218,
+                    "calibratedLogLoss": 0.692641,
+                    "logLossImprovement": 0.027578
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.261177,
                     "calibratedBrierScore": 0.244661,
-                    "brierImprovement": 0.016516
+                    "brierImprovement": 0.016516,
+                    "rawLogLoss": 0.720404,
+                    "calibratedLogLoss": 0.682474,
+                    "logLossImprovement": 0.03793
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.280964,
                     "calibratedBrierScore": 0.25199,
-                    "brierImprovement": 0.028974
+                    "brierImprovement": 0.028974,
+                    "rawLogLoss": 0.758826,
+                    "calibratedLogLoss": 0.697401,
+                    "logLossImprovement": 0.061425
                   }
                 ]
               },
@@ -12816,21 +12906,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.26149,
                     "calibratedBrierScore": 0.249394,
-                    "brierImprovement": 0.012096
+                    "brierImprovement": 0.012096,
+                    "rawLogLoss": 0.720218,
+                    "calibratedLogLoss": 0.692641,
+                    "logLossImprovement": 0.027578
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.261177,
                     "calibratedBrierScore": 0.244661,
-                    "brierImprovement": 0.016516
+                    "brierImprovement": 0.016516,
+                    "rawLogLoss": 0.720404,
+                    "calibratedLogLoss": 0.682474,
+                    "logLossImprovement": 0.03793
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.280964,
                     "calibratedBrierScore": 0.25199,
-                    "brierImprovement": 0.028974
+                    "brierImprovement": 0.028974,
+                    "rawLogLoss": 0.758826,
+                    "calibratedLogLoss": 0.697401,
+                    "logLossImprovement": 0.061425
                   }
                 ]
               },
@@ -13217,21 +13316,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.203346,
                     "calibratedBrierScore": 0.206414,
-                    "brierImprovement": -0.003068
+                    "brierImprovement": -0.003068,
+                    "rawLogLoss": 0.593751,
+                    "calibratedLogLoss": 0.604041,
+                    "logLossImprovement": -0.010291
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.223714,
                     "calibratedBrierScore": 0.209719,
-                    "brierImprovement": 0.013994
+                    "brierImprovement": 0.013994,
+                    "rawLogLoss": 0.648629,
+                    "calibratedLogLoss": 0.611454,
+                    "logLossImprovement": 0.037175
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.284204,
                     "calibratedBrierScore": 0.274993,
-                    "brierImprovement": 0.009211
+                    "brierImprovement": 0.009211,
+                    "rawLogLoss": 0.787374,
+                    "calibratedLogLoss": 0.748685,
+                    "logLossImprovement": 0.038689
                   }
                 ]
               },
@@ -13618,21 +13726,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.085106,
                     "calibratedBrierScore": 0.085599,
-                    "brierImprovement": -0.000493
+                    "brierImprovement": -0.000493,
+                    "rawLogLoss": 0.323957,
+                    "calibratedLogLoss": 0.334672,
+                    "logLossImprovement": -0.010715
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.062884,
                     "calibratedBrierScore": 0.061021,
-                    "brierImprovement": 0.001864
+                    "brierImprovement": 0.001864,
+                    "rawLogLoss": 0.250309,
+                    "calibratedLogLoss": 0.241373,
+                    "logLossImprovement": 0.008937
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.031041,
                     "calibratedBrierScore": 0.029135,
-                    "brierImprovement": 0.001906
+                    "brierImprovement": 0.001906,
+                    "rawLogLoss": 0.161017,
+                    "calibratedLogLoss": 0.143875,
+                    "logLossImprovement": 0.017142
                   }
                 ]
               },
@@ -14141,21 +14258,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.175248,
                     "calibratedBrierScore": 0.183868,
-                    "brierImprovement": -0.00862
+                    "brierImprovement": -0.00862,
+                    "rawLogLoss": 0.525151,
+                    "calibratedLogLoss": 0.548451,
+                    "logLossImprovement": -0.0233
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.183767,
                     "calibratedBrierScore": 0.177618,
-                    "brierImprovement": 0.006149
+                    "brierImprovement": 0.006149,
+                    "rawLogLoss": 0.548903,
+                    "calibratedLogLoss": 0.537604,
+                    "logLossImprovement": 0.011299
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.140977,
                     "calibratedBrierScore": 0.134158,
-                    "brierImprovement": 0.006819
+                    "brierImprovement": 0.006819,
+                    "rawLogLoss": 0.459766,
+                    "calibratedLogLoss": 0.443234,
+                    "logLossImprovement": 0.016531
                   }
                 ]
               },
@@ -14664,21 +14790,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.222676,
                     "calibratedBrierScore": 0.210381,
-                    "brierImprovement": 0.012295
+                    "brierImprovement": 0.012295,
+                    "rawLogLoss": 0.647902,
+                    "calibratedLogLoss": 0.613969,
+                    "logLossImprovement": 0.033932
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.209343,
                     "calibratedBrierScore": 0.203817,
-                    "brierImprovement": 0.005526
+                    "brierImprovement": 0.005526,
+                    "rawLogLoss": 0.608086,
+                    "calibratedLogLoss": 0.59819,
+                    "logLossImprovement": 0.009896
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.226231,
                     "calibratedBrierScore": 0.218817,
-                    "brierImprovement": 0.007414
+                    "brierImprovement": 0.007414,
+                    "rawLogLoss": 0.65136,
+                    "calibratedLogLoss": 0.630779,
+                    "logLossImprovement": 0.020581
                   }
                 ]
               },
@@ -15674,21 +15809,30 @@
                     "validationObservations": 55,
                     "rawBrierScore": 0.254688,
                     "calibratedBrierScore": 0.255232,
-                    "brierImprovement": -0.000544
+                    "brierImprovement": -0.000544,
+                    "rawLogLoss": 0.703023,
+                    "calibratedLogLoss": 0.704321,
+                    "logLossImprovement": -0.001298
                   },
                   {
                     "fitObservations": 190,
                     "validationObservations": 46,
                     "rawBrierScore": 0.245217,
                     "calibratedBrierScore": 0.244435,
-                    "brierImprovement": 0.000782
+                    "brierImprovement": 0.000782,
+                    "rawLogLoss": 0.683498,
+                    "calibratedLogLoss": 0.68192,
+                    "logLossImprovement": 0.001578
                   },
                   {
                     "fitObservations": 236,
                     "validationObservations": 35,
                     "rawBrierScore": 0.263913,
                     "calibratedBrierScore": 0.256383,
-                    "brierImprovement": 0.007531
+                    "brierImprovement": 0.007531,
+                    "rawLogLoss": 0.721749,
+                    "calibratedLogLoss": 0.706361,
+                    "logLossImprovement": 0.015387
                   }
                 ]
               },
@@ -21782,21 +21926,30 @@
                     "validationObservations": 69,
                     "rawBrierScore": 0.222855,
                     "calibratedBrierScore": 0.220213,
-                    "brierImprovement": 0.002642
+                    "brierImprovement": 0.002642,
+                    "rawLogLoss": 0.643104,
+                    "calibratedLogLoss": 0.638296,
+                    "logLossImprovement": 0.004808
                   },
                   {
                     "fitObservations": 238,
                     "validationObservations": 48,
                     "rawBrierScore": 0.155564,
                     "calibratedBrierScore": 0.158411,
-                    "brierImprovement": -0.002847
+                    "brierImprovement": -0.002847,
+                    "rawLogLoss": 0.485084,
+                    "calibratedLogLoss": 0.493315,
+                    "logLossImprovement": -0.008231
                   },
                   {
                     "fitObservations": 286,
                     "validationObservations": 42,
                     "rawBrierScore": 0.170582,
                     "calibratedBrierScore": 0.153575,
-                    "brierImprovement": 0.017008
+                    "brierImprovement": 0.017008,
+                    "rawLogLoss": 0.562806,
+                    "calibratedLogLoss": 0.498567,
+                    "logLossImprovement": 0.064239
                   }
                 ]
               },
@@ -22305,21 +22458,30 @@
                     "validationObservations": 69,
                     "rawBrierScore": 0.268163,
                     "calibratedBrierScore": 0.263112,
-                    "brierImprovement": 0.005051
+                    "brierImprovement": 0.005051,
+                    "rawLogLoss": 0.731073,
+                    "calibratedLogLoss": 0.719644,
+                    "logLossImprovement": 0.011428
                   },
                   {
                     "fitObservations": 238,
                     "validationObservations": 48,
                     "rawBrierScore": 0.231354,
                     "calibratedBrierScore": 0.23754,
-                    "brierImprovement": -0.006186
+                    "brierImprovement": -0.006186,
+                    "rawLogLoss": 0.661268,
+                    "calibratedLogLoss": 0.668108,
+                    "logLossImprovement": -0.00684
                   },
                   {
                     "fitObservations": 286,
                     "validationObservations": 42,
                     "rawBrierScore": 0.28455,
                     "calibratedBrierScore": 0.250884,
-                    "brierImprovement": 0.033666
+                    "brierImprovement": 0.033666,
+                    "rawLogLoss": 0.771866,
+                    "calibratedLogLoss": 0.695016,
+                    "logLossImprovement": 0.07685
                   }
                 ]
               },
@@ -22706,21 +22868,30 @@
                     "validationObservations": 69,
                     "rawBrierScore": 0.268163,
                     "calibratedBrierScore": 0.263112,
-                    "brierImprovement": 0.005051
+                    "brierImprovement": 0.005051,
+                    "rawLogLoss": 0.731073,
+                    "calibratedLogLoss": 0.719644,
+                    "logLossImprovement": 0.011428
                   },
                   {
                     "fitObservations": 238,
                     "validationObservations": 48,
                     "rawBrierScore": 0.231354,
                     "calibratedBrierScore": 0.23754,
-                    "brierImprovement": -0.006186
+                    "brierImprovement": -0.006186,
+                    "rawLogLoss": 0.661268,
+                    "calibratedLogLoss": 0.668108,
+                    "logLossImprovement": -0.00684
                   },
                   {
                     "fitObservations": 286,
                     "validationObservations": 42,
                     "rawBrierScore": 0.28455,
                     "calibratedBrierScore": 0.250884,
-                    "brierImprovement": 0.033666
+                    "brierImprovement": 0.033666,
+                    "rawLogLoss": 0.771866,
+                    "calibratedLogLoss": 0.695016,
+                    "logLossImprovement": 0.07685
                   }
                 ]
               },
@@ -23107,21 +23278,30 @@
                     "validationObservations": 69,
                     "rawBrierScore": 0.197624,
                     "calibratedBrierScore": 0.190945,
-                    "brierImprovement": 0.006679
+                    "brierImprovement": 0.006679,
+                    "rawLogLoss": 0.590582,
+                    "calibratedLogLoss": 0.571486,
+                    "logLossImprovement": 0.019096
                   },
                   {
                     "fitObservations": 238,
                     "validationObservations": 48,
                     "rawBrierScore": 0.253486,
                     "calibratedBrierScore": 0.243749,
-                    "brierImprovement": 0.009737
+                    "brierImprovement": 0.009737,
+                    "rawLogLoss": 0.731159,
+                    "calibratedLogLoss": 0.683416,
+                    "logLossImprovement": 0.047743
                   },
                   {
                     "fitObservations": 286,
                     "validationObservations": 42,
                     "rawBrierScore": 0.253181,
                     "calibratedBrierScore": 0.231083,
-                    "brierImprovement": 0.022098
+                    "brierImprovement": 0.022098,
+                    "rawLogLoss": 0.701852,
+                    "calibratedLogLoss": 0.654784,
+                    "logLossImprovement": 0.047068
                   }
                 ]
               },
@@ -25846,21 +26026,30 @@
                     "validationObservations": 69,
                     "rawBrierScore": 0.239023,
                     "calibratedBrierScore": 0.235736,
-                    "brierImprovement": 0.003286
+                    "brierImprovement": 0.003286,
+                    "rawLogLoss": 0.670846,
+                    "calibratedLogLoss": 0.663747,
+                    "logLossImprovement": 0.007099
                   },
                   {
                     "fitObservations": 238,
                     "validationObservations": 48,
                     "rawBrierScore": 0.243618,
                     "calibratedBrierScore": 0.243936,
-                    "brierImprovement": -0.000318
+                    "brierImprovement": -0.000318,
+                    "rawLogLoss": 0.680175,
+                    "calibratedLogLoss": 0.678479,
+                    "logLossImprovement": 0.001696
                   },
                   {
                     "fitObservations": 286,
                     "validationObservations": 42,
                     "rawBrierScore": 0.23464,
                     "calibratedBrierScore": 0.227315,
-                    "brierImprovement": 0.007325
+                    "brierImprovement": 0.007325,
+                    "rawLogLoss": 0.662125,
+                    "calibratedLogLoss": 0.64661,
+                    "logLossImprovement": 0.015515
                   }
                 ]
               },
@@ -31681,21 +31870,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.170001,
                     "calibratedBrierScore": 0.160046,
-                    "brierImprovement": 0.009955
+                    "brierImprovement": 0.009955,
+                    "rawLogLoss": 0.527267,
+                    "calibratedLogLoss": 0.500548,
+                    "logLossImprovement": 0.026718
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.19384,
                     "calibratedBrierScore": 0.192658,
-                    "brierImprovement": 0.001182
+                    "brierImprovement": 0.001182,
+                    "rawLogLoss": 0.583539,
+                    "calibratedLogLoss": 0.576508,
+                    "logLossImprovement": 0.007031
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.186837,
                     "calibratedBrierScore": 0.16187,
-                    "brierImprovement": 0.024967
+                    "brierImprovement": 0.024967,
+                    "rawLogLoss": 0.563281,
+                    "calibratedLogLoss": 0.504899,
+                    "logLossImprovement": 0.058382
                   }
                 ]
               },
@@ -32204,21 +32402,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.271192,
                     "calibratedBrierScore": 0.25,
-                    "brierImprovement": 0.021192
+                    "brierImprovement": 0.021192,
+                    "rawLogLoss": 0.738424,
+                    "calibratedLogLoss": 0.69316,
+                    "logLossImprovement": 0.045264
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.273356,
                     "calibratedBrierScore": 0.25057,
-                    "brierImprovement": 0.022786
+                    "brierImprovement": 0.022786,
+                    "rawLogLoss": 0.744852,
+                    "calibratedLogLoss": 0.694299,
+                    "logLossImprovement": 0.050553
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.278678,
                     "calibratedBrierScore": 0.242552,
-                    "brierImprovement": 0.036126
+                    "brierImprovement": 0.036126,
+                    "rawLogLoss": 0.752667,
+                    "calibratedLogLoss": 0.678219,
+                    "logLossImprovement": 0.074448
                   }
                 ]
               },
@@ -32605,21 +32812,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.271192,
                     "calibratedBrierScore": 0.25,
-                    "brierImprovement": 0.021192
+                    "brierImprovement": 0.021192,
+                    "rawLogLoss": 0.738424,
+                    "calibratedLogLoss": 0.69316,
+                    "logLossImprovement": 0.045264
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.273356,
                     "calibratedBrierScore": 0.25057,
-                    "brierImprovement": 0.022786
+                    "brierImprovement": 0.022786,
+                    "rawLogLoss": 0.744852,
+                    "calibratedLogLoss": 0.694299,
+                    "logLossImprovement": 0.050553
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.278678,
                     "calibratedBrierScore": 0.242552,
-                    "brierImprovement": 0.036126
+                    "brierImprovement": 0.036126,
+                    "rawLogLoss": 0.752667,
+                    "calibratedLogLoss": 0.678219,
+                    "logLossImprovement": 0.074448
                   }
                 ]
               },
@@ -33006,21 +33222,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.22522,
                     "calibratedBrierScore": 0.209411,
-                    "brierImprovement": 0.015809
+                    "brierImprovement": 0.015809,
+                    "rawLogLoss": 0.649601,
+                    "calibratedLogLoss": 0.609843,
+                    "logLossImprovement": 0.039758
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.227555,
                     "calibratedBrierScore": 0.207169,
-                    "brierImprovement": 0.020386
+                    "brierImprovement": 0.020386,
+                    "rawLogLoss": 0.655053,
+                    "calibratedLogLoss": 0.605018,
+                    "logLossImprovement": 0.050035
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.200056,
                     "calibratedBrierScore": 0.198406,
-                    "brierImprovement": 0.001651
+                    "brierImprovement": 0.001651,
+                    "rawLogLoss": 0.589033,
+                    "calibratedLogLoss": 0.586379,
+                    "logLossImprovement": 0.002654
                   }
                 ]
               },
@@ -33894,21 +34119,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.173136,
                     "calibratedBrierScore": 0.173987,
-                    "brierImprovement": -0.000851
+                    "brierImprovement": -0.000851,
+                    "rawLogLoss": 0.531152,
+                    "calibratedLogLoss": 0.532162,
+                    "logLossImprovement": -0.00101
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.212735,
                     "calibratedBrierScore": 0.211443,
-                    "brierImprovement": 0.001292
+                    "brierImprovement": 0.001292,
+                    "rawLogLoss": 0.6233,
+                    "calibratedLogLoss": 0.619091,
+                    "logLossImprovement": 0.004209
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.150819,
                     "calibratedBrierScore": 0.147113,
-                    "brierImprovement": 0.003706
+                    "brierImprovement": 0.003706,
+                    "rawLogLoss": 0.471524,
+                    "calibratedLogLoss": 0.467497,
+                    "logLossImprovement": 0.004027
                   }
                 ]
               },
@@ -34417,21 +34651,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.211247,
                     "calibratedBrierScore": 0.20792,
-                    "brierImprovement": 0.003327
+                    "brierImprovement": 0.003327,
+                    "rawLogLoss": 0.617319,
+                    "calibratedLogLoss": 0.60974,
+                    "logLossImprovement": 0.007579
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.192377,
                     "calibratedBrierScore": 0.1829,
-                    "brierImprovement": 0.009477
+                    "brierImprovement": 0.009477,
+                    "rawLogLoss": 0.577214,
+                    "calibratedLogLoss": 0.554323,
+                    "logLossImprovement": 0.022891
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.206821,
                     "calibratedBrierScore": 0.210657,
-                    "brierImprovement": -0.003836
+                    "brierImprovement": -0.003836,
+                    "rawLogLoss": 0.60244,
+                    "calibratedLogLoss": 0.610993,
+                    "logLossImprovement": -0.008553
                   }
                 ]
               },
@@ -34940,21 +35183,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.171618,
                     "calibratedBrierScore": 0.170883,
-                    "brierImprovement": 0.000735
+                    "brierImprovement": 0.000735,
+                    "rawLogLoss": 0.531905,
+                    "calibratedLogLoss": 0.527523,
+                    "logLossImprovement": 0.004383
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.208438,
                     "calibratedBrierScore": 0.207679,
-                    "brierImprovement": 0.000759
+                    "brierImprovement": 0.000759,
+                    "rawLogLoss": 0.615076,
+                    "calibratedLogLoss": 0.611437,
+                    "logLossImprovement": 0.003638
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.149167,
                     "calibratedBrierScore": 0.14503,
-                    "brierImprovement": 0.004137
+                    "brierImprovement": 0.004137,
+                    "rawLogLoss": 0.468151,
+                    "calibratedLogLoss": 0.464302,
+                    "logLossImprovement": 0.003849
                   }
                 ]
               },
@@ -35463,21 +35715,30 @@
                     "validationObservations": 125,
                     "rawBrierScore": 0.251011,
                     "calibratedBrierScore": 0.246229,
-                    "brierImprovement": 0.004782
+                    "brierImprovement": 0.004782,
+                    "rawLogLoss": 0.69516,
+                    "calibratedLogLoss": 0.685554,
+                    "logLossImprovement": 0.009606
                   },
                   {
                     "fitObservations": 390,
                     "validationObservations": 79,
                     "rawBrierScore": 0.257194,
                     "calibratedBrierScore": 0.247701,
-                    "brierImprovement": 0.009492
+                    "brierImprovement": 0.009492,
+                    "rawLogLoss": 0.708083,
+                    "calibratedLogLoss": 0.688584,
+                    "logLossImprovement": 0.019499
                   },
                   {
                     "fitObservations": 469,
                     "validationObservations": 74,
                     "rawBrierScore": 0.252026,
                     "calibratedBrierScore": 0.24712,
-                    "brierImprovement": 0.004906
+                    "brierImprovement": 0.004906,
+                    "rawLogLoss": 0.697464,
+                    "calibratedLogLoss": 0.687375,
+                    "logLossImprovement": 0.01009
                   }
                 ]
               },
@@ -41574,21 +41835,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.154248,
                     "calibratedBrierScore": 0.14455,
-                    "brierImprovement": 0.009699
+                    "brierImprovement": 0.009699,
+                    "rawLogLoss": 0.492494,
+                    "calibratedLogLoss": 0.465257,
+                    "logLossImprovement": 0.027237
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.148593,
                     "calibratedBrierScore": 0.144408,
-                    "brierImprovement": 0.004185
+                    "brierImprovement": 0.004185,
+                    "rawLogLoss": 0.469128,
+                    "calibratedLogLoss": 0.464057,
+                    "logLossImprovement": 0.005071
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.10678,
                     "calibratedBrierScore": 0.101196,
-                    "brierImprovement": 0.005584
+                    "brierImprovement": 0.005584,
+                    "rawLogLoss": 0.37492,
+                    "calibratedLogLoss": 0.363433,
+                    "logLossImprovement": 0.011487
                   }
                 ]
               },
@@ -42097,21 +42367,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.260715,
                     "calibratedBrierScore": 0.238511,
-                    "brierImprovement": 0.022203
+                    "brierImprovement": 0.022203,
+                    "rawLogLoss": 0.721032,
+                    "calibratedLogLoss": 0.670099,
+                    "logLossImprovement": 0.050933
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.253602,
                     "calibratedBrierScore": 0.245229,
-                    "brierImprovement": 0.008373
+                    "brierImprovement": 0.008373,
+                    "rawLogLoss": 0.703396,
+                    "calibratedLogLoss": 0.683578,
+                    "logLossImprovement": 0.019818
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.228848,
                     "calibratedBrierScore": 0.215701,
-                    "brierImprovement": 0.013147
+                    "brierImprovement": 0.013147,
+                    "rawLogLoss": 0.648032,
+                    "calibratedLogLoss": 0.623761,
+                    "logLossImprovement": 0.024271
                   }
                 ]
               },
@@ -42498,21 +42777,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.260715,
                     "calibratedBrierScore": 0.238511,
-                    "brierImprovement": 0.022203
+                    "brierImprovement": 0.022203,
+                    "rawLogLoss": 0.721032,
+                    "calibratedLogLoss": 0.670099,
+                    "logLossImprovement": 0.050933
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.253602,
                     "calibratedBrierScore": 0.245229,
-                    "brierImprovement": 0.008373
+                    "brierImprovement": 0.008373,
+                    "rawLogLoss": 0.703396,
+                    "calibratedLogLoss": 0.683578,
+                    "logLossImprovement": 0.019818
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.228848,
                     "calibratedBrierScore": 0.215701,
-                    "brierImprovement": 0.013147
+                    "brierImprovement": 0.013147,
+                    "rawLogLoss": 0.648032,
+                    "calibratedLogLoss": 0.623761,
+                    "logLossImprovement": 0.024271
                   }
                 ]
               },
@@ -42899,21 +43187,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.264391,
                     "calibratedBrierScore": 0.244623,
-                    "brierImprovement": 0.019768
+                    "brierImprovement": 0.019768,
+                    "rawLogLoss": 0.730519,
+                    "calibratedLogLoss": 0.68269,
+                    "logLossImprovement": 0.047829
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.228204,
                     "calibratedBrierScore": 0.225358,
-                    "brierImprovement": 0.002846
+                    "brierImprovement": 0.002846,
+                    "rawLogLoss": 0.651084,
+                    "calibratedLogLoss": 0.643078,
+                    "logLossImprovement": 0.008007
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.265644,
                     "calibratedBrierScore": 0.263541,
-                    "brierImprovement": 0.002103
+                    "brierImprovement": 0.002103,
+                    "rawLogLoss": 0.72889,
+                    "calibratedLogLoss": 0.720996,
+                    "logLossImprovement": 0.007894
                   }
                 ]
               },
@@ -44274,21 +44571,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.214916,
                     "calibratedBrierScore": 0.205342,
-                    "brierImprovement": 0.009574
+                    "brierImprovement": 0.009574,
+                    "rawLogLoss": 0.630031,
+                    "calibratedLogLoss": 0.60352,
+                    "logLossImprovement": 0.026512
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.21199,
                     "calibratedBrierScore": 0.20783,
-                    "brierImprovement": 0.00416
+                    "brierImprovement": 0.00416,
+                    "rawLogLoss": 0.606665,
+                    "calibratedLogLoss": 0.603969,
+                    "logLossImprovement": 0.002696
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.153819,
                     "calibratedBrierScore": 0.151384,
-                    "brierImprovement": 0.002435
+                    "brierImprovement": 0.002435,
+                    "rawLogLoss": 0.486904,
+                    "calibratedLogLoss": 0.483865,
+                    "logLossImprovement": 0.003039
                   }
                 ]
               },
@@ -45284,21 +45590,30 @@
                     "validationObservations": 81,
                     "rawBrierScore": 0.259167,
                     "calibratedBrierScore": 0.241826,
-                    "brierImprovement": 0.017341
+                    "brierImprovement": 0.017341,
+                    "rawLogLoss": 0.712031,
+                    "calibratedLogLoss": 0.676721,
+                    "logLossImprovement": 0.03531
                   },
                   {
                     "fitObservations": 297,
                     "validationObservations": 63,
                     "rawBrierScore": 0.24406,
                     "calibratedBrierScore": 0.239378,
-                    "brierImprovement": 0.004682
+                    "brierImprovement": 0.004682,
+                    "rawLogLoss": 0.680682,
+                    "calibratedLogLoss": 0.671752,
+                    "logLossImprovement": 0.00893
                   },
                   {
                     "fitObservations": 360,
                     "validationObservations": 77,
                     "rawBrierScore": 0.219315,
                     "calibratedBrierScore": 0.212465,
-                    "brierImprovement": 0.00685
+                    "brierImprovement": 0.00685,
+                    "rawLogLoss": 0.62973,
+                    "calibratedLogLoss": 0.617057,
+                    "logLossImprovement": 0.012673
                   }
                 ]
               },
