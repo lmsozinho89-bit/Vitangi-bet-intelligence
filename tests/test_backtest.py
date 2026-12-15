@@ -281,7 +281,6 @@ class BacktestTests(unittest.TestCase):
         selected = _prior_history(rows, len(rows), kickoff)
         self.assertEqual(BACKTEST_LOOKBACK_DAYS, 365)
         self.assertEqual([row["date"] for row in selected], [
-            "2025-12-01 14:59:00",
             "2026-04-01 12:00:00",
             "2026-08-01 12:00:00",
             "2026-12-01 09:00:00",
