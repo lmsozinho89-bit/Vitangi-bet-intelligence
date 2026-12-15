@@ -158,6 +158,39 @@ def _summarize_threshold(rows):
     }
 
 
+def _equal_frequency_calibration(rows, bins=10):
+    """Supplement fixed-width reliability bins with balanced equal-count bins."""
+    if not rows:
+        return {"expectedCalibrationError": None, "maximumCalibrationError": None, "bins": []}
+    ordered = sorted(
+        ((max(1e-9, min(1 - 1e-9, float(p))), int(y)) for p, y in rows),
+        key=lambda item: item[0],
+    )
+    count = len(ordered)
+    bucket_count = min(max(1, int(bins)), count)
+    details = []
+    weighted_gaps = []
+    for index in range(bucket_count):
+        start = index * count // bucket_count
+        end = (index + 1) * count // bucket_count
+        bucket = ordered[start:end]
+        predicted = sum(p for p, _ in bucket) / len(bucket)
+        observed = sum(y for _, y in bucket) / len(bucket)
+        gap = abs(predicted - observed)
+        details.append({
+            "observations": len(bucket),
+            "meanPredicted": round(predicted, 4),
+            "observedRate": round(observed, 4),
+            "absoluteGap": round(gap, 4),
+        })
+        weighted_gaps.append((len(bucket) / count, gap))
+    return {
+        "expectedCalibrationError": round(sum(weight * gap for weight, gap in weighted_gaps), 4),
+        "maximumCalibrationError": round(max(gap for _, gap in weighted_gaps), 4),
+        "bins": details,
+    }
+
+
 def _calibration_diagnostics(rows, reference_rate=None, bins=10):
     """Return reliability and Brier diagnostics for a chronological test slice."""
     if not rows:
@@ -165,6 +198,8 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
             "observations": 0, "brierScore": None, "meanPredictedProbability": None,
             "observedSuccessRate": None, "absoluteCalibrationGap": None,
             "expectedCalibrationError": None, "maximumCalibrationError": None,
+            "equalFrequencyExpectedCalibrationError": None,
+            "equalFrequencyMaximumCalibrationError": None, "equalFrequencyCalibrationBins": [],
             "logLoss": None, "referenceBrierScore": None, "brierSkillScore": None,
         }
     probabilities = [max(1e-9, min(1 - 1e-9, float(p))) for p, _ in rows]
@@ -187,6 +222,7 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
     mce = max(gap for _, gap in bucket_gaps)
     log_loss = -sum(y * math.log(p) + (1 - y) * math.log(1 - p)
                     for p, y in zip(probabilities, outcomes_)) / count
+    equal_frequency = _equal_frequency_calibration(rows, bins=bins)
     return {
         "observations": count,
         "brierScore": round(brier, 4),
@@ -195,6 +231,9 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
         "absoluteCalibrationGap": round(abs(mean_predicted - observed), 4),
         "expectedCalibrationError": round(ece, 4),
         "maximumCalibrationError": round(mce, 4),
+        "equalFrequencyExpectedCalibrationError": equal_frequency["expectedCalibrationError"],
+        "equalFrequencyMaximumCalibrationError": equal_frequency["maximumCalibrationError"],
+        "equalFrequencyCalibrationBins": equal_frequency["bins"],
         "logLoss": round(log_loss, 4),
         "referenceBrierScore": round(reference_brier, 4),
         "brierSkillScore": round(1 - brier / reference_brier, 4) if reference_brier > 0 else None,
