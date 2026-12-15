@@ -154,12 +154,16 @@ Promise.all([
  const availableList=Array.isArray(coverage?.availableLeagues)?coverage.availableLeagues:[];
  const activeNames=availableList.map(x=>escapeHtml(x.name||'Unknown league')+(x.subType==='play-offs'?' (play-offs)':'')).join(' · ');
  const noFixtureNames=Array.isArray(coverage?.availableLeaguesWithoutFixturesInWindow)?coverage.availableLeaguesWithoutFixturesInWindow.map(x=>escapeHtml(x.name||'Unknown league')).join(' · '):'';
- const enrichmentLine='<p><strong>Advanced match data:</strong> '+(coverage?.enrichmentFixtureCount??0)+' of '+(coverage?.enrichmentRequestedFixtureCount??0)+' sampled fixtures returned optional statistics, xG, lineup or team-news data. Missing includes do not interrupt the core fixture feed.</p>';
+ const enrichmentFeatures=coverage?.enrichmentFeatureCoverage?.features||{};
+ const featureLabels={statistics:'Match statistics',xG:'xG',expectedLineups:'Expected lineups',sidelined:'Injuries/suspensions',prematchNews:'Team news',lineups:'Confirmed lineups'};
+ const featureCoverageHtml=Object.entries(featureLabels).map(([key,label])=>{const item=enrichmentFeatures[key]||{};const rate=item.coverageRate;return '<li>'+label+': '+(rate==null?'Not measured':Math.round(Number(rate)*100)+'% ('+(item.availableFixtures??0)+'/'+(coverage?.enrichmentRequestedFixtureCount??0)+')')+'</li>';}).join('');
+ const enrichmentLine='<p><strong>Advanced match data:</strong> '+(coverage?.enrichmentFixtureCount??0)+' of '+(coverage?.enrichmentRequestedFixtureCount??0)+' sampled fixtures returned at least one optional data feature.</p>'+(featureCoverageHtml?'<p><strong>Feature-by-feature availability:</strong></p><ul>'+featureCoverageHtml+'</ul>':'');
  const targetCountries=Array.isArray(targets?.targets)?targets.targets.map(x=>escapeHtml(x.country)).join(' · '):'';
  auditCoverageHtml=availability+
  '<p><strong>Football competitions enabled:</strong> '+(coverage?.availableLeagueCount??'Not verified')+'.</p>'+
  
  '<p><strong>Competitions with historical fixtures:</strong> '+leagues+'.</p>'+
+ '<p><strong>Competitions represented in upcoming fixtures:</strong> '+(coverage?.fixtureLeagueCount??'Not verified')+'.</p>'+
  '<p><strong>Upcoming fixtures in feed:</strong> '+(Number(data.fixtureCount)||0)+' across the next '+(coverage?.upcomingDays??14)+' days.</p>'+
  (activeNames?'<p><strong>Enabled competitions:</strong> '+activeNames+'.</p>':'')+
  (noFixtureNames?'<p><strong>Enabled, but no fixtures in this date window:</strong> '+noFixtureNames+'.</p>':'')+
