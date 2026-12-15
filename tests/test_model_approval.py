@@ -13,6 +13,8 @@ def passing_market():
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
                 "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.08,
+                "equalFrequencyMaximumCalibrationError": 0.08,
             },
         }
     }
@@ -70,6 +72,27 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
 
+    def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].update({
+            "equalFrequencyExpectedCalibrationError": 0.0614,
+            "equalFrequencyMaximumCalibrationError": 0.1399,
+        })
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("equal_frequency_expected_calibration_error", result["failedChecks"])
+        self.assertIn("equal_frequency_maximum_calibration_error", result["failedChecks"])
+
+    def test_missing_equal_frequency_diagnostics_fail_closed(self):
+        market = passing_market()
+        calibrated = market["thresholdSelectionHoldout"]["calibrated"]
+        calibrated.pop("equalFrequencyExpectedCalibrationError")
+        calibrated.pop("equalFrequencyMaximumCalibrationError")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("equal_frequency_expected_calibration_error", result["failedChecks"])
+        self.assertIn("equal_frequency_maximum_calibration_error", result["failedChecks"])
+
 
     def test_ninety_nine_holdout_selections_are_not_enough(self):
         market = passing_market()
@@ -98,6 +121,8 @@ class ModelApprovalTests(unittest.TestCase):
             "absoluteCalibrationGap": 0.12,
             "expectedCalibrationError": 0.09,
             "maximumCalibrationError": 0.2,
+            "equalFrequencyExpectedCalibrationError": 0.2,
+            "equalFrequencyMaximumCalibrationError": 0.2,
         })
         result = assess_market(market)
         self.assertEqual(result["status"], "NOT_READY")
@@ -211,6 +236,8 @@ class ModelApprovalTests(unittest.TestCase):
                 "absoluteCalibrationGap": 0.0709,
                 "expectedCalibrationError": 0.0709,
                 "maximumCalibrationError": 0.0709,
+                "equalFrequencyExpectedCalibrationError": 0.0709,
+                "equalFrequencyMaximumCalibrationError": 0.0709,
             },
         })
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
@@ -284,6 +311,8 @@ class ModelApprovalTests(unittest.TestCase):
                     "absoluteCalibrationGap": 0.12,
                     "expectedCalibrationError": 0.12,
                     "maximumCalibrationError": 0.2,
+                    "equalFrequencyExpectedCalibrationError": 0.2,
+                    "equalFrequencyMaximumCalibrationError": 0.2,
                 },
             }
         }
