@@ -36,6 +36,26 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(summary["brierImprovementRange"], 0.012)
         self.assertEqual(summary["logLossImprovementRange"], 0.024)
 
+    def test_fold_robustness_rejects_malformed_or_non_finite_values(self):
+        invalid_folds = [
+            [{"brierImprovement": True, "logLossImprovement": 0.01}],
+            [{"brierImprovement": 0.01, "logLossImprovement": float("inf")}],
+            [{"brierImprovement": "0.01", "logLossImprovement": 0.01}],
+            [{"brierImprovement": 0.01}],
+        ]
+        for folds in invalid_folds:
+            with self.subTest(folds=folds):
+                summary = _fold_robustness_summary(folds)
+                self.assertEqual(summary["status"], "INVALID_FOLD_DATA")
+                self.assertIsNone(summary["worstBrierImprovement"])
+                self.assertIsNone(summary["brierSignConsistency"])
+
+    def test_fold_robustness_rejects_non_list_container(self):
+        summary = _fold_robustness_summary({"brierImprovement": 0.01})
+        self.assertEqual(summary["status"], "INVALID_FOLD_CONTAINER")
+        self.assertEqual(summary["invalidFoldCount"], 1)
+
+
     def test_fold_robustness_handles_no_validation_folds(self):
         summary = _fold_robustness_summary([])
         self.assertIsNone(summary["worstBrierImprovement"])
