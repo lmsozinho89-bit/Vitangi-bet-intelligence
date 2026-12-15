@@ -189,8 +189,9 @@ def assess_league(league_data):
         market: {
             "status": assessment["status"],
             "failedChecks": assessment["failedChecks"],
-            "trainingSelections": assessment["trainingSelections"],
-            "holdoutSelections": assessment["holdoutSelections"],
+            "trainingSelections": assessment.get("trainingSelections"),
+            "holdoutSelections": assessment.get("holdoutSelections"),
+            "sideSelectionCounts": assessment.get("sideSelectionCounts"),
         }
         for market, assessment in assessments.items()
     }
@@ -248,8 +249,9 @@ def build_approval_report(backtest):
         market: {
             "status": assessment["status"],
             "failedChecks": assessment["failedChecks"],
-            "trainingSelections": assessment["trainingSelections"],
-            "holdoutSelections": assessment["holdoutSelections"],
+            "trainingSelections": assessment.get("trainingSelections"),
+            "holdoutSelections": assessment.get("holdoutSelections"),
+            "sideSelectionCounts": assessment.get("sideSelectionCounts"),
         }
         for market, assessment in assessments.items()
     }
