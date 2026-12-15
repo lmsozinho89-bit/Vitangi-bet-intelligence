@@ -35,6 +35,10 @@ function getFixtureKey(prediction, index) {
   return "unidentified:" + index;
 }
 
+function isValidProbability(value) {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
 function allocateMarkets(predictions, config, thresholds) {
   const candidates = [];
   (Array.isArray(predictions) ? predictions : []).forEach((prediction, index) => {
@@ -44,6 +48,8 @@ function allocateMarkets(predictions, config, thresholds) {
     const markets = prediction.markets && typeof prediction.markets === "object" &&
       !Array.isArray(prediction.markets) ? prediction.markets : {};
     const fixtureKey = getFixtureKey(prediction, index);
+    // Fail closed when fixture identity cannot be established; exclusivity cannot be guaranteed.
+    if (fixtureKey.startsWith("unidentified:")) return;
 
     (Array.isArray(config) ? config : []).forEach((item, priority) => {
       if (!item || typeof item !== "object" || typeof item.key !== "string") return;
@@ -57,7 +63,8 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && typeof markets.away_team_to_score === "object" &&
             !Array.isArray(markets.away_team_to_score) &&
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
-        ].filter(Boolean);
+        ].filter(choice => choice && isValidProbability(choice.probability) &&
+          (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
         if (market) selection = market.team + " to score";
@@ -68,14 +75,13 @@ function allocateMarkets(predictions, config, thresholds) {
           ? item.label({ ...market, home: prediction.home, away: prediction.away })
           : "";
       }
-      if (!market || market.probability == null || market.probability === "") return;
-      const probability = Number(market.probability);
-      if (!Number.isFinite(probability) || probability < 0 || probability > 1) return;
-      const configuredMinimum = Number(market.minimum);
-      const minimum = Math.max(
-        Number(thresholds[item.key]) || 0,
-        Number.isFinite(configuredMinimum) ? configuredMinimum : 0
-      );
+      if (!market || !isValidProbability(market.probability)) return;
+      const configuredMinimum = market.minimum;
+      const thresholdMinimum = thresholds && thresholds[item.key];
+      if (configuredMinimum !== undefined && configuredMinimum !== null && !isValidProbability(configuredMinimum)) return;
+      if (!isValidProbability(thresholdMinimum)) return;
+      const probability = market.probability;
+      const minimum = Math.max(thresholdMinimum, configuredMinimum ?? 0);
       if (probability < minimum) return;
       candidates.push({
         fixtureKey, item, priority,

@@ -380,5 +380,59 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
 
 
+    def test_malformed_sample_counts_fail_closed(self):
+        for value in (True, "120", 120.5, -1, None):
+            with self.subTest(value=value):
+                market = passing_market()
+                market["thresholdSelectionHoldout"]["trainingObservations"] = value
+                result = assess_market(market)
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertIn("training_sample", result["failedChecks"])
+
+    def test_non_finite_boolean_and_out_of_range_metrics_fail_closed(self):
+        invalid_cases = (
+            ("brierSkillScore", float("nan")),
+            ("brierSkillScore", float("inf")),
+            ("brierSkillScore", 1.01),
+            ("absoluteCalibrationGap", -0.01),
+            ("absoluteCalibrationGap", float("inf")),
+            ("expectedCalibrationError", True),
+            ("maximumCalibrationError", 1.01),
+            ("equalFrequencyExpectedCalibrationError", float("nan")),
+            ("equalFrequencyMaximumCalibrationError", -0.01),
+        )
+        for key, value in invalid_cases:
+            with self.subTest(key=key, value=value):
+                market = passing_market()
+                market["thresholdSelectionHoldout"]["calibrated"][key] = value
+                result = assess_market(market)
+                self.assertEqual(result["status"], "NOT_READY")
+
+    def test_malformed_outer_diagnostic_shapes_fail_closed_without_crashing(self):
+        for value in (None, [], "bad", 7):
+            with self.subTest(value=value):
+                result = assess_market(value)
+                self.assertEqual(result["status"], "NOT_READY")
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"] = []
+        self.assertEqual(assess_market(market)["status"], "NOT_READY")
+
+
+    def test_holdout_sample_counts_reject_non_integer_values(self):
+        for value in (True, "100", 100.5, -1, None):
+            with self.subTest(value=value):
+                market = passing_market()
+                market["thresholdSelectionHoldout"]["observations"] = value
+                result = assess_market(market)
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertIn("holdout_sample", result["failedChecks"])
+
+    def test_malformed_side_and_league_structures_fail_closed(self):
+        self.assertEqual(assess_team_to_score_sides([])["status"], "NOT_READY")
+        from scripts.model_approval import assess_league
+        self.assertEqual(assess_league([])["status"], "NOT_READY")
+        self.assertEqual(build_approval_report([])["modelApproval"], "NOT_APPROVED")
+
+
 if __name__ == "__main__":
     unittest.main()
