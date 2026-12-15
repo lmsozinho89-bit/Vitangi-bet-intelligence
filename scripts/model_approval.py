@@ -5,6 +5,7 @@ This module never activates the prediction model. It only determines whether
 market evidence is strong enough to request independent human sign-off.
 """
 import json
+import math
 from pathlib import Path
 
 REQUIRED_MARKETS = (
@@ -25,34 +26,47 @@ REQUIREMENTS = {
 
 
 def _number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def assess_market(market_data):
     """Assess threshold-qualified picks using only their untouched holdout."""
-    selected = (market_data or {}).get("thresholdSelectionHoldout") or {}
-    calibrated = selected.get("calibrated") or {}
+    market_data = market_data if isinstance(market_data, dict) else {}
+    selected = market_data.get("thresholdSelectionHoldout")
+    selected = selected if isinstance(selected, dict) else {}
+    calibrated = selected.get("calibrated")
+    calibrated = calibrated if isinstance(calibrated, dict) else {}
     checks = {
-        "training_sample": selected.get("trainingObservations", 0)
-        >= REQUIREMENTS["minimum_training_selections"],
-        "holdout_sample": selected.get("observations", 0)
-        >= REQUIREMENTS["minimum_holdout_selections"],
-        "calibrated_holdout_available": bool(selected.get("calibrated")),
-        "positive_brier_skill": _number(calibrated.get("brierSkillScore"))
+        "training_sample": _valid_count(
+            selected.get("trainingObservations"),
+            REQUIREMENTS["minimum_training_selections"],
+        ),
+        "holdout_sample": _valid_count(
+            selected.get("observations"),
+            REQUIREMENTS["minimum_holdout_selections"],
+        ),
+        "calibrated_holdout_available": bool(calibrated),
+        "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
         and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
-        "calibration_gap": _number(calibrated.get("absoluteCalibrationGap"))
+        "calibration_gap": _valid_metric(calibrated.get("absoluteCalibrationGap"))
         and calibrated["absoluteCalibrationGap"] <= REQUIREMENTS["maximum_calibration_gap"],
-        "expected_calibration_error": _number(calibrated.get("expectedCalibrationError"))
+        "expected_calibration_error": _valid_metric(calibrated.get("expectedCalibrationError"))
         and calibrated["expectedCalibrationError"] <= REQUIREMENTS["maximum_expected_calibration_error"],
-        "maximum_calibration_error": _number(calibrated.get("maximumCalibrationError"))
+        "maximum_calibration_error": _valid_metric(calibrated.get("maximumCalibrationError"))
         and calibrated["maximumCalibrationError"] <= REQUIREMENTS["maximum_calibration_error"],
         # Equal-frequency bins expose local overconfidence hidden by sparse
         # fixed-width bins. Missing diagnostics fail closed for approval.
         "equal_frequency_expected_calibration_error": _number(
             calibrated.get("equalFrequencyExpectedCalibrationError")
-        ) and calibrated["equalFrequencyExpectedCalibrationError"]
+        ) and _valid_metric(calibrated.get("equalFrequencyExpectedCalibrationError"))
+        and calibrated["equalFrequencyExpectedCalibrationError"]
         <= REQUIREMENTS["maximum_expected_calibration_error"],
-        "equal_frequency_maximum_calibration_error": _number(
+        "equal_frequency_maximum_calibration_error": _valid_metric(
             calibrated.get("equalFrequencyMaximumCalibrationError")
         ) and calibrated["equalFrequencyMaximumCalibrationError"]
         <= REQUIREMENTS["maximum_calibration_error"],
@@ -71,16 +85,19 @@ def assess_market(market_data):
 
 def assess_team_to_score_sides(market_data):
     """Report home/away Team-to-Score evidence independently, never pooling sides."""
+    market_data = market_data if isinstance(market_data, dict) else {}
     sides = {}
     for side in ("home_team_to_score", "away_team_to_score"):
-        row = (market_data or {}).get(side) or {}
+        row = market_data.get(side)
+        row = row if isinstance(row, dict) else {}
         # recentChronologicalHoldout stores selected-pick evidence under
         # each market's thresholdSelectionHoldout object.
-        selected = (
-            row.get("thresholdSelectionHoldout")
-            or (row.get("chronologicalHoldout") or {}).get("thresholdSelectionHoldout")
-            or {}
-        )
+        chronological = row.get("chronologicalHoldout")
+        chronological = chronological if isinstance(chronological, dict) else {}
+        selected = row.get("thresholdSelectionHoldout")
+        if not isinstance(selected, dict):
+            selected = chronological.get("thresholdSelectionHoldout")
+        selected = selected if isinstance(selected, dict) else {}
         sides[side] = assess_market({
             "thresholdSelectionHoldout": selected
         })
@@ -104,12 +121,16 @@ def assess_team_to_score_sides(market_data):
 
 def assess_league(league_data):
     """Assess a league using only its own chronological selected-pick holdouts."""
-    market_data = (league_data or {}).get("markets", {})
+    league_data = league_data if isinstance(league_data, dict) else {}
+    market_data = league_data.get("markets", {})
+    market_data = market_data if isinstance(market_data, dict) else {}
     assessments = {}
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     for market in REQUIRED_MARKETS:
-        league_market = market_data.get(market) or {}
-        holdout = league_market.get("chronologicalHoldout") or {}
+        league_market = market_data.get(market)
+        league_market = league_market if isinstance(league_market, dict) else {}
+        holdout = league_market.get("chronologicalHoldout")
+        holdout = holdout if isinstance(holdout, dict) else {}
         assessments[market] = assess_market({
             "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
         })
@@ -163,8 +184,11 @@ def assess_league(league_data):
 
 
 def build_approval_report(backtest):
-    recent = (backtest or {}).get("recentChronologicalHoldout", {})
+    backtest = backtest if isinstance(backtest, dict) else {}
+    recent = backtest.get("recentChronologicalHoldout", {})
+    recent = recent if isinstance(recent, dict) else {}
     market_data = recent.get("markets", {})
+    market_data = market_data if isinstance(market_data, dict) else {}
     assessments = {
         market: assess_market(market_data.get(market))
         for market in REQUIRED_MARKETS
@@ -184,7 +208,8 @@ def build_approval_report(backtest):
         "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration.",
     }
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
-    league_breakdown = (backtest or {}).get("leagueBreakdown", {})
+    league_breakdown = backtest.get("leagueBreakdown", {})
+    league_breakdown = league_breakdown if isinstance(league_breakdown, dict) else {}
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
     # Missing league-level evidence must never pass through vacuous all([]).
     all_leagues_ready = bool(league_assessments) and all(
