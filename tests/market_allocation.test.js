@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
@@ -118,8 +118,7 @@ test("does not merge different kick-off times or reversed home-away fixtures", (
   assert.equal(rows.length, 3);
 });
 
-
-test("deduplicates same kickoff and teams when league metadata is missing", () => {
+test("deduplicates rows when both records omit league metadata", () => {
   const first = fixture(401, { over_1_5: market(0.86, 0.80) });
   const second = fixture(402, { btts: market(0.78, 0.70) });
   delete first.league;
@@ -127,5 +126,24 @@ test("deduplicates same kickoff and teams when league metadata is missing", () =
   const rows = allocateMarkets([first, second], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "over_1_5");
-  assert.match(rows[0].fixtureKey, /unknown-league/);
+});
+
+test("deduplicates when one duplicate row has league metadata and the other does not", () => {
+  const first = fixture(501, { over_1_5: market(0.86, 0.80) });
+  const second = fixture(502, { btts: market(0.78, 0.70) });
+  delete second.league;
+  const rows = allocateMarkets([first, second], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+});
+
+test("deduplicates when duplicate rows disagree on competition metadata", () => {
+  const first = fixture(601, { over_1_5: market(0.86, 0.80) });
+  const second = fixture(602, { btts: market(0.78, 0.70) });
+  second.league = "Incorrect provider league";
+  second.leagueId = 999;
+  assert.equal(getFixtureKey(first, 0), getFixtureKey(second, 1));
+  const rows = allocateMarkets([first, second], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
 });
