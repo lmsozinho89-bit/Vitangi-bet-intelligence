@@ -76,6 +76,23 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(entry["selection"], "AWAY")
         self.assertEqual(entry["probability"], 0.88)
 
+
+    def test_best_team_score_ignores_malformed_probability_on_one_side(self):
+        entry = _best_team_score_entry({
+            "home_team_to_score": {"probability": "not-a-probability"},
+            "away_team_to_score": {"probability": 0.76},
+        })
+        self.assertEqual(entry["selection"], "AWAY")
+        self.assertEqual(entry["probability"], 0.76)
+
+    def test_best_team_score_ignores_out_of_range_probability_on_one_side(self):
+        entry = _best_team_score_entry({
+            "home_team_to_score": {"probability": 1.2},
+            "away_team_to_score": {"probability": 0.74},
+        })
+        self.assertEqual(entry["selection"], "AWAY")
+        self.assertEqual(entry["probability"], 0.74)
+
     def test_best_team_score_tie_breaks_to_home_and_scores_selected_side(self):
         entry = _best_team_score_entry({
             "home_team_to_score": {"probability": 0.85},
