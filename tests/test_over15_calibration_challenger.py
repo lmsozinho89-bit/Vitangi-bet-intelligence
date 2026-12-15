@@ -44,6 +44,10 @@ class Over15CalibrationChallengerTests(unittest.TestCase):
         report = _compare_calibration_strengths(rows)
         self.assertEqual(report["status"], "INSUFFICIENT_ROLLING_VALIDATION")
         self.assertEqual(report["candidateStrengths"], [])
+        self.assertEqual(
+            report["strengthsTested"],
+            [0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00],
+        )
         self.assertIsNone(report["selectedStrength"])
         self.assertFalse(report["outerHoldoutUsedForSelection"])
 
