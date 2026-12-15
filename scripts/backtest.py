@@ -966,7 +966,7 @@ def evaluate(history):
                 },
                 "candidate": {
                     "observations": len(samples[market]),
-                    "brierScore": report[market]["brierScore"],
+                    "brierScore": report[market].get("brierScore"),
                     "thresholdPerformance": report[market]["thresholdPerformance"],
                 },
             }
