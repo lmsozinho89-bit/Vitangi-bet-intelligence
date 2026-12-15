@@ -303,7 +303,18 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(method, "CHRONOLOGICALLY_VALIDATED_PLATT")
         self.assertGreaterEqual(scaler["innerValidation"]["positiveFolds"], 2)
         self.assertEqual(scaler["innerValidation"]["foldCount"], 3)
-        self.assertIn(scaler["innerValidation"]["strength"], (0.25, 0.5, 0.75, 1.0))
+        self.assertEqual(
+            scaler["innerValidation"]["strengthsTested"],
+            [0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.00],
+        )
+        self.assertIn(
+            scaler["innerValidation"]["strength"],
+            scaler["innerValidation"]["strengthsTested"],
+        )
+        self.assertIn(
+            scaler["innerValidation"]["strength"],
+            scaler["innerValidation"]["eligibleStrengths"],
+        )
 
     def test_prior_history_uses_exact_rolling_window_and_prior_same_day_kickoffs(self):
         from scripts.backtest import _prior_history, BACKTEST_LOOKBACK_DAYS

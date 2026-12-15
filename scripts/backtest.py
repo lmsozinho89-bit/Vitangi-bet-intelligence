@@ -441,7 +441,7 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
         return None, "IDENTITY_INSUFFICIENT_ROLLING_VALIDATION"
 
     strength_results = []
-    for strength in (0.25, 0.5, 0.75, 1.0):
+    for strength in CALIBRATION_CHALLENGER_STRENGTHS:
         fold_results = []
         for fit_rows, validation_rows, candidate in fold_inputs:
             raw_brier = sum((p - y) ** 2 for p, y in validation_rows) / len(validation_rows)
@@ -507,6 +507,8 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
     final_scaler["strength"] = best["strength"]
     final_scaler["innerValidation"] = {
         "method": "non_overlapping_rolling_origin_folds",
+        "strengthsTested": list(CALIBRATION_CHALLENGER_STRENGTHS),
+        "eligibleStrengths": [result["strength"] for result in strength_results],
         "foldCount": len(best["folds"]),
         "positiveFolds": best["positiveFolds"],
         "meanBrierImprovement": round(best["meanBrierImprovement"], 6),
