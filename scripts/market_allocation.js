@@ -35,6 +35,33 @@ function getFixtureKey(prediction, index) {
   return "unidentified:" + index;
 }
 
+function deduplicatePredictions(predictions) {
+  const seen = new Set();
+  const unique = [];
+  let duplicatesRemoved = 0;
+  let unidentifiedRemoved = 0;
+  (Array.isArray(predictions) ? predictions : []).forEach((prediction, index) => {
+    if (!prediction || typeof prediction !== "object" || Array.isArray(prediction)) {
+      unidentifiedRemoved += 1;
+      return;
+    }
+    const key = getFixtureKey(prediction, index);
+    // The dashboard must use the same canonical identity as market allocation.
+    // If identity is insufficient, suppress the row rather than risk duplicates.
+    if (key.startsWith("unidentified:")) {
+      unidentifiedRemoved += 1;
+      return;
+    }
+    if (seen.has(key)) {
+      duplicatesRemoved += 1;
+      return;
+    }
+    seen.add(key);
+    unique.push(prediction);
+  });
+  return { predictions: unique, duplicatesRemoved, unidentifiedRemoved };
+}
+
 function isValidProbability(value) {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
 }
@@ -112,6 +139,6 @@ function allocateMarkets(predictions, config, thresholds) {
   return [...byFixture.values()];
 }
 
-const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE };
+const api = { allocateMarkets, deduplicatePredictions, getFixtureKey, MAX_MARKETS_PER_FIXTURE };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.VitangiMarketAllocation = api;
