@@ -147,3 +147,37 @@ test("deduplicates when duplicate rows disagree on competition metadata", () => 
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "over_1_5");
 });
+
+
+test("ignores null, array and primitive provider rows without crashing", () => {
+  const rows = allocateMarkets([
+    null,
+    "not-a-fixture",
+    [],
+    17,
+    fixture(901, { over_1_5: market(0.88, 0.80) }),
+  ], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+});
+
+test("ignores malformed market containers and array-valued market records", () => {
+  const rows = allocateMarkets([
+    { ...fixture(902, {}), markets: [] },
+    fixture(903, {
+      over_1_5: [{ probability: 0.99, minimum: 0.80 }],
+      home_team_to_score: "0.99",
+      away_team_to_score: market(0.75, 0.70),
+    }),
+  ], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "team_score");
+  assert.equal(rows[0].selection, "Beta to score");
+});
+
+test("handles a non-array prediction or configuration input safely", () => {
+  assert.deepEqual(allocateMarkets(null, config, thresholds), []);
+  assert.deepEqual(allocateMarkets([fixture(904, {
+    over_1_5: market(0.99, 0.80),
+  })], null, thresholds), []);
+});
