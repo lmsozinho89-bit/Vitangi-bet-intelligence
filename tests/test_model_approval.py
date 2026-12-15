@@ -281,8 +281,13 @@ class ModelApprovalTests(unittest.TestCase):
         )
         self.assertNotIn("trainingSelections", report["markets"]["team_to_score"])
         self.assertNotIn("holdoutSelections", report["markets"]["team_to_score"])
-        # A strong home side cannot compensate for a weak away-side model.
-        self.assertEqual(report["readiness"], "NOT_READY")
+        # The combined Team-to-Score market stays blocked, while unrelated
+        # independently eligible market/league pairs remain visible as partial
+        # readiness. Partial readiness is never model approval or activation.
+        self.assertEqual(
+            report["readiness"], "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW"
+        )
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
     def test_market_readiness_is_reported_independently(self):
