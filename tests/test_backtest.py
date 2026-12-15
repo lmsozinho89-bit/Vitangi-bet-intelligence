@@ -463,8 +463,10 @@ class BacktestTests(unittest.TestCase):
         }
         result = _calibration_review(diagnostics)
         self.assertEqual(result["status"], "NOT_READY")
-        self.assertFalse(result["checks"]["expected_calibration_error"])
-        self.assertFalse(result["checks"]["maximum_calibration_error"])
+        self.assertTrue(result["checks"]["expected_calibration_error"])
+        self.assertTrue(result["checks"]["maximum_calibration_error"])
+        self.assertFalse(result["checks"]["equal_frequency_expected_calibration_error"])
+        self.assertFalse(result["checks"]["equal_frequency_maximum_calibration_error"])
 
     def test_empty_calibration_diagnostics_is_explicit(self):
         result = _calibration_diagnostics([])
