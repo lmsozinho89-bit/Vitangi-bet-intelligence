@@ -1,5 +1,15 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "reportProvenance": {
+    "generator": "scripts/model_approval.py",
+    "sourceArtifact": "data/backtest.json",
+    "sourceSha256": "475483c55782c09f9443be6d0f71e6059a4b7c975eee9e1c6c2985ecf4781ae4",
+    "modelVersion": "vbi-poisson-2026-12-14.2",
+    "method": "Chronological walk-forward; each prediction uses only prior 365-day results",
+    "historyFixtures": 2224,
+    "holdoutCutoff": "2026-07-27",
+    "reproducibleFrom": "data/backtest.json at the same model/code revision"
+  },
   "modelApproval": "NOT_APPROVED",
   "activationAllowed": false,
   "readiness": "NOT_READY",
