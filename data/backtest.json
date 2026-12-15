@@ -9263,6 +9263,177 @@
         "brierSkillScore": 0.014,
         "status": "READY_FOR_REVIEW",
         "trainingObservations": 1541,
+        "calibrationChallenger": {
+          "status": "NO_STRENGTH_PASSED",
+          "method": "non_overlapping_rolling_origin_folds",
+          "foldCount": 3,
+          "candidateStrengths": [
+            {
+              "strength": 0.25,
+              "eligible": false,
+              "positiveBrierFolds": 1,
+              "positiveLogLossFolds": 2,
+              "meanBrierImprovement": 0.000283,
+              "meanLogLossImprovement": 0.000112,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.155464,
+                  "calibratedBrierScore": 0.156158,
+                  "brierImprovement": -0.000694,
+                  "rawLogLoss": 0.479142,
+                  "calibratedLogLoss": 0.482086,
+                  "logLossImprovement": -0.002944
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.165044,
+                  "calibratedBrierScore": 0.164657,
+                  "brierImprovement": 0.000386,
+                  "rawLogLoss": 0.510918,
+                  "calibratedLogLoss": 0.509581,
+                  "logLossImprovement": 0.001337
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.139558,
+                  "calibratedBrierScore": 0.1384,
+                  "brierImprovement": 0.001158,
+                  "rawLogLoss": 0.447043,
+                  "calibratedLogLoss": 0.445099,
+                  "logLossImprovement": 0.001944
+                }
+              ]
+            },
+            {
+              "strength": 0.5,
+              "eligible": false,
+              "positiveBrierFolds": 2,
+              "positiveLogLossFolds": 2,
+              "meanBrierImprovement": 0.000327,
+              "meanLogLossImprovement": -0.000423,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.155464,
+                  "calibratedBrierScore": 0.157251,
+                  "brierImprovement": -0.001787,
+                  "rawLogLoss": 0.479142,
+                  "calibratedLogLoss": 0.486126,
+                  "logLossImprovement": -0.006984
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.165044,
+                  "calibratedBrierScore": 0.16443,
+                  "brierImprovement": 0.000614,
+                  "rawLogLoss": 0.510918,
+                  "calibratedLogLoss": 0.508699,
+                  "logLossImprovement": 0.002219
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.139558,
+                  "calibratedBrierScore": 0.137405,
+                  "brierImprovement": 0.002153,
+                  "rawLogLoss": 0.447043,
+                  "calibratedLogLoss": 0.443546,
+                  "logLossImprovement": 0.003497
+                }
+              ]
+            },
+            {
+              "strength": 0.75,
+              "eligible": false,
+              "positiveBrierFolds": 2,
+              "positiveLogLossFolds": 2,
+              "meanBrierImprovement": 0.000115,
+              "meanLogLossImprovement": -0.001633,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.155464,
+                  "calibratedBrierScore": 0.158779,
+                  "brierImprovement": -0.003315,
+                  "rawLogLoss": 0.479142,
+                  "calibratedLogLoss": 0.491327,
+                  "logLossImprovement": -0.012185
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.165044,
+                  "calibratedBrierScore": 0.164362,
+                  "brierImprovement": 0.000682,
+                  "rawLogLoss": 0.510918,
+                  "calibratedLogLoss": 0.508281,
+                  "logLossImprovement": 0.002637
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.139558,
+                  "calibratedBrierScore": 0.136581,
+                  "brierImprovement": 0.002977,
+                  "rawLogLoss": 0.447043,
+                  "calibratedLogLoss": 0.442394,
+                  "logLossImprovement": 0.004649
+                }
+              ]
+            },
+            {
+              "strength": 1.0,
+              "eligible": false,
+              "positiveBrierFolds": 2,
+              "positiveLogLossFolds": 2,
+              "meanBrierImprovement": -0.00037,
+              "meanLogLossImprovement": -0.003548,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.155464,
+                  "calibratedBrierScore": 0.160787,
+                  "brierImprovement": -0.005323,
+                  "rawLogLoss": 0.479142,
+                  "calibratedLogLoss": 0.497758,
+                  "logLossImprovement": -0.018615
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.165044,
+                  "calibratedBrierScore": 0.164454,
+                  "brierImprovement": 0.00059,
+                  "rawLogLoss": 0.510918,
+                  "calibratedLogLoss": 0.508337,
+                  "logLossImprovement": 0.002581
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.139558,
+                  "calibratedBrierScore": 0.135934,
+                  "brierImprovement": 0.003624,
+                  "rawLogLoss": 0.447043,
+                  "calibratedLogLoss": 0.441652,
+                  "logLossImprovement": 0.005391
+                }
+              ]
+            }
+          ],
+          "selectedStrength": null,
+          "outerHoldoutUsedForSelection": false,
+          "market": "home_team_to_score",
+          "side": "HOME"
+        },
         "calibrationMethod": "IDENTITY_CALIBRATION_DID_NOT_IMPROVE_ROLLING_VALIDATION",
         "calibratedHoldout": {
           "observations": 429,
@@ -9828,6 +9999,177 @@
         "brierSkillScore": 0.0037,
         "status": "READY_FOR_REVIEW",
         "trainingObservations": 1541,
+        "calibrationChallenger": {
+          "status": "CANDIDATE_SELECTED",
+          "method": "non_overlapping_rolling_origin_folds",
+          "foldCount": 3,
+          "candidateStrengths": [
+            {
+              "strength": 0.25,
+              "eligible": true,
+              "positiveBrierFolds": 3,
+              "positiveLogLossFolds": 3,
+              "meanBrierImprovement": 0.001529,
+              "meanLogLossImprovement": 0.003817,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.217854,
+                  "calibratedBrierScore": 0.216406,
+                  "brierImprovement": 0.001449,
+                  "rawLogLoss": 0.632044,
+                  "calibratedLogLoss": 0.627822,
+                  "logLossImprovement": 0.004222
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.19386,
+                  "calibratedBrierScore": 0.19235,
+                  "brierImprovement": 0.00151,
+                  "rawLogLoss": 0.576259,
+                  "calibratedLogLoss": 0.572704,
+                  "logLossImprovement": 0.003555
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.195241,
+                  "calibratedBrierScore": 0.193613,
+                  "brierImprovement": 0.001627,
+                  "rawLogLoss": 0.578234,
+                  "calibratedLogLoss": 0.57456,
+                  "logLossImprovement": 0.003674
+                }
+              ]
+            },
+            {
+              "strength": 0.5,
+              "eligible": true,
+              "positiveBrierFolds": 3,
+              "positiveLogLossFolds": 3,
+              "meanBrierImprovement": 0.002693,
+              "meanLogLossImprovement": 0.006716,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.217854,
+                  "calibratedBrierScore": 0.215236,
+                  "brierImprovement": 0.002618,
+                  "rawLogLoss": 0.632044,
+                  "calibratedLogLoss": 0.624352,
+                  "logLossImprovement": 0.007691
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.19386,
+                  "calibratedBrierScore": 0.191284,
+                  "brierImprovement": 0.002576,
+                  "rawLogLoss": 0.576259,
+                  "calibratedLogLoss": 0.570215,
+                  "logLossImprovement": 0.006043
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.195241,
+                  "calibratedBrierScore": 0.192356,
+                  "brierImprovement": 0.002884,
+                  "rawLogLoss": 0.578234,
+                  "calibratedLogLoss": 0.571821,
+                  "logLossImprovement": 0.006413
+                }
+              ]
+            },
+            {
+              "strength": 0.75,
+              "eligible": true,
+              "positiveBrierFolds": 3,
+              "positiveLogLossFolds": 3,
+              "meanBrierImprovement": 0.003474,
+              "meanLogLossImprovement": 0.00867,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.217854,
+                  "calibratedBrierScore": 0.214352,
+                  "brierImprovement": 0.003503,
+                  "rawLogLoss": 0.632044,
+                  "calibratedLogLoss": 0.621651,
+                  "logLossImprovement": 0.010393
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.19386,
+                  "calibratedBrierScore": 0.190688,
+                  "brierImprovement": 0.003172,
+                  "rawLogLoss": 0.576259,
+                  "calibratedLogLoss": 0.568835,
+                  "logLossImprovement": 0.007424
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.195241,
+                  "calibratedBrierScore": 0.191494,
+                  "brierImprovement": 0.003747,
+                  "rawLogLoss": 0.578234,
+                  "calibratedLogLoss": 0.570042,
+                  "logLossImprovement": 0.008192
+                }
+              ]
+            },
+            {
+              "strength": 1.0,
+              "eligible": true,
+              "positiveBrierFolds": 3,
+              "positiveLogLossFolds": 3,
+              "meanBrierImprovement": 0.003858,
+              "meanLogLossImprovement": 0.009653,
+              "folds": [
+                {
+                  "fitObservations": 732,
+                  "validationObservations": 333,
+                  "rawBrierScore": 0.217854,
+                  "calibratedBrierScore": 0.213755,
+                  "brierImprovement": 0.004099,
+                  "rawLogLoss": 0.632044,
+                  "calibratedLogLoss": 0.61973,
+                  "logLossImprovement": 0.012314
+                },
+                {
+                  "fitObservations": 1065,
+                  "validationObservations": 222,
+                  "rawBrierScore": 0.19386,
+                  "calibratedBrierScore": 0.190581,
+                  "brierImprovement": 0.003279,
+                  "rawLogLoss": 0.576259,
+                  "calibratedLogLoss": 0.568602,
+                  "logLossImprovement": 0.007657
+                },
+                {
+                  "fitObservations": 1287,
+                  "validationObservations": 254,
+                  "rawBrierScore": 0.195241,
+                  "calibratedBrierScore": 0.191046,
+                  "brierImprovement": 0.004195,
+                  "rawLogLoss": 0.578234,
+                  "calibratedLogLoss": 0.569245,
+                  "logLossImprovement": 0.008988
+                }
+              ]
+            }
+          ],
+          "selectedStrength": 1.0,
+          "outerHoldoutUsedForSelection": false,
+          "market": "away_team_to_score",
+          "side": "AWAY"
+        },
         "calibrationMethod": {
           "intercept": 0.528716,
           "slope": 0.453177,
