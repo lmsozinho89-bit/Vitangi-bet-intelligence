@@ -275,3 +275,14 @@ test("applies Home and Away Team to Score minimums independently", () => {
   assert.equal(rows[0].probability, 0.76);
   assert.equal(rows[0].minimum, 0.70);
 });
+
+
+test("filters each Team to Score side against the shared threshold before choosing the strongest", () => {
+  const rows = allocateMarkets([fixture(1104, {
+    home_team_to_score: market(0.69, 0.60),
+    away_team_to_score: market(0.72, 0.60),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].probability, 0.72);
+});
