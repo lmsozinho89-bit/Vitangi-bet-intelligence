@@ -46,6 +46,16 @@ def assess_market(market_data):
         and calibrated["expectedCalibrationError"] <= REQUIREMENTS["maximum_expected_calibration_error"],
         "maximum_calibration_error": _number(calibrated.get("maximumCalibrationError"))
         and calibrated["maximumCalibrationError"] <= REQUIREMENTS["maximum_calibration_error"],
+        # Equal-frequency bins expose local overconfidence hidden by sparse
+        # fixed-width bins. Missing diagnostics fail closed for approval.
+        "equal_frequency_expected_calibration_error": _number(
+            calibrated.get("equalFrequencyExpectedCalibrationError")
+        ) and calibrated["equalFrequencyExpectedCalibrationError"]
+        <= REQUIREMENTS["maximum_expected_calibration_error"],
+        "equal_frequency_maximum_calibration_error": _number(
+            calibrated.get("equalFrequencyMaximumCalibrationError")
+        ) and calibrated["equalFrequencyMaximumCalibrationError"]
+        <= REQUIREMENTS["maximum_calibration_error"],
     }
     failed = [name for name, passed in checks.items() if not passed]
     return {
