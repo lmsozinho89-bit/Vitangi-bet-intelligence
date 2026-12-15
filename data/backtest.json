@@ -6634,6 +6634,26 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5,
+              0.25,
+              0.2,
+              0.15,
+              0.1,
+              0.05
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.008621,
@@ -7244,6 +7264,26 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5,
+              0.25,
+              0.2,
+              0.15,
+              0.1,
+              0.05
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.01736,
@@ -7732,6 +7772,26 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5,
+              0.25,
+              0.2,
+              0.15,
+              0.1,
+              0.05
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.01736,
@@ -8220,6 +8280,26 @@
           "strength": 0.75,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              0.75,
+              1.0,
+              0.5,
+              0.25,
+              0.2,
+              0.15,
+              0.1,
+              0.05
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.009733,
@@ -8830,6 +8910,21 @@
           "strength": 0.75,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              0.75,
+              0.5,
+              1.0
+            ],
             "foldCount": 3,
             "positiveFolds": 2,
             "meanBrierImprovement": 0.000708,
@@ -10687,6 +10782,25 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5,
+              0.25,
+              0.2,
+              0.15,
+              0.1
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.003858,
@@ -11862,6 +11976,24 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5,
+              0.25,
+              0.2,
+              0.15
+            ],
             "foldCount": 3,
             "positiveFolds": 3,
             "meanBrierImprovement": 0.002295,
@@ -12350,6 +12482,21 @@
           "strength": 1.0,
           "innerValidation": {
             "method": "non_overlapping_rolling_origin_folds",
+            "strengthsTested": [
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "eligibleStrengths": [
+              1.0,
+              0.75,
+              0.5
+            ],
             "foldCount": 3,
             "positiveFolds": 2,
             "meanBrierImprovement": 0.000803,
@@ -12975,6 +13122,25 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.007395,
@@ -13507,6 +13673,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.019195,
@@ -13917,6 +14103,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.019195,
@@ -14327,6 +14533,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.006712,
@@ -14737,6 +14963,22 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.001092,
@@ -15269,6 +15511,23 @@
               "strength": 0.75,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.001449,
@@ -15801,6 +16060,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.008412,
@@ -16820,6 +17099,21 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.00259,
@@ -22937,6 +23231,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.005601,
@@ -23469,6 +23783,25 @@
               "strength": 0.75,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.010844,
@@ -23879,6 +24212,25 @@
               "strength": 0.75,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.010844,
@@ -24289,6 +24641,26 @@
               "strength": 0.75,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  0.75,
+                  1.0,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.012838,
@@ -27037,6 +27409,24 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.003431,
@@ -32881,6 +33271,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.012035,
@@ -33413,6 +33823,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.026701,
@@ -33823,6 +34253,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.026701,
@@ -34233,6 +34683,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.012615,
@@ -35130,6 +35600,21 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.001382,
@@ -35662,6 +36147,24 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15
+                ],
                 "foldCount": 3,
                 "positiveFolds": 2,
                 "meanBrierImprovement": 0.002989,
@@ -36194,6 +36697,23 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.001877,
@@ -36726,6 +37246,25 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.006393,
@@ -42846,6 +43385,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.006489,
@@ -43378,6 +43937,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.014574,
@@ -43788,6 +44367,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.014574,
@@ -44198,6 +44797,25 @@
               "strength": 0.75,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.008239,
@@ -45582,6 +46200,25 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.00539,
@@ -46601,6 +47238,26 @@
               "strength": 1.0,
               "innerValidation": {
                 "method": "non_overlapping_rolling_origin_folds",
+                "strengthsTested": [
+                  0.05,
+                  0.1,
+                  0.15,
+                  0.2,
+                  0.25,
+                  0.5,
+                  0.75,
+                  1.0
+                ],
+                "eligibleStrengths": [
+                  1.0,
+                  0.75,
+                  0.5,
+                  0.25,
+                  0.2,
+                  0.15,
+                  0.1,
+                  0.05
+                ],
                 "foldCount": 3,
                 "positiveFolds": 3,
                 "meanBrierImprovement": 0.009624,
