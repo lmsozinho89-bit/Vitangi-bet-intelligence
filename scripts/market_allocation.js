@@ -25,9 +25,10 @@ function getFixtureKey(prediction, index) {
   const home = normalizeTeam(prediction.home);
   const away = normalizeTeam(prediction.away);
 
-  // Canonical match identity also collapses rows with different or missing provider IDs.
-  if (date && league !== "" && home && away) {
-    return "match:" + [date, String(league).toLowerCase(), home, away].join("|");
+  // Use the match itself when available, even if a feed omits its league
+  // or assigns different provider IDs to duplicate rows.
+  if (date && home && away) {
+    return "match:" + [date, league === "" ? "unknown-league" : String(league).toLowerCase(), home, away].join("|");
   }
 
   const providerId = prediction.fixtureId ?? prediction.fixture_id ?? prediction.id;
