@@ -589,12 +589,19 @@ def _league_market_holdout(dated_rows, threshold_dated_rows, market="over_1_5"):
 
 
 def _prior_history(ordered, index, when, lookback_days=BACKTEST_LOOKBACK_DAYS):
-    """Return strictly pre-kickoff results inside the configured rolling window."""
+    """Return results strictly before kickoff inside an exact rolling time window.
+
+    Earlier fixtures on the same day are valid evidence; fixtures at the same
+    kickoff time or later are excluded. The model boundary applies the same
+    strict timestamp cutoff again before calculating any features.
+    """
     cutoff = when - timedelta(days=lookback_days)
-    return [
-        row for row in ordered[:index]
-        if cutoff.date() <= parse_date(row).date() < when.date()
-    ]
+    selected = []
+    for row in ordered[:index]:
+        kickoff = parse_date(row)
+        if kickoff is not None and cutoff <= kickoff < when:
+            selected.append(row)
+    return selected
 
 def _deduplicate_history(rows):
     """Remove duplicate provider fixtures before scoring or counting evidence.
