@@ -410,6 +410,8 @@ class BacktestTests(unittest.TestCase):
             "calibratedHoldout": {
                 "brierSkillScore": 0.03, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03, "maximumCalibrationError": 0.08,
+                "equalFrequencyExpectedCalibrationError": 0.04,
+                "equalFrequencyMaximumCalibrationError": 0.09,
             },
         }
         result = _calibration_review(passing)
@@ -421,12 +423,31 @@ class BacktestTests(unittest.TestCase):
             "calibratedHoldout": {
                 "brierSkillScore": 0.005, "absoluteCalibrationGap": 0.06,
                 "expectedCalibrationError": 0.08, "maximumCalibrationError": 0.15,
+                "equalFrequencyExpectedCalibrationError": 0.09,
+                "equalFrequencyMaximumCalibrationError": 0.18,
             },
         }
         result = _calibration_review(weak)
         self.assertEqual(result["status"], "NOT_READY")
         self.assertFalse(result["checks"]["holdout_sample"])
         self.assertFalse(result["checks"]["calibration_gap"])
+
+    def test_missing_equal_frequency_diagnostics_fail_closed(self):
+        diagnostics = {
+            "observations": 120,
+            "trainingObservations": 300,
+            "calibratedHoldout": {
+                "brierSkillScore": 0.03,
+                "absoluteCalibrationGap": 0.02,
+                "expectedCalibrationError": 0.03,
+                "maximumCalibrationError": 0.08,
+            },
+        }
+        result = _calibration_review(diagnostics)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertFalse(result["checks"]["equal_frequency_expected_calibration_error"])
+        self.assertFalse(result["checks"]["equal_frequency_maximum_calibration_error"])
+
     def test_equal_frequency_calibration_can_veto_sparse_fixed_width_pass(self):
         diagnostics = {
             "observations": 287,
