@@ -262,13 +262,44 @@ ENRICHMENT_GROUPS = {
     "sidelined": "sidelined",
     "prematchNews": "prematchNews"
 }
+def select_enrichment_fixtures(fixtures, limit=12):
+    """Choose upcoming fixtures round-robin across competitions, oldest first."""
+    ordered = sorted(
+        (x for x in fixtures if isinstance(x, dict)
+         and x.get("status") in {"NS", "TBD"} and x.get("id") is not None),
+        key=lambda x:x.get("timestamp") or 0,
+    )
+    by_league = {}
+    for fixture in ordered:
+        league_key = fixture.get("leagueId") or fixture.get("league") or "unknown"
+        by_league.setdefault(league_key, []).append(fixture)
+
+    selected = []
+    league_rows = list(by_league.values())
+    offset = 0
+    while len(selected) < limit:
+        added = False
+        for rows in league_rows:
+            if offset < len(rows) and len(selected) < limit:
+                selected.append(rows[offset])
+                added = True
+        if not added:
+            break
+        offset += 1
+    return selected
+
+
+# Optional match enrichment is the most expensive part of the refresh.
+# Expand beyond the former four-fixture cap while spreading calls across
+# competitions; keep a hard limit to protect provider quotas.
+ENRICHMENT_FIXTURE_LIMIT = int(os.environ.get("ENRICHMENT_FIXTURE_LIMIT", "12"))
+if not 1 <= ENRICHMENT_FIXTURE_LIMIT <= 24:
+    raise ValueError("ENRICHMENT_FIXTURE_LIMIT must be between 1 and 24.")
+
 enrichment_rows = []
 enrichment_errors = []
 denied_enrichment_groups = set()
-for fixture in sorted(
-    (x for x in upcoming if x.get("status") in {"NS", "TBD"} and x.get("id") is not None),
-    key=lambda x:x.get("timestamp") or 0
-)[:4]:
+for fixture in select_enrichment_fixtures(upcoming, ENRICHMENT_FIXTURE_LIMIT):
     record = {
         "fixtureId": fixture["id"],
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
