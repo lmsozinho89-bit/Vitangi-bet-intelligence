@@ -953,7 +953,7 @@ def _deduplicate_history(rows):
 
         identity_key = (
             "fixture_identity",
-            normalized(row.get("leagueId") or row.get("league")),
+            normalized(row.get("league") or row.get("leagueId")),
             str(kickoff),
             normalized(row.get("home")),
             normalized(row.get("away")),
