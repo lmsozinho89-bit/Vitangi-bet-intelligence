@@ -675,6 +675,15 @@ def evaluate(history):
     league_dated_samples = defaultdict(lambda: defaultdict(list))
     league_dated_threshold_samples = defaultdict(lambda: defaultdict(list))
     league_metadata = {}
+    # Keep every valid dated competition in the approval denominator, even
+    # when its fixtures cannot yet be predicted because prior history is sparse.
+    for fixture in ordered:
+        league_key = (fixture.get("leagueId"), fixture.get("league") or "Unknown")
+        league_metadata[league_key] = {
+            "leagueId": fixture.get("leagueId"),
+            "league": fixture.get("league") or "Unknown",
+        }
+        league_samples[league_key]
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
     skipped = 0
@@ -966,7 +975,7 @@ def evaluate(history):
                 },
                 "candidate": {
                     "observations": len(samples[market]),
-                    "brierScore": report[market]["brierScore"],
+                    "brierScore": report[market].get("brierScore"),
                     "thresholdPerformance": report[market]["thresholdPerformance"],
                 },
             }

@@ -7,6 +7,33 @@ from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calib
 
 class BacktestTests(unittest.TestCase):
 
+    def test_league_with_insufficient_history_remains_in_approval_denominator(self):
+        from scripts.model_approval import build_approval_report
+
+        sparse_history = [{
+            "id": 9001,
+            "leagueId": 1659,
+            "league": "Superliga Play-offs",
+            "status": "FT",
+            "date": "2026-05-01T18:00:00Z",
+            "home": "Alpha",
+            "away": "Beta",
+            "homeGoals": 1,
+            "awayGoals": 0,
+        }]
+        backtest = evaluate(sparse_history)
+        key = "1659::Superliga Play-offs"
+
+        self.assertIn(key, backtest["leagueBreakdown"])
+        self.assertEqual(backtest["leagueBreakdown"][key]["markets"], {})
+        approval = build_approval_report(backtest)
+        self.assertEqual(approval["leagueAssessments"][key]["status"], "NOT_READY")
+        self.assertEqual(
+            approval["leagueAssessments"][key]["missingMarkets"],
+            ["over_1_5", "team_to_score", "btts", "straight_win"],
+        )
+        self.assertFalse(approval["activationAllowed"])
+
     def test_market_threshold_is_applied_after_training_only_calibration(self):
         start = datetime(2026, 1, 1)
         dated = [
@@ -267,7 +294,12 @@ class BacktestTests(unittest.TestCase):
         self.assertIn("prior 365-day", report["method"])
         self.assertEqual(report["modelValidation"], "NOT_APPROVED")
         self.assertTrue(report["leagueBreakdown"])
-        for league in report["leagueBreakdown"].values():
+        evaluated_leagues = [
+            league for league in report["leagueBreakdown"].values()
+            if league["markets"]
+        ]
+        self.assertTrue(evaluated_leagues)
+        for league in evaluated_leagues:
             self.assertIn("modelVariantComparison", league)
             self.assertIn("btts", league["modelVariantComparison"])
             self.assertIn("straight_win", league["modelVariantComparison"])
