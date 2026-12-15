@@ -85,3 +85,28 @@ test("service worker refreshes all JSON data before using offline cache", () => 
   assert.match(worker, /X-VBI-Data-Source/);
   assert.match(worker, /market_allocation\.js/);
 });
+
+
+test("PWA manifest is installable and every declared icon exists", () => {
+  const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.ok(manifest.name && manifest.short_name);
+  assert.ok(manifest.start_url && manifest.scope);
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
+  for (const icon of manifest.icons) {
+    assert.ok(icon.src, "every manifest icon needs a source path");
+    assert.ok(fs.existsSync(icon.src), "manifest icon must exist: " + icon.src);
+    assert.match(icon.type || "", /^image\//, "manifest icon must declare an image MIME type");
+    assert.ok(icon.sizes, "manifest icon must declare its supported dimensions");
+  }
+});
+
+test("PWA install shell caches the manifest and declared icon", () => {
+  const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+  const worker = fs.readFileSync("sw.js", "utf8");
+  assert.match(worker, /\.\/manifest\.webmanifest/);
+  for (const icon of manifest.icons) {
+    assert.ok(worker.includes("./" + icon.src) || worker.includes('"' + icon.src + '"'),
+      "service worker shell must cache manifest icon: " + icon.src);
+  }
+});
