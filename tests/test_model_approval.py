@@ -434,5 +434,25 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(build_approval_report([])["modelApproval"], "NOT_APPROVED")
 
 
+    def test_approval_report_has_reproducible_backtest_fingerprint(self):
+        backtest = {
+            "modelVersion": "test-model",
+            "method": "chronological test",
+            "historyFixtures": 250,
+            "recentChronologicalHoldout": {"cutoff": "2026-01-01", "markets": {}},
+            "leagueBreakdown": {},
+        }
+        first = build_approval_report(backtest)
+        second = build_approval_report(backtest)
+        provenance = first["reportProvenance"]
+        self.assertEqual(first["schemaVersion"], 2)
+        self.assertEqual(provenance["sourceArtifact"], "data/backtest.json")
+        self.assertEqual(len(provenance["sourceSha256"]), 64)
+        self.assertEqual(provenance["sourceSha256"], second["reportProvenance"]["sourceSha256"])
+        self.assertEqual(provenance["modelVersion"], "test-model")
+        self.assertEqual(first["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(first["activationAllowed"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,7 @@
 This module never activates the prediction model. It only determines whether
 market evidence is strong enough to request independent human sign-off.
 """
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -281,8 +282,23 @@ def build_approval_report(backtest):
         "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW" if any_market_league_ready else
         "NOT_READY"
     )
+    # Hash the exact input artifact for reproducible audit and comparison.
+    canonical_backtest = json.dumps(
+        backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    backtest_fingerprint = hashlib.sha256(canonical_backtest).hexdigest()
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
+        "reportProvenance": {
+            "generator": "scripts/model_approval.py",
+            "sourceArtifact": "data/backtest.json",
+            "sourceSha256": backtest_fingerprint,
+            "modelVersion": backtest.get("modelVersion"),
+            "method": backtest.get("method"),
+            "historyFixtures": backtest.get("historyFixtures", 0),
+            "holdoutCutoff": recent.get("cutoff"),
+            "reproducibleFrom": "data/backtest.json at the same model/code revision",
+        },
         "modelApproval": "NOT_APPROVED",
         "activationAllowed": False,
         "readiness": readiness,
