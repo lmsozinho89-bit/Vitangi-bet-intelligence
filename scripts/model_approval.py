@@ -34,6 +34,20 @@ def _number(value):
         return False
 
 
+
+def _valid_count(value, minimum=0):
+    """Accept only genuine, non-negative integer sample counts."""
+    return (
+        isinstance(value, int)
+        and not isinstance(value, bool)
+        and value >= minimum
+    )
+
+
+def _valid_metric(value):
+    """Accept finite probability/calibration metrics in their valid range."""
+    return _number(value) and 0 <= value <= 1
+
 def assess_market(market_data):
     """Assess threshold-qualified picks using only their untouched holdout."""
     market_data = market_data if isinstance(market_data, dict) else {}
