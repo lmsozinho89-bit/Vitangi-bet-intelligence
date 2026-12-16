@@ -789,7 +789,7 @@ def _home_scoring_candidate_probabilities(prediction):
         if sample_count != 0 or scored_count != 0 or league_rate is not None:
             return {}
         posterior = None
-    elif sample_source == "venue_sample":
+    elif sample_source in ("venue_sample", "overall_form_fallback"):
         if (
             isinstance(sample_count, bool) or not isinstance(sample_count, int)
             or sample_count <= 0
