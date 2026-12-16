@@ -520,23 +520,57 @@ def _select_platt_scaler(dated_training_rows, minimum_inner_training=100,
 
 
 def _fold_robustness_summary(folds):
-    """Quantify temporal fragility without changing candidate eligibility.
+    """Summarize chronological fold gains; reject malformed evidence fail-closed.
 
-    Positive mean gains can conceal a damaging regime. These diagnostics make
-    the worst chronological window and fold-to-fold dispersion explicit.
+    A partial summary could hide a damaged regime if malformed folds were
+    silently skipped, so any invalid fold invalidates aggregate diagnostics.
     """
+    empty = {
+        "status": "NO_VALIDATION_FOLDS",
+        "validFoldCount": 0,
+        "invalidFoldCount": 0,
+        "worstBrierImprovement": None,
+        "worstLogLossImprovement": None,
+        "brierImprovementRange": None,
+        "logLossImprovementRange": None,
+        "brierSignConsistency": None,
+        "logLossSignConsistency": None,
+    }
+    if not isinstance(folds, (list, tuple)):
+        empty["status"] = "INVALID_FOLD_CONTAINER"
+        empty["invalidFoldCount"] = 1
+        return empty
     if not folds:
-        return {
-            "worstBrierImprovement": None,
-            "worstLogLossImprovement": None,
-            "brierImprovementRange": None,
-            "logLossImprovementRange": None,
-            "brierSignConsistency": None,
-            "logLossSignConsistency": None,
-        }
-    brier = [float(fold["brierImprovement"]) for fold in folds]
-    log_loss = [float(fold["logLossImprovement"]) for fold in folds]
+        return empty
+
+    brier, log_loss = [], []
+    for fold in folds:
+        if not isinstance(fold, dict):
+            empty["status"] = "INVALID_FOLD_DATA"
+            empty["invalidFoldCount"] += 1
+            continue
+        values = (fold.get("brierImprovement"), fold.get("logLossImprovement"))
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            for value in values
+        ):
+            empty["status"] = "INVALID_FOLD_DATA"
+            empty["invalidFoldCount"] += 1
+            continue
+        brier.append(float(values[0]))
+        log_loss.append(float(values[1]))
+
+    if empty["invalidFoldCount"]:
+        empty["status"] = "INVALID_FOLD_DATA"
+        empty["validFoldCount"] = len(brier)
+        return empty
+
     return {
+        "status": "OK",
+        "validFoldCount": len(brier),
+        "invalidFoldCount": 0,
         "worstBrierImprovement": round(min(brier), 6),
         "worstLogLossImprovement": round(min(log_loss), 6),
         "brierImprovementRange": round(max(brier) - min(brier), 6),
