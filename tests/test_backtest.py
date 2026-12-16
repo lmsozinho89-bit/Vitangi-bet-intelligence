@@ -7,6 +7,33 @@ from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calib
 
 class BacktestTests(unittest.TestCase):
 
+    def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        comparison = _paired_home_scoring_threshold_comparison([
+            (0.90, 0.60, 1),
+            (0.60, 0.90, 0),
+            (0.40, 0.50, 1),
+        ])
+        # The third fixture is excluded because neither model selected it.
+        # The first two are both scored by both models on the same cohort.
+        self.assertEqual(comparison["observations"], 2)
+        self.assertAlmostEqual(comparison["baselineBrierScore"], 0.185)
+        self.assertAlmostEqual(comparison["challengerBrierScore"], 0.485)
+        self.assertAlmostEqual(comparison["brierImprovement"], -0.3)
+
+    def test_home_scoring_threshold_comparison_is_empty_when_no_model_selects(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        comparison = _paired_home_scoring_threshold_comparison([
+            (0.60, 0.70, 1),
+            (0.55, 0.65, 0),
+        ])
+        self.assertEqual(comparison["observations"], 0)
+        self.assertIsNone(comparison["brierImprovement"])
+
+
+
     def test_league_with_insufficient_history_remains_in_approval_denominator(self):
         from scripts.model_approval import build_approval_report
 
