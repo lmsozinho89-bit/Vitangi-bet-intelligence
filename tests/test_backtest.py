@@ -433,7 +433,10 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(report["selectedCandidate"], "poisson_only")
         self.assertEqual(report["innerFoldCount"], 3)
         self.assertFalse(report["outerHoldoutUsedForSelection"])
-        self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
+        self.assertEqual(
+            report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED",
+            msg=f"Selected candidate failed outer-holdout confirmation: {report['outerHoldout']}",
+        )
         self.assertEqual(report["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
         self.assertGreater(
             report["outerHoldout"]["improvements"]["thresholdBrierImprovement"], 0
