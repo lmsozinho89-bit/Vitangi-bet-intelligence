@@ -10,6 +10,7 @@ def passing_market():
             "trainingObservations": 120,
             "observations": 100,
             "calibrated": {
+                "observations": 100,
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -169,6 +170,20 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_calibration_metrics_must_match_selected_holdout_cohort(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observations"] = 1970
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_sample_matches_selection", result["failedChecks"])
+
+    def test_missing_calibrated_holdout_count_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].pop("observations")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_sample_matches_selection", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()
