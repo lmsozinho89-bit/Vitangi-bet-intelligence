@@ -104,8 +104,10 @@ class ModelApprovalTests(unittest.TestCase):
     def test_missing_team_to_score_side_evidence_fails_closed(self):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
             "trainingObservations": 200, "observations": 150,
+            "cohortFingerprint": "c" * 64,
             "calibrated": {
                 "observations": 150,
+                "cohortFingerprint": "c" * 64,
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
                 "equalFrequencyExpectedCalibrationError": 0.02,
