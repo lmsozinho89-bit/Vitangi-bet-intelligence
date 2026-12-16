@@ -390,24 +390,31 @@ class BacktestTests(unittest.TestCase):
         )
 
         prediction = {
-            "sample": {"home_at_home": 5, "home_all": 8},
+            "sample": {"home_at_home": 0, "home_all": 8},
             "teamScoringModel": {
+                "homeScoringEvidence": {
+                    "poissonProbability": 0.8,
+                    "sampleCount": 5,
+                    "scoredCount": 4,
+                    "leaguePriorRate": 0.7,
+                    "priorMatches": 4.0,
+                    "venuePosterior": (4 + 4 * 0.7) / 9,
+                    "rawProbability": 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9),
+                    "sampleSource": "venue_sample",
+                },
+                # Rounded legacy fields must never be used to reconstruct evidence.
                 "homePoissonProbability": 0.8,
                 "homeVenueScoringRate": 0.8,
             },
             "leagueBaseline": {"homeScoringRate": 0.7},
-            "markets": {
-                "home_team_to_score": {"rawProbability": 0.7844},
-            },
+            "markets": {"home_team_to_score": {"rawProbability": 0.7844}},
         }
         probabilities = _home_scoring_candidate_probabilities(prediction)
-        posterior = (4 + 4 * 0.7) / (5 + 4)
-        reconstructed = 0.65 * 0.8 + 0.35 * posterior
-        self.assertAlmostEqual(
-            probabilities[HOME_SCORING_BASELINE_ID], 0.7844, places=4
-        )
-        self.assertAlmostEqual(reconstructed, 0.7844, places=4)
+        exact_baseline = 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9)
+        self.assertAlmostEqual(probabilities[HOME_SCORING_BASELINE_ID], exact_baseline)
         self.assertTrue(all(0 <= value <= 1 for value in probabilities.values()))
+        prediction["teamScoringModel"]["homeScoringEvidence"]["scoredCount"] = 5
+        self.assertEqual(_home_scoring_candidate_probabilities(prediction), {})
 
     def test_home_scoring_challenger_uses_inner_folds_then_one_outer_holdout(self):
         from scripts.backtest import _compare_home_scoring_challengers, _chronological_cutoff
