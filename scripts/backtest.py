@@ -1056,6 +1056,16 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
         candidate_threshold_diagnostics = _calibration_diagnostics(
             candidate_threshold_holdout, reference_rate=candidate_threshold_rate
         )
+        candidate_all_calibration_review = _calibration_review({
+            "observations": len(candidate_holdout),
+            "trainingObservations": len(candidate_training),
+            "calibratedHoldout": candidate_diagnostics,
+        })
+        candidate_threshold_calibration_review = _calibration_review({
+            "observations": len(candidate_threshold_holdout),
+            "trainingObservations": len(candidate_threshold_training),
+            "calibratedHoldout": candidate_threshold_diagnostics,
+        })
         improvements = {
             "brierImprovement": round(
                 baseline_all_holdout["brierScore"] - candidate_diagnostics["brierScore"], 6
@@ -1087,6 +1097,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             and improvements["logLossImprovement"] > 0
             and improvements["thresholdBrierImprovement"] is not None
             and improvements["thresholdBrierImprovement"] > 0
+            and candidate_threshold_calibration_review["status"] == "PASS_FOR_MANUAL_REVIEW"
         )
         outer_report.update({
             "selectedCandidate": selected_id,
@@ -1094,6 +1105,8 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 "allPredictions": candidate_diagnostics,
                 "thresholdSelections": candidate_threshold_summary,
                 "thresholdCalibration": candidate_threshold_diagnostics,
+                "allPredictionCalibrationReview": candidate_all_calibration_review,
+                "thresholdCalibrationReview": candidate_threshold_calibration_review,
             },
             "improvements": improvements,
             "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
