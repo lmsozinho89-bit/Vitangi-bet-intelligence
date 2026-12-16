@@ -4,6 +4,7 @@
 Each historical fixture is predicted using only earlier results. This report is
 diagnostic: it never switches MODEL_VALIDATED on or approves betting selections.
 """
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -742,6 +743,20 @@ def _threshold_for_market(market):
     return THRESHOLDS["home_team_to_score"] if market == "team_to_score" else THRESHOLDS[market]
 
 
+def _scored_cohort_fingerprint(rows):
+    """Fingerprint ordered scored records; this is not a fixture-identity proof."""
+    canonical = [
+        [
+            _calendar_date(date).isoformat(),
+            format(float(probability), ".17g"),
+            int(outcome),
+        ]
+        for date, probability, outcome in sorted(rows, key=lambda row: row[0])
+    ]
+    payload = json.dumps(canonical, ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, market, scaler):
     """Apply the same training-only market calibrator before its threshold."""
     cutoff = _calendar_date(cutoff) if cutoff is not None else None
@@ -762,12 +777,18 @@ def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, mar
         _calendar_date(date) >= cutoff and probability >= threshold
         for date, probability, _ in threshold_dated_rows
     ) if cutoff is not None else 0
-    calibrated_dated = oof_training + [
+    calibrated_holdout_dated = [
         (date, probability, outcome)
         for (date, _, outcome), (probability, _) in zip(holdout_dated, calibrated_holdout)
     ]
+    holdout_cohort = [
+        row for row in calibrated_holdout_dated if row[1] >= threshold
+    ]
+    cohort_fingerprint = _scored_cohort_fingerprint(holdout_cohort)
+    calibrated_dated = oof_training + calibrated_holdout_dated
     return {
         "training": training_picks, "holdout": holdout_picks,
+        "holdoutCohortFingerprint": cohort_fingerprint,
         "rawTrainingSelections": raw_training_picks,
         "rawHoldoutSelections": raw_holdout_picks,
         "calibratedDatedRows": sorted(calibrated_dated, key=lambda row: row[0]),
@@ -882,7 +903,9 @@ def _league_market_holdout(dated_rows, threshold_dated_rows, market="over_1_5"):
     )
     calibrated_threshold = _calibration_diagnostics(threshold_holdout, reference_rate=threshold_reference)
     threshold_diagnostics = dict(calibrated_threshold or {})
+    calibrated_threshold["cohortFingerprint"] = evidence["holdoutCohortFingerprint"]
     threshold_diagnostics.update({
+        "cohortFingerprint": evidence["holdoutCohortFingerprint"],
         "cutoff": cutoff.isoformat() if cutoff else None,
         "method": "League-specific predictions calibrated on earlier dates before applying the market threshold",
         "trainingObservations": len(threshold_training),

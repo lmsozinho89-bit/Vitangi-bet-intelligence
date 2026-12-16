@@ -67,6 +67,7 @@ class BacktestTests(unittest.TestCase):
         self.assertGreater(evidence["rawHoldoutSelections"], 0)
         self.assertEqual(evidence["holdout"], [])
         self.assertEqual(evidence["threshold"], 0.80)
+        self.assertEqual(len(evidence["holdoutCohortFingerprint"]), 64)
 
     def test_best_team_score_entry_selects_highest_probability_side(self):
         entry = _best_team_score_entry({

@@ -9,7 +9,10 @@ def passing_market():
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
             "observations": 100,
+            "cohortFingerprint": "a" * 64,
             "calibrated": {
+                "observations": 100,
+                "cohortFingerprint": "a" * 64,
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -67,7 +70,10 @@ class ModelApprovalTests(unittest.TestCase):
         sides = {
             "home_team_to_score": {"thresholdSelectionHoldout": {
                 "trainingObservations": 285, "observations": 227,
+                "cohortFingerprint": "a" * 64,
                 "calibrated": {
+                    "observations": 227,
+                    "cohortFingerprint": "a" * 64,
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                     "equalFrequencyExpectedCalibrationError": 0.0475,
@@ -98,7 +104,10 @@ class ModelApprovalTests(unittest.TestCase):
     def test_missing_team_to_score_side_evidence_fails_closed(self):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
             "trainingObservations": 200, "observations": 150,
+            "cohortFingerprint": "c" * 64,
             "calibrated": {
+                "observations": 150,
+                "cohortFingerprint": "c" * 64,
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
                 "equalFrequencyExpectedCalibrationError": 0.02,
@@ -169,6 +178,33 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_calibration_metrics_must_match_selected_holdout_cohort(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observations"] = 1970
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_sample_matches_selection", result["failedChecks"])
+
+    def test_missing_calibrated_holdout_count_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].pop("observations")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_sample_matches_selection", result["failedChecks"])
+
+    def test_missing_or_mismatched_cohort_fingerprint_fails_closed(self):
+        market = passing_market()
+        selected = market["thresholdSelectionHoldout"]
+        selected["cohortFingerprint"] = "b" * 64
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_cohort_fingerprint_matches_selection", result["failedChecks"])
+        selected["calibrated"]["cohortFingerprint"] = selected["cohortFingerprint"]
+        selected.pop("cohortFingerprint")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_cohort_fingerprint_matches_selection", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()
