@@ -153,7 +153,7 @@ def _shrunk_average(values, prior_mean, prior_matches=4):
     return (sum(values) + prior_matches * prior_mean) / (len(values) + prior_matches)
 
 
-def _scoring_probability_components(poisson_probability, matches, league_rate, prior_matches=4):
+def _scoring_probability_components(poisson_probability, matches, league_rate, prior_matches=4, sample_source="venue_sample"):
     """Return exact scoring blend inputs; never infer counts from rounded rates."""
     poisson = max(0.0, min(1.0, float(poisson_probability)))
     if not matches:
@@ -171,7 +171,7 @@ def _scoring_probability_components(poisson_probability, matches, league_rate, p
         "poissonProbability": poisson, "sampleCount": len(matches),
         "scoredCount": scored, "leaguePriorRate": league_prior,
         "priorMatches": float(prior_matches), "venuePosterior": posterior,
-        "rawProbability": raw, "sampleSource": "venue_sample",
+        "rawProbability": raw, "sampleSource": sample_source,
     }
 
 
@@ -308,10 +308,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     poisson_home_score = 1 - hp[0]
     poisson_away_score = 1 - ap[0]
     home_scoring_evidence = _scoring_probability_components(
-        poisson_home_score, home_scoring_sample, league.get("homeScoringRate")
+        poisson_home_score, home_scoring_sample, league.get("homeScoringRate"), sample_source=("venue_sample" if home_at_home else "overall_form_fallback")
     )
     away_scoring_evidence = _scoring_probability_components(
-        poisson_away_score, away_scoring_sample, league.get("awayScoringRate")
+        poisson_away_score, away_scoring_sample, league.get("awayScoringRate"), sample_source=("venue_sample" if away_away else "overall_form_fallback")
     )
     home_team_to_score = home_scoring_evidence["rawProbability"]
     away_team_to_score = away_scoring_evidence["rawProbability"]
