@@ -756,65 +756,77 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
 
 
 def _home_scoring_candidate_probabilities(prediction):
-    """Reconstruct predeclared Home-to-Score blend challengers from model inputs."""
+    """Build Home-to-Score challengers only from exact engine-emitted evidence.
+
+    Rounded dashboard/sample fields are deliberately not accepted: if exact
+    counts or raw probabilities are absent, the row is excluded fail-closed.
+    """
     if not isinstance(prediction, dict):
         return {}
     model = prediction.get("teamScoringModel")
-    sample = prediction.get("sample")
-    league = prediction.get("leagueBaseline")
-    markets = prediction.get("markets")
-    if not all(isinstance(value, dict) for value in (model, sample, league, markets)):
+    if not isinstance(model, dict):
         return {}
-    entry = markets.get("home_team_to_score")
-    if not isinstance(entry, dict):
+    evidence = model.get("homeScoringEvidence")
+    if not isinstance(evidence, dict):
         return {}
-    baseline = entry.get("rawProbability")
-    poisson = model.get("homePoissonProbability")
-    venue_rate = model.get("homeVenueScoringRate")
-    sample_count = sample.get("home_at_home") or sample.get("home_all")
-    league_rate = league.get("homeScoringRate")
-    for value in (baseline, poisson, venue_rate):
+    poisson = evidence.get("poissonProbability")
+    sample_count = evidence.get("sampleCount")
+    scored_count = evidence.get("scoredCount")
+    league_rate = evidence.get("leaguePriorRate")
+    prior_matches = evidence.get("priorMatches")
+    baseline = evidence.get("rawProbability")
+    sample_source = evidence.get("sampleSource")
+    numeric_values = (poisson, baseline, prior_matches)
+    if any(
+        isinstance(value, bool) or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        for value in numeric_values
+    ):
+        return {}
+    if not 0 <= poisson <= 1 or not 0 <= baseline <= 1 or prior_matches <= 0:
+        return {}
+    if sample_source == "poisson_fallback":
+        if sample_count != 0 or scored_count != 0 or league_rate is not None:
+            return {}
+        posterior = None
+    elif sample_source == "venue_sample":
         if (
-            isinstance(value, bool) or not isinstance(value, (int, float))
-            or not math.isfinite(value) or not 0 <= value <= 1
+            isinstance(sample_count, bool) or not isinstance(sample_count, int)
+            or sample_count <= 0
+            or isinstance(scored_count, bool) or not isinstance(scored_count, int)
+            or not 0 <= scored_count <= sample_count
+            or isinstance(league_rate, bool) or not isinstance(league_rate, (int, float))
+            or not math.isfinite(league_rate) or not 0.05 <= league_rate <= 0.95
         ):
             return {}
-    if (
-        isinstance(sample_count, bool) or not isinstance(sample_count, int)
-        or sample_count <= 0
-    ):
+        posterior = (scored_count + prior_matches * league_rate) / (sample_count + prior_matches)
+    else:
         return {}
-    if league_rate is None:
-        league_rate = 0.5
-    if (
-        isinstance(league_rate, bool) or not isinstance(league_rate, (int, float))
-        or not math.isfinite(league_rate)
-    ):
-        return {}
-    league_rate = max(0.05, min(0.95, float(league_rate)))
-    # The engine exposes the venue rate rounded to four decimals. With at
-    # most eight recent observations, rounding recovers the exact integer
-    # success count and avoids treating the displayed rate as raw observations.
-    successes = int(round(float(venue_rate) * sample_count))
-    if not 0 <= successes <= sample_count:
+
+    expected_baseline = (
+        poisson if posterior is None
+        else 0.65 * poisson + 0.35 * posterior
+    )
+    if not math.isclose(baseline, expected_baseline, rel_tol=0.0, abs_tol=1e-12):
         return {}
     probabilities = {}
     for candidate in HOME_SCORING_CHALLENGERS:
         candidate_id = candidate["id"]
         if candidate_id == HOME_SCORING_BASELINE_ID:
-            probability = float(baseline)
+            probability = baseline
+        elif posterior is None:
+            probability = poisson
         else:
-            prior_matches = float(candidate["priorMatches"])
-            posterior = (
-                successes + prior_matches * league_rate
-            ) / (sample_count + prior_matches)
             weight = float(candidate["poissonWeight"])
-            probability = weight * float(poisson) + (1 - weight) * posterior
+            candidate_prior = float(candidate["priorMatches"])
+            candidate_posterior = (
+                scored_count + candidate_prior * league_rate
+            ) / (sample_count + candidate_prior)
+            probability = weight * poisson + (1 - weight) * candidate_posterior
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             return {}
         probabilities[candidate_id] = probability
     return probabilities
-
 
 def _home_scoring_candidate_rows(dated_rows, candidate_id):
     return [
