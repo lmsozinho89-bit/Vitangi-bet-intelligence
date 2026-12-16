@@ -65,6 +65,12 @@ def assess_market(market_data):
             selected.get("observations"),
             REQUIREMENTS["minimum_holdout_selections"],
         ),
+        # Calibration metrics must describe the exact selected-pick cohort.
+        "calibrated_holdout_sample_matches_selection": (
+            _valid_count(calibrated.get("observations"))
+            and _valid_count(selected.get("observations"))
+            and calibrated.get("observations") == selected.get("observations")
+        ),
         "calibrated_holdout_available": bool(calibrated),
         "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
         and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
