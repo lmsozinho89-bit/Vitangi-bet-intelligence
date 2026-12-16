@@ -19,20 +19,18 @@ function normalizeTeam(value) {
     .toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-function getFixtureKey(prediction, index) {
+function getFixtureKey(prediction) {
   const date = normalizeFixtureDate(prediction);
   const home = normalizeTeam(prediction.home);
   const away = normalizeTeam(prediction.away);
 
-  // Competition metadata is descriptive, not fixture identity. Providers can
-  // omit or disagree on it across duplicate feed rows for the same match.
+  // Provider IDs are not globally unique across feeds. Require the same
+  // canonical kickoff + home + away identity used for cross-source deduplication.
+  // Competition metadata is descriptive and deliberately excluded.
   if (date && home && away) {
     return "match:" + [date, home, away].join("|");
   }
-
-  const providerId = prediction.fixtureId ?? prediction.fixture_id ?? prediction.id;
-  if (providerId != null && String(providerId).trim() !== "") return "id:" + String(providerId).trim();
-  return "unidentified:" + index;
+  return "unidentified";
 }
 
 function deduplicatePredictions(predictions) {
