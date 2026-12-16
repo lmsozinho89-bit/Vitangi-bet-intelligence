@@ -3,15 +3,25 @@
 const MAX_MARKETS_PER_FIXTURE = 1;
 
 function normalizeFixtureDate(prediction) {
-  const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
-  if (raw === "") return "";
-  if (typeof raw === "number" || /^\d+(\.\d+)?$/.test(String(raw))) {
+  // Ignore empty higher-priority fields so valid fallback kickoff fields can be used.
+  const candidates = [prediction.timestamp, prediction.date, prediction.kickoff];
+  const raw = candidates.find(value => value !== undefined && value !== null &&
+    String(value).trim() !== "");
+  if (raw === undefined) return "";
+
+  if (typeof raw === "number" || /^\\d+(\\.\\d+)?$/.test(String(raw).trim())) {
     const numeric = Number(raw);
     const milliseconds = numeric < 1e12 ? numeric * 1000 : numeric;
-    return Number.isFinite(milliseconds) ? String(Math.floor(milliseconds / 60000)) : "";
+    return Number.isFinite(milliseconds) && milliseconds > 0
+      ? String(Math.floor(milliseconds / 60000)) : "";
   }
-  const parsed = Date.parse(String(raw).trim().replace(" ", "T"));
-  return Number.isFinite(parsed) ? String(Math.floor(parsed / 60000)) : String(raw).trim().toLowerCase();
+
+  const normalized = String(raw).trim().replace(" ", "T");
+  const parsed = Date.parse(normalized);
+  // Never use arbitrary provider text as a fixture identity. Invalid timestamps
+  // must fail closed instead of creating a false canonical key.
+  return Number.isFinite(parsed) && parsed > 0
+    ? String(Math.floor(parsed / 60000)) : "";
 }
 
 function normalizeTeam(value) {
