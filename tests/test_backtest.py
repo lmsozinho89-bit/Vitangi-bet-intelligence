@@ -416,7 +416,7 @@ class BacktestTests(unittest.TestCase):
         rows = []
         for day in range(60):
             for index in range(100):
-                outcome = int(index < (75 if day < 48 else 80))
+                outcome = int(index % (4 if day < 48 else 5) != 0)
                 probabilities = {
                     "current_65_35_prior4": 0.70,
                     "poisson_only": 0.78,
