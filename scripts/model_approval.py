@@ -71,6 +71,14 @@ def assess_market(market_data):
             and _valid_count(selected.get("observations"))
             and calibrated.get("observations") == selected.get("observations")
         ),
+        # Counts alone cannot prove cohort identity. Require the same
+        # deterministic scored-record fingerprint on both report layers.
+        "calibrated_holdout_cohort_fingerprint_matches_selection": (
+            isinstance(selected.get("cohortFingerprint"), str)
+            and len(selected["cohortFingerprint"]) == 64
+            and all(character in "0123456789abcdef" for character in selected["cohortFingerprint"])
+            and calibrated.get("cohortFingerprint") == selected.get("cohortFingerprint")
+        ),
         "calibrated_holdout_available": bool(calibrated),
         "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
         and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
