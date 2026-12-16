@@ -423,15 +423,15 @@ class BacktestTests(unittest.TestCase):
         rows = []
         for day in range(60):
             for index in range(100):
-                outcome = int(index < (75 if day < 48 else 80))
+                outcome = int(index < (85 if day < 48 else 90))
                 probabilities = {
-                    "current_65_35_prior4": 0.70,
-                    "poisson_only": 0.78,
-                    "poisson_80_20_prior4": 0.70,
-                    "poisson_50_50_prior4": 0.70,
-                    "poisson_65_35_prior2": 0.70,
-                    "poisson_65_35_prior8": 0.70,
-                    "venue_posterior_only_prior4": 0.70,
+                    "current_65_35_prior4": 0.80,
+                    "poisson_only": 0.85,
+                    "poisson_80_20_prior4": 0.80,
+                    "poisson_50_50_prior4": 0.80,
+                    "poisson_65_35_prior2": 0.80,
+                    "poisson_65_35_prior8": 0.80,
+                    "venue_posterior_only_prior4": 0.80,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
