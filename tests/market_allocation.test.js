@@ -318,3 +318,31 @@ test("canonical dashboard deduplication fails closed on unidentified and malform
   assert.equal(result.predictions.length, 1);
   assert.equal(result.unidentifiedRemoved, 3);
 });
+
+
+test("does not trust provider IDs as a substitute for canonical kickoff and team identity", () => {
+  const rows = allocateMarkets([{
+    fixtureId: "provider-unique-1",
+    markets: { over_1_5: market(0.99, 0.80) },
+  }], config, thresholds);
+  assert.equal(rows.length, 0);
+});
+
+test("dashboard fails closed for ID-only rows, even when provider IDs differ", () => {
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([
+    { fixtureId: "feed-a-123", markets: { over_1_5: market(0.99, 0.80) } },
+    { fixtureId: "feed-b-987", markets: { btts: market(0.99, 0.70) } },
+  ]);
+  assert.equal(result.predictions.length, 0);
+  assert.equal(result.duplicatesRemoved, 0);
+  assert.equal(result.unidentifiedRemoved, 2);
+});
+
+test("dashboard does not collapse unrelated incomplete rows that reuse a provider ID", () => {
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([
+    { fixtureId: "123", home: "Alpha", markets: { over_1_5: market(0.99, 0.80) } },
+    { fixtureId: "123", away: "Beta", markets: { btts: market(0.99, 0.70) } },
+  ]);
+  assert.equal(result.predictions.length, 0);
+  assert.equal(result.unidentifiedRemoved, 2);
+});
