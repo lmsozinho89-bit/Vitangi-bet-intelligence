@@ -783,10 +783,16 @@ def _home_scoring_candidate_probabilities(prediction):
         for value in numeric_values
     ):
         return {}
-    if not 0 <= poisson <= 1 or not 0 <= baseline <= 1 or prior_matches <= 0:
+    if not 0 <= poisson <= 1 or not 0 <= baseline <= 1 or prior_matches != 4.0:
         return {}
     if sample_source == "poisson_fallback":
-        if sample_count != 0 or scored_count != 0 or league_rate is not None:
+        if (
+            isinstance(sample_count, bool) or not isinstance(sample_count, int)
+            or sample_count != 0
+            or isinstance(scored_count, bool) or not isinstance(scored_count, int)
+            or scored_count != 0 or league_rate is not None
+            or evidence.get("venuePosterior") is not None
+        ):
             return {}
         posterior = None
     elif sample_source in ("venue_sample", "overall_form_fallback"):
@@ -800,6 +806,14 @@ def _home_scoring_candidate_probabilities(prediction):
         ):
             return {}
         posterior = (scored_count + prior_matches * league_rate) / (sample_count + prior_matches)
+        reported_posterior = evidence.get("venuePosterior")
+        if (
+            isinstance(reported_posterior, bool)
+            or not isinstance(reported_posterior, (int, float))
+            or not math.isfinite(reported_posterior)
+            or not math.isclose(reported_posterior, posterior, rel_tol=0.0, abs_tol=1e-12)
+        ):
+            return {}
     else:
         return {}
 
