@@ -70,6 +70,7 @@ class ModelApprovalTests(unittest.TestCase):
         sides = {
             "home_team_to_score": {"thresholdSelectionHoldout": {
                 "trainingObservations": 285, "observations": 227,
+                "cohortFingerprint": "a" * 64,
                 "calibrated": {
                     "observations": 227,
                     "cohortFingerprint": "a".repeat(64),
