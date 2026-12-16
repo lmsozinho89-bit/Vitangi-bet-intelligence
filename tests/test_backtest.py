@@ -400,7 +400,7 @@ class BacktestTests(unittest.TestCase):
                     "priorMatches": 4.0,
                     "venuePosterior": (4 + 4 * 0.7) / 9,
                     "rawProbability": 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9),
-                    "sampleSource": "venue_sample",
+                    "sampleSource": "overall_form_fallback",
                 },
                 # Rounded legacy fields must never be used to reconstruct evidence.
                 "homePoissonProbability": 0.8,
