@@ -346,3 +346,41 @@ test("dashboard does not collapse unrelated incomplete rows that reuse a provide
   assert.equal(result.predictions.length, 0);
   assert.equal(result.unidentifiedRemoved, 2);
 });
+
+
+test("uses valid fallback kickoff when the preferred timestamp field is empty", () => {
+  const first = fixture(1301, { over_1_5: market(0.86, 0.80) });
+  first.timestamp = "";
+  first.date = "2026-12-14T12:00:00Z";
+  const second = fixture(1302, { btts: market(0.78, 0.70) });
+  second.timestamp = null;
+  second.date = "2026-12-14T12:00:00+00:00";
+  const rows = allocateMarkets([first, second], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "over_1_5");
+});
+
+test("fails closed when kickoff is arbitrary non-date provider text", () => {
+  const rows = allocateMarkets([{
+    home: "Alpha",
+    away: "Beta",
+    date: "kickoff pending",
+    markets: { over_1_5: market(0.99, 0.80) },
+  }], config, thresholds);
+  assert.equal(rows.length, 0);
+});
+
+test("dashboard excludes invalid kickoff text instead of treating it as identity", () => {
+  const result = require("../scripts/market_allocation.js").deduplicatePredictions([
+    { home: "Alpha", away: "Beta", date: "TBD", markets: { over_1_5: market(0.99, 0.80) } },
+    fixture(1303, { btts: market(0.78, 0.70) }),
+  ]);
+  assert.equal(result.predictions.length, 1);
+  assert.equal(result.unidentifiedRemoved, 1);
+});
+
+test("canonical identity remains stable for equivalent numeric seconds and milliseconds", () => {
+  const seconds = { home: "Alpha", away: "Beta", timestamp: 1797249600 };
+  const milliseconds = { home: "Alpha", away: "Beta", timestamp: 1797249600000 };
+  assert.equal(getFixtureKey(seconds), getFixtureKey(milliseconds));
+});
