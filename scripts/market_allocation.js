@@ -46,7 +46,7 @@ function deduplicatePredictions(predictions) {
     const key = getFixtureKey(prediction, index);
     // The dashboard must use the same canonical identity as market allocation.
     // If identity is insufficient, suppress the row rather than risk duplicates.
-    if (key.startsWith("unidentified:")) {
+    if (key === "unidentified") {
       unidentifiedRemoved += 1;
       return;
     }
@@ -74,7 +74,7 @@ function allocateMarkets(predictions, config, thresholds) {
       !Array.isArray(prediction.markets) ? prediction.markets : {};
     const fixtureKey = getFixtureKey(prediction, index);
     // Fail closed when fixture identity cannot be established; exclusivity cannot be guaranteed.
-    if (fixtureKey.startsWith("unidentified:")) return;
+    if (fixtureKey === "unidentified") return;
 
     (Array.isArray(config) ? config : []).forEach((item, priority) => {
       if (!item || typeof item !== "object" || typeof item.key !== "string") return;
