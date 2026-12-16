@@ -866,6 +866,36 @@ def _home_scoring_fold_metrics(rows):
     }
 
 
+def _paired_home_scoring_threshold_comparison(rows):
+    """Compare baseline and challenger Brier scores on the identical union of picks.
+
+    A fixture enters the comparison cohort when either model crosses the
+    predeclared threshold. Both probabilities are then scored on that same
+    fixture set; separate selection summaries retain each model's own picks.
+    """
+    threshold = THRESHOLDS["home_team_to_score"]
+    cohort = [
+        (baseline, challenger, outcome)
+        for baseline, challenger, outcome in rows
+        if baseline >= threshold or challenger >= threshold
+    ]
+    if not cohort:
+        return {
+            "observations": 0,
+            "baselineBrierScore": None,
+            "challengerBrierScore": None,
+            "brierImprovement": None,
+        }
+    baseline_brier = sum((baseline - outcome) ** 2 for baseline, _, outcome in cohort) / len(cohort)
+    challenger_brier = sum((challenger - outcome) ** 2 for _, challenger, outcome in cohort) / len(cohort)
+    return {
+        "observations": len(cohort),
+        "baselineBrierScore": round(baseline_brier, 6),
+        "challengerBrierScore": round(challenger_brier, 6),
+        "brierImprovement": round(baseline_brier - challenger_brier, 6),
+    }
+
+
 def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                                       minimum_training=100, minimum_validation=30,
                                       minimum_threshold_validation=30,
@@ -933,14 +963,18 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 challenger_metrics = _home_scoring_fold_metrics(challenger_rows)
                 baseline_threshold = baseline_metrics["thresholdSelections"]
                 challenger_threshold = challenger_metrics["thresholdSelections"]
+                paired_threshold = _paired_home_scoring_threshold_comparison([
+                    (baseline_probability, challenger_probability, outcome)
+                    for (baseline_probability, outcome), (challenger_probability, _)
+                    in zip(baseline_rows, challenger_rows)
+                ])
                 threshold_comparable = (
                     baseline_threshold["observations"] >= minimum_threshold_validation
                     and challenger_threshold["observations"] >= minimum_threshold_validation
+                    and paired_threshold["observations"] >= minimum_threshold_validation
                 )
                 threshold_brier_improvement = (
-                    round(
-                        baseline_threshold["brierScore"] - challenger_threshold["brierScore"], 6
-                    )
+                    paired_threshold["brierImprovement"]
                     if threshold_comparable else None
                 )
                 fold_results.append({
@@ -962,6 +996,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                     "baselineThresholdHitRate": baseline_threshold["hitRate"],
                     "challengerThresholdHitRate": challenger_threshold["hitRate"],
                     "thresholdBrierImprovement": threshold_brier_improvement,
+                    "thresholdComparisonObservations": paired_threshold["observations"],
                     "thresholdComparisonAvailable": threshold_comparable,
                 })
             brier_improvements = [fold["brierImprovement"] for fold in fold_results]
@@ -1071,6 +1106,13 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             if row[0] >= THRESHOLDS["home_team_to_score"]
         ]
         candidate_threshold_summary = _summarize_threshold(candidate_threshold_holdout)
+        paired_threshold_holdout = _paired_home_scoring_threshold_comparison([
+            (probabilities[HOME_SCORING_BASELINE_ID], probabilities[selected_id], outcome)
+            for _, probabilities, outcome in outer_rows
+            if isinstance(probabilities, dict)
+            and HOME_SCORING_BASELINE_ID in probabilities
+            and selected_id in probabilities
+        ])
         candidate_diagnostics = _calibration_diagnostics(
             candidate_holdout, reference_rate=training_rate
         )
@@ -1101,10 +1143,12 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 baseline_all_holdout["logLoss"] - candidate_diagnostics["logLoss"], 6
             ) if baseline_all_holdout["logLoss"] is not None
             and candidate_diagnostics["logLoss"] is not None else None,
-            "thresholdBrierImprovement": round(
-                baseline_threshold_holdout["brierScore"] - candidate_threshold_summary["brierScore"], 6
-            ) if baseline_threshold_holdout["brierScore"] is not None
-            and candidate_threshold_summary["brierScore"] is not None else None,
+            "thresholdBrierImprovement": paired_threshold_holdout["brierImprovement"]
+            if (
+                paired_threshold_holdout["observations"] >= 100
+                and baseline_threshold_holdout["observations"] >= 100
+                and candidate_threshold_summary["observations"] >= 100
+            ) else None,
             "thresholdHitRateChange": round(
                 candidate_threshold_summary["hitRate"] - baseline_threshold_holdout["hitRate"], 6
             ) if candidate_threshold_summary["hitRate"] is not None
@@ -1123,6 +1167,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             and improvements["logLossImprovement"] > 0
             and improvements["thresholdBrierImprovement"] is not None
             and improvements["thresholdBrierImprovement"] > 0
+            and paired_threshold_holdout["observations"] >= 100
             and candidate_threshold_calibration_review["status"] == "PASS_FOR_MANUAL_REVIEW"
         )
         outer_report.update({
@@ -1135,6 +1180,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 "thresholdCalibrationReview": candidate_threshold_calibration_review,
             },
             "improvements": improvements,
+            "pairedThresholdComparison": paired_threshold_holdout,
             "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
         })
 
