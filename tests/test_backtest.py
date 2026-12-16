@@ -415,11 +415,11 @@ class BacktestTests(unittest.TestCase):
         start = datetime(2026, 1, 1)
         rows = []
         for day in range(60):
-            for index in range(10):
-                outcome = int(index < 8)
+            for index in range(100):
+                outcome = int(index < (75 if day < 48 else 80))
                 probabilities = {
                     "current_65_35_prior4": 0.70,
-                    "poisson_only": 0.80,
+                    "poisson_only": 0.78,
                     "poisson_80_20_prior4": 0.70,
                     "poisson_50_50_prior4": 0.70,
                     "poisson_65_35_prior2": 0.70,
@@ -446,13 +446,13 @@ class BacktestTests(unittest.TestCase):
         start = datetime(2026, 1, 1)
         rows = []
         for day in range(60):
-            for index in range(10):
+            for index in range(100):
                 # The candidate is better throughout inner training but reverses
                 # on the untouched final 20%; it must not be accepted.
-                outcome = int(index < (8 if day < 48 else 2))
+                outcome = int(index < (75 if day < 48 else 20))
                 probabilities = {
                     "current_65_35_prior4": 0.70,
-                    "poisson_only": 0.80,
+                    "poisson_only": 0.78,
                     "poisson_80_20_prior4": 0.70,
                     "poisson_50_50_prior4": 0.70,
                     "poisson_65_35_prior2": 0.70,
