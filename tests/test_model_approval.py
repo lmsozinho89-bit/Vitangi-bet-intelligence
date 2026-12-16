@@ -9,10 +9,10 @@ def passing_market():
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
             "observations": 100,
-            "cohortFingerprint": "a".repeat(64),
+            "cohortFingerprint": "a" * 64,
             "calibrated": {
                 "observations": 100,
-                "cohortFingerprint": "a".repeat(64),
+                "cohortFingerprint": "a" * 64,
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -73,7 +73,7 @@ class ModelApprovalTests(unittest.TestCase):
                 "cohortFingerprint": "a" * 64,
                 "calibrated": {
                     "observations": 227,
-                    "cohortFingerprint": "a".repeat(64),
+                    "cohortFingerprint": "a" * 64,
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                     "equalFrequencyExpectedCalibrationError": 0.0475,
