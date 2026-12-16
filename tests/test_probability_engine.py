@@ -416,5 +416,33 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreaterEqual(outcomes["draw"], 0.0)
         self.assertGreaterEqual(outcomes["awayWin"], 0.0)
 
+
+    def test_home_scoring_evidence_records_overall_form_fallback_exactly(self):
+        history = []
+        for i in range(5):
+            history.append({
+                "status": "FT", "home": f"OpponentHome{i}", "away": "Alpha",
+                "homeGoals": 1, "awayGoals": 2,
+            })
+            history.append({
+                "status": "FT", "home": f"OpponentAway{i}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+            })
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta"}, history,
+            use_market_priors=False, use_elo=False,
+        )
+        evidence = result["teamScoringModel"]["homeScoringEvidence"]
+        self.assertEqual(result["sample"]["home_at_home"], 0)
+        self.assertEqual(evidence["sampleSource"], "overall_form_fallback")
+        self.assertEqual(evidence["sampleCount"], 5)
+        self.assertEqual(evidence["scoredCount"], 5)
+        self.assertAlmostEqual(
+            evidence["rawProbability"],
+            0.65 * evidence["poissonProbability"]
+            + 0.35 * evidence["venuePosterior"],
+            places=12,
+        )
+
 if __name__ == "__main__":
     unittest.main()
