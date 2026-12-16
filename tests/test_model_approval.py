@@ -9,8 +9,10 @@ def passing_market():
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
             "observations": 100,
+            "cohortFingerprint": "a".repeat(64),
             "calibrated": {
                 "observations": 100,
+                "cohortFingerprint": "a".repeat(64),
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -70,6 +72,7 @@ class ModelApprovalTests(unittest.TestCase):
                 "trainingObservations": 285, "observations": 227,
                 "calibrated": {
                     "observations": 227,
+                    "cohortFingerprint": "a".repeat(64),
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                     "equalFrequencyExpectedCalibrationError": 0.0475,
@@ -186,6 +189,19 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(market)
         self.assertEqual(result["status"], "NOT_READY")
         self.assertIn("calibrated_holdout_sample_matches_selection", result["failedChecks"])
+
+    def test_missing_or_mismatched_cohort_fingerprint_fails_closed(self):
+        market = passing_market()
+        selected = market["thresholdSelectionHoldout"]
+        selected["cohortFingerprint"] = "b" * 64
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_cohort_fingerprint_matches_selection", result["failedChecks"])
+        selected["calibrated"]["cohortFingerprint"] = selected["cohortFingerprint"]
+        selected.pop("cohortFingerprint")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("calibrated_holdout_cohort_fingerprint_matches_selection", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()
