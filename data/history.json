@@ -1,30 +1,10 @@
 {
-  "updatedAt": "2026-12-16T06:37:42.505764+00:00",
+  "updatedAt": "2026-12-17T06:38:01.682564+00:00",
   "source": "Sportmonks Football API v3",
   "leagueCount": 5,
   "lookbackDays": 730,
-  "fixtureCount": 2216,
+  "fixtureCount": 2215,
   "fixtures": [
-    {
-      "id": 19134633,
-      "date": "2024-12-16 20:00:00",
-      "timestamp": 1734379200,
-      "status": "FT",
-      "statusLong": "Full Time",
-      "leagueId": 8,
-      "league": "Premier League",
-      "country": null,
-      "season": null,
-      "type": "men",
-      "home": "AFC Bournemouth",
-      "away": "West Ham United",
-      "homeId": 52,
-      "awayId": 1,
-      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/20/52.png",
-      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/1/1.png",
-      "homeGoals": 1,
-      "awayGoals": 1
-    },
     {
       "id": 19154673,
       "date": "2024-12-20 19:30:00",

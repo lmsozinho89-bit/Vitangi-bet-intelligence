@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:37:42.505764+00:00",
+  "updatedAt": "2026-12-17T06:38:01.682564+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -28,9 +28,9 @@
         "providerErrors": 12
       },
       "sidelined": {
-        "availableFixtures": 10,
-        "coverageRate": 0.833,
-        "providerErrors": 1
+        "availableFixtures": 11,
+        "coverageRate": 0.917,
+        "providerErrors": 0
       },
       "prematchNews": {
         "availableFixtures": 0,
@@ -38,8 +38,8 @@
         "providerErrors": 12
       },
       "lineups": {
-        "availableFixtures": 10,
-        "coverageRate": 0.833,
+        "availableFixtures": 12,
+        "coverageRate": 1.0,
         "providerErrors": 0
       }
     },
@@ -48,14 +48,14 @@
   "fixtures": [
     {
       "fixtureId": 19735080,
-      "fetchedAt": "2026-12-16T06:36:52.113692+00:00",
+      "fetchedAt": "2026-12-17T06:37:44.774797+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414352,
+          "id": 10447366,
           "fixture_id": 19735080,
           "sideline_id": 810077,
           "participant_id": 82,
@@ -63,7 +63,7 @@
           "type_id": 2036
         },
         {
-          "id": 10414351,
+          "id": 10447365,
           "fixture_id": 19735080,
           "sideline_id": 821358,
           "participant_id": 82,
@@ -71,7 +71,7 @@
           "type_id": 1911
         },
         {
-          "id": 10414349,
+          "id": 10447363,
           "fixture_id": 19735080,
           "sideline_id": 826506,
           "participant_id": 82,
@@ -79,7 +79,7 @@
           "type_id": 535
         },
         {
-          "id": 10414358,
+          "id": 10447373,
           "fixture_id": 19735080,
           "sideline_id": 835900,
           "participant_id": 503,
@@ -87,7 +87,7 @@
           "type_id": 621
         },
         {
-          "id": 10414362,
+          "id": 10447377,
           "fixture_id": 19735080,
           "sideline_id": 838501,
           "participant_id": 503,
@@ -95,7 +95,7 @@
           "type_id": 549
         },
         {
-          "id": 10414359,
+          "id": 10447374,
           "fixture_id": 19735080,
           "sideline_id": 843097,
           "participant_id": 503,
@@ -103,7 +103,7 @@
           "type_id": 621
         },
         {
-          "id": 10414356,
+          "id": 10447371,
           "fixture_id": 19735080,
           "sideline_id": 844934,
           "participant_id": 503,
@@ -111,7 +111,7 @@
           "type_id": 554
         },
         {
-          "id": 10414361,
+          "id": 10447376,
           "fixture_id": 19735080,
           "sideline_id": 845109,
           "participant_id": 503,
@@ -119,7 +119,7 @@
           "type_id": 537
         },
         {
-          "id": 10414357,
+          "id": 10447372,
           "fixture_id": 19735080,
           "sideline_id": 845222,
           "participant_id": 503,
@@ -127,7 +127,7 @@
           "type_id": 1608
         },
         {
-          "id": 10414355,
+          "id": 10447370,
           "fixture_id": 19735080,
           "sideline_id": 847338,
           "participant_id": 82,
@@ -135,7 +135,7 @@
           "type_id": 554
         },
         {
-          "id": 10414360,
+          "id": 10447375,
           "fixture_id": 19735080,
           "sideline_id": 848367,
           "participant_id": 503,
@@ -143,7 +143,7 @@
           "type_id": 1996
         },
         {
-          "id": 10414353,
+          "id": 10447367,
           "fixture_id": 19735080,
           "sideline_id": 848405,
           "participant_id": 82,
@@ -151,7 +151,7 @@
           "type_id": 547
         },
         {
-          "id": 10414354,
+          "id": 10447368,
           "fixture_id": 19735080,
           "sideline_id": 848406,
           "participant_id": 82,
@@ -159,7 +159,7 @@
           "type_id": 547
         },
         {
-          "id": 10414350,
+          "id": 10447364,
           "fixture_id": 19735080,
           "sideline_id": 848408,
           "participant_id": 82,
@@ -167,18 +167,312 @@
           "type_id": 690
         },
         {
-          "id": 10414348,
+          "id": 10447362,
           "fixture_id": 19735080,
           "sideline_id": 849095,
           "participant_id": 82,
           "player_id": 37317326,
           "type_id": 550
+        },
+        {
+          "id": 10447369,
+          "fixture_id": 19735080,
+          "sideline_id": 849577,
+          "participant_id": 82,
+          "player_id": 33701,
+          "type_id": 1610
         }
       ],
       "prematchNews": [],
-      "lineups": [],
+      "lineups": [
+        {
+          "id": 14675705461,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 22897102,
+          "team_id": 82,
+          "position_id": 24,
+          "formation_field": "1:1",
+          "type_id": 11,
+          "formation_position": 1,
+          "player_name": "Karl Hein",
+          "jersey_number": 1
+        },
+        {
+          "id": 14675705469,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37530466,
+          "team_id": 82,
+          "position_id": 25,
+          "formation_field": "2:2",
+          "type_id": 11,
+          "formation_position": 4,
+          "player_name": "Oskar Wójcik",
+          "jersey_number": 3
+        },
+        {
+          "id": 14675705464,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 537599,
+          "team_id": 82,
+          "position_id": 25,
+          "formation_field": "2:3",
+          "type_id": 11,
+          "formation_position": 3,
+          "player_name": "Amos Pieper",
+          "jersey_number": 5
+        },
+        {
+          "id": 14675705488,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 31532,
+          "team_id": 82,
+          "position_id": 27,
+          "formation_field": "5:1",
+          "type_id": 11,
+          "formation_position": 11,
+          "player_name": "Niclas Füllkrug",
+          "jersey_number": 10
+        },
+        {
+          "id": 14675705462,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37615311,
+          "team_id": 82,
+          "position_id": 26,
+          "formation_field": "2:4",
+          "type_id": 11,
+          "formation_position": 2,
+          "player_name": "Arthur",
+          "jersey_number": 13
+        },
+        {
+          "id": 14675705477,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 539990,
+          "team_id": 82,
+          "position_id": 26,
+          "formation_field": "3:1",
+          "type_id": 11,
+          "formation_position": 7,
+          "player_name": "Senne Lynen",
+          "jersey_number": 14
+        },
+        {
+          "id": 14675705476,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 2846904,
+          "team_id": 82,
+          "position_id": 26,
+          "formation_field": "3:2",
+          "type_id": 11,
+          "formation_position": 6,
+          "player_name": "Ludovit Reis",
+          "jersey_number": 15
+        },
+        {
+          "id": 14675705486,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 349061,
+          "team_id": 82,
+          "position_id": 27,
+          "formation_field": "4:1",
+          "type_id": 11,
+          "formation_position": 10,
+          "player_name": "Marco Grüll",
+          "jersey_number": 17
+        },
+        {
+          "id": 14675705479,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37266184,
+          "team_id": 82,
+          "position_id": 26,
+          "formation_field": "4:3",
+          "type_id": 11,
+          "formation_position": 8,
+          "player_name": "Eren Dinkçi",
+          "jersey_number": 18
+        },
+        {
+          "id": 14675705481,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37589995,
+          "team_id": 82,
+          "position_id": 26,
+          "formation_field": "4:2",
+          "type_id": 11,
+          "formation_position": 9,
+          "player_name": "Chuki",
+          "jersey_number": 20
+        },
+        {
+          "id": 14675705474,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37652849,
+          "team_id": 82,
+          "position_id": 25,
+          "formation_field": "2:1",
+          "type_id": 11,
+          "formation_position": 5,
+          "player_name": "Mick Schmetgens",
+          "jersey_number": 33
+        },
+        {
+          "id": 14675705433,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 33685,
+          "team_id": 503,
+          "position_id": 25,
+          "formation_field": "2:2",
+          "type_id": 11,
+          "formation_position": 3,
+          "player_name": "Dayot Upamecano",
+          "jersey_number": 2
+        },
+        {
+          "id": 14675705436,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 31836,
+          "team_id": 503,
+          "position_id": 25,
+          "formation_field": "2:3",
+          "type_id": 11,
+          "formation_position": 4,
+          "player_name": "Jonathan Tah",
+          "jersey_number": 4
+        },
+        {
+          "id": 14675705458,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 942,
+          "team_id": 503,
+          "position_id": 26,
+          "formation_field": "5:1",
+          "type_id": 11,
+          "formation_position": 11,
+          "player_name": "Serge Gnabry",
+          "jersey_number": 7
+        },
+        {
+          "id": 14675705442,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37582217,
+          "team_id": 503,
+          "position_id": 26,
+          "formation_field": "3:1",
+          "type_id": 11,
+          "formation_position": 6,
+          "player_name": "Tom Bischof",
+          "jersey_number": 8
+        },
+        {
+          "id": 14675705450,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37538035,
+          "team_id": 503,
+          "position_id": 25,
+          "formation_field": "4:2",
+          "type_id": 11,
+          "formation_position": 9,
+          "player_name": "Nathaniel Brown",
+          "jersey_number": 11
+        },
+        {
+          "id": 14675705455,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 241036,
+          "team_id": 503,
+          "position_id": 26,
+          "formation_field": "4:3",
+          "type_id": 11,
+          "formation_position": 10,
+          "player_name": "Luis Díaz",
+          "jersey_number": 14
+        },
+        {
+          "id": 14675705439,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 262644,
+          "team_id": 503,
+          "position_id": 25,
+          "formation_field": "2:4",
+          "type_id": 11,
+          "formation_position": 5,
+          "player_name": "Alphonso Davies",
+          "jersey_number": 19
+        },
+        {
+          "id": 14675705424,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 31140,
+          "team_id": 503,
+          "position_id": 24,
+          "formation_field": "1:1",
+          "type_id": 11,
+          "formation_position": 1,
+          "player_name": "Sven Ulreich",
+          "jersey_number": 26
+        },
+        {
+          "id": 14675705447,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37739373,
+          "team_id": 503,
+          "position_id": 26,
+          "formation_field": "4:1",
+          "type_id": 11,
+          "formation_position": 8,
+          "player_name": "Lennart Karl",
+          "jersey_number": 42
+        },
+        {
+          "id": 14675705427,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 3862426,
+          "team_id": 503,
+          "position_id": 25,
+          "formation_field": "2:1",
+          "type_id": 11,
+          "formation_position": 2,
+          "player_name": "Josip Stanisic",
+          "jersey_number": 44
+        },
+        {
+          "id": 14675705446,
+          "sport_id": 1,
+          "fixture_id": 19735080,
+          "player_id": 37582044,
+          "team_id": 503,
+          "position_id": 26,
+          "formation_field": "3:2",
+          "type_id": 11,
+          "formation_position": 7,
+          "player_name": "Aleksandar Pavlovic",
+          "jersey_number": 45
+        }
+      ],
       "errors": {
-        "statisticsLineups": "TimeoutError: optional statisticsLineups data unavailable",
         "xG": "HTTP 403: optional xG data unavailable",
         "expectedLineups": "HTTP 403: optional expectedLineups data unavailable",
         "prematchNews": "HTTP 403: optional prematchNews data unavailable"
@@ -186,14 +480,14 @@
     },
     {
       "fixtureId": 19722051,
-      "fetchedAt": "2026-12-16T06:37:06.024771+00:00",
+      "fetchedAt": "2026-12-17T06:37:47.548295+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414089,
+          "id": 10447059,
           "fixture_id": 19722051,
           "sideline_id": 846929,
           "participant_id": 236,
@@ -201,7 +495,7 @@
           "type_id": 536
         },
         {
-          "id": 10414088,
+          "id": 10447058,
           "fixture_id": 19722051,
           "sideline_id": 847322,
           "participant_id": 236,
@@ -209,7 +503,7 @@
           "type_id": 535
         },
         {
-          "id": 10414090,
+          "id": 10447060,
           "fixture_id": 19722051,
           "sideline_id": 848412,
           "participant_id": 236,
@@ -514,14 +808,14 @@
     },
     {
       "fixtureId": 19722710,
-      "fetchedAt": "2026-12-16T06:37:07.407308+00:00",
+      "fetchedAt": "2026-12-17T06:37:48.897647+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414122,
+          "id": 10447087,
           "fixture_id": 19722710,
           "sideline_id": 835120,
           "participant_id": 496,
@@ -529,7 +823,7 @@
           "type_id": 535
         },
         {
-          "id": 10414121,
+          "id": 10447086,
           "fixture_id": 19722710,
           "sideline_id": 838181,
           "participant_id": 496,
@@ -712,7 +1006,7 @@
           "id": 14675705053,
           "sport_id": 1,
           "fixture_id": 19722710,
-          "player_id": null,
+          "player_id": 37581775,
           "team_id": 770,
           "position_id": 25,
           "formation_field": "5:1",
@@ -834,14 +1128,14 @@
     },
     {
       "fixtureId": 19735072,
-      "fetchedAt": "2026-12-16T06:37:08.738322+00:00",
+      "fetchedAt": "2026-12-17T06:37:50.276129+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414312,
+          "id": 10447405,
           "fixture_id": 19735072,
           "sideline_id": 830317,
           "participant_id": 2708,
@@ -849,7 +1143,7 @@
           "type_id": 1918
         },
         {
-          "id": 10414310,
+          "id": 10447403,
           "fixture_id": 19735072,
           "sideline_id": 834361,
           "participant_id": 2708,
@@ -857,7 +1151,7 @@
           "type_id": 2079
         },
         {
-          "id": 10414309,
+          "id": 10447402,
           "fixture_id": 19735072,
           "sideline_id": 840988,
           "participant_id": 2708,
@@ -865,7 +1159,7 @@
           "type_id": 532
         },
         {
-          "id": 10414311,
+          "id": 10447404,
           "fixture_id": 19735072,
           "sideline_id": 843818,
           "participant_id": 2708,
@@ -873,7 +1167,7 @@
           "type_id": 532
         },
         {
-          "id": 10414313,
+          "id": 10447406,
           "fixture_id": 19735072,
           "sideline_id": 845646,
           "participant_id": 2708,
@@ -881,7 +1175,7 @@
           "type_id": 531
         },
         {
-          "id": 10414314,
+          "id": 10447407,
           "fixture_id": 19735072,
           "sideline_id": 846722,
           "participant_id": 3588,
@@ -889,7 +1183,7 @@
           "type_id": 537
         },
         {
-          "id": 10414308,
+          "id": 10447401,
           "fixture_id": 19735072,
           "sideline_id": 847943,
           "participant_id": 2708,
@@ -1194,14 +1488,14 @@
     },
     {
       "fixtureId": 19722046,
-      "fetchedAt": "2026-12-16T06:37:10.007629+00:00",
+      "fetchedAt": "2026-12-17T06:37:51.644729+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414096,
+          "id": 10447056,
           "fixture_id": 19722046,
           "sideline_id": 787489,
           "participant_id": 22,
@@ -1209,7 +1503,7 @@
           "type_id": 1918
         },
         {
-          "id": 10414097,
+          "id": 10447057,
           "fixture_id": 19722046,
           "sideline_id": 830720,
           "participant_id": 22,
@@ -1217,12 +1511,20 @@
           "type_id": 1612
         },
         {
-          "id": 10414095,
+          "id": 10447054,
           "fixture_id": 19722046,
           "sideline_id": 830804,
           "participant_id": 22,
           "player_id": 37595365,
           "type_id": 1612
+        },
+        {
+          "id": 10447055,
+          "fixture_id": 19722046,
+          "sideline_id": 849656,
+          "participant_id": 22,
+          "player_id": 11022894,
+          "type_id": 661
         }
       ],
       "prematchNews": [],
@@ -1522,7 +1824,7 @@
     },
     {
       "fixtureId": 19722712,
-      "fetchedAt": "2026-12-16T06:37:11.286934+00:00",
+      "fetchedAt": "2026-12-17T06:37:52.978967+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1825,14 +2127,14 @@
     },
     {
       "fixtureId": 19735075,
-      "fetchedAt": "2026-12-16T06:37:12.604801+00:00",
+      "fetchedAt": "2026-12-17T06:37:54.384863+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414505,
+          "id": 10447460,
           "fixture_id": 19735075,
           "sideline_id": 745621,
           "participant_id": 3320,
@@ -1840,7 +2142,7 @@
           "type_id": 536
         },
         {
-          "id": 10414502,
+          "id": 10447457,
           "fixture_id": 19735075,
           "sideline_id": 828255,
           "participant_id": 3320,
@@ -1848,7 +2150,7 @@
           "type_id": 557
         },
         {
-          "id": 10414503,
+          "id": 10447458,
           "fixture_id": 19735075,
           "sideline_id": 830100,
           "participant_id": 3320,
@@ -1856,7 +2158,7 @@
           "type_id": 554
         },
         {
-          "id": 10414499,
+          "id": 10447454,
           "fixture_id": 19735075,
           "sideline_id": 830184,
           "participant_id": 3320,
@@ -1864,7 +2166,7 @@
           "type_id": 621
         },
         {
-          "id": 10414504,
+          "id": 10447459,
           "fixture_id": 19735075,
           "sideline_id": 831599,
           "participant_id": 3320,
@@ -1872,7 +2174,7 @@
           "type_id": 535
         },
         {
-          "id": 10414507,
+          "id": 10447462,
           "fixture_id": 19735075,
           "sideline_id": 833421,
           "participant_id": 794,
@@ -1880,7 +2182,7 @@
           "type_id": 547
         },
         {
-          "id": 10414500,
+          "id": 10447455,
           "fixture_id": 19735075,
           "sideline_id": 843903,
           "participant_id": 3320,
@@ -1888,7 +2190,7 @@
           "type_id": 532
         },
         {
-          "id": 10414498,
+          "id": 10447453,
           "fixture_id": 19735075,
           "sideline_id": 845675,
           "participant_id": 3320,
@@ -1896,7 +2198,7 @@
           "type_id": 1935
         },
         {
-          "id": 10414506,
+          "id": 10447461,
           "fixture_id": 19735075,
           "sideline_id": 845806,
           "participant_id": 794,
@@ -1904,7 +2206,7 @@
           "type_id": 535
         },
         {
-          "id": 10414501,
+          "id": 10447456,
           "fixture_id": 19735075,
           "sideline_id": 846751,
           "participant_id": 3320,
@@ -2209,14 +2511,14 @@
     },
     {
       "fixtureId": 19722048,
-      "fetchedAt": "2026-12-16T06:37:13.940109+00:00",
+      "fetchedAt": "2026-12-17T06:37:55.702556+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414037,
+          "id": 10447071,
           "fixture_id": 19722048,
           "sideline_id": 783396,
           "participant_id": 71,
@@ -2224,7 +2526,7 @@
           "type_id": 1918
         },
         {
-          "id": 10414033,
+          "id": 10447067,
           "fixture_id": 19722048,
           "sideline_id": 842884,
           "participant_id": 11,
@@ -2232,7 +2534,7 @@
           "type_id": 604
         },
         {
-          "id": 10414032,
+          "id": 10447066,
           "fixture_id": 19722048,
           "sideline_id": 845046,
           "participant_id": 11,
@@ -2240,7 +2542,7 @@
           "type_id": 339
         },
         {
-          "id": 10414034,
+          "id": 10447068,
           "fixture_id": 19722048,
           "sideline_id": 846978,
           "participant_id": 11,
@@ -2248,7 +2550,7 @@
           "type_id": 535
         },
         {
-          "id": 10414035,
+          "id": 10447069,
           "fixture_id": 19722048,
           "sideline_id": 846979,
           "participant_id": 11,
@@ -2256,7 +2558,7 @@
           "type_id": 531
         },
         {
-          "id": 10414036,
+          "id": 10447070,
           "fixture_id": 19722048,
           "sideline_id": 846980,
           "participant_id": 11,
@@ -2561,14 +2863,14 @@
     },
     {
       "fixtureId": 19722713,
-      "fetchedAt": "2026-12-16T06:37:15.000234+00:00",
+      "fetchedAt": "2026-12-17T06:37:56.971206+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414104,
+          "id": 10447138,
           "fixture_id": 19722713,
           "sideline_id": 801168,
           "participant_id": 66,
@@ -2576,7 +2878,7 @@
           "type_id": 603
         },
         {
-          "id": 10414102,
+          "id": 10447136,
           "fixture_id": 19722713,
           "sideline_id": 847374,
           "participant_id": 66,
@@ -2584,7 +2886,7 @@
           "type_id": 339
         },
         {
-          "id": 10414105,
+          "id": 10447139,
           "fixture_id": 19722713,
           "sideline_id": 847435,
           "participant_id": 66,
@@ -2592,7 +2894,7 @@
           "type_id": 595
         },
         {
-          "id": 10414103,
+          "id": 10447137,
           "fixture_id": 19722713,
           "sideline_id": 848487,
           "participant_id": 66,
@@ -2897,14 +3199,14 @@
     },
     {
       "fixtureId": 19735076,
-      "fetchedAt": "2026-12-16T06:37:15.990521+00:00",
+      "fetchedAt": "2026-12-17T06:37:58.094130+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414370,
+          "id": 10447391,
           "fixture_id": 19735076,
           "sideline_id": 785995,
           "participant_id": 2642,
@@ -2912,7 +3214,7 @@
           "type_id": 1918
         },
         {
-          "id": 10414371,
+          "id": 10447392,
           "fixture_id": 19735076,
           "sideline_id": 809871,
           "participant_id": 90,
@@ -2920,7 +3222,7 @@
           "type_id": 587
         },
         {
-          "id": 10414369,
+          "id": 10447390,
           "fixture_id": 19735076,
           "sideline_id": 846938,
           "participant_id": 2642,
@@ -3225,14 +3527,14 @@
     },
     {
       "fixtureId": 19722053,
-      "fetchedAt": "2026-12-16T06:37:17.195657+00:00",
+      "fetchedAt": "2026-12-17T06:37:59.159208+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10414093,
+          "id": 10447012,
           "fixture_id": 19722053,
           "sideline_id": 836587,
           "participant_id": 52,
@@ -3240,7 +3542,7 @@
           "type_id": 535
         },
         {
-          "id": 10414094,
+          "id": 10447013,
           "fixture_id": 19722053,
           "sideline_id": 840361,
           "participant_id": 52,
@@ -3248,7 +3550,7 @@
           "type_id": 537
         },
         {
-          "id": 10414092,
+          "id": 10447011,
           "fixture_id": 19722053,
           "sideline_id": 848427,
           "participant_id": 117,
@@ -3256,7 +3558,7 @@
           "type_id": 671
         },
         {
-          "id": 10414091,
+          "id": 10447010,
           "fixture_id": 19722053,
           "sideline_id": 848428,
           "participant_id": 117,
@@ -3265,9 +3567,295 @@
         }
       ],
       "prematchNews": [],
-      "lineups": [],
+      "lineups": [
+        {
+          "id": 14675702628,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 538472,
+          "team_id": 52,
+          "position_id": 24,
+          "formation_field": "1:1",
+          "type_id": 11,
+          "formation_position": 1,
+          "player_name": "Djordje Petrovic",
+          "jersey_number": 1
+        },
+        {
+          "id": 14675702637,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 28543553,
+          "team_id": 52,
+          "position_id": 25,
+          "formation_field": "2:4",
+          "type_id": 11,
+          "formation_position": 5,
+          "player_name": "Adrien Truffert",
+          "jersey_number": 3
+        },
+        {
+          "id": 14675702633,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 22169325,
+          "team_id": 52,
+          "position_id": 25,
+          "formation_field": "2:2",
+          "type_id": 11,
+          "formation_position": 3,
+          "player_name": "James Hill",
+          "jersey_number": 5
+        },
+        {
+          "id": 14675702641,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 37550443,
+          "team_id": 52,
+          "position_id": 26,
+          "formation_field": "3:2",
+          "type_id": 11,
+          "formation_position": 7,
+          "player_name": "Alex Scott",
+          "jersey_number": 8
+        },
+        {
+          "id": 14675702651,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 11298616,
+          "team_id": 52,
+          "position_id": 27,
+          "formation_field": "5:1",
+          "type_id": 11,
+          "formation_position": 11,
+          "player_name": "Evanilson",
+          "jersey_number": 9
+        },
+        {
+          "id": 14675702639,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 262324,
+          "team_id": 52,
+          "position_id": 26,
+          "formation_field": "3:1",
+          "type_id": 11,
+          "formation_position": 6,
+          "player_name": "Tyler Adams",
+          "jersey_number": 12
+        },
+        {
+          "id": 14675702635,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 37354828,
+          "team_id": 52,
+          "position_id": 25,
+          "formation_field": "2:3",
+          "type_id": 11,
+          "formation_position": 4,
+          "player_name": "António Silva",
+          "jersey_number": 14
+        },
+        {
+          "id": 14675702631,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 1095,
+          "team_id": 52,
+          "position_id": 25,
+          "formation_field": "2:1",
+          "type_id": 11,
+          "formation_position": 2,
+          "player_name": "Adam Smith",
+          "jersey_number": 15
+        },
+        {
+          "id": 14675702648,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 537493,
+          "team_id": 52,
+          "position_id": 26,
+          "formation_field": "4:3",
+          "type_id": 11,
+          "formation_position": 10,
+          "player_name": "Marcus Tavernier",
+          "jersey_number": 16
+        },
+        {
+          "id": 14675702646,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 26803,
+          "team_id": 52,
+          "position_id": 26,
+          "formation_field": "4:2",
+          "type_id": 11,
+          "formation_position": 9,
+          "player_name": "Justin Kluivert",
+          "jersey_number": 19
+        },
+        {
+          "id": 14675702644,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 37679567,
+          "team_id": 52,
+          "position_id": 26,
+          "formation_field": "4:1",
+          "type_id": 11,
+          "formation_position": 8,
+          "player_name": "Rayan",
+          "jersey_number": 37
+        },
+        {
+          "id": 14675702657,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 15665,
+          "team_id": 117,
+          "position_id": 25,
+          "formation_field": "2:2",
+          "type_id": 11,
+          "formation_position": 3,
+          "player_name": "Ethan Pinnock",
+          "jersey_number": 2
+        },
+        {
+          "id": 14675702667,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 10496,
+          "team_id": 117,
+          "position_id": 25,
+          "formation_field": "3:1",
+          "type_id": 11,
+          "formation_position": 8,
+          "player_name": "Jay Dasilva",
+          "jersey_number": 3
+        },
+        {
+          "id": 14675702654,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 37518832,
+          "team_id": 117,
+          "position_id": 25,
+          "formation_field": "2:3",
+          "type_id": 11,
+          "formation_position": 2,
+          "player_name": "Bobby Thomas",
+          "jersey_number": 4
+        },
+        {
+          "id": 14675702670,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 32404898,
+          "team_id": 117,
+          "position_id": 26,
+          "formation_field": "4:1",
+          "type_id": 11,
+          "formation_position": 10,
+          "player_name": "Jack Rudoni",
+          "jersey_number": 5
+        },
+        {
+          "id": 14675702669,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 30979492,
+          "team_id": 117,
+          "position_id": 26,
+          "formation_field": "4:2",
+          "type_id": 11,
+          "formation_position": 9,
+          "player_name": "Tatsuhiro Sakamoto",
+          "jersey_number": 7
+        },
+        {
+          "id": 14675702659,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 37652995,
+          "team_id": 117,
+          "position_id": 25,
+          "formation_field": "2:1",
+          "type_id": 11,
+          "formation_position": 4,
+          "player_name": "Stephen Mfuni",
+          "jersey_number": 12
+        },
+        {
+          "id": 14675702652,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 28912807,
+          "team_id": 117,
+          "position_id": 24,
+          "formation_field": "1:1",
+          "type_id": 11,
+          "formation_position": 1,
+          "player_name": "Carl Rushworth",
+          "jersey_number": 19
+        },
+        {
+          "id": 14675702671,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 9543,
+          "team_id": 117,
+          "position_id": 27,
+          "formation_field": "5:1",
+          "type_id": 11,
+          "formation_position": 11,
+          "player_name": "Brandon Thomas-Asante",
+          "jersey_number": 23
+        },
+        {
+          "id": 14675702661,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 17177173,
+          "team_id": 117,
+          "position_id": 25,
+          "formation_field": "3:4",
+          "type_id": 11,
+          "formation_position": 5,
+          "player_name": "Milan van Ewijk",
+          "jersey_number": 27
+        },
+        {
+          "id": 14675702663,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 537721,
+          "team_id": 117,
+          "position_id": 26,
+          "formation_field": "3:3",
+          "type_id": 11,
+          "formation_position": 6,
+          "player_name": "Victor Torp",
+          "jersey_number": 29
+        },
+        {
+          "id": 14675702665,
+          "sport_id": 1,
+          "fixture_id": 19722053,
+          "player_id": 26813,
+          "team_id": 117,
+          "position_id": 26,
+          "formation_field": "3:2",
+          "type_id": 11,
+          "formation_position": 7,
+          "player_name": "Gustavo Hamer",
+          "jersey_number": 38
+        }
+      ],
       "errors": {
-        "statisticsLineups": "TimeoutError: optional statisticsLineups data unavailable",
         "xG": "Previously denied by provider; skipped to protect API quota.",
         "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
         "prematchNews": "Previously denied by provider; skipped to protect API quota."
@@ -3275,12 +3863,29 @@
     },
     {
       "fixtureId": 19722714,
-      "fetchedAt": "2026-12-16T06:37:29.815436+00:00",
+      "fetchedAt": "2026-12-17T06:38:00.502104+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
-      "sidelined": [],
+      "sidelined": [
+        {
+          "id": 10447090,
+          "fixture_id": 19722714,
+          "sideline_id": 831911,
+          "participant_id": 180,
+          "player_id": 4763,
+          "type_id": 536
+        },
+        {
+          "id": 10447091,
+          "fixture_id": 19722714,
+          "sideline_id": 838380,
+          "participant_id": 282,
+          "player_id": 455498,
+          "type_id": 554
+        }
+      ],
       "prematchNews": [],
       "lineups": [
         {
@@ -3573,7 +4178,6 @@
       "errors": {
         "xG": "Previously denied by provider; skipped to protect API quota.",
         "expectedLineups": "Previously denied by provider; skipped to protect API quota.",
-        "sidelined": "TimeoutError: optional sidelined data unavailable",
         "prematchNews": "Previously denied by provider; skipped to protect API quota."
       }
     }
