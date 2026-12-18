@@ -524,6 +524,7 @@ class BacktestTests(unittest.TestCase):
                     "poisson_65_35_prior2": 0.70,
                     "poisson_65_35_prior8": 0.70,
                     "venue_posterior_only_prior4": 0.70,
+                    "logit_pool_50_50_prior4": 0.70,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
@@ -553,6 +554,7 @@ class BacktestTests(unittest.TestCase):
                     "poisson_65_35_prior2": 0.70,
                     "poisson_65_35_prior8": 0.70,
                     "venue_posterior_only_prior4": 0.70,
+                    "logit_pool_50_50_prior4": 0.70,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
