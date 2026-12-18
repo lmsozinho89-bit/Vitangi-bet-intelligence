@@ -5,6 +5,7 @@ from scripts.home_scoring_ml import (
     FEATURE_KEYS,
     extract_home_scoring_features,
     evaluate_home_scoring_feature_challenger,
+    _paired_threshold_comparison,
 )
 
 
@@ -51,6 +52,28 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
+
+
+    def test_threshold_comparison_scores_both_models_on_same_union(self):
+        candidate = [(0.95, 1), (0.05, 0), (0.05, 0), (0.95, 1)]
+        baseline = [(0.80, 1), (0.80, 0), (0.80, 0), (0.80, 1)]
+        result = _paired_threshold_comparison(
+            candidate, baseline, minimum_observations=2
+        )
+        self.assertTrue(result["available"])
+        self.assertEqual(result["comparisonObservations"], 4)
+        self.assertEqual(result["candidateSelections"], 2)
+        self.assertEqual(result["baselineSelections"], 4)
+        self.assertGreater(result["brierImprovement"], 0)
+
+    def test_threshold_comparison_fails_closed_on_small_selection_cohort(self):
+        candidate = [(0.95, 1), (0.05, 0), (0.05, 0), (0.95, 1)]
+        baseline = [(0.60, 1), (0.60, 0), (0.60, 0), (0.60, 1)]
+        result = _paired_threshold_comparison(
+            candidate, baseline, minimum_observations=2
+        )
+        self.assertFalse(result["available"])
+        self.assertEqual(result["reason"], "INSUFFICIENT_THRESHOLD_SAMPLE")
 
     def test_datetime_rows_are_compared_safely_with_date_cutoff(self):
         start = datetime(2025, 1, 1, 12, 30)
