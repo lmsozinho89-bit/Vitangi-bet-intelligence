@@ -874,9 +874,26 @@ def _paired_home_scoring_threshold_comparison(rows):
     fixture set; separate selection summaries retain each model's own picks.
     """
     threshold = THRESHOLDS["home_team_to_score"]
+    validated_rows = []
+    for row in rows:
+        if not isinstance(row, (tuple, list)) or len(row) != 3:
+            raise ValueError("Home scoring comparison rows must contain baseline, challenger, outcome.")
+        baseline, challenger, outcome = row
+        probabilities = (baseline, challenger)
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or not 0 <= value <= 1
+            for value in probabilities
+        ):
+            raise ValueError("Home scoring comparison probabilities must be finite values in [0, 1].")
+        if isinstance(outcome, bool) or not isinstance(outcome, int) or outcome not in (0, 1):
+            raise ValueError("Home scoring comparison outcomes must be integer 0 or 1.")
+        validated_rows.append((baseline, challenger, outcome))
     cohort = [
         (baseline, challenger, outcome)
-        for baseline, challenger, outcome in rows
+        for baseline, challenger, outcome in validated_rows
         if baseline >= threshold or challenger >= threshold
     ]
     if not cohort:
