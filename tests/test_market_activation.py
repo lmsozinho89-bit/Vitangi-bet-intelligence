@@ -77,6 +77,13 @@ class MarketActivationTests(unittest.TestCase):
             "over_1_5", 82, make_activation(), report, backtest
         ))
 
+
+    def test_missing_backtest_artifact_fails_closed(self):
+        self.assertFalse(market_is_approved(
+            "over_1_5", 82, make_activation(), make_report(), {}
+        ))
+
+
     def test_legacy_report_schema_fails_closed(self):
         self.assertFalse(market_is_approved(
             "over_1_5", 82, make_activation(), make_report(schema_version=1), make_backtest()
