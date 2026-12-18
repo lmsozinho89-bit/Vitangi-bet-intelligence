@@ -36,7 +36,7 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
     def test_feature_challenger_uses_inner_folds_then_untouched_outer_holdout(self):
         start = date(2025, 1, 1)
         rows = []
-        for day in range(500):
+        for day in range(600):
             outcome = day % 2
             features = [0.0] * len(FEATURE_KEYS)
             features[0] = 2.0 if outcome else -2.0
@@ -50,7 +50,7 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertTrue(report["selected"])
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
-        self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 100)
+        self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
 
     def test_feature_challenger_fails_closed_when_training_is_too_small(self):
         start = date(2025, 1, 1)
