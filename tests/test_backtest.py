@@ -455,6 +455,12 @@ class BacktestTests(unittest.TestCase):
         probabilities = _home_scoring_candidate_probabilities(prediction)
         exact_baseline = 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9)
         self.assertAlmostEqual(probabilities[HOME_SCORING_BASELINE_ID], exact_baseline)
+        posterior = (4 + 4 * 0.7) / 9
+        expected_logit_pool = 1 / (1 + __import__("math").exp(-0.5 * (
+            __import__("math").log(0.8 / 0.2)
+            + __import__("math").log(posterior / (1 - posterior))
+        )))
+        self.assertAlmostEqual(probabilities["logit_pool_50_50_prior4"], expected_logit_pool)
         self.assertTrue(all(0 <= value <= 1 for value in probabilities.values()))
         prediction["teamScoringModel"]["homeScoringEvidence"]["scoredCount"] = 5
         self.assertEqual(_home_scoring_candidate_probabilities(prediction), {})
@@ -484,6 +490,7 @@ class BacktestTests(unittest.TestCase):
                     "poisson_65_35_prior2": 0.83,
                     "poisson_65_35_prior8": 0.83,
                     "venue_posterior_only_prior4": 0.83,
+                    "logit_pool_50_50_prior4": 0.83,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
