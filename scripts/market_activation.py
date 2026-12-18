@@ -2,8 +2,8 @@
 """Fail-closed, league- and market-specific production activation checks."""
 from datetime import datetime
 from pathlib import Path
+import hashlib
 import json
-import re
 
 MODEL_VERSION = "vbi-poisson-2026-12-14.2"
 APPROVAL_REPORT_SCHEMA_VERSION = 2
@@ -21,24 +21,38 @@ def load_json(path):
         return {}
 
 
-def _has_current_report_provenance(report, model_version):
+def _has_current_report_provenance(report, backtest, model_version):
+    """Verify report provenance against the exact backtest artifact being consumed."""
+    if not isinstance(report, dict) or not isinstance(backtest, dict):
+        return False
     provenance = report.get("reportProvenance")
     if not isinstance(provenance, dict):
         return False
-    fingerprint = provenance.get("sourceSha256")
-    if not isinstance(fingerprint, str) or re.fullmatch(r"[0-9a-f]{64}", fingerprint) is None:
+    if provenance.get("sourceArtifact") != "data/backtest.json":
         return False
-    if provenance.get("modelVersion") != model_version:
+    if provenance.get("modelVersion") != model_version or backtest.get("modelVersion") != model_version:
         return False
-    if not isinstance(provenance.get("holdoutCutoff"), str) or not provenance["holdoutCutoff"].strip():
+    canonical_backtest = json.dumps(
+        backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    expected_fingerprint = hashlib.sha256(canonical_backtest).hexdigest()
+    if provenance.get("sourceSha256") != expected_fingerprint:
         return False
-    fixtures = provenance.get("historyFixtures")
+    recent = backtest.get("recentChronologicalHoldout")
+    if not isinstance(recent, dict):
+        return False
+    cutoff = recent.get("cutoff")
+    fixtures = backtest.get("historyFixtures")
+    if not isinstance(cutoff, str) or not cutoff.strip() or provenance.get("holdoutCutoff") != cutoff:
+        return False
     if isinstance(fixtures, bool) or not isinstance(fixtures, int) or fixtures <= 0:
+        return False
+    if provenance.get("historyFixtures") != fixtures or provenance.get("method") != backtest.get("method"):
         return False
     return True
 
 
-def market_is_approved(market, league_id, activation, approval_report, model_version=MODEL_VERSION):
+def market_is_approved(market, league_id, activation, approval_report, backtest, model_version=MODEL_VERSION):
     """Require explicit human approval and current league-specific holdout evidence."""
     if not isinstance(activation, dict) or not isinstance(approval_report, dict):
         return False
@@ -49,7 +63,7 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
     # Activation config schema and approval-report schema evolve independently.
     if approval_report.get("schemaVersion") != APPROVAL_REPORT_SCHEMA_VERSION:
         return False
-    if not _has_current_report_provenance(approval_report, model_version):
+    if not _has_current_report_provenance(approval_report, backtest, model_version):
         return False
     matches = [item for item in activation.get("approvedMarkets", [])
                if isinstance(item, dict) and item.get("market") == market
@@ -92,5 +106,10 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
 
 
 def load_activation_state(activation_path="data/market_activation.json",
-                          report_path="data/model_approval.json"):
-    return load_json(activation_path), load_json(report_path)
+                          report_path="data/model_approval.json",
+                          backtest_path="data/backtest.json"):
+    return (
+        load_json(activation_path),
+        load_json(report_path),
+        load_json(backtest_path),
+    )
