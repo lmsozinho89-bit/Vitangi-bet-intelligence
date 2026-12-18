@@ -225,7 +225,15 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
     if not isinstance(coverage_audit, dict):
         return league_breakdown, {"status": "NOT_SUPPLIED", "registeredLeagueCount": None,
                                   "fixtureLeagueCount": None, "missingFixtureLeagueIds": []}
+    audit_status = coverage_audit.get("availabilityAuditStatus")
     available = coverage_audit.get("availableLeagues")
+    if audit_status != "available":
+        return league_breakdown, {
+            "status": "UNAVAILABLE",
+            "registeredLeagueCount": len(available) if isinstance(available, list) else None,
+            "fixtureLeagueCount": None,
+            "missingFixtureLeagueIds": [],
+        }
     if not isinstance(available, list):
         return league_breakdown, {"status": "INVALID_AVAILABLE_LEAGUES", "registeredLeagueCount": 0,
                                   "fixtureLeagueCount": 0, "missingFixtureLeagueIds": []}
@@ -264,7 +272,6 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
         }
         if coverage_status != "HAS_FIXTURES_IN_WINDOW":
             missing_ids.append(league_id)
-    audit_status = coverage_audit.get("availabilityAuditStatus")
     return result, {
         "status": "COMPLETE" if audit_status == "available" and not missing_ids else
                   "GAPS_DETECTED" if audit_status == "available" else "UNAVAILABLE",
