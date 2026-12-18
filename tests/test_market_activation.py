@@ -76,7 +76,7 @@ class MarketActivationTests(unittest.TestCase):
         report = make_report()
         with TemporaryDirectory() as directory:
             path = Path(directory) / "backtest.json"
-            path.write_bytes(b"\\xff\\xfe")
+            path.write_bytes(bytes([255, 254]))
             self.assertFalse(market_is_approved(
                 "over_1_5", 82, make_activation(), report, backtest_path=str(path)
             ))
