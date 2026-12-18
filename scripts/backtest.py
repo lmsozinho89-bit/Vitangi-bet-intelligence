@@ -13,9 +13,11 @@ from pathlib import Path
 try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
+    from .home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
+    from home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -1554,6 +1556,7 @@ def evaluate(history):
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
     home_scoring_dated_samples = []
+    home_scoring_feature_dated_samples = []
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1577,9 +1580,16 @@ def evaluate(history):
         actual_outcomes = outcomes(actual)
         home_candidate_probabilities = _home_scoring_candidate_probabilities(prediction)
         if home_candidate_probabilities:
+            home_outcome = int(actual["homeGoals"] >= 1)
             home_scoring_dated_samples.append((
-                when, home_candidate_probabilities, int(actual["homeGoals"] >= 1)
+                when, home_candidate_probabilities, home_outcome
             ))
+            feature_vector = extract_home_scoring_features(prediction)
+            baseline_probability = home_candidate_probabilities.get(HOME_SCORING_BASELINE_ID)
+            if feature_vector is not None and baseline_probability is not None:
+                home_scoring_feature_dated_samples.append((
+                    when, feature_vector, float(baseline_probability), home_outcome
+                ))
         prediction_markets = dict(prediction.get("markets", {}))
         prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
         baseline_markets = dict(baseline_prediction.get("markets", {}))
@@ -1722,6 +1732,9 @@ def evaluate(history):
             if market == "home_team_to_score":
                 diagnostics["modelChallenger"] = _compare_home_scoring_challengers(
                     home_scoring_dated_samples, holdout_cutoff
+                )
+                diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
+                    home_scoring_feature_dated_samples, holdout_cutoff
                 )
             if market in ("home_team_to_score", "away_team_to_score"):
                 diagnostics["calibrationChallenger"]["market"] = market
