@@ -53,7 +53,7 @@ jobs:
           }, challenger
           assert report.get("modelValidation") == "NOT_APPROVED", report.get("modelValidation")
           approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
-          assert approval.get("decision") == "Do not approve or activate. No market/league pair has sufficient independent evidence.", approval.get("decision)
+          assert approval.get("decision") == "Do not approve or activate. No market/league pair has sufficient independent evidence.", approval.get("decision")
           print(json.dumps({
               "modelVersion": report.get("modelVersion"),
               "historyFixtures": report.get("historyFixtures"),
