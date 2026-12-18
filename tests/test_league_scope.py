@@ -11,7 +11,7 @@ class RegisteredLeagueScopeTests(unittest.TestCase):
             self.assertTrue(is_registered_league(str(league_id)))
 
     def test_unregistered_and_missing_leagues_are_rejected(self):
-        for league_id in (None, "", "unknown", 999999, "999999"):
+        for league_id in (None, "", "unknown", 999999, "999999", 82.5, True, "82.5"):
             self.assertFalse(is_registered_league(league_id))
 
     def test_fixture_filter_does_not_admit_unregistered_competitions(self):
