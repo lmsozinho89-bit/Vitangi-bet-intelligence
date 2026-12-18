@@ -55,14 +55,17 @@ class MarketActivationTests(unittest.TestCase):
         report = make_report()
         league = report["leagueAssessments"]["82::Bundesliga"]
         league["markets"]["team_to_score"] = {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"}
-        league["teamToScoreSideAssessments"] = {"sides": {
+        league["teamToScoreSideAssessments"] = {"allSidesEligible": True, "sides": {
             "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
             "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
         }}
         activation = make_activation(market="team_to_score")
         self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
+        # Even a contradictory aggregate summary must not override a failed side.
         league["teamToScoreSideAssessments"]["sides"]["away_team_to_score"]["status"] = "NOT_READY"
+        self.assertFalse(market_is_approved("team_to_score", 82, activation, report))
         league["markets"]["team_to_score"]["status"] = "NOT_READY"
+        league["teamToScoreSideAssessments"]["allSidesEligible"] = False
         self.assertFalse(market_is_approved("team_to_score", 82, activation, report))
 
     def test_home_and_away_side_approvals_are_independent(self):
