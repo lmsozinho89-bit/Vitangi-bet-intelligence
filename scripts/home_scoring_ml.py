@@ -135,6 +135,40 @@ def _predict(model, vector):
     return probability if math.isfinite(probability) else None
 
 
+def _paired_threshold_comparison(candidate_rows, baseline_rows, minimum_observations=30):
+    """Compare both models on the identical union of threshold-qualified fixtures."""
+    if len(candidate_rows) != len(baseline_rows):
+        return {"available": False, "reason": "ROW_COUNT_MISMATCH"}
+    cohort = [
+        (candidate[0], baseline[0], candidate[1])
+        for candidate, baseline in zip(candidate_rows, baseline_rows)
+        if candidate[0] >= THRESHOLD or baseline[0] >= THRESHOLD
+    ]
+    candidate_selections = sum(p >= THRESHOLD for p, _ in candidate_rows)
+    baseline_selections = sum(p >= THRESHOLD for p, _ in baseline_rows)
+    if (candidate_selections < minimum_observations
+            or baseline_selections < minimum_observations
+            or len(cohort) < minimum_observations):
+        return {
+            "available": False,
+            "candidateSelections": candidate_selections,
+            "baselineSelections": baseline_selections,
+            "comparisonObservations": len(cohort),
+            "reason": "INSUFFICIENT_THRESHOLD_SAMPLE",
+        }
+    candidate_brier = sum((p - y) ** 2 for p, _, y in cohort) / len(cohort)
+    baseline_brier = sum((p - y) ** 2 for _, p, y in cohort) / len(cohort)
+    return {
+        "available": True,
+        "candidateSelections": candidate_selections,
+        "baselineSelections": baseline_selections,
+        "comparisonObservations": len(cohort),
+        "candidateBrierScore": round(candidate_brier, 6),
+        "baselineBrierScore": round(baseline_brier, 6),
+        "brierImprovement": round(baseline_brier - candidate_brier, 6),
+    }
+
+
 def _metrics(rows):
     if not rows:
         return {"observations": 0, "brierScore": None, "logLoss": None, "hitRate": None,
@@ -210,6 +244,9 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
             if len(predicted) != len(validation):
                 fold_reports.append({"fold": index + 1, "status": "MODEL_FIT_FAILED"})
                 continue
+            threshold_comparison = _paired_threshold_comparison(
+                predicted, base, minimum_observations=minimum_validation
+            )
             inner_candidate.extend(predicted)
             inner_baseline.extend(base)
             fold_reports.append({
@@ -217,16 +254,43 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
                 "trainingObservations": len(train_rows),
                 "validationObservations": len(validation),
                 "candidate": _metrics(predicted), "baseline": _metrics(base),
+                "pairedThresholdComparison": threshold_comparison,
             })
     inner_candidate_metrics, inner_baseline_metrics = _metrics(inner_candidate), _metrics(inner_baseline)
+    evaluated_folds = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
+    positive_brier_folds = sum(
+        fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"]
+        for fold in evaluated_folds
+    )
+    positive_log_loss_folds = sum(
+        fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"]
+        for fold in evaluated_folds
+    )
+    threshold_comparisons = [
+        fold["pairedThresholdComparison"] for fold in evaluated_folds
+        if fold.get("pairedThresholdComparison", {}).get("available") is True
+    ]
+    positive_threshold_folds = sum(
+        item["brierImprovement"] > 0 for item in threshold_comparisons
+    )
+    mean_threshold_improvement = (
+        sum(item["brierImprovement"] for item in threshold_comparisons) / len(threshold_comparisons)
+        if threshold_comparisons else None
+    )
     inner_eligible = (
         len(fold_reports) == 3
-        and all(fold.get("status") == "EVALUATED" for fold in fold_reports)
+        and len(evaluated_folds) == 3
+        and len(threshold_comparisons) == 3
         and inner_candidate_metrics["observations"] >= minimum_validation * 3
         and inner_candidate_metrics["brierScore"] is not None
         and inner_baseline_metrics["brierScore"] is not None
         and inner_candidate_metrics["brierScore"] < inner_baseline_metrics["brierScore"]
         and inner_candidate_metrics["logLoss"] < inner_baseline_metrics["logLoss"]
+        and positive_brier_folds >= 2
+        and positive_log_loss_folds >= 2
+        and positive_threshold_folds >= 2
+        and mean_threshold_improvement is not None
+        and mean_threshold_improvement > 0
     )
     report = {
         "model": MODEL_ID, "featureKeys": list(FEATURE_KEYS),
@@ -234,6 +298,17 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
         "trainingObservations": len(training), "outerHoldoutObservations": len(holdout),
         "innerFoldCount": len(fold_reports), "innerFolds": fold_reports,
         "innerCandidate": inner_candidate_metrics, "innerBaseline": inner_baseline_metrics,
+        "innerFoldRobustness": {
+            "positiveBrierFolds": positive_brier_folds,
+            "positiveLogLossFolds": positive_log_loss_folds,
+            "positivePairedThresholdBrierFolds": positive_threshold_folds,
+            "pairedThresholdFoldsAvailable": len(threshold_comparisons),
+            "meanPairedThresholdBrierImprovement": (
+                round(mean_threshold_improvement, 6)
+                if mean_threshold_improvement is not None else None
+            ),
+            "requiredPositiveFolds": 2,
+        },
         "outerHoldoutUsedForSelection": False, "selected": bool(inner_eligible),
         "outerHoldout": None, "activationAllowed": False,
         "method": "fixed-feature ridge logistic regression; expanding chronological inner folds; one untouched outer holdout",
@@ -261,6 +336,9 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
     baseline_training_picks = [row for row in inner_baseline if row[0] >= THRESHOLD]
     candidate_threshold_metrics = _metrics(candidate_picks)
     baseline_threshold_metrics = _metrics(baseline_picks)
+    outer_threshold_comparison = _paired_threshold_comparison(
+        candidate, baseline, minimum_observations=100
+    )
     confirmed = (
         len(training) >= minimum_training and len(holdout) >= 100
         and candidate_metrics["observations"] == len(holdout)
@@ -273,7 +351,8 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
         and len(baseline_training_picks) >= 100
         and len(candidate_picks) >= 100
         and len(baseline_picks) >= 100
-        and candidate_threshold_metrics["brierScore"] < baseline_threshold_metrics["brierScore"]
+        and outer_threshold_comparison.get("available") is True
+        and outer_threshold_comparison["brierImprovement"] > 0
     )
     report["outerHoldout"] = {
         "candidate": candidate_metrics, "baseline": baseline_metrics,
@@ -283,6 +362,7 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
         "baselineTrainingThresholdSelections": len(baseline_training_picks),
         "candidateThresholdSelections": candidate_threshold_metrics,
         "baselineThresholdSelections": baseline_threshold_metrics,
+        "pairedThresholdComparison": outer_threshold_comparison,
         "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
     }
     report["status"] = "CANDIDATE_SURVIVED_OUTER_HOLDOUT" if confirmed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT"
