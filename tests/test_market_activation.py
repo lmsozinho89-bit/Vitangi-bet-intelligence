@@ -1,6 +1,5 @@
 import hashlib
 import json
-import tempfile
 import unittest
 from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
