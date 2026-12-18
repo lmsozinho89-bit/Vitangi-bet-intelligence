@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-17T06:38:01.682564+00:00",
+  "updatedAt": "2026-12-18T06:33:45.644083+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
-  "fixtureCount": 57,
+  "fixtureCount": 58,
   "historyCount": 2215,
   "historyLeagueCount": 5,
   "datesRequested": [
-    "2024-12-17",
-    "2026-12-31"
+    "2024-12-18",
+    "2027-01-01"
   ],
   "errors": [],
   "fixtures": [
@@ -1148,6 +1148,26 @@
       "awayId": 8,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/15/15.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/8/8.png",
+      "homeGoals": null,
+      "awayGoals": null
+    },
+    {
+      "id": 19722018,
+      "date": "2027-01-01 20:00:00",
+      "timestamp": 1798833600,
+      "status": "NS",
+      "statusLong": "Not Started",
+      "leagueId": 8,
+      "league": "Premier League",
+      "country": null,
+      "season": null,
+      "type": "men",
+      "home": "Leeds United",
+      "away": "Everton",
+      "homeId": 71,
+      "awayId": 13,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/7/71.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/13/13.png",
       "homeGoals": null,
       "awayGoals": null
     }
