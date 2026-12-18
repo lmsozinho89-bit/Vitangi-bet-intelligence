@@ -2,6 +2,7 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 
@@ -19,6 +20,8 @@ def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW", schema_version=2
     return {
         "schemaVersion": schema_version,
         "reportProvenance": {
+            "generator": "scripts/model_approval.py",
+            "sourceArtifact": "data/backtest.json",
             "modelVersion": MODEL_VERSION,
             "sourceSha256": fingerprint(source),
             "method": source["method"],
@@ -57,6 +60,31 @@ class MarketActivationTests(unittest.TestCase):
         self.assertFalse(market_is_approved(
             "over_1_5", 82, make_activation(), report, backtest_path="missing-backtest.json"
         ))
+
+    def test_report_rejects_different_current_artifact(self):
+        report = make_report()
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "backtest.json"
+            altered = current_backtest()
+            altered["historyFixtures"] += 1
+            path.write_text(json.dumps(altered), encoding="utf-8")
+            self.assertFalse(market_is_approved(
+                "over_1_5", 82, make_activation(), report, backtest_path=str(path)
+            ))
+
+    def test_invalid_utf8_backtest_fails_closed(self):
+        report = make_report()
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "backtest.json"
+            path.write_bytes(b"\\xff\\xfe")
+            self.assertFalse(market_is_approved(
+                "over_1_5", 82, make_activation(), report, backtest_path=str(path)
+            ))
+
+    def test_report_rejects_wrong_source_identity(self):
+        report = make_report()
+        report["reportProvenance"]["sourceArtifact"] = "another-file.json"
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
 
     def test_report_source_metadata_must_match_backtest(self):
         report = make_report()
