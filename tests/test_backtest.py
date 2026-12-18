@@ -22,6 +22,11 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["outerHoldoutUsedForSelection"])
         self.assertFalse(result["activationAllowed"])
         self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+        self.assertGreater(result["outerHoldout"]["brierImprovement"], 0)
+        self.assertGreater(result["outerHoldout"]["logLossImprovement"], 0)
+        self.assertTrue(result["outerHoldout"]["calibrationNonInferior"])
+        self.assertEqual(result["innerSummary"]["brierImprovingFolds"], 3)
+        self.assertEqual(result["innerSummary"]["logLossImprovingFolds"], 3)
 
     def test_btts_diagnostic_challenger_rejects_candidate_that_loses_outer_holdout(self):
         from scripts.backtest import _btts_diagnostic_challenger
@@ -34,6 +39,26 @@ class BTTSDiagnosticTests(unittest.TestCase):
         result = _btts_diagnostic_challenger(
             rows, minimum_training=10, minimum_validation=5
         )
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_btts_diagnostic_rejects_brier_gain_with_outer_log_loss_regression(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = []
+        for day in range(200):
+            for index in range(100):
+                if day < 160:
+                    outcome, challenger = 1, 0.80
+                else:
+                    outcome, challenger = int(index < 78), 0.95
+                rows.append((start + timedelta(days=day), 0.50, challenger, outcome))
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertGreater(result["outerHoldout"]["brierImprovement"], 0)
+        self.assertLess(result["outerHoldout"]["logLossImprovement"], 0)
         self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
         self.assertFalse(result["activationAllowed"])
 
