@@ -5,6 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from scripts.history_window import fetch_history_with_fallback
+
 STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
 
@@ -199,22 +201,20 @@ def normalize(item):
         "homeGoals":goals("home"), "awayGoals":goals("away")
     }
 
-effective_history_lookback_days = HISTORY_LOOKBACK_DAYS
 try:
-    try:
-        all_items = fetch_fixture_window(start_date, end_date)
-    except urllib.error.HTTPError as exc:
-        # Some Sportmonks plans restrict older fixture history. Retry the
-        # normal live-feed window rather than sacrificing today's fixtures.
-        if exc.code != 403 or HISTORY_LOOKBACK_DAYS <= FALLBACK_HISTORY_LOOKBACK_DAYS:
-            raise
-        effective_history_lookback_days = FALLBACK_HISTORY_LOOKBACK_DAYS
-        start_date = today - timedelta(days=effective_history_lookback_days)
+    all_items, effective_history_lookback_days = fetch_history_with_fallback(
+        fetch_fixture_window,
+        today,
+        end_date,
+        HISTORY_LOOKBACK_DAYS,
+        FALLBACK_HISTORY_LOOKBACK_DAYS,
+    )
+    start_date = today - timedelta(days=effective_history_lookback_days)
+    if effective_history_lookback_days < HISTORY_LOOKBACK_DAYS:
         print(
             "::warning::Sportmonks denied the extended history window (HTTP 403); "
             "retrying with the supported 730-day window. Existing live-feed behavior is preserved."
         )
-        all_items = fetch_fixture_window(start_date, end_date)
 except urllib.error.HTTPError as exc:
     # Report provider details without printing request headers or the token.
     try:
@@ -385,7 +385,21 @@ enrichment_coverage = {
 
 updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
-Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":effective_history_lookback_days,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+history_dates = [m["date"][:10] for m in history if isinstance(m.get("date"), str) and len(m["date"]) >= 10]
+history_by_league = {}
+for match in history:
+    key = str(match.get("leagueId") or "unknown")
+    row = history_by_league.setdefault(key, {"leagueId": match.get("leagueId"), "league": match.get("league"), "fixtures": 0})
+    row["fixtures"] += 1
+history_coverage = {
+    "requestedLookbackDays": HISTORY_LOOKBACK_DAYS,
+    "effectiveLookbackDays": effective_history_lookback_days,
+    "earliestCompletedFixtureDate": min(history_dates) if history_dates else None,
+    "latestCompletedFixtureDate": max(history_dates) if history_dates else None,
+    "completedFixtureCount": len(history),
+    "completedFixturesByLeague": sorted(history_by_league.values(), key=lambda x: (str(x.get("league") or ""), str(x.get("leagueId") or ""))),
+}
+Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":effective_history_lookback_days,"fixtureCount":len(history),"coverage":history_coverage,"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
 coverage = {
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
