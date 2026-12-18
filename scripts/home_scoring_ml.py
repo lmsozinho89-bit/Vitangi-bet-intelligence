@@ -139,6 +139,9 @@ def _paired_threshold_comparison(candidate_rows, baseline_rows, minimum_observat
     """Compare both models on the identical union of threshold-qualified fixtures."""
     if len(candidate_rows) != len(baseline_rows):
         return {"available": False, "reason": "ROW_COUNT_MISMATCH"}
+    if any(candidate[1] != baseline[1]
+           for candidate, baseline in zip(candidate_rows, baseline_rows)):
+        return {"available": False, "reason": "OUTCOME_ALIGNMENT_MISMATCH"}
     cohort = [
         (candidate[0], baseline[0], candidate[1])
         for candidate, baseline in zip(candidate_rows, baseline_rows)
