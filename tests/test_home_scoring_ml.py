@@ -66,6 +66,15 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(result["baselineSelections"], 4)
         self.assertGreater(result["brierImprovement"], 0)
 
+    def test_threshold_comparison_fails_closed_on_misaligned_outcomes(self):
+        candidate = [(0.95, 1), (0.05, 0)]
+        baseline = [(0.80, 0), (0.80, 0)]
+        result = _paired_threshold_comparison(
+            candidate, baseline, minimum_observations=1
+        )
+        self.assertFalse(result["available"])
+        self.assertEqual(result["reason"], "OUTCOME_ALIGNMENT_MISMATCH")
+
     def test_threshold_comparison_fails_closed_on_small_selection_cohort(self):
         candidate = [(0.95, 1), (0.05, 0), (0.05, 0), (0.95, 1)]
         baseline = [(0.60, 1), (0.60, 0), (0.60, 0), (0.60, 1)]
