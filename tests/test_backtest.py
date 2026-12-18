@@ -116,6 +116,29 @@ class BacktestTests(unittest.TestCase):
         self.assertTrue(all(fold["selectedStrength"] is None for fold in folds))
         self.assertTrue(all(fold["calibratorApplied"] is False for fold in folds))
 
+    def test_oof_threshold_training_excludes_fold_when_selected_platt_fit_unavailable(self):
+        from unittest.mock import patch
+
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        with patch("scripts.backtest._fit_platt_scaler", return_value=None):
+            oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=0.25)
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(
+            fold["calibrationSelection"] == "SELECTED_PLATT_FIT_UNAVAILABLE"
+            and fold["rowsIncluded"] is False
+            and fold["calibratorApplied"] is False
+            for fold in folds
+        ))
+
     def test_oof_threshold_training_uses_selected_platt_strength(self):
         start = datetime(2026, 1, 1)
         dated = [
