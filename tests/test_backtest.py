@@ -5,6 +5,48 @@ from datetime import datetime, timedelta
 from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
+    def test_btts_diagnostic_challenger_uses_matched_chronological_folds_and_untouched_holdout(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.80, 1)
+            for day in range(200)
+        ]
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["innerFoldCount"], 3)
+        self.assertEqual(result["outerHoldoutObservations"], 40)
+        self.assertFalse(result["outerHoldoutUsedForSelection"])
+        self.assertFalse(result["activationAllowed"])
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+
+    def test_btts_diagnostic_challenger_rejects_candidate_that_loses_outer_holdout(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 0.30, 1)
+            for day in range(200)
+        ]
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_btts_diagnostic_challenger_fails_closed_on_insufficient_dates(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        result = _btts_diagnostic_challenger([
+            (datetime(2025, 1, 1), 0.6, 0.7, 1),
+            (datetime(2025, 1, 2), 0.6, 0.7, 0),
+        ])
+        self.assertEqual(result["status"], "INSUFFICIENT_DISTINCT_DATES")
+        self.assertFalse(result["activationAllowed"])
+
+
 class BacktestTests(unittest.TestCase):
 
     def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
