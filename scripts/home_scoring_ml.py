@@ -127,15 +127,29 @@ def _predict(model, vector):
 
 def _metrics(rows):
     if not rows:
-        return {"observations": 0, "brierScore": None, "logLoss": None, "hitRate": None}
+        return {"observations": 0, "brierScore": None, "logLoss": None, "hitRate": None,
+                "absoluteCalibrationGap": None, "expectedCalibrationError": None}
     n = len(rows)
     brier = sum((p - y) ** 2 for p, y in rows) / n
     log_loss = -sum(y * math.log(max(EPSILON, p)) + (1 - y) * math.log(max(EPSILON, 1 - p)) for p, y in rows) / n
+    gap = abs(sum(p for p, _ in rows) / n - sum(y for _, y in rows) / n)
+    bins = [[] for _ in range(10)]
+    for probability, outcome in rows:
+        bins[min(9, int(probability * 10))].append((probability, outcome))
+    ece = sum(
+        len(bucket) / n * abs(
+            sum(p for p, _ in bucket) / len(bucket)
+            - sum(y for _, y in bucket) / len(bucket)
+        )
+        for bucket in bins if bucket
+    )
     return {
         "observations": n,
         "brierScore": round(brier, 6),
         "logLoss": round(log_loss, 6),
         "hitRate": round(sum(y for _, y in rows) / n, 6),
+        "absoluteCalibrationGap": round(gap, 6),
+        "expectedCalibrationError": round(ece, 6),
     }
 
 
@@ -187,7 +201,9 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
             })
     inner_candidate_metrics, inner_baseline_metrics = _metrics(inner_candidate), _metrics(inner_baseline)
     inner_eligible = (
-        inner_candidate_metrics["observations"] >= minimum_validation * 3
+        len(fold_reports) == 3
+        and all(fold.get("status") == "EVALUATED" for fold in fold_reports)
+        and inner_candidate_metrics["observations"] >= minimum_validation * 3
         and inner_candidate_metrics["brierScore"] is not None
         and inner_baseline_metrics["brierScore"] is not None
         and inner_candidate_metrics["brierScore"] < inner_baseline_metrics["brierScore"]
@@ -211,21 +227,43 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
     candidate = [(p, y) for p, y in candidate if p is not None]
     baseline = [(row[2], row[3]) for row in holdout]
     candidate_metrics, baseline_metrics = _metrics(candidate), _metrics(baseline)
+    training_rate = sum(row[3] for row in training) / len(training) if training else None
+    reference = [(training_rate, row[3]) for row in holdout] if training_rate is not None else []
+    reference_metrics = _metrics(reference)
+    brier_skill = (
+        1.0 - candidate_metrics["brierScore"] / reference_metrics["brierScore"]
+        if candidate_metrics["brierScore"] is not None
+        and reference_metrics["brierScore"] is not None
+        and reference_metrics["brierScore"] > 0 else None
+    )
     candidate_picks = [(p, y) for p, y in candidate if p >= THRESHOLD]
     baseline_picks = [(p, y) for p, y in baseline if p >= THRESHOLD]
+    candidate_training_picks = [row for row in inner_candidate if row[0] >= THRESHOLD]
+    baseline_training_picks = [row for row in inner_baseline if row[0] >= THRESHOLD]
+    candidate_threshold_metrics = _metrics(candidate_picks)
+    baseline_threshold_metrics = _metrics(baseline_picks)
     confirmed = (
-        len(training) >= minimum_training and len(holdout) >= minimum_validation
+        len(training) >= minimum_training and len(holdout) >= 100
         and candidate_metrics["observations"] == len(holdout)
         and candidate_metrics["brierScore"] < baseline_metrics["brierScore"]
         and candidate_metrics["logLoss"] < baseline_metrics["logLoss"]
-        and len(candidate_picks) >= minimum_validation
-        and len(baseline_picks) >= minimum_validation
-        and _metrics(candidate_picks)["brierScore"] < _metrics(baseline_picks)["brierScore"]
+        and brier_skill is not None and brier_skill > 0
+        and candidate_metrics["absoluteCalibrationGap"] <= 0.05
+        and candidate_metrics["expectedCalibrationError"] <= 0.05
+        and len(candidate_training_picks) >= 100
+        and len(baseline_training_picks) >= 100
+        and len(candidate_picks) >= 100
+        and len(baseline_picks) >= 100
+        and candidate_threshold_metrics["brierScore"] < baseline_threshold_metrics["brierScore"]
     )
     report["outerHoldout"] = {
         "candidate": candidate_metrics, "baseline": baseline_metrics,
-        "candidateThresholdSelections": _metrics(candidate_picks),
-        "baselineThresholdSelections": _metrics(baseline_picks),
+        "trainingOnlyBaseRateReference": reference_metrics,
+        "candidateBrierSkillScore": round(brier_skill, 6) if brier_skill is not None else None,
+        "candidateTrainingThresholdSelections": len(candidate_training_picks),
+        "baselineTrainingThresholdSelections": len(baseline_training_picks),
+        "candidateThresholdSelections": candidate_threshold_metrics,
+        "baselineThresholdSelections": baseline_threshold_metrics,
         "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
     }
     report["status"] = "CANDIDATE_SURVIVED_OUTER_HOLDOUT" if confirmed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT"
