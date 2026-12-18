@@ -60,8 +60,8 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-DEFAULT_HISTORY_LOOKBACK_DAYS = 730
-FALLBACK_HISTORY_LOOKBACK_DAYS = 365
+DEFAULT_HISTORY_LOOKBACK_DAYS = 1460
+FALLBACK_HISTORY_LOOKBACK_DAYS = 730
 HISTORY_LOOKBACK_DAYS = int(os.environ.get("HISTORY_LOOKBACK_DAYS", str(DEFAULT_HISTORY_LOOKBACK_DAYS)))
 if not FALLBACK_HISTORY_LOOKBACK_DAYS <= HISTORY_LOOKBACK_DAYS <= 1460:
     raise ValueError("HISTORY_LOOKBACK_DAYS must be between 365 and 1460 days.")
@@ -212,7 +212,7 @@ try:
         start_date = today - timedelta(days=effective_history_lookback_days)
         print(
             "::warning::Sportmonks denied the extended history window (HTTP 403); "
-            "retrying with the supported 365-day window. Existing live-feed behavior is preserved."
+            "retrying with the supported 730-day window. Existing live-feed behavior is preserved."
         )
         all_items = fetch_fixture_window(start_date, end_date)
 except urllib.error.HTTPError as exc:
