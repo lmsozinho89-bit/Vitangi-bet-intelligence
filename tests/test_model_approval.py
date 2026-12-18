@@ -409,6 +409,46 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
+    def test_registered_league_without_fixtures_is_explicit_and_blocks_readiness(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        coverage = {
+            "availabilityAuditStatus": "available",
+            "availableLeagues": [
+                {"id": 82, "name": "Bundesliga"},
+                {"id": 1659, "name": "Superliga Play-offs"},
+            ],
+            "leaguesWithFixtures": [82],
+            "availableLeaguesWithoutFixturesInWindow": [
+                {"id": 1659, "name": "Superliga Play-offs"}
+            ],
+        }
+        report = build_approval_report({
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": {}
+            }},
+        }, coverage_audit=coverage)
+        missing = report["leagueAssessments"]["1659::Superliga Play-offs"]
+        self.assertEqual(missing["status"], "NOT_READY")
+        self.assertEqual(missing["coverageStatus"], "NO_FIXTURES_IN_WINDOW")
+        self.assertIn("NO_FIXTURES_IN_WINDOW", missing["failedChecks"])
+        self.assertEqual(report["leagueCoverage"]["registeredLeagueCount"], 2)
+        self.assertEqual(report["leagueCoverage"]["missingFixtureLeagueIds"], [1659])
+        self.assertEqual(report["leagueSummary"]["leaguesNotReady"], 2)
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
+    def test_unavailable_league_coverage_audit_fails_closed(self):
+        report = build_approval_report({
+            "recentChronologicalHoldout": {"markets": {}, "cutoff": "2026-12-01"},
+            "leagueBreakdown": {},
+        }, coverage_audit={"availabilityAuditStatus": "error"})
+        self.assertEqual(report["leagueCoverage"]["status"], "UNAVAILABLE")
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertFalse(report["activationAllowed"])
+
     def test_missing_league_evidence_blocks_global_readiness(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         report = build_approval_report({
