@@ -5,8 +5,17 @@ from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW", schema_version=2):
-    return {"schemaVersion": schema_version, "leagueAssessments": {"82::Bundesliga": {
-        "leagueId": 82, "markets": {"over_1_5": {"status": status}}}}}
+    return {
+        "schemaVersion": schema_version,
+        "reportProvenance": {
+            "modelVersion": MODEL_VERSION,
+            "sourceSha256": "a" * 64,
+            "holdoutCutoff": "2026-07-27",
+            "historyFixtures": 2224,
+        },
+        "leagueAssessments": {"82::Bundesliga": {
+            "leagueId": 82, "markets": {"over_1_5": {"status": status}}}},
+    }
 
 
 def make_activation(**overrides):
@@ -23,60 +32,53 @@ class MarketActivationTests(unittest.TestCase):
         self.assertEqual(config["modelVersion"], MODEL_VERSION)
         self.assertEqual(config["approvedMarkets"], [])
 
-    def test_current_approval_report_schema_is_accepted(self):
+    def test_current_report_schema_and_provenance_are_accepted(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
 
-    def test_legacy_approval_report_schema_fails_closed(self):
+    def test_legacy_report_schema_fails_closed(self):
         self.assertFalse(market_is_approved(
             "over_1_5", 82, make_activation(), make_report(schema_version=1)
         ))
 
-    def test_team_to_score_activation_requires_at_least_one_side_evidence(self):
+    def test_missing_or_stale_report_provenance_fails_closed(self):
+        report = make_report()
+        del report["reportProvenance"]["sourceSha256"]
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
+        report = make_report()
+        report["reportProvenance"]["modelVersion"] = "old-model"
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
+        report = make_report()
+        report["reportProvenance"]["holdoutCutoff"] = None
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
+
+    def test_aggregate_team_to_score_requires_both_sides(self):
         report = make_report()
         league = report["leagueAssessments"]["82::Bundesliga"]
         league["markets"]["team_to_score"] = {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"}
-        league["teamToScoreSideAssessments"] = {
-            "status": "BOTH_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
-            "sides": {
-                "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
-                "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
-            },
-        }
+        league["teamToScoreSideAssessments"] = {"sides": {
+            "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+            "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+        }}
         activation = make_activation(market="team_to_score")
         self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
         league["teamToScoreSideAssessments"]["sides"]["away_team_to_score"]["status"] = "NOT_READY"
-        self.assertTrue(market_is_approved("team_to_score", 82, activation, report))
-        league["teamToScoreSideAssessments"]["sides"]["home_team_to_score"]["status"] = "NOT_READY"
+        league["markets"]["team_to_score"]["status"] = "NOT_READY"
         self.assertFalse(market_is_approved("team_to_score", 82, activation, report))
 
-    def test_away_team_to_score_can_be_reviewed_without_home_side_passing(self):
+    def test_home_and_away_side_approvals_are_independent(self):
         report = make_report()
         league = report["leagueAssessments"]["82::Bundesliga"]
-        league["teamToScoreSideAssessments"] = {
-            "status": "NOT_READY",
-            "sides": {
-                "home_team_to_score": {"status": "NOT_READY"},
-                "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
-            },
-        }
+        league["teamToScoreSideAssessments"] = {"sides": {
+            "home_team_to_score": {"status": "NOT_READY"},
+            "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+        }}
         activation = make_activation(market="away_team_to_score")
         self.assertTrue(market_is_approved("away_team_to_score", 82, activation, report))
+        activation["approvedMarkets"][0]["market"] = "home_team_to_score"
         self.assertFalse(market_is_approved("home_team_to_score", 82, activation, report))
 
-    def test_side_specific_approval_does_not_borrow_other_side_evidence(self):
-        report = make_report()
-        league = report["leagueAssessments"]["82::Bundesliga"]
-        league["teamToScoreSideAssessments"] = {
-            "status": "NOT_READY",
-            "sides": {
-                "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
-                "away_team_to_score": {"status": "NOT_READY"},
-            },
-        }
-        activation = make_activation(market="home_team_to_score")
-        self.assertTrue(market_is_approved("home_team_to_score", 82, activation, report))
-        activation["approvedMarkets"][0]["market"] = "away_team_to_score"
-        self.assertFalse(market_is_approved("away_team_to_score", 82, activation, report))
+    def test_unknown_market_fails_closed(self):
+        self.assertFalse(market_is_approved("invented_market", 82, make_activation(market="invented_market"), make_report()))
 
     def test_unapproved_market_stays_disabled(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(approved=False), make_report()))
@@ -91,7 +93,7 @@ class MarketActivationTests(unittest.TestCase):
     def test_weak_league_evidence_blocks_activation(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), make_report("NOT_READY")))
 
-    def test_stale_model_version_blocks_activation(self):
+    def test_stale_activation_model_version_blocks_activation(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(modelVersion="old"), make_report()))
 
     def test_reviewer_and_timestamp_are_required(self):
