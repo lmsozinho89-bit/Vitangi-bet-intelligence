@@ -1,17 +1,30 @@
+import hashlib
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 
+def current_backtest():
+    return json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
+
+
+def fingerprint(data):
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW", schema_version=2):
+    source = current_backtest()
     return {
         "schemaVersion": schema_version,
         "reportProvenance": {
             "modelVersion": MODEL_VERSION,
-            "sourceSha256": "a" * 64,
-            "holdoutCutoff": "2026-07-27",
-            "historyFixtures": 2224,
+            "sourceSha256": fingerprint(source),
+            "method": source["method"],
+            "holdoutCutoff": source["recentChronologicalHoldout"]["cutoff"],
+            "historyFixtures": source["historyFixtures"],
         },
         "leagueAssessments": {"82::Bundesliga": {
             "leagueId": 82, "markets": {"over_1_5": {"status": status}}}},
@@ -34,6 +47,25 @@ class MarketActivationTests(unittest.TestCase):
 
     def test_current_report_schema_and_provenance_are_accepted(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
+
+    def test_report_hash_must_match_current_backtest_artifact(self):
+        report = make_report()
+        report["reportProvenance"]["sourceSha256"] = "a" * 64
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
+
+    def test_missing_or_unreadable_backtest_artifact_fails_closed(self):
+        report = make_report()
+        self.assertFalse(market_is_approved(
+            "over_1_5", 82, make_activation(), report, backtest_path="missing-backtest.json"
+        ))
+
+    def test_report_source_metadata_must_match_backtest(self):
+        report = make_report()
+        report["reportProvenance"]["historyFixtures"] += 1
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
+        report = make_report()
+        report["reportProvenance"]["holdoutCutoff"] = "1900-01-01"
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
 
     def test_legacy_report_schema_fails_closed(self):
         self.assertFalse(market_is_approved(
