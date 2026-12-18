@@ -18,7 +18,7 @@ REVIEW_ELIGIBLE = "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
 def load_json(path):
     try:
         return json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
 
 
