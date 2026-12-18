@@ -16,6 +16,12 @@ class HistoryWindowFallbackTests(unittest.TestCase):
             "https://api.sportmonks.test/fixtures", code, "provider error", {}, None
         )
 
+    def test_requested_window_smaller_than_fallback_is_rejected_before_fetch(self):
+        fetch = Mock(return_value=[])
+        with self.assertRaises(ValueError):
+            fetch_history_with_fallback(fetch, self.today, self.end, 365, 730)
+        fetch.assert_not_called()
+
     def test_four_year_window_is_used_when_provider_accepts_it(self):
         fetch = Mock(return_value=[{"id": 1}])
         rows, effective = fetch_history_with_fallback(
