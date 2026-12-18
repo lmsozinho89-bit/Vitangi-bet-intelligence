@@ -7,8 +7,10 @@ from zoneinfo import ZoneInfo
 
 try:
     from scripts.history_window import fetch_history_with_fallback
+    from scripts.league_scope import filter_registered_fixtures
 except ModuleNotFoundError:  # Direct execution as `python scripts/refresh_fixtures.py`.
     from history_window import fetch_history_with_fallback
+    from league_scope import filter_registered_fixtures
 
 STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
@@ -251,6 +253,9 @@ except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDe
     league_audit_error = f"{type(exc).__name__}: {exc}"
     print(f"League availability audit unavailable ({league_audit_error}); continuing with leagues returned by fixtures.")
 items = [m for raw in all_items if (m := normalize(raw)) and m.get("id") is not None]
+# Fail closed: only the six explicitly registered competitions may enter
+# upcoming fixtures, completed history, enrichment, backtests, or predictions.
+items = filter_registered_fixtures(items)
 items = sorted({m["id"]:m for m in items}.values(), key=lambda m:m.get("timestamp") or 0)
 history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get("homeGoals"),int) and isinstance(m.get("awayGoals"),int)]
 upcoming = [m for m in items if m.get("date") and start_date.isoformat() <= m["date"][:10] <= end_date.isoformat() and m.get("status") not in FINISHED]
