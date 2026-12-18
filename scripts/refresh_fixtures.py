@@ -69,7 +69,7 @@ DEFAULT_HISTORY_LOOKBACK_DAYS = 1460
 FALLBACK_HISTORY_LOOKBACK_DAYS = 730
 HISTORY_LOOKBACK_DAYS = int(os.environ.get("HISTORY_LOOKBACK_DAYS", str(DEFAULT_HISTORY_LOOKBACK_DAYS)))
 if not FALLBACK_HISTORY_LOOKBACK_DAYS <= HISTORY_LOOKBACK_DAYS <= 1460:
-    raise ValueError("HISTORY_LOOKBACK_DAYS must be between 365 and 1460 days.")
+    raise ValueError("HISTORY_LOOKBACK_DAYS must be between 730 and 1460 days.")
 start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + timedelta(days=14)
 BASE = "https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
