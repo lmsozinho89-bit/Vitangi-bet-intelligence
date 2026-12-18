@@ -2,6 +2,7 @@
 """Fail-closed, league- and market-specific production activation checks."""
 from datetime import datetime
 from pathlib import Path
+import hashlib
 import json
 import re
 
@@ -12,6 +13,7 @@ APPROVABLE_MARKETS = {
     "home_team_to_score", "away_team_to_score",
 }
 REVIEW_ELIGIBLE = "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+BACKTEST_ARTIFACT_PATH = Path("data/backtest.json")
 
 
 def load_json(path):
@@ -22,20 +24,48 @@ def load_json(path):
 
 
 def _has_current_report_provenance(report, model_version):
+    """Verify the approval report against the exact current backtest artifact."""
     provenance = report.get("reportProvenance")
     if not isinstance(provenance, dict):
         return False
     fingerprint = provenance.get("sourceSha256")
     if not isinstance(fingerprint, str) or re.fullmatch(r"[0-9a-f]{64}", fingerprint) is None:
         return False
-    if provenance.get("modelVersion") != model_version:
+    if provenance.get("sourceArtifact") != "data/backtest.json":
         return False
-    if not isinstance(provenance.get("holdoutCutoff"), str) or not provenance["holdoutCutoff"].strip():
+    if provenance.get("modelVersion") != model_version:
         return False
     fixtures = provenance.get("historyFixtures")
     if isinstance(fixtures, bool) or not isinstance(fixtures, int) or fixtures <= 0:
         return False
-    return True
+
+    try:
+        backtest = json.loads(BACKTEST_ARTIFACT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(backtest, dict) or backtest.get("modelVersion") != model_version:
+        return False
+    recent = backtest.get("recentChronologicalHoldout")
+    if not isinstance(recent, dict):
+        return False
+    cutoff = recent.get("cutoff")
+    if not isinstance(cutoff, str) or not cutoff.strip():
+        return False
+    if provenance.get("holdoutCutoff") != cutoff:
+        return False
+    if report.get("holdoutCutoff") != cutoff:
+        return False
+    if backtest.get("historyFixtures") != fixtures or report.get("historyFixtures") != fixtures:
+        return False
+
+    # Match model_approval.py's canonical JSON encoding, not the file's
+    # formatting, so whitespace changes do not invalidate an otherwise
+    # identical source artifact while any data change does.
+    canonical_backtest = json.dumps(
+        backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    current_fingerprint = hashlib.sha256(canonical_backtest).hexdigest()
+    return fingerprint == current_fingerprint
 
 
 def market_is_approved(market, league_id, activation, approval_report, model_version=MODEL_VERSION):
