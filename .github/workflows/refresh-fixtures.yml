@@ -43,7 +43,7 @@ jobs:
         id: refresh
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
-          HISTORY_LOOKBACK_DAYS: "730"
+          HISTORY_LOOKBACK_DAYS: "1460"
         run: python scripts/refresh_fixtures.py
       - name: Run chronological model backtest and fit calibration
         if: steps.refresh.outputs.rate_limited != 'true'
