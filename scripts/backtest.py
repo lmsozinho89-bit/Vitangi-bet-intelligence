@@ -1065,8 +1065,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             )
             candidate_reports.append({
                 "candidate": candidate_id,
-                "poissonWeight": candidate["poissonWeight"],
-                "priorMatches": candidate["priorMatches"],
+                **{key: candidate[key] for key in ("poissonWeight", "priorMatches", "pooling", "logitPoolWeight") if key in candidate},
                 "eligible": eligible,
                 "foldCount": len(fold_results),
                 "positiveBrierFolds": positive_brier,
