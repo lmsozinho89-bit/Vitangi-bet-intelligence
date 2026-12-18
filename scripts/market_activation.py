@@ -77,8 +77,17 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
         # Side-specific approval uses only that side's own chronological evidence.
         return (side_rows.get(market) or {}).get("status") == REVIEW_ELIGIBLE
     status = ((leagues[0].get("markets") or {}).get(market) or {}).get("status")
-    # Aggregate Team-to-Score requires both sides: the report generator only
-    # marks this market eligible when home AND away independently pass.
+    # Aggregate Team-to-Score requires both sides. Cross-check the nested
+    # side evidence instead of trusting a potentially inconsistent summary.
+    if market == "team_to_score":
+        return (
+            status == REVIEW_ELIGIBLE
+            and side_assessment.get("allSidesEligible") is True
+            and all(
+                (side_rows.get(side) or {}).get("status") == REVIEW_ELIGIBLE
+                for side in ("home_team_to_score", "away_team_to_score")
+            )
+        )
     return status == REVIEW_ELIGIBLE
 
 
