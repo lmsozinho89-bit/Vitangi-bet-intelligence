@@ -40,6 +40,15 @@ def _has_current_report_provenance(report, model_version, backtest_path="data/ba
     ).encode("utf-8")
     if not isinstance(source, dict) or hashlib.sha256(canonical_source).hexdigest() != fingerprint:
         return False
+    # Bind every provenance identity field to the producer contract and
+    # requested model version; otherwise a valid source hash could be paired
+    # with a report that falsely claims another generator or artifact.
+    if provenance.get("generator") != "scripts/model_approval.py":
+        return False
+    if provenance.get("sourceArtifact") != "data/backtest.json":
+        return False
+    if provenance.get("modelVersion") != model_version:
+        return False
     if source.get("modelVersion") != model_version:
         return False
     if provenance.get("historyFixtures") != source.get("historyFixtures"):
