@@ -69,6 +69,30 @@ class MarketActivationTests(unittest.TestCase):
             "over_1_5", 82, make_activation(), report, changed_backtest
         ))
 
+    def test_wrong_provenance_generator_fails_closed(self):
+        report = make_report()
+        report["reportProvenance"]["generator"] = "untrusted/generator.py"
+        self.assertFalse(market_is_approved(
+            "over_1_5", 82, make_activation(), report, make_backtest()
+        ))
+
+    def test_malformed_fingerprint_fails_closed(self):
+        for fingerprint in ("A" * 64, "g" * 64, "short"):
+            with self.subTest(fingerprint=fingerprint):
+                report = make_report()
+                report["reportProvenance"]["sourceSha256"] = fingerprint
+                self.assertFalse(market_is_approved(
+                    "over_1_5", 82, make_activation(), report, make_backtest()
+                ))
+
+    def test_malformed_holdout_date_fails_closed(self):
+        backtest = make_backtest()
+        backtest["recentChronologicalHoldout"]["cutoff"] = "not-a-date"
+        report = make_report(backtest=backtest)
+        self.assertFalse(market_is_approved(
+            "over_1_5", 82, make_activation(), report, backtest
+        ))
+
     def test_backtest_model_version_must_match(self):
         backtest = make_backtest()
         report = make_report(backtest=backtest)
