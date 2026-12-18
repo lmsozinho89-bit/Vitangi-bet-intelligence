@@ -750,13 +750,23 @@ def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100
             continue
         fit_pairs = [(probability, outcome) for _, probability, outcome in fit_dated]
         scaler = _fit_platt_scaler(fit_pairs) if strength is not None else None
+        if strength is not None and scaler is None:
+            # The outer-training selection chose Platt calibration. Falling
+            # back to raw probabilities in just one OOF fold would mix two
+            # probability scales in the training threshold cohort and could
+            # make its selection counts incomparable with calibrated holdout.
+            fold_reports.append({
+                "fitObservations": len(fit_dated),
+                "validationObservations": len(validation_dated),
+                "calibrationSelection": "SELECTED_PLATT_FIT_UNAVAILABLE",
+                "selectedStrength": float(strength),
+                "calibratorApplied": False,
+                "rowsIncluded": False,
+            })
+            continue
         if scaler is not None:
             scaler["strength"] = float(strength)
-        method = (
-            "SELECTED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None
-            else "IDENTITY_SELECTED" if strength is None
-            else "IDENTITY_FIT_UNAVAILABLE"
-        )
+        method = "SELECTED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_SELECTED"
         pairs = [(probability, outcome) for _, probability, outcome in validation_dated]
         calibrated_pairs = _apply_platt_scaler(pairs, scaler) if scaler is not None else pairs
         calibrated_rows.extend(
@@ -769,6 +779,7 @@ def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100
             "calibrationSelection": method,
             "selectedStrength": float(strength) if strength is not None else None,
             "calibratorApplied": scaler is not None,
+            "rowsIncluded": True,
         })
     if not calibrated_rows:
         return [], fold_reports or [{
