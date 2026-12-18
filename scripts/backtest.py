@@ -40,6 +40,9 @@ HOME_SCORING_CHALLENGERS = (
     {"id": "poisson_65_35_prior2", "poissonWeight": 0.65, "priorMatches": 2},
     {"id": "poisson_65_35_prior8", "poissonWeight": 0.65, "priorMatches": 8},
     {"id": "venue_posterior_only_prior4", "poissonWeight": 0.00, "priorMatches": 4},
+    # Log-odds pooling is structurally different from the linear blend grid.
+    # It is diagnostic only and is evaluated on the same chronological folds.
+    {"id": "logit_pool_50_50_prior4", "pooling": "logit", "logitPoolWeight": 0.50, "priorMatches": 4},
 )
 HOME_SCORING_BASELINE_ID = "current_65_35_prior4"
 
@@ -831,12 +834,23 @@ def _home_scoring_candidate_probabilities(prediction):
         elif posterior is None:
             probability = poisson
         else:
-            weight = float(candidate["poissonWeight"])
             candidate_prior = float(candidate["priorMatches"])
             candidate_posterior = (
                 scored_count + candidate_prior * league_rate
             ) / (sample_count + candidate_prior)
-            probability = weight * poisson + (1 - weight) * candidate_posterior
+            if candidate.get("pooling") == "logit":
+                epsilon = 1e-9
+                poisson_clamped = min(1 - epsilon, max(epsilon, poisson))
+                posterior_clamped = min(1 - epsilon, max(epsilon, candidate_posterior))
+                weight = float(candidate["logitPoolWeight"])
+                pooled_log_odds = (
+                    weight * math.log(poisson_clamped / (1 - poisson_clamped))
+                    + (1 - weight) * math.log(posterior_clamped / (1 - posterior_clamped))
+                )
+                probability = 1 / (1 + math.exp(-pooled_log_odds))
+            else:
+                weight = float(candidate["poissonWeight"])
+                probability = weight * poisson + (1 - weight) * candidate_posterior
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             return {}
         probabilities[candidate_id] = probability
@@ -1211,7 +1225,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
         "method": "Predeclared Poisson/venue blend grid; three non-overlapping rolling-origin inner folds; one untouched final 20% outer holdout",
         "baselineCandidate": HOME_SCORING_BASELINE_ID,
         "candidateGrid": [
-            {key: candidate[key] for key in ("id", "poissonWeight", "priorMatches")}
+            {key: candidate[key] for key in ("id", "poissonWeight", "priorMatches", "pooling", "logitPoolWeight") if key in candidate}
             for candidate in HOME_SCORING_CHALLENGERS
         ],
         "trainingObservations": len(training_rows),
