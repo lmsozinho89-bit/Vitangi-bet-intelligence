@@ -153,14 +153,33 @@ def _shrunk_average(values, prior_mean, prior_matches=4):
     return (sum(values) + prior_matches * prior_mean) / (len(values) + prior_matches)
 
 
-def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4):
-    """Blend goal-model probability with a venue-specific, league-shrunk scoring rate."""
+def _scoring_probability_components(poisson_probability, matches, league_rate, prior_matches=4, sample_source="venue_sample"):
+    """Return exact scoring blend inputs; never infer counts from rounded rates."""
+    poisson = max(0.0, min(1.0, float(poisson_probability)))
     if not matches:
-        return max(0.0, min(1.0, poisson_probability))
-    league_prior = 0.5 if league_rate is None else max(0.05, min(0.95, league_rate))
+        return {
+            "poissonProbability": poisson, "sampleCount": 0, "scoredCount": 0,
+            "leaguePriorRate": None, "priorMatches": float(prior_matches),
+            "venuePosterior": None, "rawProbability": poisson,
+            "sampleSource": "poisson_fallback",
+        }
+    league_prior = 0.5 if league_rate is None else max(0.05, min(0.95, float(league_rate)))
     scored = sum(goals_for > 0 for goals_for, _, _ in matches)
     posterior = (scored + prior_matches * league_prior) / (len(matches) + prior_matches)
-    return max(0.0, min(1.0, 0.65 * poisson_probability + 0.35 * posterior))
+    raw = max(0.0, min(1.0, 0.65 * poisson + 0.35 * posterior))
+    return {
+        "poissonProbability": poisson, "sampleCount": len(matches),
+        "scoredCount": scored, "leaguePriorRate": league_prior,
+        "priorMatches": float(prior_matches), "venuePosterior": posterior,
+        "rawProbability": raw, "sampleSource": sample_source,
+    }
+
+
+def _scoring_probability(poisson_probability, matches, league_rate, prior_matches=4):
+    """Blend goal-model probability with a venue-specific, league-shrunk scoring rate."""
+    return _scoring_probability_components(
+        poisson_probability, matches, league_rate, prior_matches
+    )["rawProbability"]
 
 
 def poisson_probabilities(lam):
@@ -288,12 +307,14 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     away_scoring_sample = away_away or away_form
     poisson_home_score = 1 - hp[0]
     poisson_away_score = 1 - ap[0]
-    home_team_to_score = _scoring_probability(
-        poisson_home_score, home_scoring_sample, league.get("homeScoringRate")
+    home_scoring_evidence = _scoring_probability_components(
+        poisson_home_score, home_scoring_sample, league.get("homeScoringRate"), sample_source=("venue_sample" if home_at_home else "overall_form_fallback")
     )
-    away_team_to_score = _scoring_probability(
-        poisson_away_score, away_scoring_sample, league.get("awayScoringRate")
+    away_scoring_evidence = _scoring_probability_components(
+        poisson_away_score, away_scoring_sample, league.get("awayScoringRate"), sample_source=("venue_sample" if away_away else "overall_form_fallback")
     )
+    home_team_to_score = home_scoring_evidence["rawProbability"]
+    away_team_to_score = away_scoring_evidence["rawProbability"]
     p_home_blank = 1 - home_team_to_score
     p_away_blank = 1 - away_team_to_score
     # Either Team to Score: at least one of the two teams scores one or more goals.
@@ -451,6 +472,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         },
         "teamScoringModel": {
             "method": "League-relative attack/defence Poisson with four-match venue shrinkage; team scoring blends Poisson and venue rates",
+            "homeScoringEvidence": home_scoring_evidence,
+            "awayScoringEvidence": away_scoring_evidence,
             "leaguePriorSource": league_prior_source,
             "leagueHomeGoalsAverage": round(league_home_avg, 3),
             "leagueAwayGoalsAverage": round(league_away_avg, 3),

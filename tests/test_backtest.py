@@ -7,6 +7,49 @@ from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calib
 
 class BacktestTests(unittest.TestCase):
 
+    def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        comparison = _paired_home_scoring_threshold_comparison([
+            (0.90, 0.60, 1),
+            (0.60, 0.90, 0),
+            (0.40, 0.50, 1),
+        ])
+        # The third fixture is excluded because neither model selected it.
+        # The first two are both scored by both models on the same cohort.
+        self.assertEqual(comparison["observations"], 2)
+        self.assertAlmostEqual(comparison["baselineBrierScore"], 0.185)
+        self.assertAlmostEqual(comparison["challengerBrierScore"], 0.485)
+        self.assertAlmostEqual(comparison["brierImprovement"], -0.3)
+
+    def test_home_scoring_threshold_comparison_is_empty_when_no_model_selects(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        comparison = _paired_home_scoring_threshold_comparison([
+            (0.60, 0.69, 1),
+            (0.55, 0.65, 0),
+        ])
+        self.assertEqual(comparison["observations"], 0)
+        self.assertIsNone(comparison["brierImprovement"])
+
+    def test_home_scoring_threshold_comparison_rejects_invalid_rows_fail_closed(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        invalid_rows = [
+            [(float("nan"), 0.90, 1)],
+            [(0.90, float("inf"), 1)],
+            [(1.01, 0.90, 1)],
+            [(0.90, 0.80, 2)],
+            [(0.90, 0.80, True)],
+            [(0.90, 0.80)],
+        ]
+        for rows in invalid_rows:
+            with self.subTest(rows=rows):
+                with self.assertRaises(ValueError):
+                    _paired_home_scoring_threshold_comparison(rows)
+
+
+
     def test_league_with_insufficient_history_remains_in_approval_denominator(self):
         from scripts.model_approval import build_approval_report
 
@@ -51,6 +94,104 @@ class BacktestTests(unittest.TestCase):
         result = _equal_frequency_calibration([(0.7, 1), (0.6, 0)], bins=10)
         self.assertEqual(len(result["bins"]), 2)
         self.assertEqual(sum(item["observations"] for item in result["bins"]), 2)
+
+    def test_oof_threshold_training_respects_identity_calibration_selection(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=None)
+        self.assertEqual(len(oof_rows), 100)
+        self.assertEqual(
+            [(date, probability, outcome) for date, probability, outcome in oof_rows],
+            [(date, probability, outcome) for date, probability, outcome in dated[100:]],
+        )
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(fold["calibrationSelection"] == "IDENTITY_SELECTED" for fold in folds))
+        self.assertTrue(all(fold["selectedStrength"] is None for fold in folds))
+        self.assertTrue(all(fold["calibratorApplied"] is False for fold in folds))
+
+    def test_oof_threshold_training_excludes_fold_when_selected_platt_fit_unavailable(self):
+        from unittest.mock import patch
+
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        with patch("scripts.backtest._fit_platt_scaler", return_value=None):
+            oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=0.25)
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(
+            fold["calibrationSelection"] == "SELECTED_PLATT_FIT_UNAVAILABLE"
+            and fold["rowsIncluded"] is False
+            and fold["calibratorApplied"] is False
+            for fold in folds
+        ))
+
+    def test_oof_threshold_training_uses_selected_platt_strength(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=0.25)
+        self.assertEqual(len(oof_rows), 100)
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(
+            fold["calibrationSelection"] == "SELECTED_STRENGTH_TRAINING_ONLY_PLATT"
+            for fold in folds
+        ))
+        self.assertTrue(all(fold["selectedStrength"] == 0.25 for fold in folds))
+        self.assertTrue(all(fold["calibratorApplied"] is True for fold in folds))
+
+    def test_oof_threshold_training_fails_closed_without_enough_distinct_dates(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day % 4), 0.82, day % 2)
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=None)
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(len(folds), 1)
+        self.assertEqual(folds[0]["calibrationSelection"], "INSUFFICIENT_DISTINCT_DATES")
+
+    def test_oof_threshold_training_fails_closed_when_folds_are_too_small(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day), 0.82, day % 2)
+            for day in range(40)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(
+            dated, strength=None, minimum_training=100, minimum_validation=30
+        )
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(folds, [{
+            "calibrationSelection": "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+            "calibratorApplied": False,
+        }])
+
+    def test_oof_threshold_training_rejects_invalid_calibration_strength(self):
+        start = datetime(2026, 1, 1)
+        dated = [(start + timedelta(days=day), 0.75, day % 2) for day in range(10)]
+        for invalid in (True, 0, -0.1, 1.1, float("nan"), "0.5"):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    _rolling_oof_calibrated_rows(dated, strength=invalid)
 
     def test_market_threshold_is_applied_after_training_only_calibration(self):
         start = datetime(2026, 1, 1)
@@ -206,8 +347,15 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 2)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawTrainingSelections"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawHoldoutSelections"], 2)
-        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
+        # Raw threshold counts remain visible, but ten dates cannot satisfy
+        # the minimum chronological OOF fold sizes. In-sample rows must not be
+        # substituted for independent training threshold evidence.
+        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 0)
         self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
+        self.assertEqual(
+            result["thresholdSelectionHoldout"]["calibrationMethod"]["trainingOofFolds"][0]["calibrationSelection"],
+            "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+        )
         sensitivity = result["thresholdSensitivity"]
         self.assertEqual([item["threshold"] for item in sensitivity],
                          [0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85])
@@ -390,24 +538,37 @@ class BacktestTests(unittest.TestCase):
         )
 
         prediction = {
-            "sample": {"home_at_home": 5, "home_all": 8},
+            "sample": {"home_at_home": 0, "home_all": 8},
             "teamScoringModel": {
+                "homeScoringEvidence": {
+                    "poissonProbability": 0.8,
+                    "sampleCount": 5,
+                    "scoredCount": 4,
+                    "leaguePriorRate": 0.7,
+                    "priorMatches": 4.0,
+                    "venuePosterior": (4 + 4 * 0.7) / 9,
+                    "rawProbability": 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9),
+                    "sampleSource": "overall_form_fallback",
+                },
+                # Rounded legacy fields must never be used to reconstruct evidence.
                 "homePoissonProbability": 0.8,
                 "homeVenueScoringRate": 0.8,
             },
             "leagueBaseline": {"homeScoringRate": 0.7},
-            "markets": {
-                "home_team_to_score": {"rawProbability": 0.7844},
-            },
+            "markets": {"home_team_to_score": {"rawProbability": 0.7844}},
         }
         probabilities = _home_scoring_candidate_probabilities(prediction)
-        posterior = (4 + 4 * 0.7) / (5 + 4)
-        reconstructed = 0.65 * 0.8 + 0.35 * posterior
-        self.assertAlmostEqual(
-            probabilities[HOME_SCORING_BASELINE_ID], 0.7844, places=4
-        )
-        self.assertAlmostEqual(reconstructed, 0.7844, places=4)
+        exact_baseline = 0.65 * 0.8 + 0.35 * ((4 + 4 * 0.7) / 9)
+        self.assertAlmostEqual(probabilities[HOME_SCORING_BASELINE_ID], exact_baseline)
+        posterior = (4 + 4 * 0.7) / 9
+        expected_logit_pool = 1 / (1 + __import__("math").exp(-0.5 * (
+            __import__("math").log(0.8 / 0.2)
+            + __import__("math").log(posterior / (1 - posterior))
+        )))
+        self.assertAlmostEqual(probabilities["logit_pool_50_50_prior4"], expected_logit_pool)
         self.assertTrue(all(0 <= value <= 1 for value in probabilities.values()))
+        prediction["teamScoringModel"]["homeScoringEvidence"]["scoredCount"] = 5
+        self.assertEqual(_home_scoring_candidate_probabilities(prediction), {})
 
     def test_home_scoring_challenger_uses_inner_folds_then_one_outer_holdout(self):
         from scripts.backtest import _compare_home_scoring_challengers, _chronological_cutoff
@@ -416,15 +577,25 @@ class BacktestTests(unittest.TestCase):
         rows = []
         for day in range(60):
             for index in range(100):
-                outcome = int(index % (4 if day < 48 else 5) != 0)
+                # Two stable risk groups create genuine discrimination:
+                # the first 40 fixtures score at 95%, the remaining 60 at 75%.
+                # The challenger is calibrated within each group and beats the
+                # training-only global base-rate benchmark on every time window.
+                high_risk_group = index < 40
+                outcome = int(
+                    index < 38 if high_risk_group
+                    else index - 40 < 45
+                )
+                poisson_probability = 0.95 if high_risk_group else 0.75
                 probabilities = {
-                    "current_65_35_prior4": 0.70,
-                    "poisson_only": 0.78,
-                    "poisson_80_20_prior4": 0.70,
-                    "poisson_50_50_prior4": 0.70,
-                    "poisson_65_35_prior2": 0.70,
-                    "poisson_65_35_prior8": 0.70,
-                    "venue_posterior_only_prior4": 0.70,
+                    "current_65_35_prior4": 0.83,
+                    "poisson_only": poisson_probability,
+                    "poisson_80_20_prior4": 0.83,
+                    "poisson_50_50_prior4": 0.83,
+                    "poisson_65_35_prior2": 0.83,
+                    "poisson_65_35_prior8": 0.83,
+                    "venue_posterior_only_prior4": 0.83,
+                    "logit_pool_50_50_prior4": 0.83,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
@@ -433,10 +604,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(report["selectedCandidate"], "poisson_only")
         self.assertEqual(report["innerFoldCount"], 3)
         self.assertFalse(report["outerHoldoutUsedForSelection"])
-        self.assertEqual(
-            report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED",
-            msg=f"Selected candidate failed outer-holdout confirmation: {report['outerHoldout']}",
-        )
+        self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertEqual(report["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
         self.assertGreater(
             report["outerHoldout"]["improvements"]["thresholdBrierImprovement"], 0
@@ -461,6 +629,7 @@ class BacktestTests(unittest.TestCase):
                     "poisson_65_35_prior2": 0.70,
                     "poisson_65_35_prior8": 0.70,
                     "venue_posterior_only_prior4": 0.70,
+                    "logit_pool_50_50_prior4": 0.70,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
@@ -490,6 +659,7 @@ class BacktestTests(unittest.TestCase):
                     "poisson_65_35_prior2": 0.70,
                     "poisson_65_35_prior8": 0.70,
                     "venue_posterior_only_prior4": 0.70,
+                    "logit_pool_50_50_prior4": 0.70,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)

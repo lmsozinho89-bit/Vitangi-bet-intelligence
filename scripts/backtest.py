@@ -13,9 +13,11 @@ from pathlib import Path
 try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
+    from .home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
+    from home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -40,6 +42,9 @@ HOME_SCORING_CHALLENGERS = (
     {"id": "poisson_65_35_prior2", "poissonWeight": 0.65, "priorMatches": 2},
     {"id": "poisson_65_35_prior8", "poissonWeight": 0.65, "priorMatches": 8},
     {"id": "venue_posterior_only_prior4", "poissonWeight": 0.00, "priorMatches": 4},
+    # Log-odds pooling is structurally different from the linear blend grid.
+    # It is diagnostic only and is evaluated on the same chronological folds.
+    {"id": "logit_pool_50_50_prior4", "pooling": "logit", "logitPoolWeight": 0.50, "priorMatches": 4},
 )
 HOME_SCORING_BASELINE_ID = "current_65_35_prior4"
 
@@ -709,12 +714,26 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
         "outerHoldoutUsedForSelection": False,
     }
 
-def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_validation=30):
-    """Create training-only calibrated probabilities for threshold sample counts."""
+def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100, minimum_validation=30):
+    """Create training-only OOF probabilities using the already-selected calibration strength.
+
+    A missing strength means the outer-training validation selected identity;
+    in that case OOF rows must remain raw rather than silently applying a
+    separate, unvalidated full-strength Platt transform.
+    """
     ordered = sorted(dated_rows, key=lambda row: row[0])
+    if strength is not None and (
+        isinstance(strength, bool) or not isinstance(strength, (int, float))
+        or not math.isfinite(strength) or not 0 < strength <= 1
+    ):
+        raise ValueError("OOF calibration strength must be None or a finite value in (0, 1].")
     distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
     if len(distinct_dates) < 5:
-        return list(ordered), []
+        return [], [{
+            "calibrationSelection": "INSUFFICIENT_DISTINCT_DATES",
+            "distinctDates": len(distinct_dates),
+            "calibratorApplied": False,
+        }]
     fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
     calibrated_rows, fold_reports = [], []
     date_count = len(distinct_dates)
@@ -732,10 +751,24 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
         if len(fit_dated) < minimum_training or len(validation_dated) < minimum_validation:
             continue
         fit_pairs = [(probability, outcome) for _, probability, outcome in fit_dated]
-        scaler = _fit_platt_scaler(fit_pairs)
+        scaler = _fit_platt_scaler(fit_pairs) if strength is not None else None
+        if strength is not None and scaler is None:
+            # The outer-training selection chose Platt calibration. Falling
+            # back to raw probabilities in just one OOF fold would mix two
+            # probability scales in the training threshold cohort and could
+            # make its selection counts incomparable with calibrated holdout.
+            fold_reports.append({
+                "fitObservations": len(fit_dated),
+                "validationObservations": len(validation_dated),
+                "calibrationSelection": "SELECTED_PLATT_FIT_UNAVAILABLE",
+                "selectedStrength": float(strength),
+                "calibratorApplied": False,
+                "rowsIncluded": False,
+            })
+            continue
         if scaler is not None:
-            scaler["strength"] = 1.0  # Predeclared OOF strength; no validation-label tuning.
-        method = "FIXED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_FIT_UNAVAILABLE"
+            scaler["strength"] = float(strength)
+        method = "SELECTED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_SELECTED"
         pairs = [(probability, outcome) for _, probability, outcome in validation_dated]
         calibrated_pairs = _apply_platt_scaler(pairs, scaler) if scaler is not None else pairs
         calibrated_rows.extend(
@@ -746,75 +779,117 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
             "fitObservations": len(fit_dated),
             "validationObservations": len(validation_dated),
             "calibrationSelection": method,
+            "selectedStrength": float(strength) if strength is not None else None,
             "calibratorApplied": scaler is not None,
+            "rowsIncluded": True,
         })
     if not calibrated_rows:
-        return list(ordered), fold_reports
+        return [], fold_reports or [{
+            "calibrationSelection": "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+            "calibratorApplied": False,
+        }]
     return sorted(calibrated_rows, key=lambda row: row[0]), fold_reports
 
 
 
 
 def _home_scoring_candidate_probabilities(prediction):
-    """Reconstruct predeclared Home-to-Score blend challengers from model inputs."""
+    """Build Home-to-Score challengers only from exact engine-emitted evidence.
+
+    Rounded dashboard/sample fields are deliberately not accepted: if exact
+    counts or raw probabilities are absent, the row is excluded fail-closed.
+    """
     if not isinstance(prediction, dict):
         return {}
     model = prediction.get("teamScoringModel")
-    sample = prediction.get("sample")
-    league = prediction.get("leagueBaseline")
-    markets = prediction.get("markets")
-    if not all(isinstance(value, dict) for value in (model, sample, league, markets)):
+    if not isinstance(model, dict):
         return {}
-    entry = markets.get("home_team_to_score")
-    if not isinstance(entry, dict):
+    evidence = model.get("homeScoringEvidence")
+    if not isinstance(evidence, dict):
         return {}
-    baseline = entry.get("rawProbability")
-    poisson = model.get("homePoissonProbability")
-    venue_rate = model.get("homeVenueScoringRate")
-    sample_count = sample.get("home_at_home") or sample.get("home_all")
-    league_rate = league.get("homeScoringRate")
-    for value in (baseline, poisson, venue_rate):
+    poisson = evidence.get("poissonProbability")
+    sample_count = evidence.get("sampleCount")
+    scored_count = evidence.get("scoredCount")
+    league_rate = evidence.get("leaguePriorRate")
+    prior_matches = evidence.get("priorMatches")
+    baseline = evidence.get("rawProbability")
+    sample_source = evidence.get("sampleSource")
+    numeric_values = (poisson, baseline, prior_matches)
+    if any(
+        isinstance(value, bool) or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        for value in numeric_values
+    ):
+        return {}
+    if not 0 <= poisson <= 1 or not 0 <= baseline <= 1 or prior_matches != 4.0:
+        return {}
+    if sample_source == "poisson_fallback":
         if (
-            isinstance(value, bool) or not isinstance(value, (int, float))
-            or not math.isfinite(value) or not 0 <= value <= 1
+            isinstance(sample_count, bool) or not isinstance(sample_count, int)
+            or sample_count != 0
+            or isinstance(scored_count, bool) or not isinstance(scored_count, int)
+            or scored_count != 0 or league_rate is not None
+            or evidence.get("venuePosterior") is not None
         ):
             return {}
-    if (
-        isinstance(sample_count, bool) or not isinstance(sample_count, int)
-        or sample_count <= 0
-    ):
+        posterior = None
+    elif sample_source in ("venue_sample", "overall_form_fallback"):
+        if (
+            isinstance(sample_count, bool) or not isinstance(sample_count, int)
+            or sample_count <= 0
+            or isinstance(scored_count, bool) or not isinstance(scored_count, int)
+            or not 0 <= scored_count <= sample_count
+            or isinstance(league_rate, bool) or not isinstance(league_rate, (int, float))
+            or not math.isfinite(league_rate) or not 0.05 <= league_rate <= 0.95
+        ):
+            return {}
+        posterior = (scored_count + prior_matches * league_rate) / (sample_count + prior_matches)
+        reported_posterior = evidence.get("venuePosterior")
+        if (
+            isinstance(reported_posterior, bool)
+            or not isinstance(reported_posterior, (int, float))
+            or not math.isfinite(reported_posterior)
+            or not math.isclose(reported_posterior, posterior, rel_tol=0.0, abs_tol=1e-12)
+        ):
+            return {}
+    else:
         return {}
-    if league_rate is None:
-        league_rate = 0.5
-    if (
-        isinstance(league_rate, bool) or not isinstance(league_rate, (int, float))
-        or not math.isfinite(league_rate)
-    ):
-        return {}
-    league_rate = max(0.05, min(0.95, float(league_rate)))
-    # The engine exposes the venue rate rounded to four decimals. With at
-    # most eight recent observations, rounding recovers the exact integer
-    # success count and avoids treating the displayed rate as raw observations.
-    successes = int(round(float(venue_rate) * sample_count))
-    if not 0 <= successes <= sample_count:
+
+    expected_baseline = (
+        poisson if posterior is None
+        else 0.65 * poisson + 0.35 * posterior
+    )
+    if not math.isclose(baseline, expected_baseline, rel_tol=0.0, abs_tol=1e-12):
         return {}
     probabilities = {}
     for candidate in HOME_SCORING_CHALLENGERS:
         candidate_id = candidate["id"]
         if candidate_id == HOME_SCORING_BASELINE_ID:
-            probability = float(baseline)
+            probability = baseline
+        elif posterior is None:
+            probability = poisson
         else:
-            prior_matches = float(candidate["priorMatches"])
-            posterior = (
-                successes + prior_matches * league_rate
-            ) / (sample_count + prior_matches)
-            weight = float(candidate["poissonWeight"])
-            probability = weight * float(poisson) + (1 - weight) * posterior
+            candidate_prior = float(candidate["priorMatches"])
+            candidate_posterior = (
+                scored_count + candidate_prior * league_rate
+            ) / (sample_count + candidate_prior)
+            if candidate.get("pooling") == "logit":
+                epsilon = 1e-9
+                poisson_clamped = min(1 - epsilon, max(epsilon, poisson))
+                posterior_clamped = min(1 - epsilon, max(epsilon, candidate_posterior))
+                weight = float(candidate["logitPoolWeight"])
+                pooled_log_odds = (
+                    weight * math.log(poisson_clamped / (1 - poisson_clamped))
+                    + (1 - weight) * math.log(posterior_clamped / (1 - posterior_clamped))
+                )
+                probability = 1 / (1 + math.exp(-pooled_log_odds))
+            else:
+                weight = float(candidate["poissonWeight"])
+                probability = weight * poisson + (1 - weight) * candidate_posterior
         if not math.isfinite(probability) or not 0 <= probability <= 1:
             return {}
         probabilities[candidate_id] = probability
     return probabilities
-
 
 def _home_scoring_candidate_rows(dated_rows, candidate_id):
     return [
@@ -837,6 +912,53 @@ def _home_scoring_fold_metrics(rows):
         ) if rows else None,
         "logLoss": round(_binary_log_loss(rows), 6) if rows else None,
         "thresholdSelections": _summarize_threshold(threshold_rows),
+    }
+
+
+def _paired_home_scoring_threshold_comparison(rows):
+    """Compare baseline and challenger Brier scores on the identical union of picks.
+
+    A fixture enters the comparison cohort when either model crosses the
+    predeclared threshold. Both probabilities are then scored on that same
+    fixture set; separate selection summaries retain each model's own picks.
+    """
+    threshold = THRESHOLDS["home_team_to_score"]
+    validated_rows = []
+    for row in rows:
+        if not isinstance(row, (tuple, list)) or len(row) != 3:
+            raise ValueError("Home scoring comparison rows must contain baseline, challenger, outcome.")
+        baseline, challenger, outcome = row
+        probabilities = (baseline, challenger)
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or not 0 <= value <= 1
+            for value in probabilities
+        ):
+            raise ValueError("Home scoring comparison probabilities must be finite values in [0, 1].")
+        if isinstance(outcome, bool) or not isinstance(outcome, int) or outcome not in (0, 1):
+            raise ValueError("Home scoring comparison outcomes must be integer 0 or 1.")
+        validated_rows.append((baseline, challenger, outcome))
+    cohort = [
+        (baseline, challenger, outcome)
+        for baseline, challenger, outcome in validated_rows
+        if baseline >= threshold or challenger >= threshold
+    ]
+    if not cohort:
+        return {
+            "observations": 0,
+            "baselineBrierScore": None,
+            "challengerBrierScore": None,
+            "brierImprovement": None,
+        }
+    baseline_brier = sum((baseline - outcome) ** 2 for baseline, _, outcome in cohort) / len(cohort)
+    challenger_brier = sum((challenger - outcome) ** 2 for _, challenger, outcome in cohort) / len(cohort)
+    return {
+        "observations": len(cohort),
+        "baselineBrierScore": round(baseline_brier, 6),
+        "challengerBrierScore": round(challenger_brier, 6),
+        "brierImprovement": round(baseline_brier - challenger_brier, 6),
     }
 
 
@@ -907,14 +1029,18 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 challenger_metrics = _home_scoring_fold_metrics(challenger_rows)
                 baseline_threshold = baseline_metrics["thresholdSelections"]
                 challenger_threshold = challenger_metrics["thresholdSelections"]
+                paired_threshold = _paired_home_scoring_threshold_comparison([
+                    (baseline_probability, challenger_probability, outcome)
+                    for (baseline_probability, outcome), (challenger_probability, _)
+                    in zip(baseline_rows, challenger_rows)
+                ])
                 threshold_comparable = (
                     baseline_threshold["observations"] >= minimum_threshold_validation
                     and challenger_threshold["observations"] >= minimum_threshold_validation
+                    and paired_threshold["observations"] >= minimum_threshold_validation
                 )
                 threshold_brier_improvement = (
-                    round(
-                        baseline_threshold["brierScore"] - challenger_threshold["brierScore"], 6
-                    )
+                    paired_threshold["brierImprovement"]
                     if threshold_comparable else None
                 )
                 fold_results.append({
@@ -936,6 +1062,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                     "baselineThresholdHitRate": baseline_threshold["hitRate"],
                     "challengerThresholdHitRate": challenger_threshold["hitRate"],
                     "thresholdBrierImprovement": threshold_brier_improvement,
+                    "thresholdComparisonObservations": paired_threshold["observations"],
                     "thresholdComparisonAvailable": threshold_comparable,
                 })
             brier_improvements = [fold["brierImprovement"] for fold in fold_results]
@@ -973,8 +1100,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             )
             candidate_reports.append({
                 "candidate": candidate_id,
-                "poissonWeight": candidate["poissonWeight"],
-                "priorMatches": candidate["priorMatches"],
+                **{key: candidate[key] for key in ("poissonWeight", "priorMatches", "pooling", "logitPoolWeight") if key in candidate},
                 "eligible": eligible,
                 "foldCount": len(fold_results),
                 "positiveBrierFolds": positive_brier,
@@ -1045,6 +1171,13 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             if row[0] >= THRESHOLDS["home_team_to_score"]
         ]
         candidate_threshold_summary = _summarize_threshold(candidate_threshold_holdout)
+        paired_threshold_holdout = _paired_home_scoring_threshold_comparison([
+            (probabilities[HOME_SCORING_BASELINE_ID], probabilities[selected_id], outcome)
+            for _, probabilities, outcome in outer_rows
+            if isinstance(probabilities, dict)
+            and HOME_SCORING_BASELINE_ID in probabilities
+            and selected_id in probabilities
+        ])
         candidate_diagnostics = _calibration_diagnostics(
             candidate_holdout, reference_rate=training_rate
         )
@@ -1075,10 +1208,12 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 baseline_all_holdout["logLoss"] - candidate_diagnostics["logLoss"], 6
             ) if baseline_all_holdout["logLoss"] is not None
             and candidate_diagnostics["logLoss"] is not None else None,
-            "thresholdBrierImprovement": round(
-                baseline_threshold_holdout["brierScore"] - candidate_threshold_summary["brierScore"], 6
-            ) if baseline_threshold_holdout["brierScore"] is not None
-            and candidate_threshold_summary["brierScore"] is not None else None,
+            "thresholdBrierImprovement": paired_threshold_holdout["brierImprovement"]
+            if (
+                paired_threshold_holdout["observations"] >= 100
+                and baseline_threshold_holdout["observations"] >= 100
+                and candidate_threshold_summary["observations"] >= 100
+            ) else None,
             "thresholdHitRateChange": round(
                 candidate_threshold_summary["hitRate"] - baseline_threshold_holdout["hitRate"], 6
             ) if candidate_threshold_summary["hitRate"] is not None
@@ -1097,6 +1232,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
             and improvements["logLossImprovement"] > 0
             and improvements["thresholdBrierImprovement"] is not None
             and improvements["thresholdBrierImprovement"] > 0
+            and paired_threshold_holdout["observations"] >= 100
             and candidate_threshold_calibration_review["status"] == "PASS_FOR_MANUAL_REVIEW"
         )
         outer_report.update({
@@ -1109,6 +1245,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                 "thresholdCalibrationReview": candidate_threshold_calibration_review,
             },
             "improvements": improvements,
+            "pairedThresholdComparison": paired_threshold_holdout,
             "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
         })
 
@@ -1122,7 +1259,7 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
         "method": "Predeclared Poisson/venue blend grid; three non-overlapping rolling-origin inner folds; one untouched final 20% outer holdout",
         "baselineCandidate": HOME_SCORING_BASELINE_ID,
         "candidateGrid": [
-            {key: candidate[key] for key in ("id", "poissonWeight", "priorMatches")}
+            {key: candidate[key] for key in ("id", "poissonWeight", "priorMatches", "pooling", "logitPoolWeight") if key in candidate}
             for candidate in HOME_SCORING_CHALLENGERS
         ],
         "trainingObservations": len(training_rows),
@@ -1145,7 +1282,10 @@ def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, mar
     cutoff = _calendar_date(cutoff) if cutoff is not None else None
     training_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) < cutoff]
     holdout_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) >= cutoff]
-    oof_training, fold_reports = _rolling_oof_calibrated_rows(training_dated)
+    selected_strength = scaler.get("strength") if isinstance(scaler, dict) else None
+    oof_training, fold_reports = _rolling_oof_calibrated_rows(
+        training_dated, strength=selected_strength
+    )
     training_pairs = [(p, y) for _, p, y in oof_training]
     holdout_pairs = [(p, y) for _, p, y in holdout_dated]
     calibrated_holdout = _apply_platt_scaler(holdout_pairs, scaler) if scaler is not None else holdout_pairs
@@ -1416,6 +1556,7 @@ def evaluate(history):
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
     home_scoring_dated_samples = []
+    home_scoring_feature_dated_samples = []
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1439,9 +1580,16 @@ def evaluate(history):
         actual_outcomes = outcomes(actual)
         home_candidate_probabilities = _home_scoring_candidate_probabilities(prediction)
         if home_candidate_probabilities:
+            home_outcome = int(actual["homeGoals"] >= 1)
             home_scoring_dated_samples.append((
-                when, home_candidate_probabilities, int(actual["homeGoals"] >= 1)
+                when, home_candidate_probabilities, home_outcome
             ))
+            feature_vector = extract_home_scoring_features(prediction)
+            baseline_probability = home_candidate_probabilities.get(HOME_SCORING_BASELINE_ID)
+            if feature_vector is not None and baseline_probability is not None:
+                home_scoring_feature_dated_samples.append((
+                    when, feature_vector, float(baseline_probability), home_outcome
+                ))
         prediction_markets = dict(prediction.get("markets", {}))
         prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
         baseline_markets = dict(baseline_prediction.get("markets", {}))
@@ -1584,6 +1732,9 @@ def evaluate(history):
             if market == "home_team_to_score":
                 diagnostics["modelChallenger"] = _compare_home_scoring_challengers(
                     home_scoring_dated_samples, holdout_cutoff
+                )
+                diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
+                    home_scoring_feature_dated_samples, holdout_cutoff
                 )
             if market in ("home_team_to_score", "away_team_to_score"):
                 diagnostics["calibrationChallenger"]["market"] = market
