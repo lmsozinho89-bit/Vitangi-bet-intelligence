@@ -1,0 +1,130 @@
+name: VITANGI real-history exact-provenance validation
+
+on:
+  pull_request:
+    paths:
+      - "scripts/backtest.py"
+      - "scripts/probability_engine.py"
+      - "scripts/model_approval.py"
+      - "scripts/market_activation.py"
+      - "data/history.json"
+      - ".github/workflows/home-score-exact-provenance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vbi-home-score-exact-provenance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  real-history-exact-provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out exact candidate revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild chronological backtest from stored real match history
+        run: python scripts/backtest.py
+      - name: Rebuild approval readiness report from that exact backtest
+        run: python scripts/model_approval.py
+      - name: Verify untouched holdout and artifact provenance
+        env:
+          CHECKED_OUT_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          backtest_path = Path("data/backtest.json")
+          approval_path = Path("data/model_approval.json")
+          history_path = Path("data/history.json")
+          for path in (backtest_path, approval_path, history_path):
+              assert path.is_file() and path.stat().st_size > 0, f"Missing/empty evidence input: {path}"
+
+          backtest = json.loads(backtest_path.read_text(encoding="utf-8"))
+          approval = json.loads(approval_path.read_text(encoding="utf-8"))
+          assert isinstance(backtest, dict) and isinstance(approval, dict)
+
+          canonical_backtest = json.dumps(
+              backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+          ).encode("utf-8")
+          backtest_sha256 = hashlib.sha256(canonical_backtest).hexdigest()
+          history_sha256 = hashlib.sha256(history_path.read_bytes()).hexdigest()
+          approval_sha256 = hashlib.sha256(approval_path.read_bytes()).hexdigest()
+
+          recent = backtest.get("recentChronologicalHoldout")
+          assert isinstance(recent, dict), "Missing chronological holdout"
+          markets = recent.get("markets")
+          assert isinstance(markets, dict), "Missing chronological market evidence"
+          home = markets.get("home_team_to_score")
+          assert isinstance(home, dict), "Missing Home Team-to-Score evidence"
+          challenger = home.get("modelChallenger")
+          assert isinstance(challenger, dict), "Missing Home scoring challenger report"
+          assert challenger.get("innerFoldCount") == 3, challenger
+          assert challenger.get("outerHoldoutUsedForSelection") is False, challenger
+          assert challenger.get("activationAllowed") is False, challenger
+          assert challenger.get("trainingObservations", 0) >= 100, challenger
+          assert challenger.get("outerHoldoutObservations", 0) >= 100, challenger
+          assert challenger.get("status") in {
+              "NO_ROBUST_CANDIDATE",
+              "CANDIDATE_SURVIVED_OUTER_HOLDOUT",
+              "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
+          }, challenger
+
+          provenance = approval.get("reportProvenance")
+          assert approval.get("schemaVersion") == 2, approval.get("schemaVersion")
+          assert approval.get("modelApproval") == "NOT_APPROVED", approval.get("modelApproval")
+          assert approval.get("activationAllowed") is False, approval.get("activationAllowed")
+          assert isinstance(provenance, dict), "Missing approval report provenance"
+          assert provenance.get("sourceArtifact") == "data/backtest.json", provenance
+          assert provenance.get("sourceSha256") == backtest_sha256, "Approval report does not fingerprint this backtest"
+          assert provenance.get("modelVersion") == backtest.get("modelVersion")
+          assert provenance.get("historyFixtures") == backtest.get("historyFixtures")
+          assert provenance.get("holdoutCutoff") == recent.get("cutoff")
+          assert approval.get("historyFixtures") == backtest.get("historyFixtures")
+          assert approval.get("holdoutCutoff") == recent.get("cutoff")
+
+          sides = approval.get("teamToScoreSideAssessments", {}).get("sides", {})
+          home_side = sides.get("home_team_to_score", {})
+          away_side = sides.get("away_team_to_score", {})
+          summary = {
+              "checkedOutCommit": os.environ["CHECKED_OUT_COMMIT"],
+              "modelVersion": backtest.get("modelVersion"),
+              "historyFixtures": backtest.get("historyFixtures"),
+              "holdoutCutoff": recent.get("cutoff"),
+              "historySha256": history_sha256,
+              "backtestCanonicalSha256": backtest_sha256,
+              "approvalReportFileSha256": approval_sha256,
+              "homeChallengerStatus": challenger.get("status"),
+              "homeTrainingObservations": challenger.get("trainingObservations"),
+              "homeOuterHoldoutObservations": challenger.get("outerHoldoutObservations"),
+              "outerHoldoutUsedForSelection": challenger.get("outerHoldoutUsedForSelection"),
+              "homeTeamToScoreReadiness": home_side.get("status"),
+              "awayTeamToScoreReadiness": away_side.get("status"),
+              "modelApproval": approval.get("modelApproval"),
+              "activationAllowed": approval.get("activationAllowed"),
+              "decision": approval.get("decision"),
+          }
+          output = Path("artifacts/vitangi-home-score-evidence-summary.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
+      - name: Preserve exact reproducibility evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-home-score-exact-provenance
+          path: |
+            data/backtest.json
+            data/model_approval.json
+            artifacts/vitangi-home-score-evidence-summary.json
+          if-no-files-found: error
+          retention-days: 30
