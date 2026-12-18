@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
+class BTTSDiagnosticTests(unittest.TestCase):
     def test_btts_diagnostic_challenger_uses_matched_chronological_folds_and_untouched_holdout(self):
         from scripts.backtest import _btts_diagnostic_challenger
 
