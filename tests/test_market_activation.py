@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from scripts.market_activation import MODEL_VERSION, market_is_approved
+from scripts.market_activation import MODEL_VERSION, load_json, market_is_approved
 
 
 def current_backtest():
@@ -46,6 +46,12 @@ class MarketActivationTests(unittest.TestCase):
         config = json.loads(Path("data/market_activation.json").read_text(encoding="utf-8"))
         self.assertEqual(config["modelVersion"], MODEL_VERSION)
         self.assertEqual(config["approvedMarkets"], [])
+
+    def test_invalid_utf8_activation_artifact_loads_as_closed_empty_state(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "activation.json"
+            path.write_bytes(bytes([255, 254]))
+            self.assertEqual(load_json(path), {})
 
     def test_current_report_schema_and_provenance_are_accepted(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
