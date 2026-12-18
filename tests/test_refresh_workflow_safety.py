@@ -13,10 +13,14 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
         self.assertIn("DEFAULT_HISTORY_LOOKBACK_DAYS = 1460", source)
         self.assertIn("FALLBACK_HISTORY_LOOKBACK_DAYS = 730", source)
-        self.assertIn("exc.code != 403", source)
-        self.assertIn("fetch_fixture_window(start_date, end_date)", source)
+        self.assertIn("fetch_history_with_fallback(", source)
+        helper = Path("scripts/history_window.py").read_text(encoding="utf-8")
+        self.assertIn("exc.code != 403", helper)
+        self.assertIn("fetch_fixture_window,", source)
         self.assertIn('HISTORY_LOOKBACK_DAYS: "1460"', workflow)
         self.assertIn("timedelta(days=99)", source)
+        self.assertIn('"requestedLookbackDays": HISTORY_LOOKBACK_DAYS', source)
+        self.assertIn('"completedFixturesByLeague":', source)
 
 
 
