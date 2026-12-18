@@ -5,10 +5,14 @@ REGISTERED_LEAGUE_IDS = frozenset({82, 271, 1659, 8, 501, 513})
 
 def is_registered_league(league_id):
     """Accept only an exact registered numeric league identifier."""
-    try:
-        return int(league_id) in REGISTERED_LEAGUE_IDS and str(league_id).strip() not in {"", "None"}
-    except (TypeError, ValueError):
+    if isinstance(league_id, bool):
         return False
+    if isinstance(league_id, int):
+        return league_id in REGISTERED_LEAGUE_IDS
+    if isinstance(league_id, str):
+        value = league_id.strip()
+        return value.isdecimal() and int(value) in REGISTERED_LEAGUE_IDS
+    return False
 
 
 def filter_registered_fixtures(fixtures):
