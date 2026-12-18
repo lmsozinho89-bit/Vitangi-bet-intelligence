@@ -347,8 +347,15 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 2)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawTrainingSelections"], 8)
         self.assertEqual(result["thresholdSelectionHoldout"]["rawHoldoutSelections"], 2)
-        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 8)
+        # Raw threshold counts remain visible, but ten dates cannot satisfy
+        # the minimum chronological OOF fold sizes. In-sample rows must not be
+        # substituted for independent training threshold evidence.
+        self.assertEqual(result["thresholdSelectionHoldout"]["trainingObservations"], 0)
         self.assertEqual(result["thresholdSelectionHoldout"]["observations"], 2)
+        self.assertEqual(
+            result["thresholdSelectionHoldout"]["calibrationMethod"]["trainingOofFolds"][0]["calibrationSelection"],
+            "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+        )
         sensitivity = result["thresholdSensitivity"]
         self.assertEqual([item["threshold"] for item in sensitivity],
                          [0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85])
