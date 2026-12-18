@@ -136,6 +136,32 @@ class BacktestTests(unittest.TestCase):
         self.assertTrue(all(fold["selectedStrength"] == 0.25 for fold in folds))
         self.assertTrue(all(fold["calibratorApplied"] is True for fold in folds))
 
+    def test_oof_threshold_training_fails_closed_without_enough_distinct_dates(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day % 4), 0.82, day % 2)
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=None)
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(len(folds), 1)
+        self.assertEqual(folds[0]["calibrationSelection"], "INSUFFICIENT_DISTINCT_DATES")
+
+    def test_oof_threshold_training_fails_closed_when_folds_are_too_small(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (start + timedelta(days=day), 0.82, day % 2)
+            for day in range(40)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(
+            dated, strength=None, minimum_training=100, minimum_validation=30
+        )
+        self.assertEqual(oof_rows, [])
+        self.assertEqual(folds, [{
+            "calibrationSelection": "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+            "calibratorApplied": False,
+        }])
+
     def test_oof_threshold_training_rejects_invalid_calibration_strength(self):
         start = datetime(2026, 1, 1)
         dated = [(start + timedelta(days=day), 0.75, day % 2) for day in range(10)]
