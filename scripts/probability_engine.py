@@ -206,7 +206,7 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, backtest_artifact=None):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -400,7 +400,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         probability, calibration_applied = _calibrate_probability(raw_probability, scaler)
         threshold_met = probability >= threshold
         approval_market = market
-        model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
+        model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {}, backtest_artifact or {})
         qualified = threshold_met and model_validated
         entry = {
             "probability": round(probability, 4),
@@ -508,16 +508,12 @@ def main():
     enrichment_path = Path("data/enrichment.json")
     enrichment_rows = json.loads(enrichment_path.read_text(encoding="utf-8")).get("fixtures", []) if enrichment_path.exists() else []
     enrichment_by_id = {str(row.get("fixtureId")): row for row in enrichment_rows if row.get("fixtureId") is not None}
-    activation, approval_report = load_activation_state()
-    calibration_path = Path("data/backtest.json")
-    calibration_report = {}
-    if calibration_path.exists():
-        try:
-            candidate_report = json.loads(calibration_path.read_text(encoding="utf-8"))
-            if candidate_report.get("modelVersion") == MODEL_VERSION:
-                calibration_report = candidate_report
-        except (OSError, json.JSONDecodeError):
-            calibration_report = {}
+    activation, approval_report, backtest_artifact = load_activation_state()
+    calibration_report = (
+        backtest_artifact
+        if isinstance(backtest_artifact, dict) and backtest_artifact.get("modelVersion") == MODEL_VERSION
+        else {}
+    )
     results = []
     for fixture in fixtures:
         # Provider status can be stale between scheduled refreshes. Also enforce
@@ -531,7 +527,7 @@ def main():
                 "country": fixture.get("country"),
                 "home": fixture.get("home"),
                 "away": fixture.get("away"),
-                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id"))), activation=activation, approval_report=approval_report, calibration_report=calibration_report),
+                **estimate_fixture(fixture, history, enrichment_by_id.get(str(fixture.get("id"))), activation=activation, approval_report=approval_report, calibration_report=calibration_report, backtest_artifact=backtest_artifact),
             })
     output = {
         "source": "VBI experimental Poisson model",

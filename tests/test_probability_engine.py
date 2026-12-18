@@ -444,5 +444,40 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=12,
         )
 
+
+    def test_prediction_engine_passes_exact_backtest_to_approval_gate(self):
+        backtest = {"modelVersion": MODEL_VERSION, "artifact": "exact"}
+        observed = []
+
+        def approval_gate(*args, **kwargs):
+            observed.append(args)
+            return False
+
+        with patch("scripts.probability_engine.market_is_approved", side_effect=approval_gate):
+            estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                activation={}, approval_report={}, backtest_artifact=backtest,
+            )
+
+        self.assertTrue(observed)
+        self.assertTrue(all(call[4] is backtest for call in observed))
+
+    def test_prediction_engine_passes_empty_artifact_when_backtest_is_missing(self):
+        observed = []
+
+        def approval_gate(*args, **kwargs):
+            observed.append(args)
+            return False
+
+        with patch("scripts.probability_engine.market_is_approved", side_effect=approval_gate):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                activation={}, approval_report={}, backtest_artifact=None,
+            )
+
+        self.assertTrue(observed)
+        self.assertTrue(all(call[4] == {} for call in observed))
+        self.assertTrue(all(not market["modelValidated"] for market in result["markets"].values()))
+
 if __name__ == "__main__":
     unittest.main()
