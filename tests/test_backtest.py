@@ -466,17 +466,24 @@ class BacktestTests(unittest.TestCase):
         rows = []
         for day in range(60):
             for index in range(100):
-                # The selected Poisson-only challenger is exactly calibrated
-                # on both inner folds and the untouched outer holdout.
-                outcome = int(index < 90)
+                # Two stable risk groups create genuine discrimination:
+                # the first 40 fixtures score at 95%, the remaining 60 at 75%.
+                # The challenger is calibrated within each group and beats the
+                # training-only global base-rate benchmark on every time window.
+                high_risk_group = index < 40
+                outcome = int(
+                    index < 38 if high_risk_group
+                    else index - 40 < 45
+                )
+                poisson_probability = 0.95 if high_risk_group else 0.75
                 probabilities = {
-                    "current_65_35_prior4": 0.80,
-                    "poisson_only": 0.90,
-                    "poisson_80_20_prior4": 0.80,
-                    "poisson_50_50_prior4": 0.80,
-                    "poisson_65_35_prior2": 0.80,
-                    "poisson_65_35_prior8": 0.80,
-                    "venue_posterior_only_prior4": 0.80,
+                    "current_65_35_prior4": 0.83,
+                    "poisson_only": poisson_probability,
+                    "poisson_80_20_prior4": 0.83,
+                    "poisson_50_50_prior4": 0.83,
+                    "poisson_65_35_prior2": 0.83,
+                    "poisson_65_35_prior8": 0.83,
+                    "venue_posterior_only_prior4": 0.83,
                 }
                 rows.append((start + timedelta(days=day), probabilities, outcome))
         cutoff = _chronological_cutoff(row[0] for row in rows)
