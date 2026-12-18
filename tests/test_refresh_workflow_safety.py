@@ -32,6 +32,14 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("for fixture in select_enrichment_fixtures(upcoming, ENRICHMENT_FIXTURE_LIMIT):", source)
         self.assertNotIn(')[:4]:', source)
 
+    def test_refresh_pipeline_enforces_the_fixed_registered_league_allowlist(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        scope = Path("scripts/league_scope.py").read_text(encoding="utf-8")
+        self.assertIn("from scripts.league_scope import filter_registered_fixtures", source)
+        self.assertIn("items = filter_registered_fixtures(items)", source)
+        self.assertIn("REGISTERED_LEAGUE_IDS = frozenset({82, 271, 1659, 8, 501, 513})", scope)
+        self.assertIn("items = filter_registered_fixtures(items)", source)
+
     def test_refresh_script_compiles_without_executing_provider_requests(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         compile(source, "scripts/refresh_fixtures.py", "exec")
