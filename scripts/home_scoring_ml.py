@@ -5,6 +5,7 @@ It consumes only features already computed from each fixture's prior-only histor
 fits a regularised logistic model on earlier dates, and never activates a market.
 """
 import math
+from datetime import date, datetime
 
 FEATURE_KEYS = (
     "base_logit", "poisson_logit", "venue_posterior_logit",
@@ -25,6 +26,15 @@ def _number(value, default=0.0):
         return float(default)
     value = float(value)
     return value if math.isfinite(value) else float(default)
+
+
+def _calendar_day(value):
+    """Normalize date and datetime inputs to a comparable calendar date."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    return None
 
 
 def _logit(value):
@@ -155,9 +165,18 @@ def _metrics(rows):
 
 def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30):
     """Nested chronological evaluation with one untouched final holdout."""
+    cutoff = _calendar_day(outer_cutoff)
+    if cutoff is None:
+        return {
+            "model": MODEL_ID, "trainingObservations": 0, "outerHoldoutObservations": 0,
+            "innerFoldCount": 0, "innerFolds": [], "outerHoldoutUsedForSelection": False,
+            "selected": False, "outerHoldout": None, "activationAllowed": False,
+            "status": "INVALID_OUTER_CUTOFF",
+        }
     valid = []
-    for date, features, baseline_probability, outcome in dated_rows:
-        if (features is None or not isinstance(features, (list, tuple))
+    for when, features, baseline_probability, outcome in dated_rows:
+        day = _calendar_day(when)
+        if (day is None or features is None or not isinstance(features, (list, tuple))
                 or len(features) != len(FEATURE_KEYS)
                 or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in features)
                 or not isinstance(baseline_probability, (int, float))
@@ -166,10 +185,10 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
                 or not 0 <= baseline_probability <= 1
                 or outcome not in (0, 1) or isinstance(outcome, bool)):
             continue
-        valid.append((date, list(features), float(baseline_probability), int(outcome)))
+        valid.append((day, list(features), float(baseline_probability), int(outcome)))
     valid.sort(key=lambda row: row[0])
-    training = [row for row in valid if outer_cutoff is not None and row[0] < outer_cutoff]
-    holdout = [row for row in valid if outer_cutoff is not None and row[0] >= outer_cutoff]
+    training = [row for row in valid if row[0] < cutoff]
+    holdout = [row for row in valid if row[0] >= cutoff]
     dates = sorted({row[0] for row in training})
     fold_reports = []
     inner_candidate = []
