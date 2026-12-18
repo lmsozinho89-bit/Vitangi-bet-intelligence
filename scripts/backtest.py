@@ -727,7 +727,11 @@ def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100
         raise ValueError("OOF calibration strength must be None or a finite value in (0, 1].")
     distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
     if len(distinct_dates) < 5:
-        return list(ordered), []
+        return [], [{
+            "calibrationSelection": "INSUFFICIENT_DISTINCT_DATES",
+            "distinctDates": len(distinct_dates),
+            "calibratorApplied": False,
+        }]
     fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
     calibrated_rows, fold_reports = [], []
     date_count = len(distinct_dates)
@@ -767,7 +771,10 @@ def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100
             "calibratorApplied": scaler is not None,
         })
     if not calibrated_rows:
-        return list(ordered), fold_reports
+        return [], fold_reports or [{
+            "calibrationSelection": "INSUFFICIENT_OUT_OF_FOLD_VALIDATION",
+            "calibratorApplied": False,
+        }]
     return sorted(calibrated_rows, key=lambda row: row[0]), fold_reports
 
 
