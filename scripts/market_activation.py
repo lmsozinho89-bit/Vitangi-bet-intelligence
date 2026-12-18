@@ -5,6 +5,8 @@ from pathlib import Path
 import json
 
 MODEL_VERSION = "vbi-poisson-2026-12-14.2"
+APPROVAL_REPORT_SCHEMA_VERSION = 2
+
 
 def load_json(path):
     try:
@@ -12,13 +14,17 @@ def load_json(path):
     except (OSError, json.JSONDecodeError):
         return {}
 
+
 def market_is_approved(market, league_id, activation, approval_report, model_version=MODEL_VERSION):
     """Require explicit human approval and current league-specific holdout evidence."""
     if not isinstance(activation, dict) or not isinstance(approval_report, dict):
         return False
     if activation.get("schemaVersion") != 1 or activation.get("modelVersion") != model_version:
         return False
-    if approval_report.get("schemaVersion") != 1 or league_id is None:
+    # Keep the activation-config schema independent from the approval-report
+    # schema. The report generator currently emits schema v2; accepting v1
+    # here would silently reject every freshly generated approval report.
+    if approval_report.get("schemaVersion") != APPROVAL_REPORT_SCHEMA_VERSION or league_id is None:
         return False
     matches = [item for item in activation.get("approvedMarkets", [])
                if isinstance(item, dict) and item.get("market") == market
@@ -57,6 +63,7 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
         ):
             return False
     return True
+
 
 def load_activation_state(activation_path="data/market_activation.json",
                           report_path="data/model_approval.json"):
