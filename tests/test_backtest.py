@@ -32,6 +32,22 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(comparison["observations"], 0)
         self.assertIsNone(comparison["brierImprovement"])
 
+    def test_home_scoring_threshold_comparison_rejects_invalid_rows_fail_closed(self):
+        from scripts.backtest import _paired_home_scoring_threshold_comparison
+
+        invalid_rows = [
+            [(float("nan"), 0.90, 1)],
+            [(0.90, float("inf"), 1)],
+            [(1.01, 0.90, 1)],
+            [(0.90, 0.80, 2)],
+            [(0.90, 0.80, True)],
+            [(0.90, 0.80)],
+        ]
+        for rows in invalid_rows:
+            with self.subTest(rows=rows):
+                with self.assertRaises(ValueError):
+                    _paired_home_scoring_threshold_comparison(rows)
+
 
 
     def test_league_with_insufficient_history_remains_in_approval_denominator(self):
