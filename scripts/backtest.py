@@ -1227,10 +1227,11 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
 
 
 def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_validation=30):
-    """Compare predeclared BTTS team-form challenger on matched chronological cohorts.
+    """Compare predeclared BTTS challenger using matched chronological cohorts.
 
     The final 20% is evaluated once and never used to choose or tune the candidate.
-    This is diagnostic evidence only; it cannot change live probabilities or approval.
+    Inner and outer comparisons require both Brier and log-loss improvement.
+    Outer calibration must also be non-inferior within a declared tolerance.
     Rows are (date, production_probability, challenger_probability, outcome).
     """
     valid = []
@@ -1273,30 +1274,60 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         ]
         if len(fit) < minimum_training or len(validation) < minimum_validation:
             continue
-        baseline_brier = sum((r[1] - r[3]) ** 2 for r in validation) / len(validation)
-        challenger_brier = sum((r[2] - r[3]) ** 2 for r in validation) / len(validation)
+        baseline_rows = [(r[1], r[3]) for r in validation]
+        challenger_rows = [(r[2], r[3]) for r in validation]
+        baseline_brier = sum((p - y) ** 2 for p, y in baseline_rows) / len(baseline_rows)
+        challenger_brier = sum((p - y) ** 2 for p, y in challenger_rows) / len(challenger_rows)
+        baseline_log_loss = _binary_log_loss(baseline_rows)
+        challenger_log_loss = _binary_log_loss(challenger_rows)
         folds.append({
             "fitObservations": len(fit),
             "validationObservations": len(validation),
             "baselineBrier": round(baseline_brier, 6),
             "challengerBrier": round(challenger_brier, 6),
             "brierImprovement": round(baseline_brier - challenger_brier, 6),
+            "baselineLogLoss": round(baseline_log_loss, 6),
+            "challengerLogLoss": round(challenger_log_loss, 6),
+            "logLossImprovement": round(baseline_log_loss - challenger_log_loss, 6),
         })
     baseline_holdout = [(r[1], r[3]) for r in holdout]
     challenger_holdout = [(r[2], r[3]) for r in holdout]
-    baseline_rate = (
-        sum(r[3] for r in training) / len(training) if training else None
-    )
+    baseline_rate = sum(r[3] for r in training) / len(training) if training else None
     baseline_metrics = _calibration_diagnostics(baseline_holdout, reference_rate=baseline_rate)
     challenger_metrics = _calibration_diagnostics(challenger_holdout, reference_rate=baseline_rate)
+    brier_improvement = (
+        baseline_metrics["brierScore"] - challenger_metrics["brierScore"]
+        if baseline_metrics.get("brierScore") is not None
+        and challenger_metrics.get("brierScore") is not None else None
+    )
+    log_loss_improvement = (
+        baseline_metrics["logLoss"] - challenger_metrics["logLoss"]
+        if baseline_metrics.get("logLoss") is not None
+        and challenger_metrics.get("logLoss") is not None else None
+    )
+    calibration_tolerance = 0.02
+    calibration_fields = (
+        "absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
+        "equalFrequencyExpectedCalibrationError", "equalFrequencyMaximumCalibrationError",
+    )
+    calibration_non_inferior = all(
+        isinstance(baseline_metrics.get(key), (int, float))
+        and isinstance(challenger_metrics.get(key), (int, float))
+        and challenger_metrics[key] <= baseline_metrics[key] + calibration_tolerance
+        for key in calibration_fields
+    )
+    inner_brier_passes = sum(f["brierImprovement"] > 0 for f in folds)
+    inner_log_loss_passes = sum(f["logLossImprovement"] > 0 for f in folds)
     eligible = (
         len(folds) == 3
         and len(holdout) >= minimum_validation
-        and sum(f["brierImprovement"] > 0 for f in folds) >= 2
+        and inner_brier_passes >= 2
+        and inner_log_loss_passes >= 2
         and sum(f["brierImprovement"] for f in folds) / len(folds) > 0
-        and baseline_metrics.get("brierScore") is not None
-        and challenger_metrics.get("brierScore") is not None
-        and challenger_metrics["brierScore"] < baseline_metrics["brierScore"]
+        and sum(f["logLossImprovement"] for f in folds) / len(folds) > 0
+        and brier_improvement is not None and brier_improvement > 0
+        and log_loss_improvement is not None and log_loss_improvement > 0
+        and calibration_non_inferior
     )
     return {
         "status": "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER" if eligible
@@ -1309,21 +1340,22 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         "outerHoldoutCutoff": cutoff.isoformat(),
         "innerFoldCount": len(folds),
         "innerFolds": folds,
+        "innerSummary": {
+            "brierImprovingFolds": inner_brier_passes,
+            "logLossImprovingFolds": inner_log_loss_passes,
+        },
         "outerHoldout": {
             "baseline": baseline_metrics,
             "challenger": challenger_metrics,
-            "brierImprovement": (
-                round(baseline_metrics["brierScore"] - challenger_metrics["brierScore"], 6)
-                if baseline_metrics.get("brierScore") is not None
-                and challenger_metrics.get("brierScore") is not None else None
-            ),
+            "brierImprovement": round(brier_improvement, 6) if brier_improvement is not None else None,
+            "logLossImprovement": round(log_loss_improvement, 6) if log_loss_improvement is not None else None,
+            "calibrationTolerance": calibration_tolerance,
+            "calibrationNonInferior": calibration_non_inferior,
         },
         "outerHoldoutUsedForSelection": False,
         "activationAllowed": False,
-        "note": "Diagnostic only; candidate does not alter live probabilities, thresholds, market allocation, or approval.",
+        "note": "Diagnostic only; candidate must improve Brier and log loss on inner folds and untouched holdout, with calibration non-inferior. It does not alter live probabilities, thresholds, market allocation, or approval.",
     }
-
-
 def _threshold_for_market(market):
     return THRESHOLDS["home_team_to_score"] if market == "team_to_score" else THRESHOLDS[market]
 
