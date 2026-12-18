@@ -5,7 +5,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from scripts.history_window import fetch_history_with_fallback
+try:
+    from scripts.history_window import fetch_history_with_fallback
+except ModuleNotFoundError:  # Direct execution as `python scripts/refresh_fixtures.py`.
+    from history_window import fetch_history_with_fallback
 
 STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
