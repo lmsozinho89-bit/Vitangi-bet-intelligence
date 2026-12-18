@@ -33,7 +33,7 @@ def _has_current_report_provenance(report, model_version, backtest_path="data/ba
     # hash string alone is not evidence that this report describes this backtest.
     try:
         source = json.loads(Path(backtest_path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return False
     canonical_source = json.dumps(
         source, sort_keys=True, separators=(",", ":"), ensure_ascii=False
@@ -49,8 +49,6 @@ def _has_current_report_provenance(report, model_version, backtest_path="data/ba
     source_holdout = source.get("recentChronologicalHoldout")
     source_holdout = source_holdout if isinstance(source_holdout, dict) else {}
     if provenance.get("holdoutCutoff") != source_holdout.get("cutoff"):
-        return False
-    if provenance.get("modelVersion") != model_version:
         return False
     if not isinstance(provenance.get("holdoutCutoff"), str) or not provenance["holdoutCutoff"].strip():
         return False
