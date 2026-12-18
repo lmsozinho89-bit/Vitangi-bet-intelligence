@@ -712,9 +712,19 @@ def _compare_calibration_strengths(dated_training_rows, minimum_inner_training=1
         "outerHoldoutUsedForSelection": False,
     }
 
-def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_validation=30):
-    """Create training-only calibrated probabilities for threshold sample counts."""
+def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100, minimum_validation=30):
+    """Create training-only OOF probabilities using the already-selected calibration strength.
+
+    A missing strength means the outer-training validation selected identity;
+    in that case OOF rows must remain raw rather than silently applying a
+    separate, unvalidated full-strength Platt transform.
+    """
     ordered = sorted(dated_rows, key=lambda row: row[0])
+    if strength is not None and (
+        isinstance(strength, bool) or not isinstance(strength, (int, float))
+        or not math.isfinite(strength) or not 0 < strength <= 1
+    ):
+        raise ValueError("OOF calibration strength must be None or a finite value in (0, 1].")
     distinct_dates = sorted({_calendar_date(row[0]) for row in ordered})
     if len(distinct_dates) < 5:
         return list(ordered), []
@@ -735,10 +745,14 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
         if len(fit_dated) < minimum_training or len(validation_dated) < minimum_validation:
             continue
         fit_pairs = [(probability, outcome) for _, probability, outcome in fit_dated]
-        scaler = _fit_platt_scaler(fit_pairs)
+        scaler = _fit_platt_scaler(fit_pairs) if strength is not None else None
         if scaler is not None:
-            scaler["strength"] = 1.0  # Predeclared OOF strength; no validation-label tuning.
-        method = "FIXED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None else "IDENTITY_FIT_UNAVAILABLE"
+            scaler["strength"] = float(strength)
+        method = (
+            "SELECTED_STRENGTH_TRAINING_ONLY_PLATT" if scaler is not None
+            else "IDENTITY_SELECTED" if strength is None
+            else "IDENTITY_FIT_UNAVAILABLE"
+        )
         pairs = [(probability, outcome) for _, probability, outcome in validation_dated]
         calibrated_pairs = _apply_platt_scaler(pairs, scaler) if scaler is not None else pairs
         calibrated_rows.extend(
@@ -749,6 +763,7 @@ def _rolling_oof_calibrated_rows(dated_rows, minimum_training=100, minimum_valid
             "fitObservations": len(fit_dated),
             "validationObservations": len(validation_dated),
             "calibrationSelection": method,
+            "selectedStrength": float(strength) if strength is not None else None,
             "calibratorApplied": scaler is not None,
         })
     if not calibrated_rows:
@@ -1247,7 +1262,10 @@ def _calibrated_threshold_evidence(dated_rows, threshold_dated_rows, cutoff, mar
     cutoff = _calendar_date(cutoff) if cutoff is not None else None
     training_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) < cutoff]
     holdout_dated = [row for row in dated_rows if cutoff is not None and _calendar_date(row[0]) >= cutoff]
-    oof_training, fold_reports = _rolling_oof_calibrated_rows(training_dated)
+    selected_strength = scaler.get("strength") if isinstance(scaler, dict) else None
+    oof_training, fold_reports = _rolling_oof_calibrated_rows(
+        training_dated, strength=selected_strength
+    )
     training_pairs = [(p, y) for _, p, y in oof_training]
     holdout_pairs = [(p, y) for _, p, y in holdout_dated]
     calibrated_holdout = _apply_platt_scaler(holdout_pairs, scaler) if scaler is not None else holdout_pairs
