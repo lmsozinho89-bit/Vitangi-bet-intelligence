@@ -3,9 +3,11 @@ import unittest
 from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
-def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"):
-    return {"schemaVersion": 1, "leagueAssessments": {"82::Bundesliga": {
+
+def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW", schema_version=2):
+    return {"schemaVersion": schema_version, "leagueAssessments": {"82::Bundesliga": {
         "leagueId": 82, "markets": {"over_1_5": {"status": status}}}}}
+
 
 def make_activation(**overrides):
     item = {"market": "over_1_5", "leagueId": 82, "approved": True,
@@ -14,11 +16,20 @@ def make_activation(**overrides):
     item.update(overrides)
     return {"schemaVersion": 1, "modelVersion": MODEL_VERSION, "approvedMarkets": [item]}
 
+
 class MarketActivationTests(unittest.TestCase):
     def test_committed_activation_config_matches_current_model_version_and_stays_closed(self):
         config = json.loads(Path("data/market_activation.json").read_text(encoding="utf-8"))
         self.assertEqual(config["modelVersion"], MODEL_VERSION)
         self.assertEqual(config["approvedMarkets"], [])
+
+    def test_current_approval_report_schema_is_accepted(self):
+        self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
+
+    def test_legacy_approval_report_schema_fails_closed(self):
+        self.assertFalse(market_is_approved(
+            "over_1_5", 82, make_activation(), make_report(schema_version=1)
+        ))
 
     def test_team_to_score_activation_requires_at_least_one_side_evidence(self):
         report = make_report()
@@ -67,26 +78,31 @@ class MarketActivationTests(unittest.TestCase):
         activation["approvedMarkets"][0]["market"] = "away_team_to_score"
         self.assertFalse(market_is_approved("away_team_to_score", 82, activation, report))
 
-    def test_requires_explicit_approval_and_current_league_evidence(self):
-        self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
     def test_unapproved_market_stays_disabled(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(approved=False), make_report()))
+
     def test_missing_approval_stays_disabled(self):
         empty = {"schemaVersion": 1, "modelVersion": MODEL_VERSION, "approvedMarkets": []}
         self.assertFalse(market_is_approved("over_1_5", 82, empty, make_report()))
+
     def test_wrong_league_cannot_borrow_approval(self):
         self.assertFalse(market_is_approved("over_1_5", 8, make_activation(), make_report()))
+
     def test_weak_league_evidence_blocks_activation(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), make_report("NOT_READY")))
+
     def test_stale_model_version_blocks_activation(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(modelVersion="old"), make_report()))
+
     def test_reviewer_and_timestamp_are_required(self):
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(approvedBy=" "), make_report()))
         self.assertFalse(market_is_approved("over_1_5", 82, make_activation(approvedAt="bad-date"), make_report()))
+
     def test_duplicate_approval_records_fail_closed(self):
         data = make_activation()
         data["approvedMarkets"].append(dict(data["approvedMarkets"][0]))
         self.assertFalse(market_is_approved("over_1_5", 82, data, make_report()))
+
 
 if __name__ == "__main__":
     unittest.main()
