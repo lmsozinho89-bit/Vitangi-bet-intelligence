@@ -1,0 +1,84 @@
+name: VITANGI reproducible model evidence
+
+on:
+  pull_request:
+    paths:
+      - "scripts/backtest.py"
+      - "scripts/model_approval.py"
+      - "scripts/probability_engine.py"
+      - "data/history.json"
+      - ".github/workflows/model-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact pull request revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile model and approval code
+        run: python -m compileall -q scripts
+      - name: Regenerate walk-forward backtest and approval report
+        run: python scripts/backtest.py
+      - name: Verify exact challenger output and fail-closed provenance
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          backtest_path = Path("data/backtest.json")
+          approval_path = Path("data/model_approval.json")
+          backtest = json.loads(backtest_path.read_text(encoding="utf-8"))
+          approval = json.loads(approval_path.read_text(encoding="utf-8"))
+
+          holdout = backtest.get("recentChronologicalHoldout", {}).get("markets", {})
+          home = holdout.get("home_team_to_score", {})
+          challenger = home.get("modelChallenger")
+          assert isinstance(challenger, dict), (
+              "Regenerated Home Team-to-Score holdout is missing modelChallenger."
+          )
+          assert challenger.get("status"), "Home scoring challenger has no status."
+          assert challenger.get("outerHoldoutUsedForSelection") is False, (
+              "Challenger selection must not use the untouched outer holdout."
+          )
+
+          canonical = json.dumps(
+              backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+          ).encode("utf-8")
+          expected_hash = hashlib.sha256(canonical).hexdigest()
+          provenance = approval.get("reportProvenance", {})
+          assert provenance.get("sourceSha256") == expected_hash, (
+              "Approval report provenance does not match regenerated backtest."
+          )
+          assert approval.get("modelApproval") == "NOT_APPROVED", (
+              "Evidence regeneration must not approve the model."
+          )
+          assert approval.get("activationAllowed") is False, (
+              "Evidence regeneration must keep all activation gates closed."
+          )
+          print(json.dumps({
+              "homeChallengerStatus": challenger.get("status"),
+              "holdoutCutoff": backtest.get("recentChronologicalHoldout", {}).get("cutoff"),
+              "backtestSha256": expected_hash,
+              "approval": approval.get("modelApproval"),
+              "activationAllowed": approval.get("activationAllowed"),
+          }, indent=2))
+          PY
+      - name: Preserve regenerated evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-model-evidence-${{ github.sha }}
+          path: |
+            data/backtest.json
+            data/model_approval.json
+          if-no-files-found: error
+          retention-days: 14
