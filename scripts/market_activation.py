@@ -28,9 +28,17 @@ def _has_current_report_provenance(report, backtest, model_version):
     provenance = report.get("reportProvenance")
     if not isinstance(provenance, dict):
         return False
+    if provenance.get("generator") != "scripts/model_approval.py":
+        return False
     if provenance.get("sourceArtifact") != "data/backtest.json":
         return False
     if provenance.get("modelVersion") != model_version or backtest.get("modelVersion") != model_version:
+        return False
+    if not isinstance(backtest.get("method"), str) or not backtest["method"].strip():
+        return False
+    fingerprint = provenance.get("sourceSha256")
+    if (not isinstance(fingerprint, str) or len(fingerprint) != 64
+            or any(character not in "0123456789abcdef" for character in fingerprint)):
         return False
     canonical_backtest = json.dumps(
         backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
@@ -44,6 +52,10 @@ def _has_current_report_provenance(report, backtest, model_version):
     cutoff = recent.get("cutoff")
     fixtures = backtest.get("historyFixtures")
     if not isinstance(cutoff, str) or not cutoff.strip() or provenance.get("holdoutCutoff") != cutoff:
+        return False
+    try:
+        datetime.fromisoformat(cutoff)
+    except ValueError:
         return False
     if isinstance(fixtures, bool) or not isinstance(fixtures, int) or fixtures <= 0:
         return False
