@@ -26,7 +26,7 @@ class BacktestTests(unittest.TestCase):
         from scripts.backtest import _paired_home_scoring_threshold_comparison
 
         comparison = _paired_home_scoring_threshold_comparison([
-            (0.60, 0.70, 1),
+            (0.60, 0.69, 1),
             (0.55, 0.65, 0),
         ])
         self.assertEqual(comparison["observations"], 0)
@@ -466,10 +466,12 @@ class BacktestTests(unittest.TestCase):
         rows = []
         for day in range(60):
             for index in range(100):
-                outcome = int(index < (85 if day < 48 else 90))
+                # The selected Poisson-only challenger is exactly calibrated
+                # on both inner folds and the untouched outer holdout.
+                outcome = int(index < 90)
                 probabilities = {
                     "current_65_35_prior4": 0.80,
-                    "poisson_only": 0.85,
+                    "poisson_only": 0.90,
                     "poisson_80_20_prior4": 0.80,
                     "poisson_50_50_prior4": 0.80,
                     "poisson_65_35_prior2": 0.80,
