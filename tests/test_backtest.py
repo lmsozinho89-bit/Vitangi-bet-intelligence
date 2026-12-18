@@ -95,6 +95,55 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(len(result["bins"]), 2)
         self.assertEqual(sum(item["observations"] for item in result["bins"]), 2)
 
+    def test_oof_threshold_training_respects_identity_calibration_selection(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=None)
+        self.assertEqual(len(oof_rows), 100)
+        self.assertEqual(
+            [(date, probability, outcome) for date, probability, outcome in oof_rows],
+            [(date, probability, outcome) for date, probability, outcome in dated[100:]],
+        )
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(fold["calibrationSelection"] == "IDENTITY_SELECTED" for fold in folds))
+        self.assertTrue(all(fold["selectedStrength"] is None for fold in folds))
+        self.assertTrue(all(fold["calibratorApplied"] is False for fold in folds))
+
+    def test_oof_threshold_training_uses_selected_platt_strength(self):
+        start = datetime(2026, 1, 1)
+        dated = [
+            (
+                start + timedelta(days=day),
+                0.62 + (day % 7) * 0.035,
+                1 if day % 3 else 0,
+            )
+            for day in range(200)
+        ]
+        oof_rows, folds = _rolling_oof_calibrated_rows(dated, strength=0.25)
+        self.assertEqual(len(oof_rows), 100)
+        self.assertEqual(len(folds), 3)
+        self.assertTrue(all(
+            fold["calibrationSelection"] == "SELECTED_STRENGTH_TRAINING_ONLY_PLATT"
+            for fold in folds
+        ))
+        self.assertTrue(all(fold["selectedStrength"] == 0.25 for fold in folds))
+        self.assertTrue(all(fold["calibratorApplied"] is True for fold in folds))
+
+    def test_oof_threshold_training_rejects_invalid_calibration_strength(self):
+        start = datetime(2026, 1, 1)
+        dated = [(start + timedelta(days=day), 0.75, day % 2) for day in range(10)]
+        for invalid in (True, 0, -0.1, 1.1, float("nan"), "0.5"):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    _rolling_oof_calibrated_rows(dated, strength=invalid)
+
     def test_market_threshold_is_applied_after_training_only_calibration(self):
         start = datetime(2026, 1, 1)
         dated = [
