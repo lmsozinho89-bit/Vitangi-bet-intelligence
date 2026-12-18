@@ -1,0 +1,79 @@
+name: VITANGI real-history home scoring validation
+
+on:
+  pull_request:
+    paths:
+      - "scripts/backtest.py"
+      - "scripts/probability_engine.py"
+      - "data/history.json"
+      - ".github/workflows/home-score-real-history.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vbi-home-score-real-history-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  real-history-home-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild chronological reports from stored real match history
+        run: python scripts/backtest.py
+      - name: Verify challenger evidence integrity and fail-closed status
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
+          holdout = report.get("recentChronologicalHoldout", {})
+          markets = holdout.get("markets", {})
+          home = markets.get("home_team_to_score", {})
+          challenger = home.get("modelChallenger")
+          assert isinstance(challenger, dict), "Real-history Home Team-to-Score challenger report is missing"
+          assert challenger.get("innerFoldCount") == 3, challenger
+          assert challenger.get("outerHoldoutUsedForSelection") is False, challenger
+          assert challenger.get("activationAllowed") is False, challenger
+          assert challenger.get("outerHoldoutObservations", 0) >= 100, challenger
+          assert challenger.get("trainingObservations", 0) >= 100, challenger
+          assert challenger.get("status") in {
+              "NO_ROBUST_CANDIDATE",
+              "CANDIDATE_SURVIVED_OUTER_HOLDOUT",
+              "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
+          }, challenger
+          assert report.get("modelValidation") == "NOT_APPROVED", report.get("modelValidation")
+          approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
+          assert approval.get("decision") == "Do not approve or activate. No market/league pair has sufficient independent evidence.", approval.get("decision")
+          print(json.dumps({
+              "modelVersion": report.get("modelVersion"),
+              "historyFixtures": report.get("historyFixtures"),
+              "homeChallengerStatus": challenger.get("status"),
+              "selectedCandidate": challenger.get("selectedCandidate"),
+              "innerFoldCount": challenger.get("innerFoldCount"),
+              "trainingObservations": challenger.get("trainingObservations"),
+              "outerHoldoutObservations": challenger.get("outerHoldoutObservations"),
+              "outerHoldoutUsedForSelection": challenger.get("outerHoldoutUsedForSelection"),
+              "activationAllowed": challenger.get("activationAllowed"),
+              "modelValidation": report.get("modelValidation"),
+              "approvalDecision": approval.get("decision"),
+          }, indent=2))
+          PY
+      - name: Preserve reproducible real-history reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-home-score-real-history-evidence
+          path: |
+            data/backtest.json
+            data/model_approval.json
+          if-no-files-found: error
+          retention-days: 30
