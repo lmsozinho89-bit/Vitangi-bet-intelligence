@@ -1,5 +1,5 @@
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from scripts.home_scoring_ml import (
     FEATURE_KEYS,
@@ -51,6 +51,23 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
+
+    def test_datetime_rows_are_compared_safely_with_date_cutoff(self):
+        start = datetime(2025, 1, 1, 12, 30)
+        rows = []
+        for day in range(40):
+            features = [0.0] * len(FEATURE_KEYS)
+            features[0] = day / 40
+            rows.append((start + timedelta(days=day), features, 0.6, day % 2))
+        report = evaluate_home_scoring_feature_challenger(rows, date(2025, 2, 2))
+        self.assertEqual(report["trainingObservations"], 32)
+        self.assertEqual(report["outerHoldoutObservations"], 8)
+        self.assertFalse(report["activationAllowed"])
+
+    def test_invalid_outer_cutoff_fails_closed(self):
+        report = evaluate_home_scoring_feature_challenger([], None)
+        self.assertEqual(report["status"], "INVALID_OUTER_CUTOFF")
+        self.assertFalse(report["activationAllowed"])
 
     def test_feature_challenger_fails_closed_when_training_is_too_small(self):
         start = date(2025, 1, 1)
