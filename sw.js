@@ -1,9 +1,11 @@
-const CACHE_NAME = "vbi-shell-v9";
+const CACHE_NAME = "vbi-shell-v10";
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./pwa-icons/icon-192.png",
+  "./pwa-icons/icon-512.png",
   "./scripts/market_allocation.js"
 ];
 
@@ -28,15 +30,16 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // All app data must refresh from the server first, not remain stale in cache.
-  // Use the last successful copy only when the device is offline.
+  // Refresh data from the provider first; retain the last successful copy offline.
   const isAppData = /\/data\/[^/]+\.json$/.test(url.pathname);
   if (isAppData) {
     event.respondWith(
       fetch(event.request, { cache: "no-store" }).then(response => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy))
+          );
         }
         return response;
       }).catch(async () => {
@@ -62,13 +65,15 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Cache the installable app shell for repeat visits and offline launch.
+  // Cache the app shell and newly requested same-origin assets for offline launch.
   event.respondWith(
     caches.match(event.request).then(cached =>
       cached || fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy))
+          );
         }
         return response;
       }).catch(() => caches.match("./index.html"))
