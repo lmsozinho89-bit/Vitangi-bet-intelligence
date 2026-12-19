@@ -175,7 +175,9 @@ def _paired_threshold_comparison(candidate_rows, baseline_rows, minimum_observat
 def _metrics(rows):
     if not rows:
         return {"observations": 0, "brierScore": None, "logLoss": None, "hitRate": None,
-                "absoluteCalibrationGap": None, "expectedCalibrationError": None}
+                "absoluteCalibrationGap": None, "expectedCalibrationError": None,
+                "equalFrequencyExpectedCalibrationError": None,
+                "equalFrequencyMaximumCalibrationGap": None}
     n = len(rows)
     brier = sum((p - y) ** 2 for p, y in rows) / n
     log_loss = -sum(y * math.log(max(EPSILON, p)) + (1 - y) * math.log(max(EPSILON, 1 - p)) for p, y in rows) / n
@@ -190,6 +192,23 @@ def _metrics(rows):
         )
         for bucket in bins if bucket
     )
+    # Equal-frequency bins expose local probability-band failures that can be
+    # hidden by a small aggregate gap or sparse equal-width bins.
+    ordered = sorted(rows, key=lambda item: item[0])
+    bin_size = max(1, math.ceil(n / 10))
+    frequency_bins = [
+        ordered[start:min(n, start + bin_size)]
+        for start in range(0, n, bin_size)
+    ]
+    frequency_gaps = [
+        abs(sum(p for p, _ in bucket) / len(bucket)
+            - sum(y for _, y in bucket) / len(bucket))
+        for bucket in frequency_bins if bucket
+    ]
+    frequency_ece = sum(
+        len(bucket) / n * gap_value
+        for bucket, gap_value in zip(frequency_bins, frequency_gaps)
+    )
     return {
         "observations": n,
         "brierScore": round(brier, 6),
@@ -197,6 +216,8 @@ def _metrics(rows):
         "hitRate": round(sum(y for _, y in rows) / n, 6),
         "absoluteCalibrationGap": round(gap, 6),
         "expectedCalibrationError": round(ece, 6),
+        "equalFrequencyExpectedCalibrationError": round(frequency_ece, 6),
+        "equalFrequencyMaximumCalibrationGap": round(max(frequency_gaps), 6) if frequency_gaps else None,
     }
 
 
@@ -350,6 +371,10 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
         and brier_skill is not None and brier_skill > 0
         and candidate_metrics["absoluteCalibrationGap"] <= 0.05
         and candidate_metrics["expectedCalibrationError"] <= 0.05
+        and candidate_metrics["equalFrequencyExpectedCalibrationError"] is not None
+        and candidate_metrics["equalFrequencyExpectedCalibrationError"] <= 0.05
+        and candidate_metrics["equalFrequencyMaximumCalibrationGap"] is not None
+        and candidate_metrics["equalFrequencyMaximumCalibrationGap"] <= 0.10
         and len(candidate_training_picks) >= 100
         and len(baseline_training_picks) >= 100
         and len(candidate_picks) >= 100
