@@ -241,7 +241,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Each fixture is assigned to at most one strongest qualifying market. See the four unique-market shortlists below; a match cannot appear in another market.';
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
-  {id:'market-team-score',key:'team_score',title:'Team to Score',label:p=>p.team+' to score'},
+  {id:'market-team-score',key:'team_score',title:'Team to Score at Least One Goal',label:p=>p.team+' to score at least one goal'},
   {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'},
   {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
  ];
