@@ -195,10 +195,13 @@ def _metrics(rows):
     # Equal-frequency bins expose local probability-band failures that can be
     # hidden by a small aggregate gap or sparse equal-width bins.
     ordered = sorted(rows, key=lambda item: item[0])
-    bin_size = max(1, math.ceil(n / 10))
+    # Partition into exactly ten near-equal groups (or one per observation
+    # for tiny samples), matching the backtest's balanced reliability bins.
+    frequency_bin_count = min(10, n)
     frequency_bins = [
-        ordered[start:min(n, start + bin_size)]
-        for start in range(0, n, bin_size)
+        ordered[(index * n) // frequency_bin_count:
+                ((index + 1) * n) // frequency_bin_count]
+        for index in range(frequency_bin_count)
     ]
     frequency_gaps = [
         abs(sum(p for p, _ in bucket) / len(bucket)
