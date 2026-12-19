@@ -63,6 +63,11 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         empty = _metrics([])
         self.assertIsNone(empty["equalFrequencyExpectedCalibrationError"])
         self.assertIsNone(empty["equalFrequencyMaximumCalibrationGap"])
+        uneven_sample = _metrics([(0.5, index % 2) for index in range(23)])
+        self.assertEqual(uneven_sample["equalFrequencyBinCount"], 10)
+        sizes = uneven_sample["equalFrequencyBinSizes"]
+        self.assertEqual(sum(sizes), 23)
+        self.assertEqual(max(sizes) - min(sizes), 1)
 
     def test_threshold_comparison_scores_both_models_on_same_union(self):
         candidate = [(0.95, 1), (0.05, 0), (0.05, 0), (0.95, 1)]
