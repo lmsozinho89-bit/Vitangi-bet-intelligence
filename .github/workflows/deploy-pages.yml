@@ -22,17 +22,44 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Generate Android-compatible PWA icons
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python scripts/generate_pwa_icons.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+
+          manifest = json.loads(Path("manifest.webmanifest").read_text())
+          required = {"192x192": (192, 192), "512x512": (512, 512)}
+          icons = {item["sizes"]: item for item in manifest["icons"]}
+          for size, dimensions in required.items():
+              icon = Path(icons[size]["src"])
+              assert icon.is_file(), f"Missing manifest icon: {icon}"
+              with Image.open(icon) as image:
+                  assert image.format == "PNG" and image.size == dimensions, (
+                      f"Invalid {size} icon: {image.format} {image.size}"
+                  )
+          assert manifest.get("display") == "standalone"
+          assert manifest.get("start_url")
+          print("PWA manifest and 192px/512px PNG icons verified.")
+          PY
+
       - name: Prepare static dashboard
         run: |
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js icon.svg _site/
           cp -R data _site/data
           cp -R scripts _site/scripts
+          cp -R pwa-icons _site/pwa-icons
           test -s _site/index.html
           test -s _site/manifest.webmanifest
           test -s _site/data/fixtures.json
           test -s _site/data/predictions.json
           test -s _site/scripts/market_allocation.js
+          test -s _site/pwa-icons/icon-192.png
+          test -s _site/pwa-icons/icon-512.png
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
