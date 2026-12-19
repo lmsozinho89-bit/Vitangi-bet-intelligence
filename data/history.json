@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-18T06:33:45.644083+00:00",
+  "updatedAt": "2026-12-19T06:29:36.405316+00:00",
   "source": "Sportmonks Football API v3",
   "leagueCount": 5,
   "lookbackDays": 730,
-  "fixtureCount": 2215,
+  "fixtureCount": 2216,
   "fixtures": [
     {
       "id": 19154673,
@@ -44302,6 +44302,26 @@
       "awayId": 6,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/22/22.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/6/6.png",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "id": 19735080,
+      "date": "2026-12-18 19:30:00",
+      "timestamp": 1797622200,
+      "status": "FT",
+      "statusLong": "Full Time",
+      "leagueId": 82,
+      "league": "Bundesliga",
+      "country": null,
+      "season": null,
+      "type": "men",
+      "home": "FC Bayern München",
+      "away": "Werder Bremen",
+      "homeId": 503,
+      "awayId": 82,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/23/503.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/18/82.png",
       "homeGoals": 2,
       "awayGoals": 0
     }
