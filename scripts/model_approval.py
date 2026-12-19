@@ -220,7 +220,68 @@ def assess_league(league_data):
     }
 
 
-def build_approval_report(backtest):
+def _registered_league_breakdown(league_breakdown, coverage_audit):
+    """Represent every provider-available league, including zero-fixture leagues."""
+    if not isinstance(coverage_audit, dict):
+        return league_breakdown, {"status": "NOT_SUPPLIED", "registeredLeagueCount": None,
+                                  "fixtureLeagueCount": None, "missingFixtureLeagueIds": []}
+    audit_status = coverage_audit.get("availabilityAuditStatus")
+    available = coverage_audit.get("availableLeagues")
+    if audit_status != "available":
+        return league_breakdown, {
+            "status": "UNAVAILABLE",
+            "registeredLeagueCount": len(available) if isinstance(available, list) else None,
+            "fixtureLeagueCount": None,
+            "missingFixtureLeagueIds": [],
+        }
+    if not isinstance(available, list):
+        return league_breakdown, {"status": "INVALID_AVAILABLE_LEAGUES", "registeredLeagueCount": 0,
+                                  "fixtureLeagueCount": 0, "missingFixtureLeagueIds": []}
+    fixture_ids = coverage_audit.get("leaguesWithFixtures")
+    fixture_ids = set(fixture_ids) if isinstance(fixture_ids, list) else set()
+    without_fixtures = coverage_audit.get("availableLeaguesWithoutFixturesInWindow")
+    without_ids = {
+        row.get("id") for row in without_fixtures if isinstance(row, dict)
+    } if isinstance(without_fixtures, list) else set()
+    result = dict(league_breakdown)
+    missing_ids = []
+    for row in available:
+        if not isinstance(row, dict):
+            continue
+        league_id, name = row.get("id"), row.get("name")
+        if not isinstance(league_id, int) or isinstance(league_id, bool) or not isinstance(name, str):
+            continue
+        existing_key = next((
+            key for key, value in result.items()
+            if isinstance(value, dict) and value.get("leagueId") == league_id
+        ), None)
+        if existing_key is not None:
+            continue
+        key = f"{league_id}::{name}"
+        coverage_status = (
+            "HAS_FIXTURES_IN_WINDOW" if league_id in fixture_ids else
+            "NO_FIXTURES_IN_WINDOW" if league_id in without_ids else
+            "NO_BACKTEST_ROWS"
+        )
+        result[key] = {
+            "leagueId": league_id,
+            "league": name,
+            "markets": {},
+            "coverageStatus": coverage_status,
+            "fixtureCount": 0,
+        }
+        if coverage_status != "HAS_FIXTURES_IN_WINDOW":
+            missing_ids.append(league_id)
+    return result, {
+        "status": "COMPLETE" if audit_status == "available" and not missing_ids else
+                  "GAPS_DETECTED" if audit_status == "available" else "UNAVAILABLE",
+        "registeredLeagueCount": len(available),
+        "fixtureLeagueCount": len(fixture_ids),
+        "missingFixtureLeagueIds": missing_ids,
+    }
+
+
+def build_approval_report(backtest, coverage_audit=None):
     backtest = backtest if isinstance(backtest, dict) else {}
     recent = backtest.get("recentChronologicalHoldout", {})
     recent = recent if isinstance(recent, dict) else {}
@@ -235,7 +296,22 @@ def build_approval_report(backtest):
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = backtest.get("leagueBreakdown", {})
     league_breakdown = league_breakdown if isinstance(league_breakdown, dict) else {}
+    league_breakdown, league_coverage_summary = _registered_league_breakdown(
+        league_breakdown, coverage_audit
+    )
     league_assessments = {key: assess_league(value) for key, value in league_breakdown.items()}
+    for key, assessment in league_assessments.items():
+        source = league_breakdown.get(key, {})
+        if isinstance(source, dict) and source.get("coverageStatus"):
+            assessment["coverageStatus"] = source["coverageStatus"]
+            assessment["fixtureCount"] = source.get("fixtureCount", 0)
+            if source["coverageStatus"] != "HAS_FIXTURES_IN_WINDOW":
+                assessment["status"] = "NOT_READY"
+                assessment["coverageFailed"] = True
+                assessment["failedChecks"] = list(assessment.get("failedChecks", [])) + [
+                    "NO_FIXTURES_IN_WINDOW" if source["coverageStatus"] == "NO_FIXTURES_IN_WINDOW"
+                    else "NO_BACKTEST_ROWS"
+                ]
     # Missing league-level evidence must never pass through vacuous all([]).
     all_leagues_ready = bool(league_assessments) and all(
         item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
@@ -258,6 +334,7 @@ def build_approval_report(backtest):
     all_ready = (
         not missing
         and all_leagues_ready
+        and league_coverage_summary["status"] in ("COMPLETE", "NOT_SUPPLIED")
         and team_to_score_sides["allSidesEligible"]
         and all(
             item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
@@ -332,6 +409,7 @@ def build_approval_report(backtest):
         },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,
+        "leagueCoverage": league_coverage_summary,
         "leagueSummary": {
             "leaguesEvaluated": len(league_assessments),
             "leaguesReadyForIndependentHumanReview": sum(item["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" for item in league_assessments.values()),
@@ -357,7 +435,11 @@ def main():
     if not source.exists():
         raise SystemExit("data/backtest.json is missing; approval readiness cannot be assessed.")
     backtest = json.loads(source.read_text(encoding="utf-8"))
-    report = build_approval_report(backtest)
+    coverage_path = Path("data/league_coverage.json")
+    if not coverage_path.exists():
+        raise SystemExit("data/league_coverage.json is missing; registered league coverage cannot be verified.")
+    coverage_audit = json.loads(coverage_path.read_text(encoding="utf-8"))
+    report = build_approval_report(backtest, coverage_audit=coverage_audit)
     target = Path("data/model_approval.json")
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({

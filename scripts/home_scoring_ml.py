@@ -1,0 +1,402 @@
+"""Diagnostic feature-based Home Team to Score challenger.
+
+This module is deliberately independent of the production probability engine.
+It consumes only features already computed from each fixture's prior-only history,
+fits a regularised logistic model on earlier dates, and never activates a market.
+"""
+import math
+from datetime import date, datetime
+
+FEATURE_KEYS = (
+    "base_logit", "poisson_logit", "venue_posterior_logit",
+    "league_prior_logit", "venue_sample_count", "venue_scoring_rate",
+    "home_goals_for_avg", "away_goals_against_avg",
+    "home_failed_to_score_rate", "away_clean_sheet_rate",
+    "home_over15_rate", "away_over15_rate", "league_matches_log",
+    "expected_home_goals",
+)
+MODEL_ID = "ridge_logistic_home_scoring_v1"
+REGULARIZATION = 2.0
+THRESHOLD = 0.70
+EPSILON = 1e-8
+
+
+def _number(value, default=0.0):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return float(default)
+    value = float(value)
+    return value if math.isfinite(value) else float(default)
+
+
+def _calendar_day(value):
+    """Normalize date and datetime inputs to a comparable calendar date."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    return None
+
+
+def _logit(value):
+    p = min(1.0 - EPSILON, max(EPSILON, _number(value, 0.5)))
+    return math.log(p / (1.0 - p))
+
+
+def extract_home_scoring_features(prediction):
+    """Build a fixed, auditable vector from prior-only prediction diagnostics."""
+    if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
+        return None
+    scoring = prediction.get("teamScoringModel") or {}
+    evidence = scoring.get("homeScoringEvidence") or {}
+    form = prediction.get("form") or {}
+    home_venue = form.get("homeAtHome") or {}
+    away_venue = form.get("awayAway") or {}
+    home_all = form.get("home") or {}
+    away_all = form.get("away") or {}
+    base = _number(evidence.get("rawProbability"), float("nan"))
+    if not math.isfinite(base) or not 0.0 <= base <= 1.0:
+        return None
+    poisson = _number(evidence.get("poissonProbability"), base)
+    posterior = evidence.get("venuePosterior")
+    if posterior is None:
+        posterior = evidence.get("leaguePriorRate", base)
+    league_rate = evidence.get("leaguePriorRate")
+    if league_rate is None:
+        league_rate = base
+    count = max(0, _number(evidence.get("sampleCount"), 0))
+    scored = max(0, _number(evidence.get("scoredCount"), 0))
+    venue_rate = scored / count if count else _number(league_rate, base)
+    expected = prediction.get("expectedGoals") or {}
+    league = prediction.get("leagueBaseline") or {}
+    values = {
+        "base_logit": _logit(base),
+        "poisson_logit": _logit(poisson),
+        "venue_posterior_logit": _logit(posterior),
+        "league_prior_logit": _logit(league_rate),
+        "venue_sample_count": count / 5.0,
+        "venue_scoring_rate": venue_rate,
+        "home_goals_for_avg": _number(home_venue.get("goalsForAvg"), _number(home_all.get("goalsForAvg"), 0.0)),
+        "away_goals_against_avg": _number(away_venue.get("goalsAgainstAvg"), _number(away_all.get("goalsAgainstAvg"), 0.0)),
+        "home_failed_to_score_rate": _number(home_venue.get("failedToScoreRate"), _number(home_all.get("failedToScoreRate"), 0.5)),
+        "away_clean_sheet_rate": _number(away_venue.get("cleanSheetRate"), _number(away_all.get("cleanSheetRate"), 0.5)),
+        "home_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
+        "away_over15_rate": _number(away_venue.get("over15Rate"), _number(away_all.get("over15Rate"), 0.5)),
+        "league_matches_log": math.log1p(max(0.0, _number(league.get("matches"), 0.0))),
+        "expected_home_goals": _number(expected.get("home"), 0.0),
+    }
+    vector = [values[key] for key in FEATURE_KEYS]
+    return vector if all(math.isfinite(value) for value in vector) else None
+
+
+def _sigmoid(value):
+    if value >= 0:
+        z = math.exp(-min(value, 700.0))
+        return 1.0 / (1.0 + z)
+    z = math.exp(max(value, -700.0))
+    return z / (1.0 + z)
+
+
+def _fit(rows, regularization=REGULARIZATION, iterations=1200, learning_rate=0.08):
+    if len(rows) < 2 or len({outcome for _, outcome in rows}) < 2:
+        return None
+    width = len(FEATURE_KEYS)
+    means = [sum(row[0][j] for row in rows) / len(rows) for j in range(width)]
+    scales = []
+    for j in range(width):
+        variance = sum((row[0][j] - means[j]) ** 2 for row in rows) / len(rows)
+        scales.append(math.sqrt(variance) if variance > 1e-12 else 1.0)
+    matrix = [[(x[j] - means[j]) / scales[j] for j in range(width)] for x, _ in rows]
+    labels = [float(y) for _, y in rows]
+    weights = [0.0] * (width + 1)
+    # Deterministic full-batch gradient descent; the intercept is unpenalised.
+    for _ in range(iterations):
+        gradients = [0.0] * (width + 1)
+        for vector, label in zip(matrix, labels):
+            probability = _sigmoid(weights[0] + sum(weights[j + 1] * vector[j] for j in range(width)))
+            error = probability - label
+            gradients[0] += error
+            for j in range(width):
+                gradients[j + 1] += error * vector[j]
+        n = float(len(rows))
+        gradients[0] /= n
+        for j in range(width):
+            gradients[j + 1] = gradients[j + 1] / n + regularization * weights[j + 1] / n
+        weights = [w - learning_rate * g for w, g in zip(weights, gradients)]
+        if not all(math.isfinite(w) for w in weights):
+            return None
+    return {"means": means, "scales": scales, "weights": weights}
+
+
+def _predict(model, vector):
+    if model is None or len(vector) != len(FEATURE_KEYS):
+        return None
+    standardized = [(vector[j] - model["means"][j]) / model["scales"][j] for j in range(len(FEATURE_KEYS))]
+    probability = _sigmoid(model["weights"][0] + sum(model["weights"][j + 1] * standardized[j] for j in range(len(FEATURE_KEYS))))
+    return probability if math.isfinite(probability) else None
+
+
+def _paired_threshold_comparison(candidate_rows, baseline_rows, minimum_observations=30):
+    """Compare both models on the identical union of threshold-qualified fixtures."""
+    if len(candidate_rows) != len(baseline_rows):
+        return {"available": False, "reason": "ROW_COUNT_MISMATCH"}
+    if any(candidate[1] != baseline[1]
+           for candidate, baseline in zip(candidate_rows, baseline_rows)):
+        return {"available": False, "reason": "OUTCOME_ALIGNMENT_MISMATCH"}
+    cohort = [
+        (candidate[0], baseline[0], candidate[1])
+        for candidate, baseline in zip(candidate_rows, baseline_rows)
+        if candidate[0] >= THRESHOLD or baseline[0] >= THRESHOLD
+    ]
+    candidate_selections = sum(p >= THRESHOLD for p, _ in candidate_rows)
+    baseline_selections = sum(p >= THRESHOLD for p, _ in baseline_rows)
+    if (candidate_selections < minimum_observations
+            or baseline_selections < minimum_observations
+            or len(cohort) < minimum_observations):
+        return {
+            "available": False,
+            "candidateSelections": candidate_selections,
+            "baselineSelections": baseline_selections,
+            "comparisonObservations": len(cohort),
+            "reason": "INSUFFICIENT_THRESHOLD_SAMPLE",
+        }
+    candidate_brier = sum((p - y) ** 2 for p, _, y in cohort) / len(cohort)
+    baseline_brier = sum((p - y) ** 2 for _, p, y in cohort) / len(cohort)
+    return {
+        "available": True,
+        "candidateSelections": candidate_selections,
+        "baselineSelections": baseline_selections,
+        "comparisonObservations": len(cohort),
+        "candidateBrierScore": round(candidate_brier, 6),
+        "baselineBrierScore": round(baseline_brier, 6),
+        "brierImprovement": round(baseline_brier - candidate_brier, 6),
+    }
+
+
+def _metrics(rows):
+    if not rows:
+        return {"observations": 0, "brierScore": None, "logLoss": None, "hitRate": None,
+                "absoluteCalibrationGap": None, "expectedCalibrationError": None,
+                "equalFrequencyExpectedCalibrationError": None,
+                "equalFrequencyMaximumCalibrationGap": None}
+    n = len(rows)
+    brier = sum((p - y) ** 2 for p, y in rows) / n
+    log_loss = -sum(y * math.log(max(EPSILON, p)) + (1 - y) * math.log(max(EPSILON, 1 - p)) for p, y in rows) / n
+    gap = abs(sum(p for p, _ in rows) / n - sum(y for _, y in rows) / n)
+    bins = [[] for _ in range(10)]
+    for probability, outcome in rows:
+        bins[min(9, int(probability * 10))].append((probability, outcome))
+    ece = sum(
+        len(bucket) / n * abs(
+            sum(p for p, _ in bucket) / len(bucket)
+            - sum(y for _, y in bucket) / len(bucket)
+        )
+        for bucket in bins if bucket
+    )
+    # Equal-frequency bins expose local probability-band failures that can be
+    # hidden by a small aggregate gap or sparse equal-width bins.
+    ordered = sorted(rows, key=lambda item: item[0])
+    # Partition into exactly ten near-equal groups (or one per observation
+    # for tiny samples), matching the backtest's balanced reliability bins.
+    frequency_bin_count = min(10, n)
+    frequency_bins = [
+        ordered[(index * n) // frequency_bin_count:
+                ((index + 1) * n) // frequency_bin_count]
+        for index in range(frequency_bin_count)
+    ]
+    frequency_gaps = [
+        abs(sum(p for p, _ in bucket) / len(bucket)
+            - sum(y for _, y in bucket) / len(bucket))
+        for bucket in frequency_bins if bucket
+    ]
+    frequency_ece = sum(
+        len(bucket) / n * gap_value
+        for bucket, gap_value in zip(frequency_bins, frequency_gaps)
+    )
+    return {
+        "observations": n,
+        "brierScore": round(brier, 6),
+        "logLoss": round(log_loss, 6),
+        "hitRate": round(sum(y for _, y in rows) / n, 6),
+        "absoluteCalibrationGap": round(gap, 6),
+        "expectedCalibrationError": round(ece, 6),
+        "equalFrequencyExpectedCalibrationError": round(frequency_ece, 6),
+        "equalFrequencyMaximumCalibrationGap": round(max(frequency_gaps), 6) if frequency_gaps else None,
+        "equalFrequencyBinCount": len(frequency_bins),
+        "equalFrequencyBinSizes": [len(bucket) for bucket in frequency_bins],
+    }
+
+
+def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30):
+    """Nested chronological evaluation with one untouched final holdout."""
+    cutoff = _calendar_day(outer_cutoff)
+    if cutoff is None:
+        return {
+            "model": MODEL_ID, "trainingObservations": 0, "outerHoldoutObservations": 0,
+            "innerFoldCount": 0, "innerFolds": [], "outerHoldoutUsedForSelection": False,
+            "selected": False, "outerHoldout": None, "activationAllowed": False,
+            "status": "INVALID_OUTER_CUTOFF",
+        }
+    valid = []
+    for when, features, baseline_probability, outcome in dated_rows:
+        day = _calendar_day(when)
+        if (day is None or features is None or not isinstance(features, (list, tuple))
+                or len(features) != len(FEATURE_KEYS)
+                or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in features)
+                or not isinstance(baseline_probability, (int, float))
+                or isinstance(baseline_probability, bool)
+                or not math.isfinite(baseline_probability)
+                or not 0 <= baseline_probability <= 1
+                or outcome not in (0, 1) or isinstance(outcome, bool)):
+            continue
+        valid.append((day, list(features), float(baseline_probability), int(outcome)))
+    valid.sort(key=lambda row: row[0])
+    training = [row for row in valid if row[0] < cutoff]
+    holdout = [row for row in valid if row[0] >= cutoff]
+    dates = sorted({row[0] for row in training})
+    fold_reports = []
+    inner_candidate = []
+    inner_baseline = []
+    if len(dates) >= 8:
+        starts = [int(len(dates) * fraction) for fraction in (0.50, 0.65, 0.80)]
+        ends = [starts[1], starts[2], len(dates)]
+        for index, (start, end) in enumerate(zip(starts, ends)):
+            train_dates, validation_dates = set(dates[:start]), set(dates[start:end])
+            train_rows = [(row[1], row[3]) for row in training if row[0] in train_dates]
+            validation = [row for row in training if row[0] in validation_dates]
+            if len(train_rows) < minimum_training or len(validation) < minimum_validation:
+                fold_reports.append({"fold": index + 1, "status": "INSUFFICIENT_FOLD_DATA", "trainingObservations": len(train_rows), "validationObservations": len(validation)})
+                continue
+            model = _fit(train_rows)
+            predicted = [(_predict(model, row[1]), row[3]) for row in validation]
+            predicted = [(p, y) for p, y in predicted if p is not None]
+            base = [(row[2], row[3]) for row in validation]
+            if len(predicted) != len(validation):
+                fold_reports.append({"fold": index + 1, "status": "MODEL_FIT_FAILED"})
+                continue
+            threshold_comparison = _paired_threshold_comparison(
+                predicted, base, minimum_observations=minimum_validation
+            )
+            inner_candidate.extend(predicted)
+            inner_baseline.extend(base)
+            fold_reports.append({
+                "fold": index + 1, "status": "EVALUATED",
+                "trainingObservations": len(train_rows),
+                "validationObservations": len(validation),
+                "candidate": _metrics(predicted), "baseline": _metrics(base),
+                "pairedThresholdComparison": threshold_comparison,
+            })
+    inner_candidate_metrics, inner_baseline_metrics = _metrics(inner_candidate), _metrics(inner_baseline)
+    evaluated_folds = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
+    positive_brier_folds = sum(
+        fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"]
+        for fold in evaluated_folds
+    )
+    positive_log_loss_folds = sum(
+        fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"]
+        for fold in evaluated_folds
+    )
+    threshold_comparisons = [
+        fold["pairedThresholdComparison"] for fold in evaluated_folds
+        if fold.get("pairedThresholdComparison", {}).get("available") is True
+    ]
+    positive_threshold_folds = sum(
+        item["brierImprovement"] > 0 for item in threshold_comparisons
+    )
+    mean_threshold_improvement = (
+        sum(item["brierImprovement"] for item in threshold_comparisons) / len(threshold_comparisons)
+        if threshold_comparisons else None
+    )
+    inner_eligible = (
+        len(fold_reports) == 3
+        and len(evaluated_folds) == 3
+        and len(threshold_comparisons) == 3
+        and inner_candidate_metrics["observations"] >= minimum_validation * 3
+        and inner_candidate_metrics["brierScore"] is not None
+        and inner_baseline_metrics["brierScore"] is not None
+        and inner_candidate_metrics["brierScore"] < inner_baseline_metrics["brierScore"]
+        and inner_candidate_metrics["logLoss"] < inner_baseline_metrics["logLoss"]
+        and positive_brier_folds >= 2
+        and positive_log_loss_folds >= 2
+        and positive_threshold_folds >= 2
+        and mean_threshold_improvement is not None
+        and mean_threshold_improvement > 0
+    )
+    report = {
+        "model": MODEL_ID, "featureKeys": list(FEATURE_KEYS),
+        "regularization": REGULARIZATION, "threshold": THRESHOLD,
+        "trainingObservations": len(training), "outerHoldoutObservations": len(holdout),
+        "innerFoldCount": len(fold_reports), "innerFolds": fold_reports,
+        "innerCandidate": inner_candidate_metrics, "innerBaseline": inner_baseline_metrics,
+        "innerFoldRobustness": {
+            "positiveBrierFolds": positive_brier_folds,
+            "positiveLogLossFolds": positive_log_loss_folds,
+            "positivePairedThresholdBrierFolds": positive_threshold_folds,
+            "pairedThresholdFoldsAvailable": len(threshold_comparisons),
+            "meanPairedThresholdBrierImprovement": (
+                round(mean_threshold_improvement, 6)
+                if mean_threshold_improvement is not None else None
+            ),
+            "requiredPositiveFolds": 2,
+        },
+        "outerHoldoutUsedForSelection": False, "selected": bool(inner_eligible),
+        "outerHoldout": None, "activationAllowed": False,
+        "method": "fixed-feature ridge logistic regression; expanding chronological inner folds; one untouched outer holdout",
+    }
+    if not inner_eligible:
+        report["status"] = "NO_ROBUST_FEATURE_CANDIDATE"
+        return report
+    model = _fit([(row[1], row[3]) for row in training])
+    candidate = [(_predict(model, row[1]), row[3]) for row in holdout]
+    candidate = [(p, y) for p, y in candidate if p is not None]
+    baseline = [(row[2], row[3]) for row in holdout]
+    candidate_metrics, baseline_metrics = _metrics(candidate), _metrics(baseline)
+    training_rate = sum(row[3] for row in training) / len(training) if training else None
+    reference = [(training_rate, row[3]) for row in holdout] if training_rate is not None else []
+    reference_metrics = _metrics(reference)
+    brier_skill = (
+        1.0 - candidate_metrics["brierScore"] / reference_metrics["brierScore"]
+        if candidate_metrics["brierScore"] is not None
+        and reference_metrics["brierScore"] is not None
+        and reference_metrics["brierScore"] > 0 else None
+    )
+    candidate_picks = [(p, y) for p, y in candidate if p >= THRESHOLD]
+    baseline_picks = [(p, y) for p, y in baseline if p >= THRESHOLD]
+    candidate_training_picks = [row for row in inner_candidate if row[0] >= THRESHOLD]
+    baseline_training_picks = [row for row in inner_baseline if row[0] >= THRESHOLD]
+    candidate_threshold_metrics = _metrics(candidate_picks)
+    baseline_threshold_metrics = _metrics(baseline_picks)
+    outer_threshold_comparison = _paired_threshold_comparison(
+        candidate, baseline, minimum_observations=100
+    )
+    confirmed = (
+        len(training) >= minimum_training and len(holdout) >= 100
+        and candidate_metrics["observations"] == len(holdout)
+        and candidate_metrics["brierScore"] < baseline_metrics["brierScore"]
+        and candidate_metrics["logLoss"] < baseline_metrics["logLoss"]
+        and brier_skill is not None and brier_skill > 0
+        and candidate_metrics["absoluteCalibrationGap"] <= 0.05
+        and candidate_metrics["expectedCalibrationError"] <= 0.05
+        and candidate_metrics["equalFrequencyExpectedCalibrationError"] is not None
+        and candidate_metrics["equalFrequencyExpectedCalibrationError"] <= 0.05
+        and candidate_metrics["equalFrequencyMaximumCalibrationGap"] is not None
+        and candidate_metrics["equalFrequencyMaximumCalibrationGap"] <= 0.10
+        and len(candidate_training_picks) >= 100
+        and len(baseline_training_picks) >= 100
+        and len(candidate_picks) >= 100
+        and len(baseline_picks) >= 100
+        and outer_threshold_comparison.get("available") is True
+        and outer_threshold_comparison["brierImprovement"] > 0
+    )
+    report["outerHoldout"] = {
+        "candidate": candidate_metrics, "baseline": baseline_metrics,
+        "trainingOnlyBaseRateReference": reference_metrics,
+        "candidateBrierSkillScore": round(brier_skill, 6) if brier_skill is not None else None,
+        "candidateTrainingThresholdSelections": len(candidate_training_picks),
+        "baselineTrainingThresholdSelections": len(baseline_training_picks),
+        "candidateThresholdSelections": candidate_threshold_metrics,
+        "baselineThresholdSelections": baseline_threshold_metrics,
+        "pairedThresholdComparison": outer_threshold_comparison,
+        "status": "OUTER_HOLDOUT_CONFIRMED" if confirmed else "OUTER_HOLDOUT_NOT_CONFIRMED",
+    }
+    report["status"] = "CANDIDATE_SURVIVED_OUTER_HOLDOUT" if confirmed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT"
+    return report
