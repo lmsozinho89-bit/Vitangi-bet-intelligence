@@ -221,6 +221,8 @@ def _metrics(rows):
         "expectedCalibrationError": round(ece, 6),
         "equalFrequencyExpectedCalibrationError": round(frequency_ece, 6),
         "equalFrequencyMaximumCalibrationGap": round(max(frequency_gaps), 6) if frequency_gaps else None,
+        "equalFrequencyBinCount": len(frequency_bins),
+        "equalFrequencyBinSizes": [len(bucket) for bucket in frequency_bins],
     }
 
 
