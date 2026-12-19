@@ -67,7 +67,7 @@ function allocateMarkets(predictions, config, thresholds) {
           (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
-        if (market) selection = market.team + " to score";
+        if (market) selection = market.team + " to score at least one goal";
       } else {
         market = markets[item.key] && typeof markets[item.key] === "object" &&
           !Array.isArray(markets[item.key]) ? markets[item.key] : null;
