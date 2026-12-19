@@ -6,6 +6,7 @@ from scripts.home_scoring_ml import (
     extract_home_scoring_features,
     evaluate_home_scoring_feature_challenger,
     _paired_threshold_comparison,
+    _metrics,
 )
 
 
@@ -53,6 +54,15 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
 
+
+    def test_metrics_report_equal_frequency_calibration_gaps(self):
+        rows = [(0.1, 0)] * 10 + [(0.9, 1)] * 10
+        metrics = _metrics(rows)
+        self.assertAlmostEqual(metrics["equalFrequencyExpectedCalibrationError"], 0.1, places=6)
+        self.assertAlmostEqual(metrics["equalFrequencyMaximumCalibrationGap"], 0.1, places=6)
+        empty = _metrics([])
+        self.assertIsNone(empty["equalFrequencyExpectedCalibrationError"])
+        self.assertIsNone(empty["equalFrequencyMaximumCalibrationGap"])
 
     def test_threshold_comparison_scores_both_models_on_same_union(self):
         candidate = [(0.95, 1), (0.05, 0), (0.05, 0), (0.95, 1)]
