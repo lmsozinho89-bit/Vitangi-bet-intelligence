@@ -170,6 +170,11 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["featureKeys"], list(AWAY_FEATURE_KEYS))
         self.assertEqual(report["status"], "NO_ROBUST_FEATURE_CANDIDATE")
         self.assertFalse(report["activationAllowed"])
+        self.assertIsNotNone(report["bestRejectedCandidate"])
+        self.assertEqual(len(report["candidateRejectionSummary"]), 5)
+        self.assertIn("threshold_equal_frequency_ece_above_0.05",
+                      report["bestRejectedCandidate"]["rejectionReasons"])
+        self.assertIsNone(report["outerHoldout"])
 
 
     def test_metrics_report_equal_frequency_calibration_gaps(self):
