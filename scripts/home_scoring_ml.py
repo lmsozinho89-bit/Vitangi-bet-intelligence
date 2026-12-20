@@ -194,7 +194,7 @@ def _predict(model, vector, feature_count=None):
     if len(model.get("means", [])) != width or len(model.get("scales", [])) != width or len(model.get("weights", [])) != width + 1:
         return None
     standardized = [(vector[j] - model["means"][j]) / model["scales"][j] for j in range(width)]
-    probability = _sigmoid(model["weights"][0] + sum(model["weights"][j + 1] * standardized[j] for j in range(len(FEATURE_KEYS))))
+    probability = _sigmoid(model["weights"][0] + sum(model["weights"][j + 1] * standardized[j] for j in range(width)))
     return probability if math.isfinite(probability) else None
 
 
