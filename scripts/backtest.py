@@ -13,11 +13,11 @@ from pathlib import Path
 try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
-    from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger
+    from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
-    from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger
+    from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -1751,7 +1751,8 @@ def evaluate(history):
                 )
             if market == "away_team_to_score":
                 diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
-                    away_scoring_feature_dated_samples, holdout_cutoff
+                    away_scoring_feature_dated_samples, holdout_cutoff,
+                    model_id=AWAY_MODEL_ID, feature_keys=AWAY_FEATURE_KEYS,
                 )
                 diagnostics["featureBasedChallenger"]["side"] = "AWAY"
             if market in ("home_team_to_score", "away_team_to_score"):
