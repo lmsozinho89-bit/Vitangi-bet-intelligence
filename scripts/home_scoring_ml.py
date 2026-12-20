@@ -78,8 +78,17 @@ def extract_home_scoring_features(prediction):
     league_rate = evidence.get("leaguePriorRate")
     if league_rate is None:
         league_rate = base
-    count = max(0, _number(evidence.get("sampleCount"), 0))
-    scored = max(0, _number(evidence.get("scoredCount"), 0))
+    sample_count = evidence.get("sampleCount", 0)
+    scored_count = evidence.get("scoredCount", 0)
+    valid_count = lambda value: (
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+        and math.isfinite(value) and value >= 0 and int(value) == value
+    )
+    if (not valid_count(sample_count) or not valid_count(scored_count)
+            or scored_count > sample_count):
+        return None
+    count = int(sample_count)
+    scored = int(scored_count)
     venue_rate = scored / count if count else _number(league_rate, base)
     expected = prediction.get("expectedGoals") or {}
     league = prediction.get("leagueBaseline") or {}
