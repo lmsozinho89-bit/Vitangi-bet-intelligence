@@ -147,19 +147,33 @@ def _team_to_score_market_assessment(side_assessment):
     side_assessment = side_assessment if isinstance(side_assessment, dict) else {}
     sides = side_assessment.get("sides", {})
     sides = sides if isinstance(sides, dict) else {}
-    all_sides_eligible = side_assessment.get("allSidesEligible") is True
+    required_sides = ("home_team_to_score", "away_team_to_score")
     failed_sides = [
-        side for side in ("home_team_to_score", "away_team_to_score")
+        side for side in required_sides
         if not isinstance(sides.get(side), dict)
         or sides[side].get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
     ]
+    declared_eligible_sides = side_assessment.get("eligibleSides")
+    side_list_consistent = (
+        isinstance(declared_eligible_sides, list)
+        and declared_eligible_sides == list(required_sides)
+    )
+    summary_consistent = (
+        side_assessment.get("allSidesEligible") is True
+        and not failed_sides
+        and side_list_consistent
+    )
     return {
-        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if all_sides_eligible else "NOT_READY",
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if summary_consistent else "NOT_READY",
         "checks": {
             "home_side_independently_eligible": "home_team_to_score" not in failed_sides,
             "away_side_independently_eligible": "away_team_to_score" not in failed_sides,
+            "side_summary_consistent": summary_consistent,
         },
-        "failedChecks": [f"{side}_not_independently_eligible" for side in failed_sides],
+        "failedChecks": (
+            [f"{side}_not_independently_eligible" for side in failed_sides]
+            + ([] if summary_consistent else ["team_to_score_side_summary_inconsistent"])
+        ),
         # Deliberately no aggregate trainingSelections/holdoutSelections.
         "sideSelectionCounts": side_assessment.get("sideSelectionCounts", {}),
         "eligibleSides": side_assessment.get("eligibleSides", []),

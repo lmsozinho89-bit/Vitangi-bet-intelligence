@@ -109,6 +109,56 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["eligibleSides"], ["home_team_to_score"])
         self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
 
+    def test_team_to_score_summary_cannot_override_failed_side_status(self):
+        malformed_summaries = [
+            {
+                "allSidesEligible": True,
+                "eligibleSides": ["home_team_to_score", "away_team_to_score"],
+                "sides": {
+                    "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                    "away_team_to_score": {"status": "NOT_READY"},
+                },
+            },
+            {
+                "allSidesEligible": True,
+                "eligibleSides": ["home_team_to_score", "away_team_to_score"],
+                "sides": {
+                    "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                },
+            },
+            {
+                "allSidesEligible": True,
+                "eligibleSides": ["home_team_to_score"],
+                "sides": {
+                    "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                    "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                },
+            },
+        ]
+        from scripts.model_approval import _team_to_score_market_assessment
+        for summary in malformed_summaries:
+            with self.subTest(summary=summary):
+                result = _team_to_score_market_assessment(summary)
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertIn(
+                    "team_to_score_side_summary_inconsistent",
+                    result["failedChecks"],
+                )
+
+    def test_team_to_score_consistent_independent_sides_can_reach_review(self):
+        from scripts.model_approval import _team_to_score_market_assessment
+        summary = {
+            "allSidesEligible": True,
+            "eligibleSides": ["home_team_to_score", "away_team_to_score"],
+            "sides": {
+                "home_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+                "away_team_to_score": {"status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"},
+            },
+        }
+        result = _team_to_score_market_assessment(summary)
+        self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(result["failedChecks"], [])
+
     def test_team_to_score_is_one_required_market(self):
         from scripts.model_approval import REQUIRED_MARKETS
         self.assertIn("team_to_score", REQUIRED_MARKETS)
