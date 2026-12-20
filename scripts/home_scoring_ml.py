@@ -1,4 +1,4 @@
-"""Diagnostic feature-based Home Team to Score challenger.
+"""Diagnostic feature-based home/away Team to Score challengers.
 
 This module is deliberately independent of the production probability engine.
 It consumes only features already computed from each fixture's prior-only history,
@@ -16,6 +16,15 @@ FEATURE_KEYS = (
     "expected_home_goals",
 )
 MODEL_ID = "ridge_logistic_home_scoring_v1"
+AWAY_MODEL_ID = "ridge_logistic_away_scoring_v1"
+AWAY_FEATURE_KEYS = (
+    "base_logit", "poisson_logit", "venue_posterior_logit",
+    "league_prior_logit", "away_venue_sample_count", "away_venue_scoring_rate",
+    "away_team_goals_for_avg", "home_team_goals_against_avg",
+    "away_team_failed_to_score_rate", "home_team_clean_sheet_rate",
+    "away_team_over15_rate", "home_team_over15_rate", "league_matches_log",
+    "expected_away_goals",
+)
 REGULARIZATION = 2.0
 THRESHOLD = 0.70
 EPSILON = 1e-8
@@ -273,12 +282,15 @@ def _metrics(rows):
     }
 
 
-def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30):
+def evaluate_home_scoring_feature_challenger(
+    dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30,
+    model_id=MODEL_ID, feature_keys=FEATURE_KEYS,
+):
     """Nested chronological evaluation with one untouched final holdout."""
     cutoff = _calendar_day(outer_cutoff)
     if cutoff is None:
         return {
-            "model": MODEL_ID, "trainingObservations": 0, "outerHoldoutObservations": 0,
+            "model": model_id, "trainingObservations": 0, "outerHoldoutObservations": 0,
             "innerFoldCount": 0, "innerFolds": [], "outerHoldoutUsedForSelection": False,
             "selected": False, "outerHoldout": None, "activationAllowed": False,
             "status": "INVALID_OUTER_CUTOFF",
@@ -287,7 +299,7 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
     for when, features, baseline_probability, outcome in dated_rows:
         day = _calendar_day(when)
         if (day is None or features is None or not isinstance(features, (list, tuple))
-                or len(features) != len(FEATURE_KEYS)
+                or len(features) != len(feature_keys)
                 or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in features)
                 or not isinstance(baseline_probability, (int, float))
                 or isinstance(baseline_probability, bool)
@@ -369,7 +381,7 @@ def evaluate_home_scoring_feature_challenger(dated_rows, outer_cutoff, minimum_t
         and mean_threshold_improvement > 0
     )
     report = {
-        "model": MODEL_ID, "featureKeys": list(FEATURE_KEYS),
+        "model": model_id, "featureKeys": list(feature_keys),
         "regularization": REGULARIZATION, "threshold": THRESHOLD,
         "trainingObservations": len(training), "outerHoldoutObservations": len(holdout),
         "innerFoldCount": len(fold_reports), "innerFolds": fold_reports,
