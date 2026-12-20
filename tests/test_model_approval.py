@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report
+from scripts.backtest import _fold_robustness_summary
 
 
 def passing_market():
@@ -21,6 +22,25 @@ def passing_market():
 
 
 class ModelApprovalTests(unittest.TestCase):
+
+    def test_fold_robustness_exposes_temporal_regime_harm(self):
+        summary = _fold_robustness_summary([
+            {"brierImprovement": -0.004, "logLossImprovement": -0.010},
+            {"brierImprovement": 0.006, "logLossImprovement": 0.012},
+            {"brierImprovement": 0.008, "logLossImprovement": 0.014},
+        ])
+        self.assertEqual(summary["worstBrierImprovement"], -0.004)
+        self.assertEqual(summary["worstLogLossImprovement"], -0.01)
+        self.assertEqual(summary["brierSignConsistency"], 0.6667)
+        self.assertEqual(summary["logLossSignConsistency"], 0.6667)
+        self.assertEqual(summary["brierImprovementRange"], 0.012)
+        self.assertEqual(summary["logLossImprovementRange"], 0.024)
+
+    def test_fold_robustness_handles_no_validation_folds(self):
+        summary = _fold_robustness_summary([])
+        self.assertIsNone(summary["worstBrierImprovement"])
+        self.assertIsNone(summary["brierSignConsistency"])
+
 
     def test_team_to_score_sides_are_assessed_independently(self):
         sides = {
