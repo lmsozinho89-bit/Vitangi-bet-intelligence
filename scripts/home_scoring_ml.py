@@ -131,14 +131,16 @@ def extract_away_scoring_features(prediction):
     if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
         return None
     scoring = prediction.get("teamScoringModel") or {}
-    evidence = scoring.get("awayScoringEvidence") or {}
     form = prediction.get("form") or {}
+    if not isinstance(scoring, dict) or not isinstance(form, dict):
+        return None
+    evidence = scoring.get("awayScoringEvidence") or {}
     away_venue = form.get("awayAway") or {}
     home_venue = form.get("homeAtHome") or {}
     away_all = form.get("away") or {}
     home_all = form.get("home") or {}
     if not all(isinstance(value, dict) for value in (
-        scoring, evidence, form, away_venue, home_venue, away_all, home_all
+        evidence, away_venue, home_venue, away_all, home_all
     )):
         return None
 
