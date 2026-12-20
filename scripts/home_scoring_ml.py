@@ -425,6 +425,8 @@ def evaluate_home_scoring_feature_challenger(
         fold_reports = []
         inner_candidate = []
         inner_baseline = []
+        inner_candidate_threshold = []
+        inner_baseline_threshold = []
         for index, train_rows, validation in fold_splits:
             if len(train_rows) < minimum_training or len(validation) < minimum_validation:
                 fold_reports.append({
@@ -446,16 +448,22 @@ def evaluate_home_scoring_feature_challenger(
             )
             inner_candidate.extend(predicted)
             inner_baseline.extend(base)
+            inner_candidate_threshold.extend((p, y) for p, y in predicted if p >= THRESHOLD)
+            inner_baseline_threshold.extend((p, y) for p, y in base if p >= THRESHOLD)
             fold_reports.append({
                 "fold": index, "status": "EVALUATED",
                 "trainingObservations": len(train_rows),
                 "validationObservations": len(validation),
                 "candidate": _metrics(predicted), "baseline": _metrics(base),
+                "candidateThreshold": _metrics([(p, y) for p, y in predicted if p >= THRESHOLD]),
+                "baselineThreshold": _metrics([(p, y) for p, y in base if p >= THRESHOLD]),
                 "pairedThresholdComparison": threshold_comparison,
             })
 
         candidate_metrics = _metrics(inner_candidate)
         baseline_metrics = _metrics(inner_baseline)
+        candidate_threshold_metrics = _metrics(inner_candidate_threshold)
+        baseline_threshold_metrics = _metrics(inner_baseline_threshold)
         evaluated = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
         paired = [fold["pairedThresholdComparison"] for fold in evaluated
                   if fold.get("pairedThresholdComparison", {}).get("available") is True]
@@ -475,6 +483,15 @@ def evaluate_home_scoring_feature_challenger(
             and candidate_metrics["logLoss"] < baseline_metrics["logLoss"]
             and positive_brier >= 2 and positive_log_loss >= 2
             and positive_threshold >= 2 and mean_threshold is not None and mean_threshold > 0
+            # Select on the actual bettable population too. A model that
+            # improves all-fixture scores but is overconfident above threshold
+            # is not a useful Team-to-Score challenger.
+            and candidate_threshold_metrics["observations"] >= 100
+            and baseline_threshold_metrics["observations"] >= 100
+            and candidate_threshold_metrics["equalFrequencyExpectedCalibrationError"] is not None
+            and candidate_threshold_metrics["equalFrequencyExpectedCalibrationError"] <= 0.05
+            and candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] is not None
+            and candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] <= 0.10
         )
         candidate_report = {
             "regularization": regularization,
@@ -482,6 +499,8 @@ def evaluate_home_scoring_feature_challenger(
             "innerFolds": fold_reports,
             "innerCandidate": candidate_metrics,
             "innerBaseline": baseline_metrics,
+            "innerCandidateThreshold": candidate_threshold_metrics,
+            "innerBaselineThreshold": baseline_threshold_metrics,
             "innerFoldRobustness": {
                 "positiveBrierFolds": positive_brier,
                 "positiveLogLossFolds": positive_log_loss,
