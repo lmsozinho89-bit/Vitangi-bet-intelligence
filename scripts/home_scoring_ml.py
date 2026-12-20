@@ -152,10 +152,14 @@ def _sigmoid(value):
     return z / (1.0 + z)
 
 
-def _fit(rows, regularization=REGULARIZATION, iterations=1200, learning_rate=0.08):
+def _fit(rows, regularization=REGULARIZATION, iterations=1200, learning_rate=0.08, feature_count=None):
     if len(rows) < 2 or len({outcome for _, outcome in rows}) < 2:
         return None
-    width = len(FEATURE_KEYS)
+    width = len(FEATURE_KEYS) if feature_count is None else feature_count
+    if not isinstance(width, int) or isinstance(width, bool) or width <= 0:
+        return None
+    if any(not isinstance(vector, (list, tuple)) or len(vector) != width for vector, _ in rows):
+        return None
     means = [sum(row[0][j] for row in rows) / len(rows) for j in range(width)]
     scales = []
     for j in range(width):
@@ -183,10 +187,13 @@ def _fit(rows, regularization=REGULARIZATION, iterations=1200, learning_rate=0.0
     return {"means": means, "scales": scales, "weights": weights}
 
 
-def _predict(model, vector):
-    if model is None or len(vector) != len(FEATURE_KEYS):
+def _predict(model, vector, feature_count=None):
+    width = len(FEATURE_KEYS) if feature_count is None else feature_count
+    if model is None or not isinstance(vector, (list, tuple)) or len(vector) != width:
         return None
-    standardized = [(vector[j] - model["means"][j]) / model["scales"][j] for j in range(len(FEATURE_KEYS))]
+    if len(model.get("means", [])) != width or len(model.get("scales", [])) != width or len(model.get("weights", [])) != width + 1:
+        return None
+    standardized = [(vector[j] - model["means"][j]) / model["scales"][j] for j in range(width)]
     probability = _sigmoid(model["weights"][0] + sum(model["weights"][j + 1] * standardized[j] for j in range(len(FEATURE_KEYS))))
     return probability if math.isfinite(probability) else None
 
@@ -325,8 +332,8 @@ def evaluate_home_scoring_feature_challenger(
             if len(train_rows) < minimum_training or len(validation) < minimum_validation:
                 fold_reports.append({"fold": index + 1, "status": "INSUFFICIENT_FOLD_DATA", "trainingObservations": len(train_rows), "validationObservations": len(validation)})
                 continue
-            model = _fit(train_rows)
-            predicted = [(_predict(model, row[1]), row[3]) for row in validation]
+            model = _fit(train_rows, feature_count=len(feature_keys))
+            predicted = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3]) for row in validation]
             predicted = [(p, y) for p, y in predicted if p is not None]
             base = [(row[2], row[3]) for row in validation]
             if len(predicted) != len(validation):
@@ -404,8 +411,8 @@ def evaluate_home_scoring_feature_challenger(
     if not inner_eligible:
         report["status"] = "NO_ROBUST_FEATURE_CANDIDATE"
         return report
-    model = _fit([(row[1], row[3]) for row in training])
-    candidate = [(_predict(model, row[1]), row[3]) for row in holdout]
+    model = _fit([(row[1], row[3]) for row in training], feature_count=len(feature_keys))
+    candidate = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3]) for row in holdout]
     candidate = [(p, y) for p, y in candidate if p is not None]
     baseline = [(row[2], row[3]) for row in holdout]
     candidate_metrics, baseline_metrics = _metrics(candidate), _metrics(baseline)
