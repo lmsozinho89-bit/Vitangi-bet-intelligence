@@ -190,8 +190,21 @@ class ModelApprovalTests(unittest.TestCase):
             "model": "ridge_logistic_away_scoring_v1",
             "status": "CANDIDATE_SURVIVED_OUTER_HOLDOUT",
             "selected": True,
-            "candidateThresholdSelections": 266,
+            "featureKeys": ["base_logit", "expected_away_goals"],
+            "regularization": 1.0,
+            "regularizationGrid": [0.5, 1.0, 2.0],
+            "innerFoldRobustness": {"positiveBrierFolds": 3},
             "outerHoldout": {
+                "candidateThresholdSelections": {
+                    "observations": 266,
+                    "brierScore": 0.176198,
+                    "logLoss": 0.535976,
+                    "hitRate": 0.766917,
+                },
+                "candidateTrainingThresholdSelections": 395,
+                "baselineTrainingThresholdSelections": 455,
+                "baselineThresholdSelections": {"observations": 312},
+                "pairedThresholdComparison": {"available": True, "brierImprovement": 0.004},
                 "candidate": {
                     "observations": 429,
                     "brierScore": 0.192279,
@@ -222,7 +235,10 @@ class ModelApprovalTests(unittest.TestCase):
         ]["away_team_to_score"]
         self.assertEqual(diagnostic["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
         self.assertEqual(diagnostic["outerHoldoutObservations"], 429)
-        self.assertEqual(diagnostic["candidateThresholdSelections"], 266)
+        self.assertEqual(diagnostic["candidateThresholdSelections"]["observations"], 266)
+        self.assertEqual(diagnostic["candidateTrainingThresholdSelections"], 395)
+        self.assertEqual(diagnostic["selectedRegularization"], 1.0)
+        self.assertEqual(diagnostic["innerFoldRobustness"]["positiveBrierFolds"], 3)
         self.assertTrue(diagnostic["diagnosticOnly"])
         self.assertFalse(diagnostic["activationAllowed"])
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
