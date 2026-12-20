@@ -142,6 +142,35 @@ def assess_team_to_score_sides(market_data):
     }
 
 
+def _feature_challenger_diagnostics(market_data):
+    """Expose side-specific feature challengers without granting approval."""
+    result = {}
+    for side in ("home_team_to_score", "away_team_to_score"):
+        row = market_data.get(side)
+        row = row if isinstance(row, dict) else {}
+        challenger = row.get("featureBasedChallenger")
+        challenger = challenger if isinstance(challenger, dict) else {}
+        outer = challenger.get("outerHoldout")
+        outer = outer if isinstance(outer, dict) else {}
+        candidate = outer.get("candidate")
+        candidate = candidate if isinstance(candidate, dict) else {}
+        baseline = outer.get("baseline")
+        baseline = baseline if isinstance(baseline, dict) else {}
+        result[side] = {
+            "model": challenger.get("model"),
+            "status": challenger.get("status", "NOT_EVALUATED"),
+            "selected": challenger.get("selected") is True,
+            "outerHoldoutObservations": candidate.get("observations"),
+            "candidate": candidate or None,
+            "baseline": baseline or None,
+            "candidateBrierSkillScore": outer.get("candidateBrierSkillScore"),
+            "candidateThresholdSelections": challenger.get("candidateThresholdSelections"),
+            "diagnosticOnly": True,
+            "activationAllowed": False,
+        }
+    return result
+
+
 def _team_to_score_market_assessment(side_assessment):
     """Require both independently evaluated sides; never report pooled sample counts."""
     side_assessment = side_assessment if isinstance(side_assessment, dict) else {}
@@ -183,6 +212,11 @@ def assess_league(league_data):
             "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
         })
     team_to_score_sides = assess_team_to_score_sides(market_data)
+    # Challenger evidence is visible for engineering review, but remains
+    # separate from threshold-qualified approval gates and cannot activate.
+    team_to_score_sides["featureChallengerDiagnostics"] = (
+        _feature_challenger_diagnostics(market_data)
+    )
     assessments["team_to_score"] = _team_to_score_market_assessment(team_to_score_sides)
     # Build this league's market-level view after the side-aware override.
     market_review_readiness = {
