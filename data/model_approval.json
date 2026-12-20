@@ -3,7 +3,7 @@
   "reportProvenance": {
     "generator": "scripts/model_approval.py",
     "sourceArtifact": "data/backtest.json",
-    "sourceSha256": "4818a23efae821439c679ca6b05b536e7aa21cfd6a620affcae1bf6fa87730b7",
+    "sourceSha256": "0d540b02d0e3a5f722ab4390854b4b79a52f5ba0651d002c1a47dbd5e895b824",
     "modelVersion": "vbi-poisson-2026-12-14.2",
     "method": "Chronological walk-forward; each prediction uses only prior 365-day results",
     "historyFixtures": 2230,

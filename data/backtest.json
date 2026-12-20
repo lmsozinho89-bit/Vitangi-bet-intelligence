@@ -6300,6 +6300,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.000794,
               "meanLogLossImprovement": 0.002045,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000327,
+                "worstLogLossImprovement": 0.001039,
+                "brierImprovementRange": 0.0009,
+                "logLossImprovementRange": 0.002067,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6340,6 +6348,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.001546,
               "meanLogLossImprovement": 0.003992,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000609,
+                "worstLogLossImprovement": 0.001961,
+                "brierImprovementRange": 0.001807,
+                "logLossImprovementRange": 0.004163,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6380,6 +6396,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.002259,
               "meanLogLossImprovement": 0.005842,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000847,
+                "worstLogLossImprovement": 0.002765,
+                "brierImprovementRange": 0.002721,
+                "logLossImprovementRange": 0.00629,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6420,6 +6444,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.002931,
               "meanLogLossImprovement": 0.007593,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.001042,
+                "worstLogLossImprovement": 0.003452,
+                "brierImprovementRange": 0.003638,
+                "logLossImprovementRange": 0.008446,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6460,6 +6492,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.003564,
               "meanLogLossImprovement": 0.009246,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.001193,
+                "worstLogLossImprovement": 0.004021,
+                "brierImprovementRange": 0.004562,
+                "logLossImprovementRange": 0.010632,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6500,6 +6540,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.006127,
               "meanLogLossImprovement": 0.016045,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.001316,
+                "worstLogLossImprovement": 0.005108,
+                "brierImprovementRange": 0.009227,
+                "logLossImprovementRange": 0.022005,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6540,6 +6588,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.007736,
               "meanLogLossImprovement": 0.020406,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000458,
+                "worstLogLossImprovement": 0.003288,
+                "brierImprovementRange": 0.013914,
+                "logLossImprovementRange": 0.034088,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -6580,6 +6636,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.008462,
               "meanLogLossImprovement": 0.022357,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.001249,
+                "worstLogLossImprovement": -0.001377,
+                "brierImprovementRange": 0.018525,
+                "logLossImprovementRange": 0.046827,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9540,6 +9604,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 8.1e-05,
               "meanLogLossImprovement": 0.000104,
+              "temporalRobustness": {
+                "worstBrierImprovement": -5.9e-05,
+                "worstLogLossImprovement": -0.000277,
+                "brierImprovementRange": 0.000289,
+                "logLossImprovementRange": 0.000638,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9580,6 +9652,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.000154,
               "meanLogLossImprovement": 0.000186,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.000131,
+                "worstLogLossImprovement": -0.000588,
+                "brierImprovementRange": 0.000585,
+                "logLossImprovementRange": 0.001295,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9620,6 +9700,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.00022,
               "meanLogLossImprovement": 0.000246,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.000214,
+                "worstLogLossImprovement": -0.000934,
+                "brierImprovementRange": 0.000887,
+                "logLossImprovementRange": 0.001973,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9660,6 +9748,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.000277,
               "meanLogLossImprovement": 0.000283,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.000309,
+                "worstLogLossImprovement": -0.001316,
+                "brierImprovementRange": 0.001194,
+                "logLossImprovementRange": 0.002673,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9700,6 +9796,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.000325,
               "meanLogLossImprovement": 0.000297,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.000416,
+                "worstLogLossImprovement": -0.001732,
+                "brierImprovementRange": 0.001506,
+                "logLossImprovementRange": 0.003392,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9740,6 +9844,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.000442,
               "meanLogLossImprovement": 1.5e-05,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.001141,
+                "worstLogLossImprovement": -0.004363,
+                "brierImprovementRange": 0.003166,
+                "logLossImprovementRange": 0.007314,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9780,6 +9892,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": 0.000338,
               "meanLogLossImprovement": -0.000869,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.002202,
+                "worstLogLossImprovement": -0.00794,
+                "brierImprovementRange": 0.004998,
+                "logLossImprovementRange": 0.011806,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -9820,6 +9940,14 @@
               "positiveLogLossFolds": 2,
               "meanBrierImprovement": -1e-06,
               "meanLogLossImprovement": -0.00238,
+              "temporalRobustness": {
+                "worstBrierImprovement": -0.003631,
+                "worstLogLossImprovement": -0.012517,
+                "brierImprovementRange": 0.007029,
+                "logLossImprovementRange": 0.016912,
+                "brierSignConsistency": 0.6667,
+                "logLossSignConsistency": 0.6667
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10446,6 +10574,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.000359,
               "meanLogLossImprovement": 0.0009,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000301,
+                "worstLogLossImprovement": 0.000645,
+                "brierImprovementRange": 0.000131,
+                "logLossImprovementRange": 0.000418,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10486,6 +10622,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.000705,
               "meanLogLossImprovement": 0.001762,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000587,
+                "worstLogLossImprovement": 0.001252,
+                "brierImprovementRange": 0.000261,
+                "logLossImprovementRange": 0.000829,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10526,6 +10670,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.001036,
               "meanLogLossImprovement": 0.002588,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.000858,
+                "worstLogLossImprovement": 0.001821,
+                "brierImprovementRange": 0.000388,
+                "logLossImprovementRange": 0.001233,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10566,6 +10718,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.001352,
               "meanLogLossImprovement": 0.003376,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.001113,
+                "worstLogLossImprovement": 0.002352,
+                "brierImprovementRange": 0.000514,
+                "logLossImprovementRange": 0.00163,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10606,6 +10766,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.001653,
               "meanLogLossImprovement": 0.004126,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.001351,
+                "worstLogLossImprovement": 0.002844,
+                "brierImprovementRange": 0.000638,
+                "logLossImprovementRange": 0.002019,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10646,6 +10814,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.002932,
               "meanLogLossImprovement": 0.007303,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.0023,
+                "worstLogLossImprovement": 0.004719,
+                "brierImprovementRange": 0.001225,
+                "logLossImprovementRange": 0.003904,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10686,6 +10862,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.003815,
               "meanLogLossImprovement": 0.009502,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.002824,
+                "worstLogLossImprovement": 0.005596,
+                "brierImprovementRange": 0.001748,
+                "logLossImprovementRange": 0.006245,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
@@ -10726,6 +10910,14 @@
               "positiveLogLossFolds": 3,
               "meanBrierImprovement": 0.004287,
               "meanLogLossImprovement": 0.010696,
+              "temporalRobustness": {
+                "worstBrierImprovement": 0.002906,
+                "worstLogLossImprovement": 0.005447,
+                "brierImprovementRange": 0.002197,
+                "logLossImprovementRange": 0.008868,
+                "brierSignConsistency": 1.0,
+                "logLossSignConsistency": 1.0
+              },
               "folds": [
                 {
                   "fitObservations": 753,
