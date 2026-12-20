@@ -462,10 +462,6 @@ def evaluate_home_scoring_feature_challenger(
     )
     candidate_picks = [(p, y) for p, y in candidate if p >= THRESHOLD]
     baseline_picks = [(p, y) for p, y in baseline if p >= THRESHOLD]
-    candidate_training_picks = [
-        (p, y) for fold in selected["innerFolds"] if fold.get("status") == "EVALUATED"
-        for p, y in []  # Per-fold aggregates are reported; raw inner predictions are not retained.
-    ]
     # Reconstruct threshold counts from the selected fold reports.
     candidate_training_count = sum(
         fold["pairedThresholdComparison"].get("candidateSelections", 0)
