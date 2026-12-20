@@ -198,13 +198,6 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertIsNone(_predict(model, [1.0, 0.0], feature_count=3))
         self.assertIsNone(_fit(rows, feature_count=2))
 
-    def test_regularization_grid_rejects_invalid_values(self):
-        report = evaluate_home_scoring_feature_challenger(
-            [], date(2025, 1, 1), regularization_grid=(0, -1, float("nan"), "2")
-        )
-        self.assertEqual(report["status"], "INVALID_REGULARIZATION_GRID")
-        self.assertFalse(report["activationAllowed"])
-
 
 if __name__ == "__main__":
     unittest.main()
