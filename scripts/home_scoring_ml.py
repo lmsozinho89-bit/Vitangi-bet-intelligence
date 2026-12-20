@@ -425,6 +425,7 @@ def evaluate_home_scoring_feature_challenger(
         fold_reports = []
         inner_candidate = []
         inner_baseline = []
+        inner_training_reference = []
         inner_candidate_threshold = []
         inner_baseline_threshold = []
         for index, train_rows, validation in fold_splits:
@@ -440,6 +441,17 @@ def evaluate_home_scoring_feature_challenger(
                          for row in validation]
             predicted = [(p, y) for p, y in predicted if p is not None]
             base = [(row[2], row[3]) for row in validation]
+            # Use only the expanding training window to construct the naive
+            # prevalence reference for this fold; validation labels never
+            # influence its probability.
+            training_rate = (
+                sum(label for _, label in train_rows) / len(train_rows)
+                if train_rows else None
+            )
+            training_reference = (
+                [(training_rate, row[3]) for row in validation]
+                if training_rate is not None else []
+            )
             if len(predicted) != len(validation):
                 fold_reports.append({"fold": index, "status": "MODEL_FIT_FAILED"})
                 continue
@@ -448,6 +460,7 @@ def evaluate_home_scoring_feature_challenger(
             )
             inner_candidate.extend(predicted)
             inner_baseline.extend(base)
+            inner_training_reference.extend(training_reference)
             inner_candidate_threshold.extend((p, y) for p, y in predicted if p >= THRESHOLD)
             inner_baseline_threshold.extend((p, y) for p, y in base if p >= THRESHOLD)
             fold_reports.append({
@@ -455,6 +468,7 @@ def evaluate_home_scoring_feature_challenger(
                 "trainingObservations": len(train_rows),
                 "validationObservations": len(validation),
                 "candidate": _metrics(predicted), "baseline": _metrics(base),
+                "trainingOnlyBaseRateReference": _metrics(training_reference),
                 "candidateThreshold": _metrics([(p, y) for p, y in predicted if p >= THRESHOLD]),
                 "baselineThreshold": _metrics([(p, y) for p, y in base if p >= THRESHOLD]),
                 "pairedThresholdComparison": threshold_comparison,
@@ -462,6 +476,7 @@ def evaluate_home_scoring_feature_challenger(
 
         candidate_metrics = _metrics(inner_candidate)
         baseline_metrics = _metrics(inner_baseline)
+        training_reference_metrics = _metrics(inner_training_reference)
         candidate_threshold_metrics = _metrics(inner_candidate_threshold)
         baseline_threshold_metrics = _metrics(inner_baseline_threshold)
         evaluated = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
@@ -471,6 +486,10 @@ def evaluate_home_scoring_feature_challenger(
                              for fold in evaluated)
         positive_log_loss = sum(fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"]
                                 for fold in evaluated)
+        positive_training_base_rate_brier = sum(
+            fold["candidate"]["brierScore"] < fold["trainingOnlyBaseRateReference"]["brierScore"]
+            for fold in evaluated
+        )
         positive_threshold = sum(item["brierImprovement"] > 0 for item in paired)
         mean_threshold = (sum(item["brierImprovement"] for item in paired) / len(paired)
                           if paired else None)
@@ -481,7 +500,10 @@ def evaluate_home_scoring_feature_challenger(
             and baseline_metrics["brierScore"] is not None
             and candidate_metrics["brierScore"] < baseline_metrics["brierScore"]
             and candidate_metrics["logLoss"] < baseline_metrics["logLoss"]
+            and training_reference_metrics["brierScore"] is not None
+            and candidate_metrics["brierScore"] < training_reference_metrics["brierScore"]
             and positive_brier >= 2 and positive_log_loss >= 2
+            and positive_training_base_rate_brier >= 2
             and positive_threshold >= 2 and mean_threshold is not None and mean_threshold > 0
             # Select on the actual bettable population too. A model that
             # improves all-fixture scores but is overconfident above threshold
@@ -506,6 +528,12 @@ def evaluate_home_scoring_feature_challenger(
             rejection_reasons.append("insufficient_positive_brier_folds")
         if positive_log_loss < 2:
             rejection_reasons.append("insufficient_positive_log_loss_folds")
+        if (training_reference_metrics["brierScore"] is None
+                or candidate_metrics["brierScore"] is None
+                or candidate_metrics["brierScore"] >= training_reference_metrics["brierScore"]):
+            rejection_reasons.append("no_brier_skill_vs_training_only_base_rate")
+        if positive_training_base_rate_brier < 2:
+            rejection_reasons.append("insufficient_positive_training_base_rate_brier_folds")
         if positive_threshold < 2 or mean_threshold is None or mean_threshold <= 0:
             rejection_reasons.append("insufficient_paired_threshold_improvement")
         if candidate_threshold_metrics["observations"] < 100:
@@ -526,11 +554,19 @@ def evaluate_home_scoring_feature_challenger(
             "innerFolds": fold_reports,
             "innerCandidate": candidate_metrics,
             "innerBaseline": baseline_metrics,
+            "innerTrainingOnlyBaseRateReference": training_reference_metrics,
+            "innerBrierSkillVsTrainingOnlyBaseRate": (
+                round(1.0 - candidate_metrics["brierScore"] / training_reference_metrics["brierScore"], 6)
+                if candidate_metrics["brierScore"] is not None
+                and training_reference_metrics["brierScore"] is not None
+                and training_reference_metrics["brierScore"] > 0 else None
+            ),
             "innerCandidateThreshold": candidate_threshold_metrics,
             "innerBaselineThreshold": baseline_threshold_metrics,
             "innerFoldRobustness": {
                 "positiveBrierFolds": positive_brier,
                 "positiveLogLossFolds": positive_log_loss,
+                "positiveTrainingBaseRateBrierFolds": positive_training_base_rate_brier,
                 "positivePairedThresholdBrierFolds": positive_threshold,
                 "pairedThresholdFoldsAvailable": len(paired),
                 "meanPairedThresholdBrierImprovement": (
@@ -580,6 +616,12 @@ def evaluate_home_scoring_feature_challenger(
         "innerFolds": selected["innerFolds"] if selected else [],
         "innerCandidate": selected["innerCandidate"] if selected else _metrics([]),
         "innerBaseline": selected["innerBaseline"] if selected else _metrics([]),
+        "innerTrainingOnlyBaseRateReference": (
+            selected["innerTrainingOnlyBaseRateReference"] if selected else _metrics([])
+        ),
+        "innerBrierSkillVsTrainingOnlyBaseRate": (
+            selected["innerBrierSkillVsTrainingOnlyBaseRate"] if selected else None
+        ),
         "innerFoldRobustness": selected["innerFoldRobustness"] if selected else {},
         "outerHoldoutUsedForSelection": False, "selected": bool(selected),
         "outerHoldout": None, "activationAllowed": False,
