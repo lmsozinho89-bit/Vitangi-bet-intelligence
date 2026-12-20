@@ -8,6 +8,8 @@ from scripts.home_scoring_ml import (
     evaluate_home_scoring_feature_challenger,
     _paired_threshold_comparison,
     _metrics,
+    _fit,
+    _predict,
 )
 
 
@@ -161,6 +163,19 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         report = evaluate_home_scoring_feature_challenger(rows, start + timedelta(days=32))
         self.assertEqual(report["status"], "NO_ROBUST_FEATURE_CANDIDATE")
         self.assertFalse(report["activationAllowed"])
+
+
+    def test_challenger_fit_uses_declared_feature_width_not_home_constant(self):
+        rows = [
+            ([float(index % 2), float(index % 3), float(index % 5)], index % 2)
+            for index in range(120)
+        ]
+        model = _fit(rows, feature_count=3)
+        self.assertIsNotNone(model)
+        self.assertEqual(len(model["means"]), 3)
+        self.assertIsNotNone(_predict(model, [1.0, 0.0, 1.0], feature_count=3))
+        self.assertIsNone(_predict(model, [1.0, 0.0], feature_count=3))
+        self.assertIsNone(_fit(rows, feature_count=2))
 
 
 if __name__ == "__main__":
