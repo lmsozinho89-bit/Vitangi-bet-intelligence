@@ -80,10 +80,11 @@ def extract_home_scoring_features(prediction):
         league_rate = base
     sample_count = evidence.get("sampleCount", 0)
     scored_count = evidence.get("scoredCount", 0)
-    valid_count = lambda value: (
-        isinstance(value, (int, float)) and not isinstance(value, bool)
-        and math.isfinite(value) and value >= 0 and int(value) == value
-    )
+    def valid_count(value):
+        return (
+            isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and value >= 0 and int(value) == value
+        )
     if (not valid_count(sample_count) or not valid_count(scored_count)
             or scored_count > sample_count):
         return None
