@@ -90,16 +90,16 @@ def extract_home_scoring_features(prediction):
 
 
 def extract_away_scoring_features(prediction):
-    """Build a fixed, auditable vector from prior-only prediction diagnostics."""
+    """Build away-side features from prior-only away/at-home evidence."""
     if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
         return None
     scoring = prediction.get("teamScoringModel") or {}
     evidence = scoring.get("awayScoringEvidence") or {}
     form = prediction.get("form") or {}
+    away_venue = form.get("awayAway") or {}
     home_venue = form.get("homeAtHome") or {}
-    home_venue = form.get("homeAtHome") or {}
+    away_all = form.get("away") or {}
     home_all = form.get("home") or {}
-    home_all = form.get("away") or {}
     base = _number(evidence.get("rawProbability"), float("nan"))
     if not math.isfinite(base) or not 0.0 <= base <= 1.0:
         return None
@@ -122,12 +122,12 @@ def extract_away_scoring_features(prediction):
         "league_prior_logit": _logit(league_rate),
         "venue_sample_count": count / 5.0,
         "venue_scoring_rate": venue_rate,
-        "away_goals_for_avg": _number(home_venue.get("goalsForAvg"), _number(home_all.get("goalsForAvg"), 0.0)),
-        "home_goals_against_avg": _number(home_venue.get("goalsAgainstAvg"), _number(home_all.get("goalsAgainstAvg"), 0.0)),
-        "away_failed_to_score_rate": _number(home_venue.get("failedToScoreRate"), _number(home_all.get("failedToScoreRate"), 0.5)),
-        "home_clean_sheet_rate": _number(home_venue.get("cleanSheetRate"), _number(home_all.get("cleanSheetRate"), 0.5)),
-        "home_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
-        "home_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
+        "home_goals_for_avg": _number(away_venue.get("goalsForAvg"), _number(away_all.get("goalsForAvg"), 0.0)),
+        "away_goals_against_avg": _number(home_venue.get("goalsAgainstAvg"), _number(home_all.get("goalsAgainstAvg"), 0.0)),
+        "home_failed_to_score_rate": _number(away_venue.get("failedToScoreRate"), _number(away_all.get("failedToScoreRate"), 0.5)),
+        "away_clean_sheet_rate": _number(home_venue.get("cleanSheetRate"), _number(home_all.get("cleanSheetRate"), 0.5)),
+        "home_over15_rate": _number(away_venue.get("over15Rate"), _number(away_all.get("over15Rate"), 0.5)),
+        "away_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
         "league_matches_log": math.log1p(max(0.0, _number(league.get("matches"), 0.0))),
         "expected_home_goals": _number(expected.get("away"), 0.0),
     }
