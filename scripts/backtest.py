@@ -1592,8 +1592,7 @@ def evaluate(history):
                     when, feature_vector, float(baseline_probability), home_outcome
                 ))
             away_evidence = (prediction.get("teamScoringModel") or {}).get("awayScoringEvidence") or {}
-            away_market = (prediction.get("markets") or {}).get("away_team_to_score") or {}
-            away_probability = away_market.get("rawProbability")
+            away_probability = away_evidence.get("rawProbability")
             away_feature_vector = extract_away_scoring_features(prediction)
             if (away_feature_vector is not None
                     and isinstance(away_probability, (int, float))
