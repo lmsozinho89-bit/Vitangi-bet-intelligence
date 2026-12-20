@@ -1,0 +1,9 @@
+{
+  "appId": "com.vitangi.betintelligence",
+  "appName": "VITANGI Bet Intelligence",
+  "webDir": "web-build",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
