@@ -493,8 +493,35 @@ def evaluate_home_scoring_feature_challenger(
             and candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] is not None
             and candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] <= 0.10
         )
+        rejection_reasons = []
+        if len(evaluated) != 3 or len(paired) != 3:
+            rejection_reasons.append("incomplete_chronological_folds")
+        if (candidate_metrics["brierScore"] is None or baseline_metrics["brierScore"] is None
+                or candidate_metrics["brierScore"] >= baseline_metrics["brierScore"]):
+            rejection_reasons.append("no_aggregate_brier_improvement")
+        if (candidate_metrics["logLoss"] is None or baseline_metrics["logLoss"] is None
+                or candidate_metrics["logLoss"] >= baseline_metrics["logLoss"]):
+            rejection_reasons.append("no_aggregate_log_loss_improvement")
+        if positive_brier < 2:
+            rejection_reasons.append("insufficient_positive_brier_folds")
+        if positive_log_loss < 2:
+            rejection_reasons.append("insufficient_positive_log_loss_folds")
+        if positive_threshold < 2 or mean_threshold is None or mean_threshold <= 0:
+            rejection_reasons.append("insufficient_paired_threshold_improvement")
+        if candidate_threshold_metrics["observations"] < 100:
+            rejection_reasons.append("insufficient_candidate_threshold_selections")
+        if baseline_threshold_metrics["observations"] < 100:
+            rejection_reasons.append("insufficient_baseline_threshold_selections")
+        if (candidate_threshold_metrics["equalFrequencyExpectedCalibrationError"] is None
+                or candidate_threshold_metrics["equalFrequencyExpectedCalibrationError"] > 0.05):
+            rejection_reasons.append("threshold_equal_frequency_ece_above_0.05")
+        if (candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] is None
+                or candidate_threshold_metrics["equalFrequencyMaximumCalibrationGap"] > 0.10):
+            rejection_reasons.append("threshold_equal_frequency_max_gap_above_0.10")
+
         candidate_report = {
             "regularization": regularization,
+            "rejectionReasons": rejection_reasons,
             "innerFoldCount": len(fold_reports),
             "innerFolds": fold_reports,
             "innerCandidate": candidate_metrics,
@@ -527,8 +554,23 @@ def evaluate_home_scoring_feature_challenger(
             -item["regularization"],
         ),
     ) if eligible_candidates else None
+    best_rejected = min(
+        candidate_reports,
+        key=lambda item: (
+            len(item.get("rejectionReasons", [])),
+            item.get("innerCandidate", {}).get("brierScore")
+                if item.get("innerCandidate", {}).get("brierScore") is not None else float("inf"),
+            item["regularization"],
+        ),
+    ) if candidate_reports and not eligible_candidates else None
     report = {
         "model": model_id, "featureKeys": list(feature_keys),
+        "bestRejectedCandidate": best_rejected,
+        "candidateRejectionSummary": [
+            {"regularization": item["regularization"],
+             "rejectionReasons": item.get("rejectionReasons", [])}
+            for item in candidate_reports
+        ],
         "regularization": selected["regularization"] if selected else None,
         "regularizationGrid": list(grid),
         "regularizationCandidates": candidate_reports,
