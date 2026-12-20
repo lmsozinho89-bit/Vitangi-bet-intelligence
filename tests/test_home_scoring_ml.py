@@ -90,6 +90,10 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
+        self.assertEqual(report["regularizationGrid"], [0.5, 1.0, 2.0, 4.0, 8.0])
+        self.assertEqual(len(report["regularizationCandidates"]), 5)
+        self.assertIn(report["regularization"], report["regularizationGrid"])
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
 
 
     def test_away_challenger_report_uses_away_model_and_schema(self):
@@ -197,3 +201,11 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_regularization_grid_rejects_invalid_values(self):
+        report = evaluate_home_scoring_feature_challenger(
+            [], date(2025, 1, 1), regularization_grid=(0, -1, float("nan"), "2")
+        )
+        self.assertEqual(report["status"], "INVALID_REGULARIZATION_GRID")
+        self.assertFalse(report["activationAllowed"])
+
