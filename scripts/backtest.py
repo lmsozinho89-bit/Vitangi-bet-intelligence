@@ -1591,18 +1591,18 @@ def evaluate(history):
                 home_scoring_feature_dated_samples.append((
                     when, feature_vector, float(baseline_probability), home_outcome
                 ))
-            away_evidence = (prediction.get("teamScoringModel") or {}).get("awayScoringEvidence") or {}
-            away_probability = away_evidence.get("rawProbability")
-            away_feature_vector = extract_away_scoring_features(prediction)
-            if (away_feature_vector is not None
-                    and isinstance(away_probability, (int, float))
-                    and not isinstance(away_probability, bool)
-                    and math.isfinite(away_probability)
-                    and 0 <= away_probability <= 1):
-                away_scoring_feature_dated_samples.append((
-                    when, away_feature_vector, float(away_probability),
-                    int(actual["awayGoals"] >= 1)
-                ))
+        away_evidence = (prediction.get("teamScoringModel") or {}).get("awayScoringEvidence") or {}
+        away_probability = away_evidence.get("rawProbability")
+        away_feature_vector = extract_away_scoring_features(prediction)
+        if (away_feature_vector is not None
+                and isinstance(away_probability, (int, float))
+                and not isinstance(away_probability, bool)
+                and math.isfinite(away_probability)
+                and 0 <= away_probability <= 1):
+            away_scoring_feature_dated_samples.append((
+                when, away_feature_vector, float(away_probability),
+                int(actual["awayGoals"] >= 1)
+            ))
         prediction_markets = dict(prediction.get("markets", {}))
         prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
         baseline_markets = dict(baseline_prediction.get("markets", {}))
