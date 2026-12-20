@@ -143,6 +143,11 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["innerFoldCount"], 3)
         self.assertTrue(report["outerHoldoutUsedForSelection"] is False)
         self.assertTrue(report["selected"])
+        self.assertIsNotNone(report["innerTrainingOnlyBaseRateReference"]["brierScore"])
+        self.assertGreater(report["innerBrierSkillVsTrainingOnlyBaseRate"], 0)
+        self.assertGreaterEqual(
+            report["innerFoldRobustness"]["positiveTrainingBaseRateBrierFolds"], 2
+        )
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
