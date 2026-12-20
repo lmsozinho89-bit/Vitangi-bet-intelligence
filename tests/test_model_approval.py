@@ -42,7 +42,7 @@ class ModelApprovalTests(unittest.TestCase):
             }},
         }
         result = assess_team_to_score_sides(sides)
-        self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(result["status"], "PARTIAL_SIDE_EVIDENCE_ONLY")
         self.assertEqual(
             result["sides"]["home_team_to_score"]["status"],
             "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
@@ -50,6 +50,9 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["sides"]["away_team_to_score"]["status"], "NOT_READY")
         self.assertIn("training_sample", result["sides"]["away_team_to_score"]["failedChecks"])
         self.assertIn("positive_brier_skill", result["sides"]["away_team_to_score"]["failedChecks"])
+        self.assertFalse(result["allSidesEligible"])
+        self.assertEqual(result["sideSelectionCounts"]["home_team_to_score"]["trainingSelections"], 285)
+        self.assertEqual(result["sideSelectionCounts"]["away_team_to_score"]["trainingSelections"], 49)
 
     def test_missing_team_to_score_side_evidence_fails_closed(self):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
@@ -61,7 +64,7 @@ class ModelApprovalTests(unittest.TestCase):
                 "equalFrequencyMaximumCalibrationError": 0.04,
             },
         }}})
-        self.assertEqual(result["status"], "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(result["status"], "PARTIAL_SIDE_EVIDENCE_ONLY")
         self.assertEqual(result["eligibleSides"], ["home_team_to_score"])
         self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
 
@@ -269,15 +272,22 @@ class ModelApprovalTests(unittest.TestCase):
         })
         self.assertEqual(
             report["teamToScoreSideAssessments"]["status"],
-            "ONE_OR_MORE_SIDES_ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+            "PARTIAL_SIDE_EVIDENCE_ONLY",
         )
+        self.assertEqual(report["markets"]["team_to_score"]["status"], "NOT_READY")
+        self.assertIn(
+            "away_team_to_score_not_independently_eligible",
+            report["markets"]["team_to_score"]["failedChecks"],
+        )
+        self.assertNotIn("trainingSelections", report["markets"]["team_to_score"])
+        self.assertNotIn("holdoutSelections", report["markets"]["team_to_score"])
+        # The combined Team-to-Score market stays blocked, while unrelated
+        # independently eligible market/league pairs remain visible as partial
+        # readiness. Partial readiness is never model approval or activation.
         self.assertEqual(
-            report["markets"]["team_to_score"]["status"],
-            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+            report["readiness"], "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW"
         )
-        # The selected Team-to-Score side is eligible; the weak opposite side
-        # does not veto it. All other required markets and league evidence pass.
-        self.assertEqual(report["readiness"], "READY_FOR_INDEPENDENT_HUMAN_SIGNOFF")
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
     def test_market_readiness_is_reported_independently(self):
