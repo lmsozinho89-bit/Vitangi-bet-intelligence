@@ -128,6 +128,44 @@ class BacktestTests(unittest.TestCase):
         # its outcome with a conflicting duplicate later in the feed.
         self.assertNotIn("homeGoals", unique[0])
 
+    def test_duplicate_fixture_with_different_provider_ids_is_removed(self):
+        first = {
+            "id": 101, "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha FC", "away": "Beta United",
+        }
+        reimported = {
+            "id": 98765, "leagueId": 8, "date": "2026-01-01T14:00:00+02:00",
+            "home": " alpha   fc ", "away": "BETA UNITED",
+            "homeGoals": 2, "awayGoals": 1,
+        }
+        unique, removed = _deduplicate_history([first, reimported])
+        self.assertEqual(len(unique), 1)
+        self.assertEqual(removed, 1)
+        self.assertEqual(unique[0]["id"], 101)
+
+    def test_provider_id_and_name_identity_both_detect_reimports(self):
+        id_record = {
+            "id": 101, "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha FC", "away": "Beta United",
+        }
+        legacy_record = {
+            "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha FC", "away": "Beta United",
+        }
+        unique, removed = _deduplicate_history([id_record, legacy_record])
+        self.assertEqual(len(unique), 1)
+        self.assertEqual(removed, 1)
+
+    def test_same_teams_at_different_kickoffs_are_not_deduplicated(self):
+        first = {
+            "id": 101, "leagueId": 8, "date": "2026-01-01T12:00:00Z",
+            "home": "Alpha FC", "away": "Beta United",
+        }
+        later = dict(first, id=102, date="2026-01-02T12:00:00Z")
+        unique, removed = _deduplicate_history([first, later])
+        self.assertEqual(len(unique), 2)
+        self.assertEqual(removed, 0)
+
     def test_parse_date_normalizes_offsets_to_utc_without_shifting_naive_dates(self):
         from scripts.backtest import parse_date
 
