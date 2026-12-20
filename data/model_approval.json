@@ -129,15 +129,25 @@
     "team_to_score": {
       "status": "NOT_READY",
       "checks": {
-        "at_least_one_side_eligible": false
+        "home_side_independently_eligible": false,
+        "away_side_independently_eligible": false
       },
       "failedChecks": [
-        "no_eligible_side"
+        "home_team_to_score_not_independently_eligible",
+        "away_team_to_score_not_independently_eligible"
       ],
-      "trainingSelections": 1198,
-      "holdoutSelections": 691,
+      "sideSelectionCounts": {
+        "home_team_to_score": {
+          "trainingSelections": 717,
+          "holdoutSelections": 381
+        },
+        "away_team_to_score": {
+          "trainingSelections": 481,
+          "holdoutSelections": 310
+        }
+      },
       "eligibleSides": [],
-      "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+      "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
     },
     "btts": {
       "status": "NOT_READY",
@@ -272,6 +282,7 @@
   },
   "teamToScoreSideAssessments": {
     "status": "NOT_READY",
+    "allSidesEligible": false,
     "eligibleSides": [],
     "sides": {
       "home_team_to_score": {
@@ -467,7 +478,17 @@
         }
       }
     },
-    "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+    "sideSelectionCounts": {
+      "home_team_to_score": {
+        "trainingSelections": 717,
+        "holdoutSelections": 381
+      },
+      "away_team_to_score": {
+        "trainingSelections": 481,
+        "holdoutSelections": 310
+      }
+    },
+    "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
   },
   "marketReviewReadiness": {
     "over_1_5": {
@@ -477,15 +498,27 @@
         "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 322,
-      "holdoutSelections": 291
+      "holdoutSelections": 291,
+      "sideSelectionCounts": null
     },
     "team_to_score": {
       "status": "NOT_READY",
       "failedChecks": [
-        "no_eligible_side"
+        "home_team_to_score_not_independently_eligible",
+        "away_team_to_score_not_independently_eligible"
       ],
-      "trainingSelections": 1198,
-      "holdoutSelections": 691
+      "trainingSelections": null,
+      "holdoutSelections": null,
+      "sideSelectionCounts": {
+        "home_team_to_score": {
+          "trainingSelections": 717,
+          "holdoutSelections": 381
+        },
+        "away_team_to_score": {
+          "trainingSelections": 481,
+          "holdoutSelections": 310
+        }
+      }
     },
     "btts": {
       "status": "NOT_READY",
@@ -500,7 +533,8 @@
         "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 0,
-      "holdoutSelections": 0
+      "holdoutSelections": 0,
+      "sideSelectionCounts": null
     },
     "straight_win": {
       "status": "NOT_READY",
@@ -514,7 +548,8 @@
         "equal_frequency_maximum_calibration_error"
       ],
       "trainingSelections": 13,
-      "holdoutSelections": 8
+      "holdoutSelections": 8,
+      "sideSelectionCounts": null
     }
   },
   "marketLeagueReviewReadiness": {
@@ -651,15 +686,25 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "at_least_one_side_eligible": false
+            "home_side_independently_eligible": false,
+            "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 268,
-          "holdoutSelections": 132,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 132,
+              "holdoutSelections": 66
+            },
+            "away_team_to_score": {
+              "trainingSelections": 136,
+              "holdoutSelections": 66
+            }
+          },
           "eligibleSides": [],
-          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
         },
         "btts": {
           "status": "NOT_READY",
@@ -746,6 +791,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "allSidesEligible": false,
         "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
@@ -944,7 +990,17 @@
             }
           }
         },
-        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+        "sideSelectionCounts": {
+          "home_team_to_score": {
+            "trainingSelections": 132,
+            "holdoutSelections": 66
+          },
+          "away_team_to_score": {
+            "trainingSelections": 136,
+            "holdoutSelections": 66
+          }
+        },
+        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -956,15 +1012,27 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 76,
-          "holdoutSelections": 47
+          "holdoutSelections": 47,
+          "sideSelectionCounts": null
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 268,
-          "holdoutSelections": 132
+          "trainingSelections": null,
+          "holdoutSelections": null,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 132,
+              "holdoutSelections": 66
+            },
+            "away_team_to_score": {
+              "trainingSelections": 136,
+              "holdoutSelections": 66
+            }
+          }
         },
         "btts": {
           "status": "NOT_READY",
@@ -979,7 +1047,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 1,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -994,7 +1063,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         }
       },
       "marketSummary": {
@@ -1110,15 +1180,25 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "at_least_one_side_eligible": false
+            "home_side_independently_eligible": false,
+            "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 184,
-          "holdoutSelections": 130,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 154,
+              "holdoutSelections": 71
+            },
+            "away_team_to_score": {
+              "trainingSelections": 30,
+              "holdoutSelections": 59
+            }
+          },
           "eligibleSides": [],
-          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
         },
         "btts": {
           "status": "NOT_READY",
@@ -1253,6 +1333,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "allSidesEligible": false,
         "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
@@ -1455,7 +1536,17 @@
             }
           }
         },
-        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+        "sideSelectionCounts": {
+          "home_team_to_score": {
+            "trainingSelections": 154,
+            "holdoutSelections": 71
+          },
+          "away_team_to_score": {
+            "trainingSelections": 30,
+            "holdoutSelections": 59
+          }
+        },
+        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -1467,15 +1558,27 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 41,
-          "holdoutSelections": 25
+          "holdoutSelections": 25,
+          "sideSelectionCounts": null
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 184,
-          "holdoutSelections": 130
+          "trainingSelections": null,
+          "holdoutSelections": null,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 154,
+              "holdoutSelections": 71
+            },
+            "away_team_to_score": {
+              "trainingSelections": 30,
+              "holdoutSelections": 59
+            }
+          }
         },
         "btts": {
           "status": "NOT_READY",
@@ -1489,7 +1592,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 5,
-          "holdoutSelections": 2
+          "holdoutSelections": 2,
+          "sideSelectionCounts": null
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -1503,7 +1607,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 12,
-          "holdoutSelections": 6
+          "holdoutSelections": 6,
+          "sideSelectionCounts": null
         }
       },
       "marketSummary": {
@@ -1549,15 +1654,25 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "at_least_one_side_eligible": false
+            "home_side_independently_eligible": false,
+            "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 0,
-          "holdoutSelections": 0,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 0,
+              "holdoutSelections": 0
+            },
+            "away_team_to_score": {
+              "trainingSelections": 0,
+              "holdoutSelections": 0
+            }
+          },
           "eligibleSides": [],
-          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
         },
         "btts": {
           "status": "NOT_READY",
@@ -1618,6 +1733,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "allSidesEligible": false,
         "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
@@ -1677,7 +1793,17 @@
             "calibratedHoldout": null
           }
         },
-        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+        "sideSelectionCounts": {
+          "home_team_to_score": {
+            "trainingSelections": 0,
+            "holdoutSelections": 0
+          },
+          "away_team_to_score": {
+            "trainingSelections": 0,
+            "holdoutSelections": 0
+          }
+        },
+        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -1694,15 +1820,27 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 0,
-          "holdoutSelections": 0
+          "trainingSelections": null,
+          "holdoutSelections": null,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 0,
+              "holdoutSelections": 0
+            },
+            "away_team_to_score": {
+              "trainingSelections": 0,
+              "holdoutSelections": 0
+            }
+          }
         },
         "btts": {
           "status": "NOT_READY",
@@ -1718,7 +1856,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -1734,7 +1873,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         }
       },
       "marketSummary": {
@@ -1853,15 +1993,25 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "at_least_one_side_eligible": false
+            "home_side_independently_eligible": false,
+            "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 421,
-          "holdoutSelections": 201,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 228,
+              "holdoutSelections": 118
+            },
+            "away_team_to_score": {
+              "trainingSelections": 193,
+              "holdoutSelections": 83
+            }
+          },
           "eligibleSides": [],
-          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
         },
         "btts": {
           "status": "NOT_READY",
@@ -1948,6 +2098,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "allSidesEligible": false,
         "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
@@ -2147,7 +2298,17 @@
             }
           }
         },
-        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+        "sideSelectionCounts": {
+          "home_team_to_score": {
+            "trainingSelections": 228,
+            "holdoutSelections": 118
+          },
+          "away_team_to_score": {
+            "trainingSelections": 193,
+            "holdoutSelections": 83
+          }
+        },
+        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -2157,15 +2318,27 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 193,
-          "holdoutSelections": 135
+          "holdoutSelections": 135,
+          "sideSelectionCounts": null
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 421,
-          "holdoutSelections": 201
+          "trainingSelections": null,
+          "holdoutSelections": null,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 228,
+              "holdoutSelections": 118
+            },
+            "away_team_to_score": {
+              "trainingSelections": 193,
+              "holdoutSelections": 83
+            }
+          }
         },
         "btts": {
           "status": "NOT_READY",
@@ -2180,7 +2353,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -2195,7 +2369,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 9,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         }
       },
       "marketSummary": {
@@ -2309,15 +2484,25 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
-            "at_least_one_side_eligible": false
+            "home_side_independently_eligible": false,
+            "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 378,
-          "holdoutSelections": 186,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 212,
+              "holdoutSelections": 97
+            },
+            "away_team_to_score": {
+              "trainingSelections": 166,
+              "holdoutSelections": 89
+            }
+          },
           "eligibleSides": [],
-          "note": "Side-specific evidence is used; one side cannot borrow the other side's sample or calibration."
+          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
         },
         "btts": {
           "status": "NOT_READY",
@@ -2416,6 +2601,7 @@
       },
       "teamToScoreSideAssessments": {
         "status": "NOT_READY",
+        "allSidesEligible": false,
         "eligibleSides": [],
         "sides": {
           "home_team_to_score": {
@@ -2614,7 +2800,17 @@
             }
           }
         },
-        "note": "Home and away evidence is assessed separately; one side cannot borrow sample size or calibration skill from the other."
+        "sideSelectionCounts": {
+          "home_team_to_score": {
+            "trainingSelections": 212,
+            "holdoutSelections": 97
+          },
+          "away_team_to_score": {
+            "trainingSelections": 166,
+            "holdoutSelections": 89
+          }
+        },
+        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -2624,15 +2820,27 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 138,
-          "holdoutSelections": 101
+          "holdoutSelections": 101,
+          "sideSelectionCounts": null
         },
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "no_eligible_side"
+            "home_team_to_score_not_independently_eligible",
+            "away_team_to_score_not_independently_eligible"
           ],
-          "trainingSelections": 378,
-          "holdoutSelections": 186
+          "trainingSelections": null,
+          "holdoutSelections": null,
+          "sideSelectionCounts": {
+            "home_team_to_score": {
+              "trainingSelections": 212,
+              "holdoutSelections": 97
+            },
+            "away_team_to_score": {
+              "trainingSelections": 166,
+              "holdoutSelections": 89
+            }
+          }
         },
         "btts": {
           "status": "NOT_READY",
@@ -2647,7 +2855,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 0,
-          "holdoutSelections": 0
+          "holdoutSelections": 0,
+          "sideSelectionCounts": null
         },
         "straight_win": {
           "status": "NOT_READY",
@@ -2661,7 +2870,8 @@
             "equal_frequency_maximum_calibration_error"
           ],
           "trainingSelections": 1,
-          "holdoutSelections": 2
+          "holdoutSelections": 2,
+          "sideSelectionCounts": null
         }
       },
       "marketSummary": {
