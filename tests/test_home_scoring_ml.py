@@ -149,6 +149,9 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["regularizationGrid"], [0.5, 1.0, 2.0, 4.0, 8.0])
         self.assertEqual(len(report["regularizationCandidates"]), 5)
         self.assertIn(report["regularization"], report["regularizationGrid"])
+        self.assertGreaterEqual(report["regularizationCandidates"][0]["innerCandidateThreshold"]["observations"], 100)
+        self.assertLessEqual(report["regularizationCandidates"][0]["innerCandidateThreshold"]["equalFrequencyExpectedCalibrationError"], 0.05)
+        self.assertLessEqual(report["regularizationCandidates"][0]["innerCandidateThreshold"]["equalFrequencyMaximumCalibrationGap"], 0.10)
         self.assertFalse(report["outerHoldoutUsedForSelection"])
 
 
