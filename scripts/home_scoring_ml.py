@@ -99,7 +99,7 @@ def extract_home_scoring_features(prediction):
 
 
 def extract_away_scoring_features(prediction):
-    """Build away-side features from prior-only away/at-home evidence."""
+    """Build explicitly named away-side features from prior-only evidence."""
     if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
         return None
     scoring = prediction.get("teamScoringModel") or {}
@@ -129,18 +129,18 @@ def extract_away_scoring_features(prediction):
         "poisson_logit": _logit(poisson),
         "venue_posterior_logit": _logit(posterior),
         "league_prior_logit": _logit(league_rate),
-        "venue_sample_count": count / 5.0,
-        "venue_scoring_rate": venue_rate,
-        "home_goals_for_avg": _number(away_venue.get("goalsForAvg"), _number(away_all.get("goalsForAvg"), 0.0)),
-        "away_goals_against_avg": _number(home_venue.get("goalsAgainstAvg"), _number(home_all.get("goalsAgainstAvg"), 0.0)),
-        "home_failed_to_score_rate": _number(away_venue.get("failedToScoreRate"), _number(away_all.get("failedToScoreRate"), 0.5)),
-        "away_clean_sheet_rate": _number(home_venue.get("cleanSheetRate"), _number(home_all.get("cleanSheetRate"), 0.5)),
-        "home_over15_rate": _number(away_venue.get("over15Rate"), _number(away_all.get("over15Rate"), 0.5)),
-        "away_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
+        "away_venue_sample_count": count / 5.0,
+        "away_venue_scoring_rate": venue_rate,
+        "away_team_goals_for_avg": _number(away_venue.get("goalsForAvg"), _number(away_all.get("goalsForAvg"), 0.0)),
+        "home_team_goals_against_avg": _number(home_venue.get("goalsAgainstAvg"), _number(home_all.get("goalsAgainstAvg"), 0.0)),
+        "away_team_failed_to_score_rate": _number(away_venue.get("failedToScoreRate"), _number(away_all.get("failedToScoreRate"), 0.5)),
+        "home_team_clean_sheet_rate": _number(home_venue.get("cleanSheetRate"), _number(home_all.get("cleanSheetRate"), 0.5)),
+        "away_team_over15_rate": _number(away_venue.get("over15Rate"), _number(away_all.get("over15Rate"), 0.5)),
+        "home_team_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
         "league_matches_log": math.log1p(max(0.0, _number(league.get("matches"), 0.0))),
-        "expected_home_goals": _number(expected.get("away"), 0.0),
+        "expected_away_goals": _number(expected.get("away"), 0.0),
     }
-    vector = [values[key] for key in FEATURE_KEYS]
+    vector = [values[key] for key in AWAY_FEATURE_KEYS]
     return vector if all(math.isfinite(value) for value in vector) else None
 
 
