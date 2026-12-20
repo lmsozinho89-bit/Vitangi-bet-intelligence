@@ -40,6 +40,22 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertTrue(all(isinstance(value, float) for value in features))
         self.assertIsNone(extract_home_scoring_features({"status": "INSUFFICIENT_DATA"}))
 
+    def test_home_feature_extraction_rejects_impossible_source_counts(self):
+        prediction = {
+            "status": "ESTIMATED",
+            "teamScoringModel": {"homeScoringEvidence": {
+                "rawProbability": 0.72, "poissonProbability": 0.68,
+                "venuePosterior": 0.80, "leaguePriorRate": 0.65,
+                "sampleCount": 3, "scoredCount": 4,
+            }},
+            "form": {
+                "homeAtHome": {}, "awayAway": {}, "home": {}, "away": {},
+            },
+            "expectedGoals": {"home": 1.6},
+            "leagueBaseline": {"matches": 120},
+        }
+        self.assertIsNone(extract_home_scoring_features(prediction))
+
     def test_away_feature_extraction_uses_away_venue_and_home_defence(self):
         prediction = {
             "status": "ESTIMATED",
