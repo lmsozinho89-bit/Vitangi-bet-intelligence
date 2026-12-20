@@ -326,6 +326,11 @@ def build_approval_report(backtest, coverage_audit=None):
         for market in REQUIRED_MARKETS
     }
     team_to_score_sides = assess_team_to_score_sides(market_data)
+    # Expose challenger diagnostics separately; approval still uses only
+    # threshold-qualified selection evidence and the original strict gates.
+    team_to_score_sides["featureChallengerDiagnostics"] = (
+        _feature_challenger_diagnostics(market_data)
+    )
     assessments["team_to_score"] = _team_to_score_market_assessment(team_to_score_sides)
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
     league_breakdown = backtest.get("leagueBreakdown", {})
