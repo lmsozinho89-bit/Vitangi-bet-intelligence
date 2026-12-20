@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta
 from scripts.home_scoring_ml import (
     FEATURE_KEYS,
     extract_home_scoring_features,
+    extract_away_scoring_features,
     evaluate_home_scoring_feature_challenger,
     _paired_threshold_comparison,
     _metrics,
@@ -34,6 +35,36 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(len(features), len(FEATURE_KEYS))
         self.assertTrue(all(isinstance(value, float) for value in features))
         self.assertIsNone(extract_home_scoring_features({"status": "INSUFFICIENT_DATA"}))
+
+    def test_away_feature_extraction_uses_away_venue_and_home_defence(self):
+        prediction = {
+            "status": "ESTIMATED",
+            "teamScoringModel": {
+                "awayScoringEvidence": {
+                    "rawProbability": 0.71, "poissonProbability": 0.66,
+                    "venuePosterior": 0.79, "leaguePriorRate": 0.62,
+                    "sampleCount": 5, "scoredCount": 4,
+                },
+            },
+            "form": {
+                "awayAway": {"goalsForAvg": 1.7, "failedToScoreRate": 0.2, "over15Rate": 0.75},
+                "homeAtHome": {"goalsAgainstAvg": 1.4, "cleanSheetRate": 0.25, "over15Rate": 0.65},
+                "away": {"goalsForAvg": 1.3, "failedToScoreRate": 0.3, "over15Rate": 0.6},
+                "home": {"goalsAgainstAvg": 1.1, "cleanSheetRate": 0.35, "over15Rate": 0.55},
+            },
+            "expectedGoals": {"away": 1.5},
+            "leagueBaseline": {"matches": 120},
+        }
+        features = extract_away_scoring_features(prediction)
+        self.assertEqual(len(features), len(FEATURE_KEYS))
+        self.assertAlmostEqual(features[6], 1.7)
+        self.assertAlmostEqual(features[7], 1.4)
+        self.assertAlmostEqual(features[8], 0.2)
+        self.assertAlmostEqual(features[9], 0.25)
+        self.assertAlmostEqual(features[10], 0.75)
+        self.assertAlmostEqual(features[11], 0.65)
+        self.assertAlmostEqual(features[13], 1.5)
+        self.assertIsNone(extract_away_scoring_features({"status": "INSUFFICIENT_DATA"}))
 
     def test_feature_challenger_uses_inner_folds_then_untouched_outer_holdout(self):
         start = date(2025, 1, 1)
