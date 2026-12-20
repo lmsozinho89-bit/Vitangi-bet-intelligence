@@ -65,6 +65,10 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertAlmostEqual(features[11], 0.65)
         self.assertAlmostEqual(features[13], 1.5)
         self.assertIsNone(extract_away_scoring_features({"status": "INSUFFICIENT_DATA"}))
+        from scripts.home_scoring_ml import AWAY_MODEL_ID, AWAY_FEATURE_KEYS
+        self.assertEqual(AWAY_MODEL_ID, "ridge_logistic_away_scoring_v1")
+        self.assertEqual(AWAY_FEATURE_KEYS[6], "away_team_goals_for_avg")
+        self.assertEqual(AWAY_FEATURE_KEYS[13], "expected_away_goals")
 
     def test_feature_challenger_uses_inner_folds_then_untouched_outer_holdout(self):
         start = date(2025, 1, 1)
