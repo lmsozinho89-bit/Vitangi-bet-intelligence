@@ -13,11 +13,11 @@ from pathlib import Path
 try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
-    from .home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
+    from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
-    from home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
+    from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -1557,6 +1557,7 @@ def evaluate(history):
     dated_threshold_samples = defaultdict(list)
     home_scoring_dated_samples = []
     home_scoring_feature_dated_samples = []
+    away_scoring_feature_dated_samples = []
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1589,6 +1590,19 @@ def evaluate(history):
             if feature_vector is not None and baseline_probability is not None:
                 home_scoring_feature_dated_samples.append((
                     when, feature_vector, float(baseline_probability), home_outcome
+                ))
+            away_evidence = (prediction.get("teamScoringModel") or {}).get("awayScoringEvidence") or {}
+            away_market = (prediction.get("markets") or {}).get("away_team_to_score") or {}
+            away_probability = away_market.get("rawProbability")
+            away_feature_vector = extract_away_scoring_features(prediction)
+            if (away_feature_vector is not None
+                    and isinstance(away_probability, (int, float))
+                    and not isinstance(away_probability, bool)
+                    and math.isfinite(away_probability)
+                    and 0 <= away_probability <= 1):
+                away_scoring_feature_dated_samples.append((
+                    when, away_feature_vector, float(away_probability),
+                    int(actual["awayGoals"] >= 1)
                 ))
         prediction_markets = dict(prediction.get("markets", {}))
         prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
@@ -1736,6 +1750,11 @@ def evaluate(history):
                 diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
                     home_scoring_feature_dated_samples, holdout_cutoff
                 )
+            if market == "away_team_to_score":
+                diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
+                    away_scoring_feature_dated_samples, holdout_cutoff
+                )
+                diagnostics["featureBasedChallenger"]["side"] = "AWAY"
             if market in ("home_team_to_score", "away_team_to_score"):
                 diagnostics["calibrationChallenger"]["market"] = market
                 diagnostics["calibrationChallenger"]["side"] = (
