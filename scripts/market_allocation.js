@@ -55,8 +55,6 @@ function allocateMarkets(predictions, config, thresholds) {
       if (!item || typeof item !== "object" || typeof item.key !== "string") return;
       let market = null;
       let selection = "";
-      const thresholdMinimum = thresholds && thresholds[item.key];
-      if (!isValidProbability(thresholdMinimum)) return;
       if (item.key === "team_score") {
         const choices = [
           markets.home_team_to_score && typeof markets.home_team_to_score === "object" &&
@@ -67,7 +65,8 @@ function allocateMarkets(predictions, config, thresholds) {
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
         ].filter(choice => choice && isValidProbability(choice.probability) &&
           (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)) &&
-          choice.probability >= Math.max(thresholdMinimum, choice.minimum ?? 0));
+          isValidProbability(thresholds && thresholds[item.key]) &&
+          choice.probability >= Math.max(thresholds[item.key], choice.minimum ?? 0));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
         if (market) selection = market.team + " to score";
@@ -80,6 +79,7 @@ function allocateMarkets(predictions, config, thresholds) {
       }
       if (!market || !isValidProbability(market.probability)) return;
       const configuredMinimum = market.minimum;
+      const thresholdMinimum = thresholds && thresholds[item.key];
       if (configuredMinimum !== undefined && configuredMinimum !== null && !isValidProbability(configuredMinimum)) return;
       if (!isValidProbability(thresholdMinimum)) return;
       const probability = market.probability;
