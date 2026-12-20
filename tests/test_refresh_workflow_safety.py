@@ -8,15 +8,19 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn(r'output.write("rate_limited=true\n")', source)
         self.assertNotIn(r'output.write("rate_limited=true\\n")', source)
 
-    def test_history_lookback_targets_two_years_with_safe_one_year_fallback(self):
+    def test_history_lookback_targets_four_years_with_safe_two_year_fallback(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
-        self.assertIn("DEFAULT_HISTORY_LOOKBACK_DAYS = 730", source)
-        self.assertIn("FALLBACK_HISTORY_LOOKBACK_DAYS = 365", source)
-        self.assertIn("exc.code != 403", source)
-        self.assertIn("fetch_fixture_window(start_date, end_date)", source)
-        self.assertIn('HISTORY_LOOKBACK_DAYS: "730"', workflow)
+        self.assertIn("DEFAULT_HISTORY_LOOKBACK_DAYS = 1460", source)
+        self.assertIn("FALLBACK_HISTORY_LOOKBACK_DAYS = 730", source)
+        self.assertIn("fetch_history_with_fallback(", source)
+        helper = Path("scripts/history_window.py").read_text(encoding="utf-8")
+        self.assertIn("exc.code != 403", helper)
+        self.assertIn("fetch_fixture_window,", source)
+        self.assertIn('HISTORY_LOOKBACK_DAYS: "1460"', workflow)
         self.assertIn("timedelta(days=99)", source)
+        self.assertIn('"requestedLookbackDays": HISTORY_LOOKBACK_DAYS', source)
+        self.assertIn('"completedFixturesByLeague":', source)
 
 
 
@@ -27,6 +31,14 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("by_league.setdefault(league_key, []).append(fixture)", source)
         self.assertIn("for fixture in select_enrichment_fixtures(upcoming, ENRICHMENT_FIXTURE_LIMIT):", source)
         self.assertNotIn(')[:4]:', source)
+
+    def test_refresh_pipeline_enforces_the_fixed_registered_league_allowlist(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        scope = Path("scripts/league_scope.py").read_text(encoding="utf-8")
+        self.assertIn("from scripts.league_scope import filter_registered_fixtures", source)
+        self.assertIn("items = filter_registered_fixtures(items)", source)
+        self.assertIn("REGISTERED_LEAGUE_IDS = frozenset({82, 271, 1659, 8, 501, 513})", scope)
+        self.assertIn("items = filter_registered_fixtures(items)", source)
 
     def test_refresh_script_compiles_without_executing_provider_requests(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
