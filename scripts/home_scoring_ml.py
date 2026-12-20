@@ -72,11 +72,26 @@ def extract_home_scoring_features(prediction):
     league_rate = evidence.get("leaguePriorRate")
     if league_rate is None:
         league_rate = base
-    count = max(0, _number(evidence.get("sampleCount"), 0))
-    scored = max(0, _number(evidence.get("scoredCount"), 0))
+    count = int(sample_count)
+    scored = int(scored_count)
     venue_rate = scored / count if count else _number(league_rate, base)
     expected = prediction.get("expectedGoals") or {}
     league = prediction.get("leagueBaseline") or {}
+    if not isinstance(expected, dict) or not isinstance(league, dict):
+        return None
+    expected_away = expected.get("away")
+    if (expected_away is not None
+            and (not isinstance(expected_away, (int, float))
+                 or isinstance(expected_away, bool)
+                 or not math.isfinite(expected_away) or expected_away < 0)):
+        return None
+    for group, key in ((away_venue, "goalsForAvg"), (home_venue, "goalsAgainstAvg"),
+                       (away_all, "goalsForAvg"), (home_all, "goalsAgainstAvg")):
+        value = group.get(key)
+        if (value is not None
+                and (not isinstance(value, (int, float)) or isinstance(value, bool)
+                     or not math.isfinite(value) or value < 0)):
+            return None
     values = {
         "base_logit": _logit(base),
         "poisson_logit": _logit(poisson),
@@ -98,8 +113,21 @@ def extract_home_scoring_features(prediction):
 
 
 
+def _valid_optional_range(container, key, minimum, maximum):
+    """Reject malformed supplied evidence while allowing genuinely missing fields."""
+    value = container.get(key)
+    if value is None:
+        return True
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        and minimum <= value <= maximum
+    )
+
+
 def extract_away_scoring_features(prediction):
-    """Build explicitly named away-side features from prior-only evidence."""
+    """Build explicitly named away-side features from validated prior-only evidence."""
     if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
         return None
     scoring = prediction.get("teamScoringModel") or {}
@@ -109,6 +137,32 @@ def extract_away_scoring_features(prediction):
     home_venue = form.get("homeAtHome") or {}
     away_all = form.get("away") or {}
     home_all = form.get("home") or {}
+    if not all(isinstance(value, dict) for value in (
+        scoring, evidence, form, away_venue, home_venue, away_all, home_all
+    )):
+        return None
+
+    # Counts and rates are evidence, not values to silently coerce. Reject
+    # impossible denominators and malformed rates before fitting the model.
+    sample_count = evidence.get("sampleCount", 0)
+    scored_count = evidence.get("scoredCount", 0)
+    valid_count = lambda value: (
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+        and math.isfinite(value) and value >= 0 and int(value) == value
+    )
+    if (not valid_count(sample_count) or not valid_count(scored_count)
+            or scored_count > sample_count):
+        return None
+    rate_groups = (away_venue, home_venue, away_all, home_all)
+    rate_keys = ("failedToScoreRate", "cleanSheetRate", "over15Rate")
+    if any(not _valid_optional_range(group, key, 0.0, 1.0)
+           for group in rate_groups for key in rate_keys):
+        return None
+    if (not _valid_optional_range(evidence, "rawProbability", 0.0, 1.0)
+            or not _valid_optional_range(evidence, "poissonProbability", 0.0, 1.0)
+            or not _valid_optional_range(evidence, "venuePosterior", 0.0, 1.0)
+            or not _valid_optional_range(evidence, "leaguePriorRate", 0.0, 1.0)):
+        return None
     base = _number(evidence.get("rawProbability"), float("nan"))
     if not math.isfinite(base) or not 0.0 <= base <= 1.0:
         return None
@@ -138,7 +192,7 @@ def extract_away_scoring_features(prediction):
         "away_team_over15_rate": _number(away_venue.get("over15Rate"), _number(away_all.get("over15Rate"), 0.5)),
         "home_team_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
         "league_matches_log": math.log1p(max(0.0, _number(league.get("matches"), 0.0))),
-        "expected_away_goals": _number(expected.get("away"), 0.0),
+        "expected_away_goals": _number(expected_away, 0.0),
     }
     vector = [values[key] for key in AWAY_FEATURE_KEYS]
     return vector if all(math.isfinite(value) for value in vector) else None
