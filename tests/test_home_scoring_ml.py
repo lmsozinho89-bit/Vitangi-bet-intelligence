@@ -72,6 +72,46 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertIsNone(extract_away_scoring_features({"status": "INSUFFICIENT_DATA"}))
         self.assertEqual(AWAY_MODEL_ID, "ridge_logistic_away_scoring_v1")
 
+    def test_away_feature_extraction_rejects_impossible_source_evidence(self):
+        base = {
+            "status": "ESTIMATED",
+            "teamScoringModel": {"awayScoringEvidence": {
+                "rawProbability": 0.71, "poissonProbability": 0.66,
+                "venuePosterior": 0.79, "leaguePriorRate": 0.62,
+                "sampleCount": 5, "scoredCount": 4,
+            }},
+            "form": {
+                "awayAway": {"goalsForAvg": 1.7, "failedToScoreRate": 0.2, "over15Rate": 0.75},
+                "homeAtHome": {"goalsAgainstAvg": 1.4, "cleanSheetRate": 0.25, "over15Rate": 0.65},
+                "away": {"goalsForAvg": 1.3, "failedToScoreRate": 0.3, "over15Rate": 0.6},
+                "home": {"goalsAgainstAvg": 1.1, "cleanSheetRate": 0.35, "over15Rate": 0.55},
+            },
+            "expectedGoals": {"away": 1.5},
+            "leagueBaseline": {"matches": 120},
+        }
+        impossible_count = {
+            **base,
+            "teamScoringModel": {"awayScoringEvidence": {
+                **base["teamScoringModel"]["awayScoringEvidence"],
+                "sampleCount": 3, "scoredCount": 4,
+            }},
+        }
+        self.assertIsNone(extract_away_scoring_features(impossible_count))
+
+        invalid_rate = {
+            **base,
+            "form": {
+                **base["form"],
+                "awayAway": {**base["form"]["awayAway"], "failedToScoreRate": 1.2},
+            },
+        }
+        self.assertIsNone(extract_away_scoring_features(invalid_rate))
+
+        negative_expectation = {
+            **base, "expectedGoals": {"away": -0.1},
+        }
+        self.assertIsNone(extract_away_scoring_features(negative_expectation))
+
     def test_feature_challenger_uses_inner_folds_then_untouched_outer_holdout(self):
         start = date(2025, 1, 1)
         rows = []
