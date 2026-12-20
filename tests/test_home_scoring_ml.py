@@ -199,9 +199,6 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertIsNone(_fit(rows, feature_count=2))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_regularization_grid_rejects_invalid_values(self):
         report = evaluate_home_scoring_feature_challenger(
             [], date(2025, 1, 1), regularization_grid=(0, -1, float("nan"), "2")
@@ -209,3 +206,6 @@ if __name__ == "__main__":
         self.assertEqual(report["status"], "INVALID_REGULARIZATION_GRID")
         self.assertFalse(report["activationAllowed"])
 
+
+if __name__ == "__main__":
+    unittest.main()
