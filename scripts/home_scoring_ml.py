@@ -88,6 +88,53 @@ def extract_home_scoring_features(prediction):
     return vector if all(math.isfinite(value) for value in vector) else None
 
 
+
+def extract_away_scoring_features(prediction):
+    """Build a fixed, auditable vector from prior-only prediction diagnostics."""
+    if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
+        return None
+    scoring = prediction.get("teamScoringModel") or {}
+    evidence = scoring.get("awayScoringEvidence") or {}
+    form = prediction.get("form") or {}
+    home_venue = form.get("homeAtHome") or {}
+    home_venue = form.get("homeAtHome") or {}
+    home_all = form.get("home") or {}
+    home_all = form.get("away") or {}
+    base = _number(evidence.get("rawProbability"), float("nan"))
+    if not math.isfinite(base) or not 0.0 <= base <= 1.0:
+        return None
+    poisson = _number(evidence.get("poissonProbability"), base)
+    posterior = evidence.get("venuePosterior")
+    if posterior is None:
+        posterior = evidence.get("leaguePriorRate", base)
+    league_rate = evidence.get("leaguePriorRate")
+    if league_rate is None:
+        league_rate = base
+    count = max(0, _number(evidence.get("sampleCount"), 0))
+    scored = max(0, _number(evidence.get("scoredCount"), 0))
+    venue_rate = scored / count if count else _number(league_rate, base)
+    expected = prediction.get("expectedGoals") or {}
+    league = prediction.get("leagueBaseline") or {}
+    values = {
+        "base_logit": _logit(base),
+        "poisson_logit": _logit(poisson),
+        "venue_posterior_logit": _logit(posterior),
+        "league_prior_logit": _logit(league_rate),
+        "venue_sample_count": count / 5.0,
+        "venue_scoring_rate": venue_rate,
+        "away_goals_for_avg": _number(home_venue.get("goalsForAvg"), _number(home_all.get("goalsForAvg"), 0.0)),
+        "home_goals_against_avg": _number(home_venue.get("goalsAgainstAvg"), _number(home_all.get("goalsAgainstAvg"), 0.0)),
+        "away_failed_to_score_rate": _number(home_venue.get("failedToScoreRate"), _number(home_all.get("failedToScoreRate"), 0.5)),
+        "home_clean_sheet_rate": _number(home_venue.get("cleanSheetRate"), _number(home_all.get("cleanSheetRate"), 0.5)),
+        "home_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
+        "home_over15_rate": _number(home_venue.get("over15Rate"), _number(home_all.get("over15Rate"), 0.5)),
+        "league_matches_log": math.log1p(max(0.0, _number(league.get("matches"), 0.0))),
+        "expected_home_goals": _number(expected.get("away"), 0.0),
+    }
+    vector = [values[key] for key in FEATURE_KEYS]
+    return vector if all(math.isfinite(value) for value in vector) else None
+
+
 def _sigmoid(value):
     if value >= 0:
         z = math.exp(-min(value, 700.0))
