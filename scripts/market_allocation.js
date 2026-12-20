@@ -64,7 +64,9 @@ function allocateMarkets(predictions, config, thresholds) {
             !Array.isArray(markets.away_team_to_score) &&
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
         ].filter(choice => choice && isValidProbability(choice.probability) &&
-          (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)));
+          (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)) &&
+          isValidProbability(thresholds && thresholds[item.key]) &&
+          choice.probability >= Math.max(thresholds[item.key], choice.minimum ?? 0));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
         if (market) selection = market.team + " to score";
