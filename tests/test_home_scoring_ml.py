@@ -3,6 +3,8 @@ from datetime import date, datetime, timedelta
 
 from scripts.home_scoring_ml import (
     FEATURE_KEYS,
+    AWAY_MODEL_ID,
+    AWAY_FEATURE_KEYS,
     extract_home_scoring_features,
     extract_away_scoring_features,
     evaluate_home_scoring_feature_challenger,
@@ -58,19 +60,17 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
             "leagueBaseline": {"matches": 120},
         }
         features = extract_away_scoring_features(prediction)
-        self.assertEqual(len(features), len(FEATURE_KEYS))
-        self.assertAlmostEqual(features[6], 1.7)
-        self.assertAlmostEqual(features[7], 1.4)
-        self.assertAlmostEqual(features[8], 0.2)
-        self.assertAlmostEqual(features[9], 0.25)
-        self.assertAlmostEqual(features[10], 0.75)
-        self.assertAlmostEqual(features[11], 0.65)
-        self.assertAlmostEqual(features[13], 1.5)
+        self.assertEqual(len(features), len(AWAY_FEATURE_KEYS))
+        away_values = dict(zip(AWAY_FEATURE_KEYS, features))
+        self.assertAlmostEqual(away_values["away_team_goals_for_avg"], 1.7)
+        self.assertAlmostEqual(away_values["home_team_goals_against_avg"], 1.4)
+        self.assertAlmostEqual(away_values["away_team_failed_to_score_rate"], 0.2)
+        self.assertAlmostEqual(away_values["home_team_clean_sheet_rate"], 0.25)
+        self.assertAlmostEqual(away_values["away_team_over15_rate"], 0.75)
+        self.assertAlmostEqual(away_values["home_team_over15_rate"], 0.65)
+        self.assertAlmostEqual(away_values["expected_away_goals"], 1.5)
         self.assertIsNone(extract_away_scoring_features({"status": "INSUFFICIENT_DATA"}))
-        from scripts.home_scoring_ml import AWAY_MODEL_ID, AWAY_FEATURE_KEYS
         self.assertEqual(AWAY_MODEL_ID, "ridge_logistic_away_scoring_v1")
-        self.assertEqual(AWAY_FEATURE_KEYS[6], "away_team_goals_for_avg")
-        self.assertEqual(AWAY_FEATURE_KEYS[13], "expected_away_goals")
 
     def test_feature_challenger_uses_inner_folds_then_untouched_outer_holdout(self):
         start = date(2025, 1, 1)
@@ -90,6 +90,23 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED")
         self.assertFalse(report["activationAllowed"])
         self.assertEqual(report["outerHoldout"]["candidate"]["observations"], 200)
+
+
+    def test_away_challenger_report_uses_away_model_and_schema(self):
+        start = date(2025, 1, 1)
+        rows = []
+        for day in range(40):
+            features = [0.0] * len(AWAY_FEATURE_KEYS)
+            features[0] = day / 40
+            rows.append((start + timedelta(days=day), features, 0.6, day % 2))
+        report = evaluate_home_scoring_feature_challenger(
+            rows, start + timedelta(days=32),
+            model_id=AWAY_MODEL_ID, feature_keys=AWAY_FEATURE_KEYS,
+        )
+        self.assertEqual(report["model"], AWAY_MODEL_ID)
+        self.assertEqual(report["featureKeys"], list(AWAY_FEATURE_KEYS))
+        self.assertEqual(report["status"], "NO_ROBUST_FEATURE_CANDIDATE")
+        self.assertFalse(report["activationAllowed"])
 
 
     def test_metrics_report_equal_frequency_calibration_gaps(self):
