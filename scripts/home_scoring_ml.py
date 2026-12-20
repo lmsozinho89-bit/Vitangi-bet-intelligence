@@ -292,15 +292,19 @@ def _metrics(rows):
 def evaluate_home_scoring_feature_challenger(
     dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30,
     model_id=MODEL_ID, feature_keys=FEATURE_KEYS,
+    regularization_grid=(0.5, 1.0, 2.0, 4.0, 8.0),
 ):
-    """Nested chronological evaluation with one untouched final holdout."""
+    """Select ridge strength on expanding inner folds; evaluate once on untouched holdout."""
     cutoff = _calendar_day(outer_cutoff)
-    if cutoff is None:
+    grid = tuple(sorted({float(value) for value in regularization_grid
+                         if isinstance(value, (int, float)) and not isinstance(value, bool)
+                         and math.isfinite(value) and value > 0}))
+    if cutoff is None or not grid:
         return {
             "model": model_id, "trainingObservations": 0, "outerHoldoutObservations": 0,
             "innerFoldCount": 0, "innerFolds": [], "outerHoldoutUsedForSelection": False,
             "selected": False, "outerHoldout": None, "activationAllowed": False,
-            "status": "INVALID_OUTER_CUTOFF",
+            "status": "INVALID_OUTER_CUTOFF" if cutoff is None else "INVALID_REGULARIZATION_GRID",
         }
     valid = []
     for when, features, baseline_probability, outcome in dated_rows:
@@ -319,25 +323,38 @@ def evaluate_home_scoring_feature_challenger(
     training = [row for row in valid if row[0] < cutoff]
     holdout = [row for row in valid if row[0] >= cutoff]
     dates = sorted({row[0] for row in training})
-    fold_reports = []
-    inner_candidate = []
-    inner_baseline = []
+    fold_splits = []
     if len(dates) >= 8:
         starts = [int(len(dates) * fraction) for fraction in (0.50, 0.65, 0.80)]
         ends = [starts[1], starts[2], len(dates)]
-        for index, (start, end) in enumerate(zip(starts, ends)):
-            train_dates, validation_dates = set(dates[:start]), set(dates[start:end])
+        for index, (fold_start, fold_end) in enumerate(zip(starts, ends)):
+            train_dates = set(dates[:fold_start])
+            validation_dates = set(dates[fold_start:fold_end])
             train_rows = [(row[1], row[3]) for row in training if row[0] in train_dates]
             validation = [row for row in training if row[0] in validation_dates]
+            fold_splits.append((index + 1, train_rows, validation))
+
+    candidate_reports = []
+    eligible_candidates = []
+    for regularization in grid:
+        fold_reports = []
+        inner_candidate = []
+        inner_baseline = []
+        for index, train_rows, validation in fold_splits:
             if len(train_rows) < minimum_training or len(validation) < minimum_validation:
-                fold_reports.append({"fold": index + 1, "status": "INSUFFICIENT_FOLD_DATA", "trainingObservations": len(train_rows), "validationObservations": len(validation)})
+                fold_reports.append({
+                    "fold": index, "status": "INSUFFICIENT_FOLD_DATA",
+                    "trainingObservations": len(train_rows), "validationObservations": len(validation),
+                })
                 continue
-            model = _fit(train_rows, feature_count=len(feature_keys))
-            predicted = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3]) for row in validation]
+            model = _fit(train_rows, regularization=regularization,
+                         feature_count=len(feature_keys))
+            predicted = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3])
+                         for row in validation]
             predicted = [(p, y) for p, y in predicted if p is not None]
             base = [(row[2], row[3]) for row in validation]
             if len(predicted) != len(validation):
-                fold_reports.append({"fold": index + 1, "status": "MODEL_FIT_FAILED"})
+                fold_reports.append({"fold": index, "status": "MODEL_FIT_FAILED"})
                 continue
             threshold_comparison = _paired_threshold_comparison(
                 predicted, base, minimum_observations=minimum_validation
@@ -345,74 +362,92 @@ def evaluate_home_scoring_feature_challenger(
             inner_candidate.extend(predicted)
             inner_baseline.extend(base)
             fold_reports.append({
-                "fold": index + 1, "status": "EVALUATED",
+                "fold": index, "status": "EVALUATED",
                 "trainingObservations": len(train_rows),
                 "validationObservations": len(validation),
                 "candidate": _metrics(predicted), "baseline": _metrics(base),
                 "pairedThresholdComparison": threshold_comparison,
             })
-    inner_candidate_metrics, inner_baseline_metrics = _metrics(inner_candidate), _metrics(inner_baseline)
-    evaluated_folds = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
-    positive_brier_folds = sum(
-        fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"]
-        for fold in evaluated_folds
-    )
-    positive_log_loss_folds = sum(
-        fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"]
-        for fold in evaluated_folds
-    )
-    threshold_comparisons = [
-        fold["pairedThresholdComparison"] for fold in evaluated_folds
-        if fold.get("pairedThresholdComparison", {}).get("available") is True
-    ]
-    positive_threshold_folds = sum(
-        item["brierImprovement"] > 0 for item in threshold_comparisons
-    )
-    mean_threshold_improvement = (
-        sum(item["brierImprovement"] for item in threshold_comparisons) / len(threshold_comparisons)
-        if threshold_comparisons else None
-    )
-    inner_eligible = (
-        len(fold_reports) == 3
-        and len(evaluated_folds) == 3
-        and len(threshold_comparisons) == 3
-        and inner_candidate_metrics["observations"] >= minimum_validation * 3
-        and inner_candidate_metrics["brierScore"] is not None
-        and inner_baseline_metrics["brierScore"] is not None
-        and inner_candidate_metrics["brierScore"] < inner_baseline_metrics["brierScore"]
-        and inner_candidate_metrics["logLoss"] < inner_baseline_metrics["logLoss"]
-        and positive_brier_folds >= 2
-        and positive_log_loss_folds >= 2
-        and positive_threshold_folds >= 2
-        and mean_threshold_improvement is not None
-        and mean_threshold_improvement > 0
-    )
+
+        candidate_metrics = _metrics(inner_candidate)
+        baseline_metrics = _metrics(inner_baseline)
+        evaluated = [fold for fold in fold_reports if fold.get("status") == "EVALUATED"]
+        paired = [fold["pairedThresholdComparison"] for fold in evaluated
+                  if fold.get("pairedThresholdComparison", {}).get("available") is True]
+        positive_brier = sum(fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"]
+                             for fold in evaluated)
+        positive_log_loss = sum(fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"]
+                                for fold in evaluated)
+        positive_threshold = sum(item["brierImprovement"] > 0 for item in paired)
+        mean_threshold = (sum(item["brierImprovement"] for item in paired) / len(paired)
+                          if paired else None)
+        eligible = (
+            len(fold_reports) == 3 and len(evaluated) == 3 and len(paired) == 3
+            and candidate_metrics["observations"] >= minimum_validation * 3
+            and candidate_metrics["brierScore"] is not None
+            and baseline_metrics["brierScore"] is not None
+            and candidate_metrics["brierScore"] < baseline_metrics["brierScore"]
+            and candidate_metrics["logLoss"] < baseline_metrics["logLoss"]
+            and positive_brier >= 2 and positive_log_loss >= 2
+            and positive_threshold >= 2 and mean_threshold is not None and mean_threshold > 0
+        )
+        candidate_report = {
+            "regularization": regularization,
+            "innerFoldCount": len(fold_reports),
+            "innerFolds": fold_reports,
+            "innerCandidate": candidate_metrics,
+            "innerBaseline": baseline_metrics,
+            "innerFoldRobustness": {
+                "positiveBrierFolds": positive_brier,
+                "positiveLogLossFolds": positive_log_loss,
+                "positivePairedThresholdBrierFolds": positive_threshold,
+                "pairedThresholdFoldsAvailable": len(paired),
+                "meanPairedThresholdBrierImprovement": (
+                    round(mean_threshold, 6) if mean_threshold is not None else None
+                ),
+                "requiredPositiveFolds": 2,
+            },
+            "eligible": bool(eligible),
+        }
+        candidate_reports.append(candidate_report)
+        if eligible:
+            eligible_candidates.append(candidate_report)
+
+    # Selection uses inner-fold results only. Deterministic tie-breaks favour
+    # lower inner Brier, then lower log loss, then stronger regularisation.
+    selected = min(
+        eligible_candidates,
+        key=lambda item: (
+            item["innerCandidate"]["brierScore"],
+            item["innerCandidate"]["logLoss"],
+            -item["regularization"],
+        ),
+    ) if eligible_candidates else None
     report = {
         "model": model_id, "featureKeys": list(feature_keys),
-        "regularization": REGULARIZATION, "threshold": THRESHOLD,
+        "regularization": selected["regularization"] if selected else None,
+        "regularizationGrid": list(grid),
+        "regularizationCandidates": candidate_reports,
+        "threshold": THRESHOLD,
         "trainingObservations": len(training), "outerHoldoutObservations": len(holdout),
-        "innerFoldCount": len(fold_reports), "innerFolds": fold_reports,
-        "innerCandidate": inner_candidate_metrics, "innerBaseline": inner_baseline_metrics,
-        "innerFoldRobustness": {
-            "positiveBrierFolds": positive_brier_folds,
-            "positiveLogLossFolds": positive_log_loss_folds,
-            "positivePairedThresholdBrierFolds": positive_threshold_folds,
-            "pairedThresholdFoldsAvailable": len(threshold_comparisons),
-            "meanPairedThresholdBrierImprovement": (
-                round(mean_threshold_improvement, 6)
-                if mean_threshold_improvement is not None else None
-            ),
-            "requiredPositiveFolds": 2,
-        },
-        "outerHoldoutUsedForSelection": False, "selected": bool(inner_eligible),
+        "innerFoldCount": selected["innerFoldCount"] if selected else (len(fold_splits)),
+        "innerFolds": selected["innerFolds"] if selected else [],
+        "innerCandidate": selected["innerCandidate"] if selected else _metrics([]),
+        "innerBaseline": selected["innerBaseline"] if selected else _metrics([]),
+        "innerFoldRobustness": selected["innerFoldRobustness"] if selected else {},
+        "outerHoldoutUsedForSelection": False, "selected": bool(selected),
         "outerHoldout": None, "activationAllowed": False,
-        "method": "fixed-feature ridge logistic regression; expanding chronological inner folds; one untouched outer holdout",
+        "method": "predeclared ridge regularization grid selected on expanding chronological inner folds; one untouched outer holdout",
     }
-    if not inner_eligible:
+    if selected is None:
         report["status"] = "NO_ROBUST_FEATURE_CANDIDATE"
         return report
-    model = _fit([(row[1], row[3]) for row in training], feature_count=len(feature_keys))
-    candidate = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3]) for row in holdout]
+
+    chosen_regularization = selected["regularization"]
+    model = _fit([(row[1], row[3]) for row in training],
+                 regularization=chosen_regularization, feature_count=len(feature_keys))
+    candidate = [(_predict(model, row[1], feature_count=len(feature_keys)), row[3])
+                 for row in holdout]
     candidate = [(p, y) for p, y in candidate if p is not None]
     baseline = [(row[2], row[3]) for row in holdout]
     candidate_metrics, baseline_metrics = _metrics(candidate), _metrics(baseline)
@@ -427,8 +462,19 @@ def evaluate_home_scoring_feature_challenger(
     )
     candidate_picks = [(p, y) for p, y in candidate if p >= THRESHOLD]
     baseline_picks = [(p, y) for p, y in baseline if p >= THRESHOLD]
-    candidate_training_picks = [row for row in inner_candidate if row[0] >= THRESHOLD]
-    baseline_training_picks = [row for row in inner_baseline if row[0] >= THRESHOLD]
+    candidate_training_picks = [
+        (p, y) for fold in selected["innerFolds"] if fold.get("status") == "EVALUATED"
+        for p, y in []  # Per-fold aggregates are reported; raw inner predictions are not retained.
+    ]
+    # Reconstruct threshold counts from the selected fold reports.
+    candidate_training_count = sum(
+        fold["pairedThresholdComparison"].get("candidateSelections", 0)
+        for fold in selected["innerFolds"] if fold.get("status") == "EVALUATED"
+    )
+    baseline_training_count = sum(
+        fold["pairedThresholdComparison"].get("baselineSelections", 0)
+        for fold in selected["innerFolds"] if fold.get("status") == "EVALUATED"
+    )
     candidate_threshold_metrics = _metrics(candidate_picks)
     baseline_threshold_metrics = _metrics(baseline_picks)
     outer_threshold_comparison = _paired_threshold_comparison(
@@ -446,10 +492,8 @@ def evaluate_home_scoring_feature_challenger(
         and candidate_metrics["equalFrequencyExpectedCalibrationError"] <= 0.05
         and candidate_metrics["equalFrequencyMaximumCalibrationGap"] is not None
         and candidate_metrics["equalFrequencyMaximumCalibrationGap"] <= 0.10
-        and len(candidate_training_picks) >= 100
-        and len(baseline_training_picks) >= 100
-        and len(candidate_picks) >= 100
-        and len(baseline_picks) >= 100
+        and candidate_training_count >= 100 and baseline_training_count >= 100
+        and len(candidate_picks) >= 100 and len(baseline_picks) >= 100
         and outer_threshold_comparison.get("available") is True
         and outer_threshold_comparison["brierImprovement"] > 0
     )
@@ -457,8 +501,8 @@ def evaluate_home_scoring_feature_challenger(
         "candidate": candidate_metrics, "baseline": baseline_metrics,
         "trainingOnlyBaseRateReference": reference_metrics,
         "candidateBrierSkillScore": round(brier_skill, 6) if brier_skill is not None else None,
-        "candidateTrainingThresholdSelections": len(candidate_training_picks),
-        "baselineTrainingThresholdSelections": len(baseline_training_picks),
+        "candidateTrainingThresholdSelections": candidate_training_count,
+        "baselineTrainingThresholdSelections": baseline_training_count,
         "candidateThresholdSelections": candidate_threshold_metrics,
         "baselineThresholdSelections": baseline_threshold_metrics,
         "pairedThresholdComparison": outer_threshold_comparison,
