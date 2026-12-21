@@ -7,7 +7,7 @@ diagnostic: it never switches MODEL_VALIDATED on or approves betting selections.
 import json
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 try:
