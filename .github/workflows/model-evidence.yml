@@ -7,7 +7,7 @@ on:
       - "scripts/model_approval.py"
       - "scripts/probability_engine.py"
       - "scripts/market_feature_challengers.py"
-      - "scripts/btts_empirical_bayes.py""
+      - "scripts/btts_empirical_bayes.py"
       - "data/history.json"
       - ".github/workflows/model-evidence.yml"
   workflow_dispatch:
