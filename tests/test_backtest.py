@@ -904,7 +904,7 @@ class BacktestTests(unittest.TestCase):
             "team_form_blend_20",
             "hierarchical_team_form_blend_25",
         })
-        self.assertAlmostEqual(candidates["league_rate_blend_10"], 0.80 * 0.82 + 0.10 * 0.60)
+        self.assertAlmostEqual(candidates["league_rate_blend_10"], 0.90 * 0.82 + 0.10 * 0.60)
         self.assertAlmostEqual(candidates["league_rate_blend_35"], 0.65 * 0.82 + 0.35 * 0.60)
         self.assertAlmostEqual(candidates["league_rate_blend_20"], 0.776)
         self.assertAlmostEqual(candidates["team_form_blend_20"], 0.82 * 0.80 + 0.20 * 0.625)
