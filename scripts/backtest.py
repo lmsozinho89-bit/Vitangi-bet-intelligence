@@ -1471,9 +1471,15 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
     }
 
 def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100, minimum_validation=30):
-    """Compare candidates on their chosen side; draws remain losses."""
-    reports = {}
+    """Select a single Straight Win challenger on inner folds, then test it once."""
     threshold = THRESHOLDS["straight_win"]
+    calibration_fields = (
+        "absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
+        "equalFrequencyExpectedCalibrationError", "equalFrequencyMaximumCalibrationError",
+    )
+    prepared = {}
+    reports = {}
+
     for name, source_rows in (rows_by_candidate or {}).items():
         rows = []
         for row in source_rows:
@@ -1493,11 +1499,16 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
         rows.sort(key=lambda x: x[0])
         dates = sorted({_calendar_date(r[0]) for r in rows})
         if len(dates) < 5:
-            reports[name] = {"status": "INSUFFICIENT_DISTINCT_DATES", "observations": len(rows),
-                             "innerFoldCount": 0, "outerHoldoutUsedForSelection": False,
-                             "activationAllowed": False}
+            reports[name] = {
+                "status": "INSUFFICIENT_DISTINCT_DATES",
+                "observations": len(rows),
+                "innerFoldCount": 0,
+                "outerHoldoutUsedForSelection": False,
+                "activationAllowed": False,
+            }
             continue
-        cutoff = dates[max(1, min(len(dates)-1, int(len(dates)*0.8)))]
+
+        cutoff = dates[max(1, min(len(dates) - 1, int(len(dates) * 0.8)))]
         training = [r for r in rows if _calendar_date(r[0]) < cutoff]
         holdout = [r for r in rows if _calendar_date(r[0]) >= cutoff]
         train_dates = sorted({_calendar_date(r[0]) for r in training})
@@ -1505,67 +1516,194 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
         for fit_fraction, end_fraction in ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00)):
             if len(train_dates) < 5:
                 break
-            fi = max(1, min(len(train_dates)-1, int(len(train_dates)*fit_fraction)))
-            ei = min(len(train_dates), max(fi+1, int(len(train_dates)*end_fraction)))
-            fc = train_dates[fi]
-            ec = train_dates[ei] if ei < len(train_dates) else None
-            fit = [r for r in training if _calendar_date(r[0]) < fc]
-            val = [r for r in training if _calendar_date(r[0]) >= fc and (ec is None or _calendar_date(r[0]) < ec)]
-            if len(fit) < minimum_training or len(val) < minimum_validation:
+            fit_index = max(1, min(len(train_dates) - 1, int(len(train_dates) * fit_fraction)))
+            end_index = min(len(train_dates), max(fit_index + 1, int(len(train_dates) * end_fraction)))
+            fit_cutoff = train_dates[fit_index]
+            end_cutoff = train_dates[end_index] if end_index < len(train_dates) else None
+            fit = [r for r in training if _calendar_date(r[0]) < fit_cutoff]
+            validation = [
+                r for r in training
+                if _calendar_date(r[0]) >= fit_cutoff
+                and (end_cutoff is None or _calendar_date(r[0]) < end_cutoff)
+            ]
+            if len(fit) < minimum_training or len(validation) < minimum_validation:
                 continue
-            base_pairs = [(r[1], r[3]) for r in val]
-            cand_pairs = [(r[2], r[3]) for r in val]
-            threshold_cohort = [r for r in val if r[2] >= threshold]
-            tb = (sum((r[1]-r[3])**2 for r in threshold_cohort) - sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
-            bb = sum((p-y)**2 for p,y in base_pairs)/len(base_pairs)
-            cb = sum((p-y)**2 for p,y in cand_pairs)/len(cand_pairs)
-            bl, cl = _binary_log_loss(base_pairs), _binary_log_loss(cand_pairs)
-            folds.append({"fitObservations":len(fit),"validationObservations":len(val),
-                          "brierImprovement":round(bb-cb,6),"logLossImprovement":round(bl-cl,6),
-                          "candidateThresholdObservations":len(threshold_cohort),
-                           "baselineThresholdObservations":sum(r[1] >= threshold for r in val),
-                          "thresholdBrierImprovement":round(tb,6) if tb is not None else None})
-        base_hold = [(r[1],r[3]) for r in holdout]
-        cand_hold = [(r[2],r[3]) for r in holdout]
-        base_rate = sum(r[3] for r in training)/len(training) if training else None
-        bm = _calibration_diagnostics(base_hold, reference_rate=base_rate)
-        cm = _calibration_diagnostics(cand_hold, reference_rate=base_rate)
-        threshold_cohort = [r for r in holdout if r[2] >= threshold]
-        threshold_gain = (sum((r[1]-r[3])**2 for r in threshold_cohort)-sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
-        calibration_ok = _calibration_metrics_non_inferior(
-            bm, cm,
-            ("absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
-             "equalFrequencyExpectedCalibrationError", "equalFrequencyMaximumCalibrationError"),
-        )
-        brier_gain = bm["brierScore"]-cm["brierScore"] if bm.get("brierScore") is not None and cm.get("brierScore") is not None else None
-        log_gain = bm["logLoss"]-cm["logLoss"] if bm.get("logLoss") is not None and cm.get("logLoss") is not None else None
-        bp = sum(f["brierImprovement"] > 0 for f in folds)
-        lp = sum(f["logLossImprovement"] > 0 for f in folds)
-        tp = sum(f["candidateThresholdObservations"] >= minimum_validation and f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0 for f in folds)
-        eligible = (len(folds)==3 and len(holdout)>=minimum_validation and bp>=2 and lp>=2 and tp>=2
-                    and sum(f["brierImprovement"] for f in folds)/len(folds)>0
-                    and sum(f["logLossImprovement"] for f in folds)/len(folds)>0
-                    and brier_gain is not None and brier_gain>0 and log_gain is not None and log_gain>0
-                    and all(f["candidateThresholdObservations"] >= minimum_validation for f in folds)
-                    and len(threshold_cohort)>=minimum_validation and threshold_gain is not None and threshold_gain>0
-                    and calibration_ok)
-        reports[name] = {
-            "status":"DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER" if eligible else "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED",
-            "method":"candidate-side matched scoring; three rolling-origin inner folds; untouched final 20% holdout",
-            "observations":len(rows),"trainingObservations":len(training),"outerHoldoutObservations":len(holdout),
-            "outerHoldoutCutoff":cutoff.isoformat(),"innerFoldCount":len(folds),"innerFolds":folds,
-            "innerSummary":{"brierImprovingFolds":bp,"logLossImprovingFolds":lp,"thresholdBrierImprovingFolds":tp},
-            "outerHoldout":{"baseline":bm,"challenger":cm,"brierImprovement":round(brier_gain,6) if brier_gain is not None else None,
-                            "logLossImprovement":round(log_gain,6) if log_gain is not None else None,
-                            "candidateThresholdObservations":len(threshold_cohort),
-                             "baselineThresholdObservations":sum(r[1] >= threshold for r in holdout),
-                            "thresholdBrierImprovement":round(threshold_gain,6) if threshold_gain is not None else None,
-                            "selectionAgreementRate":round(sum(r[4] for r in holdout)/len(holdout),4) if holdout else None,
-                            "calibrationNonInferior":calibration_ok},
-            "outerHoldoutUsedForSelection":False,"activationAllowed":False}
-    return {"method":"diagnostic only; fixed production threshold; no threshold search or holdout tuning",
-            "threshold":threshold,"candidates":reports,"activationAllowed":False}
 
+            baseline_pairs = [(r[1], r[3]) for r in validation]
+            candidate_pairs = [(r[2], r[3]) for r in validation]
+            baseline_rate = sum(r[3] for r in fit) / len(fit)
+            baseline_metrics = _calibration_diagnostics(baseline_pairs, reference_rate=baseline_rate)
+            candidate_metrics = _calibration_diagnostics(candidate_pairs, reference_rate=baseline_rate)
+            threshold_cohort = [r for r in validation if r[2] >= threshold]
+            threshold_gain = (
+                sum((r[1] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+                - sum((r[2] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+                if threshold_cohort else None
+            )
+            baseline_brier = sum((p - y) ** 2 for p, y in baseline_pairs) / len(baseline_pairs)
+            candidate_brier = sum((p - y) ** 2 for p, y in candidate_pairs) / len(candidate_pairs)
+            baseline_log_loss = _binary_log_loss(baseline_pairs)
+            candidate_log_loss = _binary_log_loss(candidate_pairs)
+            folds.append({
+                "fitObservations": len(fit),
+                "validationObservations": len(validation),
+                "brierImprovement": round(baseline_brier - candidate_brier, 6),
+                "logLossImprovement": round(baseline_log_loss - candidate_log_loss, 6),
+                "candidateThresholdObservations": len(threshold_cohort),
+                "baselineThresholdObservations": sum(r[1] >= threshold for r in validation),
+                "thresholdBrierImprovement": round(threshold_gain, 6) if threshold_gain is not None else None,
+                "calibrationNonInferior": _calibration_metrics_non_inferior(
+                    baseline_metrics, candidate_metrics, calibration_fields
+                ),
+            })
+
+        brier_passes = sum(f["brierImprovement"] > 0 for f in folds)
+        log_loss_passes = sum(f["logLossImprovement"] > 0 for f in folds)
+        threshold_passes = sum(
+            f["candidateThresholdObservations"] >= minimum_validation
+            and f["thresholdBrierImprovement"] is not None
+            and f["thresholdBrierImprovement"] > 0
+            for f in folds
+        )
+        mean_brier_gain = (
+            sum(f["brierImprovement"] for f in folds) / len(folds) if folds else None
+        )
+        mean_log_loss_gain = (
+            sum(f["logLossImprovement"] for f in folds) / len(folds) if folds else None
+        )
+        mean_threshold_gain = (
+            sum(f["thresholdBrierImprovement"] for f in folds
+                if f["thresholdBrierImprovement"] is not None)
+            / sum(f["thresholdBrierImprovement"] is not None for f in folds)
+            if folds and any(f["thresholdBrierImprovement"] is not None for f in folds) else None
+        )
+        inner_eligible = (
+            len(folds) == 3
+            and all(f["candidateThresholdObservations"] >= minimum_validation for f in folds)
+            and brier_passes >= 2
+            and log_loss_passes >= 2
+            and threshold_passes >= 2
+            and mean_brier_gain is not None and mean_brier_gain > 0
+            and mean_log_loss_gain is not None and mean_log_loss_gain > 0
+            and all(f["calibrationNonInferior"] for f in folds)
+        )
+        reports[name] = {
+            "status": "INNER_CANDIDATE_ELIGIBLE" if inner_eligible else "INNER_CANDIDATE_NOT_CONFIRMED",
+            "observations": len(rows),
+            "trainingObservations": len(training),
+            "outerHoldoutObservations": len(holdout),
+            "outerHoldoutCutoff": cutoff.isoformat(),
+            "innerFoldCount": len(folds),
+            "innerFolds": folds,
+            "innerSummary": {
+                "brierImprovingFolds": brier_passes,
+                "logLossImprovingFolds": log_loss_passes,
+                "thresholdBrierImprovingFolds": threshold_passes,
+                "meanBrierImprovement": round(mean_brier_gain, 6) if mean_brier_gain is not None else None,
+                "meanLogLossImprovement": round(mean_log_loss_gain, 6) if mean_log_loss_gain is not None else None,
+                "meanThresholdBrierImprovement": round(mean_threshold_gain, 6) if mean_threshold_gain is not None else None,
+                "allFoldCalibrationNonInferior": all(f["calibrationNonInferior"] for f in folds) if folds else False,
+            },
+            "outerHoldout": {"status": "NOT_EVALUATED_PENDING_INNER_SELECTION"},
+            "outerHoldoutUsedForSelection": False,
+            "activationAllowed": False,
+        }
+        if inner_eligible:
+            prepared[name] = {
+                "rows": rows, "training": training, "holdout": holdout,
+                "cutoff": cutoff, "innerSummary": reports[name]["innerSummary"],
+            }
+
+    if not prepared:
+        return {
+            "method": "inner-fold candidate selection; one untouched outer holdout evaluation; fixed threshold",
+            "threshold": threshold,
+            "status": "NO_ROBUST_INNER_CANDIDATE",
+            "selectedCandidate": None,
+            "outerHoldout": {"status": "NOT_EVALUATED_NO_INNER_CANDIDATE"},
+            "outerHoldoutUsedForSelection": False,
+            "candidates": reports,
+            "activationAllowed": False,
+        }
+
+    selected_name = max(
+        prepared,
+        key=lambda name: (
+            prepared[name]["innerSummary"]["meanBrierImprovement"],
+            prepared[name]["innerSummary"]["meanLogLossImprovement"],
+            prepared[name]["innerSummary"]["meanThresholdBrierImprovement"] or float("-inf"),
+            name,
+        ),
+    )
+    for name in prepared:
+        if name != selected_name:
+            reports[name]["status"] = "INNER_ELIGIBLE_NOT_SELECTED"
+            reports[name]["outerHoldout"] = {"status": "NOT_EVALUATED_NOT_SELECTED_ON_INNER_FOLDS"}
+
+    selected = prepared[selected_name]
+    training, holdout = selected["training"], selected["holdout"]
+    baseline_rows = [(r[1], r[3]) for r in holdout]
+    candidate_rows = [(r[2], r[3]) for r in holdout]
+    baseline_rate = sum(r[3] for r in training) / len(training) if training else None
+    baseline_metrics = _calibration_diagnostics(baseline_rows, reference_rate=baseline_rate)
+    candidate_metrics = _calibration_diagnostics(candidate_rows, reference_rate=baseline_rate)
+    threshold_cohort = [r for r in holdout if r[2] >= threshold]
+    threshold_gain = (
+        sum((r[1] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+        - sum((r[2] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+        if threshold_cohort else None
+    )
+    brier_gain = (
+        baseline_metrics["brierScore"] - candidate_metrics["brierScore"]
+        if baseline_metrics.get("brierScore") is not None and candidate_metrics.get("brierScore") is not None
+        else None
+    )
+    log_loss_gain = (
+        baseline_metrics["logLoss"] - candidate_metrics["logLoss"]
+        if baseline_metrics.get("logLoss") is not None and candidate_metrics.get("logLoss") is not None
+        else None
+    )
+    calibration_ok = _calibration_metrics_non_inferior(
+        baseline_metrics, candidate_metrics, calibration_fields
+    )
+    outer_pass = (
+        len(holdout) >= minimum_validation
+        and brier_gain is not None and brier_gain > 0
+        and log_loss_gain is not None and log_loss_gain > 0
+        and len(threshold_cohort) >= minimum_validation
+        and threshold_gain is not None and threshold_gain > 0
+        and calibration_ok
+    )
+    outer_report = {
+        "status": "OUTER_HOLDOUT_CONFIRMED" if outer_pass else "OUTER_HOLDOUT_NOT_CONFIRMED",
+        "baseline": baseline_metrics,
+        "challenger": candidate_metrics,
+        "brierImprovement": round(brier_gain, 6) if brier_gain is not None else None,
+        "logLossImprovement": round(log_loss_gain, 6) if log_loss_gain is not None else None,
+        "candidateThresholdObservations": len(threshold_cohort),
+        "baselineThresholdObservations": sum(r[1] >= threshold for r in holdout),
+        "thresholdBrierImprovement": round(threshold_gain, 6) if threshold_gain is not None else None,
+        "selectionAgreementRate": round(sum(r[4] for r in holdout) / len(holdout), 4) if holdout else None,
+        "calibrationNonInferior": calibration_ok,
+        "calibrationTolerance": 0.02,
+    }
+    reports[selected_name]["status"] = (
+        "CANDIDATE_SURVIVED_OUTER_HOLDOUT" if outer_pass
+        else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT"
+    )
+    reports[selected_name]["outerHoldout"] = outer_report
+    reports[selected_name]["outerHoldoutUsedForSelection"] = False
+    return {
+        "method": "inner-fold candidate selection; one untouched outer holdout evaluation; fixed threshold",
+        "threshold": threshold,
+        "status": "CANDIDATE_SURVIVED_OUTER_HOLDOUT" if outer_pass
+                  else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
+        "selectedCandidate": selected_name,
+        "outerHoldout": outer_report,
+        "outerHoldoutUsedForSelection": False,
+        "candidates": reports,
+        "activationAllowed": False,
+    }
 
 
 def _threshold_for_market(market):
