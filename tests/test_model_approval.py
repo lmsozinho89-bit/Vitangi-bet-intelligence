@@ -179,6 +179,81 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertIn("expected_calibration_error", result["failedChecks"])
         self.assertIn("maximum_calibration_error", result["failedChecks"])
 
+    def test_feature_challenger_is_visible_but_never_approves_market(self):
+        markets = {
+            name: passing_market()
+            for name in REQUIRED_MARKETS
+        }
+        markets["home_team_to_score"] = passing_market()
+        markets["away_team_to_score"] = passing_market()
+        markets["away_team_to_score"]["betaCalibrationChallenger"] = {
+            "model": "beta_calibration_identity_centred_v1",
+            "status": "NO_ROBUST_BETA_CALIBRATION_CANDIDATE",
+            "activationAllowed": False,
+        }
+        markets["away_team_to_score"]["featureBasedChallenger"] = {
+            "model": "ridge_logistic_away_scoring_v1",
+            "status": "CANDIDATE_SURVIVED_OUTER_HOLDOUT",
+            "selected": True,
+            "featureKeys": ["base_logit", "expected_away_goals"],
+            "regularization": 1.0,
+            "regularizationGrid": [0.5, 1.0, 2.0],
+            "innerFoldRobustness": {"positiveBrierFolds": 3},
+            "outerHoldout": {
+                "candidateThresholdSelections": {
+                    "observations": 266,
+                    "brierScore": 0.176198,
+                    "logLoss": 0.535976,
+                    "hitRate": 0.766917,
+                },
+                "candidateTrainingThresholdSelections": 395,
+                "baselineTrainingThresholdSelections": 455,
+                "baselineThresholdSelections": {"observations": 312},
+                "pairedThresholdComparison": {"available": True, "brierImprovement": 0.004},
+                "candidate": {
+                    "observations": 429,
+                    "brierScore": 0.192279,
+                    "logLoss": 0.57122,
+                    "absoluteCalibrationGap": 0.009616,
+                    "expectedCalibrationError": 0.01468,
+                    "equalFrequencyExpectedCalibrationError": 0.038583,
+                    "equalFrequencyMaximumCalibrationGap": 0.099698,
+                },
+                "baseline": {
+                    "observations": 429,
+                    "brierScore": 0.194472,
+                    "logLoss": 0.576469,
+                },
+                "candidateBrierSkillScore": 0.014944,
+            },
+        }
+        report = build_approval_report({
+            "historyFixtures": 2224,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-07-27",
+                "markets": markets,
+            },
+            "leagueBreakdown": {},
+        })
+        diagnostic = report["teamToScoreSideAssessments"][
+            "featureChallengerDiagnostics"
+        ]["away_team_to_score"]
+        self.assertEqual(diagnostic["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
+        self.assertEqual(diagnostic["outerHoldoutObservations"], 429)
+        self.assertEqual(diagnostic["candidateThresholdSelections"]["observations"], 266)
+        self.assertEqual(diagnostic["candidateTrainingThresholdSelections"], 395)
+        self.assertEqual(diagnostic["selectedRegularization"], 1.0)
+        self.assertEqual(diagnostic["innerFoldRobustness"]["positiveBrierFolds"], 3)
+        self.assertTrue(diagnostic["diagnosticOnly"])
+        self.assertFalse(diagnostic["activationAllowed"])
+        self.assertEqual(
+            diagnostic["betaCalibrationChallenger"]["model"],
+            "beta_calibration_identity_centred_v1",
+        )
+        self.assertFalse(diagnostic["betaCalibrationChallenger"]["activationAllowed"])
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
     def test_global_report_never_auto_approves_model(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         league_markets = {

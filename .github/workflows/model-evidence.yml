@@ -7,6 +7,7 @@ on:
       - "scripts/model_approval.py"
       - "scripts/probability_engine.py"
       - "data/history.json"
+      - "data/league_coverage.json"
       - ".github/workflows/model-evidence.yml"
   workflow_dispatch:
 
@@ -42,6 +43,26 @@ jobs:
 
           holdout = backtest.get("recentChronologicalHoldout", {}).get("markets", {})
           home = holdout.get("home_team_to_score", {})
+          over15 = holdout.get("over_1_5", {})
+          goal_challenger = over15.get("goalModelChallenger")
+          assert isinstance(goal_challenger, dict), (
+              "Regenerated Over-1.5 holdout is missing goalModelChallenger."
+          )
+          assert goal_challenger.get("diagnosticOnly") is True
+          assert goal_challenger.get("activationAllowed") is False
+          assert goal_challenger.get("outerHoldoutUsedForSelection") is False
+          assert isinstance(goal_challenger.get("innerRobustness"), dict)
+          assert isinstance(goal_challenger.get("outerHoldout"), dict)
+
+          away = holdout.get("away_team_to_score", {})
+          away_challenger = away.get("modelChallenger")
+          assert isinstance(away_challenger, dict), (
+              "Regenerated Away Team-to-Score holdout is missing its independent challenger."
+          )
+          assert away_challenger.get("side") == "AWAY"
+          assert away_challenger.get("outerHoldoutUsedForSelection") is False
+          assert away_challenger.get("activationAllowed") is False
+
           challenger = home.get("modelChallenger")
           assert isinstance(challenger, dict), (
               "Regenerated Home Team-to-Score holdout is missing modelChallenger."
@@ -64,6 +85,19 @@ jobs:
           )
           assert approval.get("activationAllowed") is False, (
               "Evidence regeneration must keep all activation gates closed."
+          )
+          league_coverage = approval.get("leagueCoverage", {})
+          assert league_coverage.get("status") == "GAPS_DETECTED", (
+              "Approval evidence must include the current Sportmonks league coverage audit."
+          )
+          assert league_coverage.get("registeredLeagueCount") == 6, (
+              "Approval evidence must account for all six registered leagues."
+          )
+          assert league_coverage.get("fixtureLeagueCount") == 5, (
+              "Fixture league count must match the audited history window."
+          )
+          assert league_coverage.get("missingFixtureLeagueIds") == [1659], (
+              "The registered league without historical fixtures must remain explicitly visible."
           )
           print(json.dumps({
               "homeChallengerStatus": challenger.get("status"),

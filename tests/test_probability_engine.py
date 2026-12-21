@@ -444,5 +444,61 @@ class ProbabilityEngineTests(unittest.TestCase):
             places=12,
         )
 
+    def test_calibration_artifact_rejects_nonfinite_boolean_and_nonmonotone_parameters(self):
+        from scripts.probability_engine import _calibration_for_market
+
+        def report(parameters):
+            return {
+                "modelVersion": MODEL_VERSION,
+                "recentChronologicalHoldout": {
+                    "markets": {"over_1_5": {
+                        "calibrationMethod": {
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                            **parameters,
+                        }
+                    }}
+                },
+            }
+
+        invalid = [
+            {"intercept": float("nan"), "slope": 1.0, "strength": 0.5},
+            {"intercept": 0.0, "slope": float("inf"), "strength": 0.5},
+            {"intercept": 0.0, "slope": 1.0, "strength": True},
+            {"intercept": 0.0, "slope": -0.2, "strength": 0.5},
+            {"intercept": 0.0, "slope": 1.0, "strength": 1.1},
+            {"intercept": 0.0, "slope": 0.0, "strength": 0.5},
+        ]
+        for parameters in invalid:
+            with self.subTest(parameters=parameters):
+                scaler, status = _calibration_for_market(report(parameters), "over_1_5")
+                self.assertIsNone(scaler)
+                self.assertEqual(status, "IDENTITY_CALIBRATION_PARAMETERS_INVALID")
+
+    def test_calibration_artifact_accepts_finite_monotone_parameters(self):
+        from scripts.probability_engine import _calibration_for_market
+
+        report = {
+            "modelVersion": MODEL_VERSION,
+            "recentChronologicalHoldout": {
+                "markets": {"over_1_5": {
+                    "calibrationMethod": {
+                        "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        "intercept": -0.2, "slope": 0.8, "strength": 0.5,
+                    }
+                }}
+            },
+        }
+        scaler, status = _calibration_for_market(report, "over_1_5")
+        self.assertIsNotNone(scaler)
+        self.assertEqual(status, "CHRONOLOGICALLY_VALIDATED_PLATT")
+
+    def test_calibrator_fails_closed_on_malformed_parameters(self):
+        probability, applied = _calibrate_probability(
+            0.82, {"intercept": 0.0, "slope": float("nan"), "strength": 0.5}
+        )
+        self.assertEqual(probability, 0.82)
+        self.assertFalse(applied)
+
+
 if __name__ == "__main__":
     unittest.main()

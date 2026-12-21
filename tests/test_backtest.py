@@ -7,6 +7,43 @@ from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calib
 
 class BacktestTests(unittest.TestCase):
 
+    def test_threshold_conditioned_beta_keeps_raw_selection_cohort_fixed(self):
+        from unittest.mock import patch
+        from scripts.backtest import _compare_threshold_conditioned_beta_calibration
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 1 if day % 4 else 0)
+            for day in range(240)
+        ]
+        outer = [(0.80, 1 if day % 4 else 0) for day in range(100)]
+        with patch("scripts.backtest._fit_beta_calibrator",
+                   return_value={"a": 1.0, "b": 1.0, "intercept": 0.0}), \
+             patch("scripts.backtest._apply_beta_calibrator",
+                   side_effect=lambda values, calibrator: list(values)):
+            report = _compare_threshold_conditioned_beta_calibration(
+                rows, threshold=0.70, outer_holdout_rows=outer
+            )
+
+        self.assertEqual(report["model"], "threshold_conditioned_beta_v1")
+        self.assertTrue(report["diagnosticOnly"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertFalse(report["selectionCohortChanged"])
+        self.assertEqual(report["foldCount"], 3)
+        self.assertTrue(all(
+            fold["trainingSelections"] > 0
+            and fold["validationSelections"] > 0
+            for fold in report["folds"]
+        ))
+        # Identity calibration cannot manufacture an improvement or open the holdout.
+        self.assertEqual(
+            report["status"], "NO_ROBUST_THRESHOLD_CONDITIONED_CANDIDATE"
+        )
+        self.assertEqual(
+            report["outerHoldout"]["status"], "NOT_EVALUATED_INNER_GATES_FAILED"
+        )
+
     def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
         from scripts.backtest import _paired_home_scoring_threshold_comparison
 
@@ -880,6 +917,100 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["straight_win"], 0)
 
 
+
+    def test_over15_model_challengers_use_only_prior_empirical_features(self):
+        from scripts.backtest import _over15_candidate_probabilities
+
+        prediction = {
+            "status": "ESTIMATED",
+            "markets": {"over_1_5": {"rawProbability": 0.82}},
+            "form": {
+                "home": {"matches": 8, "over15Rate": 0.75},
+                "away": {"matches": 8, "over15Rate": 0.50},
+            },
+            "leagueBaseline": {"over15Rate": 0.60},
+        }
+        candidates = _over15_candidate_probabilities(prediction)
+        self.assertEqual(set(candidates), {
+            "league_rate_blend_10",
+            "league_rate_blend_15",
+            "league_rate_blend_20",
+            "league_rate_blend_25",
+            "league_rate_blend_30",
+            "league_rate_blend_35",
+            "team_form_blend_20",
+            "hierarchical_team_form_blend_25",
+        })
+        self.assertAlmostEqual(candidates["league_rate_blend_10"], 0.90 * 0.82 + 0.10 * 0.60)
+        self.assertAlmostEqual(candidates["league_rate_blend_35"], 0.65 * 0.82 + 0.35 * 0.60)
+        self.assertAlmostEqual(candidates["league_rate_blend_20"], 0.776)
+        self.assertAlmostEqual(candidates["team_form_blend_20"], 0.82 * 0.80 + 0.20 * 0.625)
+        self.assertTrue(all(0 <= value <= 1 for value in candidates.values()))
+
+    def test_over15_challenger_rejects_missing_or_invalid_prior_rates(self):
+        from scripts.backtest import _over15_candidate_probabilities
+
+        prediction = {
+            "status": "ESTIMATED",
+            "markets": {"over_1_5": {"rawProbability": 0.82}},
+            "form": {"home": {"matches": 8, "over15Rate": 0.75},
+                     "away": {"matches": 0, "over15Rate": 0.50}},
+            "leagueBaseline": {"over15Rate": 0.60},
+        }
+        self.assertEqual(_over15_candidate_probabilities(prediction), {})
+
+    def test_away_scoring_blend_candidates_use_away_evidence(self):
+        from scripts.backtest import _home_scoring_candidate_probabilities
+
+        prediction = {
+            "teamScoringModel": {
+                "awayScoringEvidence": {
+                    "poissonProbability": 0.80,
+                    "sampleCount": 5,
+                    "scoredCount": 4,
+                    "priorMatches": 4.0,
+                    "leaguePriorRate": 0.65,
+                    "venuePosterior": (4 + 4 * 0.65) / 9,
+                    "rawProbability": 0.65 * 0.80 + 0.35 * ((4 + 4 * 0.65) / 9),
+                    "sampleSource": "venue_sample",
+                }
+            }
+        }
+        candidates = _home_scoring_candidate_probabilities(prediction, side="AWAY")
+        self.assertIn("current_65_35_prior4", candidates)
+        self.assertIn("logit_pool_50_50_prior4", candidates)
+        self.assertAlmostEqual(
+            candidates["current_65_35_prior4"],
+            prediction["teamScoringModel"]["awayScoringEvidence"]["rawProbability"],
+        )
+        self.assertEqual(_home_scoring_candidate_probabilities(prediction, side="INVALID"), {})
+
+    def test_over15_challenger_reports_outer_holdout_without_using_it_for_selection(self):
+        from scripts.backtest import _evaluate_over15_model_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = []
+        for day in range(300):
+            # The deliberately fixed candidates are diagnostic; this synthetic
+            # stream verifies chronological partitioning and fail-closed status.
+            baseline = 0.78
+            candidates = {
+                "league_rate_blend_20": 0.76,
+                "team_form_blend_20": 0.77,
+                "hierarchical_team_form_blend_25": 0.75,
+            }
+            outcome = int(day % 5 != 0)
+            rows.append((start + timedelta(days=day), {"baseline": baseline, **candidates}, outcome))
+        from scripts.backtest import _chronological_cutoff
+        cutoff = _chronological_cutoff(row[0] for row in rows)
+        report = _evaluate_over15_model_challengers(rows, cutoff)
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertIn("innerRobustness", report)
+        self.assertIn(report["outerHoldout"]["status"], (
+            "OUTER_HOLDOUT_EVALUATED", "NOT_EVALUATED_NO_INNER_CANDIDATE"
+        ))
+
     def test_binary_log_loss_penalizes_confident_wrong_predictions(self):
         from scripts.backtest import _binary_log_loss
 
@@ -907,3 +1038,109 @@ class BacktestTests(unittest.TestCase):
             with self.subTest(probability=probability):
                 with self.assertRaises(ValueError):
                     _binary_log_loss([(probability, 1)])
+
+
+    def test_beta_calibration_rejects_malformed_inputs_fail_closed(self):
+        from scripts.backtest import _fit_beta_calibrator, _apply_beta_calibrator
+
+        valid = [(0.6, index % 2) for index in range(120)]
+        self.assertIsNone(_fit_beta_calibrator(valid[:-1] + [(0.6, True)]))
+        self.assertIsNone(_fit_beta_calibrator(valid[:-1] + [(float("nan"), 1)]))
+        self.assertIsNone(_fit_beta_calibrator(valid, iterations=True))
+        self.assertIsNone(_fit_beta_calibrator(valid, ridge=float("nan")))
+        calibrator = {"a": 1.0, "b": 1.0, "intercept": 0.0}
+        self.assertEqual(_apply_beta_calibrator([(0.6, True)], calibrator), [])
+        self.assertEqual(_apply_beta_calibrator([(float("inf"), 1)], calibrator), [])
+        self.assertEqual(
+            _apply_beta_calibrator([(0.6, 1)], {"a": float("nan"), "b": 1.0, "intercept": 0.0}),
+            [],
+        )
+
+    def test_beta_calibration_challenger_is_chronological_and_diagnostic_only(self):
+        from scripts.backtest import _fit_beta_calibrator, _apply_beta_calibrator, _compare_beta_calibration
+
+        start = datetime(2026, 1, 1)
+        dated = []
+        for day in range(240):
+            probability = 0.35 + (day % 9) * 0.05
+            outcome = int((day % 4) != 0)
+            dated.append((start + timedelta(days=day), probability, outcome))
+        calibrator = _fit_beta_calibrator([(p, y) for _, p, y in dated[:160]])
+        self.assertIsNotNone(calibrator)
+        transformed = _apply_beta_calibrator([(p, y) for _, p, y in dated[160:]], calibrator)
+        self.assertEqual(len(transformed), 80)
+        self.assertTrue(all(0 <= p <= 1 for p, _ in transformed))
+        self.assertIsNone(_fit_beta_calibrator([(0.7, 1)] * 20))
+        report = _compare_beta_calibration(
+            dated[:200], threshold=0.50,
+            outer_holdout_rows=[(p, y) for _, p, y in dated[200:]],
+        )
+        self.assertEqual(report["model"], "beta_calibration_identity_centred_v1")
+        self.assertGreaterEqual(report["foldCount"], 2)
+        self.assertIn(report["outerHoldout"]["status"], (
+            "OUTER_HOLDOUT_EVALUATED", "NOT_EVALUATED_INNER_GATES_FAILED"
+        ))
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertTrue(report["diagnosticOnly"])
+        self.assertFalse(report["activationAllowed"])
+
+
+    def test_beta_threshold_gate_reads_canonical_maximum_calibration_gap(self):
+        from scripts.backtest import _beta_threshold_calibration_passes
+
+        self.assertTrue(_beta_threshold_calibration_passes({
+            "brierSkillScore": 0.012,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "brierSkillScore": 0.0,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "brierSkillScore": -0.01,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.11,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.051,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+        }))
+
+
+    def test_beta_calibration_rejects_malformed_training_and_outer_rows(self):
+        from scripts.backtest import _compare_beta_calibration
+
+        malformed_training = _compare_beta_calibration([(1, 0.7, 1)])
+        self.assertEqual(malformed_training["status"], "INVALID_INPUT_DATA")
+        self.assertFalse(malformed_training["activationAllowed"])
+        self.assertEqual(
+            malformed_training["outerHoldout"]["status"],
+            "NOT_EVALUATED_INVALID_INPUT",
+        )
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.75, day % 2)
+            for day in range(240)
+        ]
+        malformed_outer = _compare_beta_calibration(
+            rows, outer_holdout_rows=[(0.8, 1, "extra")]
+        )
+        self.assertFalse(malformed_outer["activationAllowed"])
+        self.assertNotEqual(
+            malformed_outer["outerHoldout"]["status"],
+            "OUTER_HOLDOUT_EVALUATED",
+        )
