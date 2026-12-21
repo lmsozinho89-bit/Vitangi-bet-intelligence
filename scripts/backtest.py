@@ -276,6 +276,22 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
 
 
 
+def _calibration_metrics_non_inferior(baseline, challenger, fields, tolerance=0.02):
+    """Require every declared calibration diagnostic to remain within tolerance."""
+    if not isinstance(baseline, dict) or not isinstance(challenger, dict):
+        return False
+    for field in fields:
+        base_value = baseline.get(field)
+        candidate_value = challenger.get(field)
+        if (not isinstance(base_value, (int, float)) or isinstance(base_value, bool)
+                or not math.isfinite(base_value) or base_value < 0
+                or not isinstance(candidate_value, (int, float)) or isinstance(candidate_value, bool)
+                or not math.isfinite(candidate_value) or candidate_value < 0
+                or candidate_value > base_value + tolerance):
+            return False
+    return True
+
+
 def _finite_metric(value, maximum):
     """Accept only finite, non-boolean calibration metrics in [0, maximum]."""
     return (
@@ -1516,10 +1532,11 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
         cm = _calibration_diagnostics(cand_hold, reference_rate=base_rate)
         threshold_cohort = [r for r in holdout if r[2] >= threshold]
         threshold_gain = (sum((r[1]-r[3])**2 for r in threshold_cohort)-sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
-        calibration_ok = all(isinstance(bm.get(k),(int,float)) and isinstance(cm.get(k),(int,float))
-                             and cm[k] <= bm[k]+0.02 for k in
-                             ("absoluteCalibrationGap","expectedCalibrationError","maximumCalibrationError",
-                               "equalFrequencyExpectedCalibrationError","equalFrequencyMaximumCalibrationError"))
+        calibration_ok = _calibration_metrics_non_inferior(
+            bm, cm,
+            ("absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
+             "equalFrequencyExpectedCalibrationError", "equalFrequencyMaximumCalibrationError"),
+        )
         brier_gain = bm["brierScore"]-cm["brierScore"] if bm.get("brierScore") is not None and cm.get("brierScore") is not None else None
         log_gain = bm["logLoss"]-cm["logLoss"] if bm.get("logLoss") is not None and cm.get("logLoss") is not None else None
         bp = sum(f["brierImprovement"] > 0 for f in folds)
