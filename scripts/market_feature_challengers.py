@@ -28,20 +28,43 @@ STRAIGHT_KEYS = (
 )
 
 
-def _number(value, default=0.0):
+def _required_number(profile, key, minimum=None, maximum=None):
+    """Read a required finite numeric feature; never invent a default value."""
+    if not isinstance(profile, dict):
+        return None
+    value = profile.get(key)
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        return float(default)
+        return None
     value = float(value)
-    return value if math.isfinite(value) else float(default)
+    if not math.isfinite(value):
+        return None
+    if minimum is not None and value < minimum:
+        return None
+    if maximum is not None and value > maximum:
+        return None
+    return value
 
 
 def _logit(value):
-    p = min(1.0 - EPSILON, max(EPSILON, _number(value, 0.5)))
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+        return None
+    p = min(1.0 - EPSILON, max(EPSILON, float(value)))
     return math.log(p / (1.0 - p))
 
 
-def _rate(profile, key, fallback=0.5):
-    return _number((profile or {}).get(key), fallback)
+def _rate(profile, key):
+    return _required_number(profile, key, minimum=0.0, maximum=1.0)
+
+
+def _observed_profile(venue_profile, overall_profile):
+    """Use venue history only when it has observations; otherwise use overall history."""
+    if isinstance(venue_profile, dict):
+        count = venue_profile.get("matches")
+        if isinstance(count, int) and not isinstance(count, bool) and count > 0:
+            return venue_profile
+    return overall_profile if isinstance(overall_profile, dict) else None
 
 
 def extract_btts_features(prediction):
@@ -51,22 +74,48 @@ def extract_btts_features(prediction):
     market = markets.get("btts") or {}
     prior = prediction.get("marketPriorModel") or {}
     form = prediction.get("form") or {}
-    home, away = form.get("homeAtHome") or form.get("home") or {}, form.get("awayAway") or form.get("away") or {}
+    overall_home, overall_away = form.get("home"), form.get("away")
+    home = _observed_profile(form.get("homeAtHome"), overall_home)
+    away = _observed_profile(form.get("awayAway"), overall_away)
     goals = prediction.get("expectedGoals") or {}
-    baseline = _number(market.get("rawProbability", market.get("probability")), float("nan"))
+
+    baseline = _required_number(market, "rawProbability", minimum=0.0, maximum=1.0)
+    poisson = _required_number(prior, "rawBttsProbability", minimum=0.0, maximum=1.0)
+    home_btts = _rate(overall_home, "bttsRate")
+    away_btts = _rate(overall_away, "bttsRate")
+    league_btts = _rate(prior, "leagueBttsRate")
+    home_scoring = _rate(home, "failedToScoreRate")
+    away_scoring = _rate(away, "failedToScoreRate")
+    home_conceding = _rate(home, "cleanSheetRate")
+    away_conceding = _rate(away, "cleanSheetRate")
+    expected_home = _required_number(goals, "home", minimum=0.0)
+    expected_away = _required_number(goals, "away", minimum=0.0)
+
+    required = (
+        baseline, poisson, home_btts, away_btts, league_btts,
+        home_scoring, away_scoring, home_conceding, away_conceding,
+        expected_home, expected_away,
+    )
+    if any(value is None for value in required):
+        return None
+    production_logit = _logit(baseline)
+    poisson_logit = _logit(poisson)
+    if production_logit is None or poisson_logit is None:
+        return None
+
     values = {
-        "production_logit": _logit(baseline),
-        "poisson_logit": _logit(_number(prior.get("rawBttsProbability"), baseline)),
-        "home_btts_rate": _rate(form.get("home"), "bttsRate"),
-        "away_btts_rate": _rate(form.get("away"), "bttsRate"),
-        "league_btts_rate": _rate(prior, "leagueBttsRate"),
-        "home_scoring_rate": 1.0 - _rate(home, "failedToScoreRate"),
-        "away_scoring_rate": 1.0 - _rate(away, "failedToScoreRate"),
-        "home_conceding_rate": 1.0 - _rate(home, "cleanSheetRate"),
-        "away_conceding_rate": 1.0 - _rate(away, "cleanSheetRate"),
-        "expected_home_goals": _number(goals.get("home")),
-        "expected_away_goals": _number(goals.get("away")),
-        "goal_total": _number(goals.get("home")) + _number(goals.get("away")),
+        "production_logit": production_logit,
+        "poisson_logit": poisson_logit,
+        "home_btts_rate": home_btts,
+        "away_btts_rate": away_btts,
+        "league_btts_rate": league_btts,
+        "home_scoring_rate": 1.0 - home_scoring,
+        "away_scoring_rate": 1.0 - away_scoring,
+        "home_conceding_rate": 1.0 - home_conceding,
+        "away_conceding_rate": 1.0 - away_conceding,
+        "expected_home_goals": expected_home,
+        "expected_away_goals": expected_away,
+        "goal_total": expected_home + expected_away,
     }
     vector = [values[key] for key in BTTS_KEYS]
     return vector if all(math.isfinite(x) for x in vector) else None
@@ -75,36 +124,57 @@ def extract_btts_features(prediction):
 def extract_straight_features(prediction):
     if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
         return None
-    market = (prediction.get("markets") or {}).get("straight_win") or {}
     outcome = prediction.get("matchOutcomeProbabilities") or {}
     form = prediction.get("form") or {}
-    home, away = form.get("home") or {}, form.get("away") or {}
-    home_p = _number(outcome.get("homeWin"), float("nan"))
-    away_p = _number(outcome.get("awayWin"), float("nan"))
-    draw_p = _number(outcome.get("draw"), float("nan"))
-    if not all(math.isfinite(x) and 0 <= x <= 1 for x in (home_p, away_p, draw_p)):
+    home, away = form.get("home"), form.get("away")
+    home_p = _required_number(outcome, "homeWin", minimum=0.0, maximum=1.0)
+    away_p = _required_number(outcome, "awayWin", minimum=0.0, maximum=1.0)
+    draw_p = _required_number(outcome, "draw", minimum=0.0, maximum=1.0)
+    if any(value is None for value in (home_p, away_p, draw_p)):
         return None
+    # The 1X2 probabilities must describe one coherent mutually-exclusive vector.
+    if abs((home_p + draw_p + away_p) - 1.0) > 0.001:
+        return None
+
     home_favourite = home_p >= away_p
     favourite = home_p if home_favourite else away_p
     favourite_form = home if home_favourite else away
     opponent_form = away if home_favourite else home
     goals = prediction.get("expectedGoals") or {}
     league = prediction.get("leagueBaseline") or {}
-    goal_diff = _number(goals.get("home")) - _number(goals.get("away"))
+    home_goals = _required_number(goals, "home", minimum=0.0)
+    away_goals = _required_number(goals, "away", minimum=0.0)
+    favourite_attack = _required_number(favourite_form, "goalsForAvg", minimum=0.0)
+    favourite_clean_sheet = _rate(favourite_form, "cleanSheetRate")
+    opponent_attack = _required_number(opponent_form, "goalsForAvg", minimum=0.0)
+    opponent_clean_sheet = _rate(opponent_form, "cleanSheetRate")
+    league_home = _rate(league, "homeWinRate")
+    league_away = _rate(league, "awayWinRate")
+    required = (
+        home_goals, away_goals, favourite_attack, favourite_clean_sheet,
+        opponent_attack, opponent_clean_sheet, league_home, league_away,
+    )
+    if any(value is None for value in required):
+        return None
+
+    goal_diff = home_goals - away_goals
     signed_diff = goal_diff if home_favourite else -goal_diff
+    favourite_logit = _logit(favourite)
+    if favourite_logit is None:
+        return None
     values = {
-        "favourite_logit": _logit(favourite),
+        "favourite_logit": favourite_logit,
         "home_win_probability": home_p,
         "away_win_probability": away_p,
         "draw_probability": draw_p,
         "expected_goal_difference": signed_diff,
         "absolute_goal_difference": abs(goal_diff),
-        "favourite_attack_rate": _rate(favourite_form, "goalsForAvg"),
-        "favourite_defence_weakness": 1.0 - _rate(favourite_form, "cleanSheetRate"),
-        "opponent_attack_rate": _rate(opponent_form, "goalsForAvg"),
-        "opponent_defence_weakness": 1.0 - _rate(opponent_form, "cleanSheetRate"),
-        "league_home_win_rate": _rate(league, "homeWinRate", 1.0 / 3.0),
-        "league_away_win_rate": _rate(league, "awayWinRate", 1.0 / 3.0),
+        "favourite_attack_rate": favourite_attack,
+        "favourite_defence_weakness": 1.0 - favourite_clean_sheet,
+        "opponent_attack_rate": opponent_attack,
+        "opponent_defence_weakness": 1.0 - opponent_clean_sheet,
+        "league_home_win_rate": league_home,
+        "league_away_win_rate": league_away,
     }
     vector = [values[key] for key in STRAIGHT_KEYS]
     return (vector, "HOME" if home_favourite else "AWAY") if all(math.isfinite(x) for x in vector) else None
