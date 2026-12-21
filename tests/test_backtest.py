@@ -959,15 +959,15 @@ class BacktestTests(unittest.TestCase):
 
         self.assertTrue(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.04,
-            "equalFrequencyMaximumCalibrationGap": 0.09,
+            "equalFrequencyMaximumCalibrationError": 0.09,
         }))
         self.assertFalse(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.04,
-            "equalFrequencyMaximumCalibrationGap": 0.11,
+            "equalFrequencyMaximumCalibrationError": 0.11,
         }))
         self.assertFalse(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.051,
-            "equalFrequencyMaximumCalibrationGap": 0.09,
+            "equalFrequencyMaximumCalibrationError": 0.09,
         }))
         self.assertFalse(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.04,
