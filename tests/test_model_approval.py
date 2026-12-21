@@ -506,6 +506,10 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(league["status"], "NOT_READY")
         self.assertEqual(report["leagueCoverage"]["status"], "GAPS_DETECTED")
         self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertTrue(all(
+            item["status"] == "NOT_READY"
+            for item in report["marketLeagueReviewReadiness"].values()
+        ))
         self.assertFalse(report["activationAllowed"])
 
     def test_unavailable_league_coverage_audit_fails_closed(self):
