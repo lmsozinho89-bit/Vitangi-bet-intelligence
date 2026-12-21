@@ -473,8 +473,22 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
         baseline_full = _calibration_diagnostics(validation)
         candidate_picks = [row for row in candidate if row[0] >= threshold]
         baseline_picks = [row for row in validation if row[0] >= threshold]
-        candidate_threshold = _calibration_diagnostics(candidate_picks)
-        baseline_threshold = _calibration_diagnostics(baseline_picks)
+        training_rate = sum(y for _, y in fit_rows) / len(fit_rows)
+        candidate_threshold = _calibration_diagnostics(candidate_picks, reference_rate=training_rate)
+        baseline_threshold = _calibration_diagnostics(baseline_picks, reference_rate=training_rate)
+        paired_rows = [
+            (candidate[index][0], validation[index][0], validation[index][1])
+            for index in range(len(validation))
+            if candidate[index][0] >= threshold or validation[index][0] >= threshold
+        ]
+        paired_candidate = _calibration_diagnostics(
+            [(candidate_p, outcome) for candidate_p, _, outcome in paired_rows],
+            reference_rate=training_rate,
+        )
+        paired_baseline = _calibration_diagnostics(
+            [(baseline_p, outcome) for _, baseline_p, outcome in paired_rows],
+            reference_rate=training_rate,
+        )
         folds.append({
             "trainingObservations": len(fit_rows),
             "validationObservations": len(validation),
@@ -482,15 +496,32 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
             "baseline": baseline_full,
             "candidateThreshold": candidate_threshold,
             "baselineThreshold": baseline_threshold,
+            "pairedThresholdComparison": {
+                "observations": len(paired_rows),
+                "candidate": paired_candidate,
+                "baseline": paired_baseline,
+                "brierImprovement": (
+                    round(paired_baseline["brierScore"] - paired_candidate["brierScore"], 6)
+                    if paired_rows else None
+                ),
+                "logLossImprovement": (
+                    round(paired_baseline["logLoss"] - paired_candidate["logLoss"], 6)
+                    if paired_rows else None
+                ),
+            },
             "calibrator": calibrator,
         })
     qualified = [fold for fold in folds
                  if fold["candidateThreshold"]["observations"] >= minimum_threshold_observations]
     positive_brier = sum(
-        fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"] for fold in folds
+        fold["pairedThresholdComparison"]["brierImprovement"] is not None
+        and fold["pairedThresholdComparison"]["brierImprovement"] > 0
+        for fold in qualified
     )
     positive_log_loss = sum(
-        fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"] for fold in folds
+        fold["pairedThresholdComparison"]["logLossImprovement"] is not None
+        and fold["pairedThresholdComparison"]["logLossImprovement"] > 0
+        for fold in qualified
     )
     threshold_calibrated = sum(
         fold["candidateThreshold"]["equalFrequencyExpectedCalibrationError"] is not None
