@@ -60,6 +60,50 @@ class IsotonicCalibrationTests(unittest.TestCase):
     def test_invalid_training_probability_fails_closed(self):
         self.assertIsNone(_fit_bins([(0.5, 0), (float("nan"), 1)]))
 
+    def test_empty_threshold_and_paired_bands_fail_closed_without_crashing(self):
+        from scripts.isotonic_calibration import _metrics
+
+        empty = _metrics([], reference_rate=0.4)
+        self.assertEqual(empty["observations"], 0)
+        self.assertIsNone(empty["brierSkillVsTrainingBaseRate"])
+        self.assertIsNone(empty["equalFrequencyExpectedCalibrationError"])
+
+        start = date(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.30 + (day % 20) / 1000, day % 2)
+            for day in range(240)
+        ]
+        report = compare_isotonic_calibration(
+            rows, threshold=0.70, outer_holdout_rows=[(0.75, 1)] * 100,
+            minimum_training=60, minimum_validation=30, minimum_threshold=10,
+        )
+        self.assertEqual(report["status"], "NO_ROBUST_ISOTONIC_CANDIDATE")
+        self.assertFalse(report["activationAllowed"])
+        self.assertTrue(all(
+            strength["pairedObservations"] == 0
+            and strength["pairedBrierImprovement"] is None
+            and strength["pairedLogLossImprovement"] is None
+            for fold in report["folds"] for strength in fold["strengths"]
+        ))
+
+    def test_malformed_rows_and_invalid_outer_holdout_fail_closed(self):
+        malformed = compare_isotonic_calibration([(1, 0.7, 1)])
+        self.assertEqual(malformed["status"], "INVALID_TRAINING_DATA")
+        self.assertFalse(malformed["activationAllowed"])
+
+        start = date(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.52 + (day % 80) / 200,
+             int((day % 80) / 80 > 0.25))
+            for day in range(240)
+        ]
+        report = compare_isotonic_calibration(
+            rows, threshold=0.70, outer_holdout_rows=[(float("nan"), 1)],
+            minimum_training=60, minimum_validation=30, minimum_threshold=10,
+        )
+        self.assertFalse(report["activationAllowed"])
+        self.assertNotEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_EVALUATED")
+
 
 if __name__ == "__main__":
     unittest.main()
