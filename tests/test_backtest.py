@@ -907,3 +907,26 @@ class BacktestTests(unittest.TestCase):
             with self.subTest(probability=probability):
                 with self.assertRaises(ValueError):
                     _binary_log_loss([(probability, 1)])
+
+
+    def test_beta_calibration_challenger_is_chronological_and_diagnostic_only(self):
+        from scripts.backtest import _fit_beta_calibrator, _apply_beta_calibrator, _compare_beta_calibration
+
+        start = datetime(2026, 1, 1)
+        dated = []
+        for day in range(240):
+            probability = 0.35 + (day % 9) * 0.05
+            outcome = int((day % 4) != 0)
+            dated.append((start + timedelta(days=day), probability, outcome))
+        calibrator = _fit_beta_calibrator([(p, y) for _, p, y in dated[:160]])
+        self.assertIsNotNone(calibrator)
+        transformed = _apply_beta_calibrator([(p, y) for _, p, y in dated[160:]], calibrator)
+        self.assertEqual(len(transformed), 80)
+        self.assertTrue(all(0 <= p <= 1 for p, _ in transformed))
+        self.assertIsNone(_fit_beta_calibrator([(0.7, 1)] * 20))
+        report = _compare_beta_calibration(dated, threshold=0.50)
+        self.assertEqual(report["model"], "beta_calibration_identity_centred_v1")
+        self.assertGreaterEqual(report["foldCount"], 2)
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertTrue(report["diagnosticOnly"])
+        self.assertFalse(report["activationAllowed"])
