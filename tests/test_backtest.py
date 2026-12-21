@@ -924,9 +924,15 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(len(transformed), 80)
         self.assertTrue(all(0 <= p <= 1 for p, _ in transformed))
         self.assertIsNone(_fit_beta_calibrator([(0.7, 1)] * 20))
-        report = _compare_beta_calibration(dated, threshold=0.50)
+        report = _compare_beta_calibration(
+            dated[:200], threshold=0.50,
+            outer_holdout_rows=[(p, y) for _, p, y in dated[200:]],
+        )
         self.assertEqual(report["model"], "beta_calibration_identity_centred_v1")
         self.assertGreaterEqual(report["foldCount"], 2)
+        self.assertIn(report["outerHoldout"]["status"], (
+            "OUTER_HOLDOUT_EVALUATED", "NOT_EVALUATED_INNER_GATES_FAILED"
+        ))
         self.assertFalse(report["outerHoldoutUsedForSelection"])
         self.assertTrue(report["diagnosticOnly"])
         self.assertFalse(report["activationAllowed"])
