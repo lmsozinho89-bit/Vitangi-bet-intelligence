@@ -1635,9 +1635,10 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
             name,
         ),
     )
-    for name in prepared:
+    for name in reports:
         if name != selected_name:
-            reports[name]["status"] = "INNER_ELIGIBLE_NOT_SELECTED"
+            if name in prepared:
+                reports[name]["status"] = "INNER_ELIGIBLE_NOT_SELECTED"
             reports[name]["outerHoldout"] = {"status": "NOT_EVALUATED_NOT_SELECTED_ON_INNER_FOLDS"}
 
     selected = prepared[selected_name]
