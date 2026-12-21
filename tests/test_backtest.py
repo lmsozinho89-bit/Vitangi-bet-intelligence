@@ -909,6 +909,22 @@ class BacktestTests(unittest.TestCase):
                     _binary_log_loss([(probability, 1)])
 
 
+    def test_beta_calibration_rejects_malformed_inputs_fail_closed(self):
+        from scripts.backtest import _fit_beta_calibrator, _apply_beta_calibrator
+
+        valid = [(0.6, index % 2) for index in range(120)]
+        self.assertIsNone(_fit_beta_calibrator(valid[:-1] + [(0.6, True)]))
+        self.assertIsNone(_fit_beta_calibrator(valid[:-1] + [(float("nan"), 1)]))
+        self.assertIsNone(_fit_beta_calibrator(valid, iterations=True))
+        self.assertIsNone(_fit_beta_calibrator(valid, ridge=float("nan")))
+        calibrator = {"a": 1.0, "b": 1.0, "intercept": 0.0}
+        self.assertEqual(_apply_beta_calibrator([(0.6, True)], calibrator), [])
+        self.assertEqual(_apply_beta_calibrator([(float("inf"), 1)], calibrator), [])
+        self.assertEqual(
+            _apply_beta_calibrator([(0.6, 1)], {"a": float("nan"), "b": 1.0, "intercept": 0.0}),
+            [],
+        )
+
     def test_beta_calibration_challenger_is_chronological_and_diagnostic_only(self):
         from scripts.backtest import _fit_beta_calibrator, _apply_beta_calibrator, _compare_beta_calibration
 
