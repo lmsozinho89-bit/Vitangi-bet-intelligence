@@ -449,7 +449,8 @@ def _apply_beta_calibrator(rows, calibrator):
 
 def _compare_beta_calibration(dated_training_rows, threshold=0.70,
                               minimum_training=100, minimum_validation=30,
-                              minimum_threshold_observations=30):
+                              minimum_threshold_observations=30,
+                              outer_holdout_rows=None):
     """Diagnostic beta-calibration challenger with chronological inner folds only."""
     ordered = sorted(dated_training_rows, key=lambda row: row[0])
     dates = sorted({_calendar_date(row[0]) for row in ordered})
@@ -534,6 +535,61 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
         and positive_brier >= 2 and positive_log_loss >= 2
         and threshold_calibrated >= 2
     )
+    outer_report = {"status": "NOT_EVALUATED_INNER_GATES_FAILED"}
+    if eligible and isinstance(outer_holdout_rows, list):
+        final_training = [(p, y) for _, p, y in ordered]
+        final_calibrator = _fit_beta_calibrator(
+            final_training, minimum_observations=minimum_training
+        )
+        if final_calibrator is not None:
+            raw_outer = list(outer_holdout_rows)
+            calibrated_outer = _apply_beta_calibrator(raw_outer, final_calibrator)
+            training_rate = (
+                sum(y for _, y in final_training) / len(final_training)
+                if final_training else None
+            )
+            raw_picks = [row for row in raw_outer if row[0] >= threshold]
+            calibrated_picks = [row for row in calibrated_outer if row[0] >= threshold]
+            paired = [
+                (calibrated_outer[index][0], raw_outer[index][0], raw_outer[index][1])
+                for index in range(len(raw_outer))
+                if calibrated_outer[index][0] >= threshold or raw_outer[index][0] >= threshold
+            ]
+            paired_candidate = _calibration_diagnostics(
+                [(p, y) for p, _, y in paired], reference_rate=training_rate
+            )
+            paired_baseline = _calibration_diagnostics(
+                [(p, y) for _, p, y in paired], reference_rate=training_rate
+            )
+            outer_report = {
+                "status": "OUTER_HOLDOUT_EVALUATED",
+                "observations": len(raw_outer),
+                "trainingObservations": len(final_training),
+                "candidate": _calibration_diagnostics(calibrated_outer, reference_rate=training_rate),
+                "baseline": _calibration_diagnostics(raw_outer, reference_rate=training_rate),
+                "candidateThreshold": _calibration_diagnostics(
+                    calibrated_picks, reference_rate=training_rate
+                ),
+                "baselineThreshold": _calibration_diagnostics(
+                    raw_picks, reference_rate=training_rate
+                ),
+                "pairedThresholdComparison": {
+                    "observations": len(paired),
+                    "candidate": paired_candidate,
+                    "baseline": paired_baseline,
+                    "brierImprovement": (
+                        round(paired_baseline["brierScore"] - paired_candidate["brierScore"], 6)
+                        if paired else None
+                    ),
+                    "logLossImprovement": (
+                        round(paired_baseline["logLoss"] - paired_candidate["logLoss"], 6)
+                        if paired else None
+                    ),
+                },
+                "candidateThresholdSelections": len(calibrated_picks),
+                "baselineThresholdSelections": len(raw_picks),
+                "calibrator": final_calibrator,
+            }
     return {
         "model": "beta_calibration_identity_centred_v1",
         "status": "CANDIDATE_SELECTED_INNER_FOLDS" if eligible else "NO_ROBUST_BETA_CALIBRATION_CANDIDATE",
@@ -544,6 +600,7 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
         "positiveLogLossFolds": positive_log_loss,
         "thresholdCalibrationPassingFolds": threshold_calibrated,
         "folds": folds,
+        "outerHoldout": outer_report,
         "outerHoldoutUsedForSelection": False,
         "diagnosticOnly": True,
         "activationAllowed": False,
@@ -1911,7 +1968,9 @@ def evaluate(history):
                 dated_training_rows
             )
             diagnostics["betaCalibrationChallenger"] = _compare_beta_calibration(
-                dated_training_rows, threshold=_threshold_for_market(market)
+                dated_training_rows,
+                threshold=_threshold_for_market(market),
+                outer_holdout_rows=holdout_rows,
             )
             if market == "home_team_to_score":
                 diagnostics["modelChallenger"] = _compare_home_scoring_challengers(
