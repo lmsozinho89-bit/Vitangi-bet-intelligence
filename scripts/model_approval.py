@@ -401,7 +401,14 @@ def build_approval_report(backtest, coverage_audit=None):
         eligible_leagues = []
         for league_key, league in league_assessments.items():
             market_result = (league.get("markets") or {}).get(market) or {}
-            if market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+            # Per-market evidence is reviewable only when the league itself
+            # passed its registered-window coverage gate. Stale market rows
+            # cannot override a provider audit showing zero fixtures or gaps.
+            if (
+                league.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                and league.get("coverageStatus", "HAS_FIXTURES_IN_WINDOW") == "HAS_FIXTURES_IN_WINDOW"
+                and market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            ):
                 eligible_leagues.append({
                     "leagueKey": league_key,
                     "leagueId": league.get("leagueId"),
