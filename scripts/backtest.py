@@ -1758,7 +1758,12 @@ def _deduplicate_history(rows):
 
 
 OVER15_MODEL_CHALLENGERS = (
+    "league_rate_blend_10",
+    "league_rate_blend_15",
     "league_rate_blend_20",
+    "league_rate_blend_25",
+    "league_rate_blend_30",
+    "league_rate_blend_35",
     "team_form_blend_20",
     "hierarchical_team_form_blend_25",
 )
@@ -1795,12 +1800,16 @@ def _over15_candidate_probabilities(prediction):
     away_rate = (away["matches"] * away["over15Rate"] + prior_strength * league_rate) / (away["matches"] + prior_strength)
     team_rate = (home_rate + away_rate) / 2.0
     candidates = {
-        "league_rate_blend_20": 0.80 * baseline + 0.20 * league_rate,
+        f"league_rate_blend_{weight}": (1.0 - weight / 100.0) * baseline
+        + (weight / 100.0) * league_rate
+        for weight in (10, 15, 20, 25, 30, 35)
+    }
+    candidates.update({
         "team_form_blend_20": 0.80 * baseline + 0.20 * (
             home["over15Rate"] + away["over15Rate"]
         ) / 2.0,
         "hierarchical_team_form_blend_25": 0.75 * baseline + 0.25 * team_rate,
-    }
+    })
     return {
         key: min(1.0, max(0.0, value))
         for key, value in candidates.items()
