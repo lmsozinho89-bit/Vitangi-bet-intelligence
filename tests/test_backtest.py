@@ -73,6 +73,60 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["activationAllowed"])
 
 
+class StraightWinDiagnosticTests(unittest.TestCase):
+    def test_straight_win_challenger_must_improve_probability_and_threshold_cohort(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.30, 0.80, 0.20, 2, 0)
+            for day in range(200)
+        ]
+        result = _straight_win_diagnostic_challengers(
+            {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
+        )
+        candidate = result["candidates"]["poisson_plus_elo"]
+        self.assertEqual(candidate["innerFoldCount"], 3)
+        self.assertEqual(candidate["outerHoldoutObservations"], 40)
+        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+        self.assertGreater(candidate["outerHoldout"]["brierImprovement"], 0)
+        self.assertGreater(candidate["outerHoldout"]["logLossImprovement"], 0)
+        self.assertGreater(candidate["outerHoldout"]["thresholdBrierImprovement"], 0)
+        self.assertFalse(candidate["outerHoldoutUsedForSelection"])
+        self.assertFalse(candidate["activationAllowed"])
+
+    def test_straight_win_challenger_rejects_side_switch_that_loses_on_holdout(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 0.20, 0.20, 0.80, 2, 0)
+            for day in range(200)
+        ]
+        result = _straight_win_diagnostic_challengers(
+            {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
+        )
+        candidate = result["candidates"]["poisson_plus_elo"]
+        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertLess(candidate["outerHoldout"]["brierImprovement"], 0)
+        self.assertFalse(candidate["activationAllowed"])
+
+    def test_straight_win_challenger_fails_closed_on_invalid_probability_and_draws(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.7, 0.3, 0.8, 0.2, 1, 1)
+            for day in range(10)
+        ]
+        rows.append((start + timedelta(days=11), True, 0.3, 0.8, 0.2, 1, 0))
+        result = _straight_win_diagnostic_challengers(
+            {"candidate": rows}, minimum_training=2, minimum_validation=2
+        )
+        self.assertEqual(result["candidates"]["candidate"]["observations"], 10)
+        self.assertFalse(result["activationAllowed"])
+
+
 class BacktestTests(unittest.TestCase):
 
     def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
