@@ -399,16 +399,26 @@ def _apply_platt_scaler(rows, scaler):
 
 def _fit_beta_calibrator(rows, minimum_observations=100, ridge=0.05, iterations=1600):
     """Fit identity-centred beta calibration on training predictions only."""
-    if len(rows) < minimum_observations:
+    if (not isinstance(rows, (list, tuple))
+            or not isinstance(minimum_observations, int) or isinstance(minimum_observations, bool)
+            or minimum_observations < 1
+            or not isinstance(iterations, int) or isinstance(iterations, bool)
+            or iterations < 1
+            or len(rows) < minimum_observations):
         return None
-    if not math.isfinite(ridge) or ridge <= 0:
+    if (not isinstance(ridge, (int, float)) or isinstance(ridge, bool)
+            or not math.isfinite(ridge) or ridge <= 0):
         return None
     xs = []
     ys = []
-    for probability, outcome in rows:
+    for row in rows:
+        if not isinstance(row, (list, tuple)) or len(row) != 2:
+            return None
+        probability, outcome = row
         if (not isinstance(probability, (int, float)) or isinstance(probability, bool)
                 or not math.isfinite(probability) or not 0 <= probability <= 1
-                or outcome not in (0, 1) or isinstance(outcome, bool)):
+                or not isinstance(outcome, int) or isinstance(outcome, bool)
+                or outcome not in (0, 1)):
             return None
         p = max(1e-6, min(1 - 1e-6, float(probability)))
         xs.append((math.log(p), -math.log1p(-p)))
@@ -438,12 +448,27 @@ def _fit_beta_calibrator(rows, minimum_observations=100, ridge=0.05, iterations=
 
 def _apply_beta_calibrator(rows, calibrator):
     """Apply beta calibration without refitting or using evaluation outcomes."""
-    if not isinstance(calibrator, dict):
-        return list(rows)
+    if not isinstance(rows, (list, tuple)) or not isinstance(calibrator, dict):
+        return []
+    parameters = (calibrator.get("a"), calibrator.get("b"), calibrator.get("intercept"))
+    if (not all(isinstance(value, (int, float)) and not isinstance(value, bool)
+                and math.isfinite(value) for value in parameters)
+            or not 0 <= parameters[0] <= 10
+            or not 0 <= parameters[1] <= 10
+            or not -5 <= parameters[2] <= 5):
+        return []
     result = []
-    for probability, outcome in rows:
+    for row in rows:
+        if not isinstance(row, (list, tuple)) or len(row) != 2:
+            return []
+        probability, outcome = row
+        if (not isinstance(probability, (int, float)) or isinstance(probability, bool)
+                or not math.isfinite(probability) or not 0 <= probability <= 1
+                or not isinstance(outcome, int) or isinstance(outcome, bool)
+                or outcome not in (0, 1)):
+            return []
         p = max(1e-6, min(1 - 1e-6, float(probability)))
-        z = calibrator["a"] * math.log(p) - calibrator["b"] * math.log1p(-p) + calibrator["intercept"]
+        z = parameters[0] * math.log(p) - parameters[1] * math.log1p(-p) + parameters[2]
         z = max(-35.0, min(35.0, z))
         result.append((1.0 / (1.0 + math.exp(-z)), outcome))
     return result
