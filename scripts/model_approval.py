@@ -237,12 +237,57 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
     if not isinstance(available, list):
         return league_breakdown, {"status": "INVALID_AVAILABLE_LEAGUES", "registeredLeagueCount": 0,
                                   "fixtureLeagueCount": 0, "missingFixtureLeagueIds": []}
-    fixture_ids = coverage_audit.get("leaguesWithFixtures")
-    fixture_ids = set(fixture_ids) if isinstance(fixture_ids, list) else set()
-    without_fixtures = coverage_audit.get("availableLeaguesWithoutFixturesInWindow")
-    without_ids = {
-        row.get("id") for row in without_fixtures if isinstance(row, dict)
-    } if isinstance(without_fixtures, list) else set()
+
+    # A provider audit is an approval input, not descriptive metadata. Validate
+    # the complete league partition before using it: malformed, duplicate,
+    # omitted, or foreign IDs must never make coverage appear complete.
+    valid_rows = [
+        row for row in available
+        if isinstance(row, dict)
+        and isinstance(row.get("id"), int) and not isinstance(row.get("id"), bool)
+        and row.get("id") > 0
+        and isinstance(row.get("name"), str) and bool(row.get("name").strip())
+    ]
+    available_ids = [row["id"] for row in valid_rows]
+    fixture_values = coverage_audit.get("leaguesWithFixtures")
+    without_values = coverage_audit.get("availableLeaguesWithoutFixturesInWindow")
+    without_values = without_values if isinstance(without_values, list) else None
+    fixture_values = fixture_values if isinstance(fixture_values, list) else None
+    fixture_ids = fixture_values if fixture_values is not None else []
+    without_ids = [
+        row.get("id") for row in without_values
+        if isinstance(row, dict)
+    ] if without_values is not None else []
+    partition_valid = (
+        len(valid_rows) == len(available)
+        and len(set(available_ids)) == len(available_ids)
+        and fixture_values is not None
+        and without_values is not None
+        and all(isinstance(value, int) and not isinstance(value, bool) and value > 0
+                for value in fixture_ids)
+        and len(set(fixture_ids)) == len(fixture_ids)
+        and len(without_ids) == len(without_values)
+        and all(isinstance(value, int) and not isinstance(value, bool) and value > 0
+                for value in without_ids)
+        and len(set(without_ids)) == len(without_ids)
+        and set(fixture_ids).isdisjoint(without_ids)
+        and set(fixture_ids).issubset(set(available_ids))
+        and set(without_ids).issubset(set(available_ids))
+        and set(fixture_ids).union(without_ids) == set(available_ids)
+        and (
+            coverage_audit.get("availableLeagueCount") is None
+            or coverage_audit.get("availableLeagueCount") == len(available)
+        )
+    )
+    if not partition_valid:
+        return league_breakdown, {
+            "status": "INVALID_COVERAGE_AUDIT",
+            "registeredLeagueCount": len(available),
+            "fixtureLeagueCount": len(set(fixture_ids)) if fixture_values is not None else None,
+            "missingFixtureLeagueIds": [],
+        }
+    fixture_ids = set(fixture_ids)
+    without_ids = set(without_ids)
     result = dict(league_breakdown)
     missing_ids = []
     for row in available:
