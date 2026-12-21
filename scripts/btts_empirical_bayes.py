@@ -68,8 +68,10 @@ def evaluate_btts_empirical_bayes(dated_rows,threshold=THRESHOLD):
         val=[(d,p,y) for d,p,y in train if train_days[i]<=d and (j==len(train_days) or d<train_days[j])]
         if len(fit)<MIN_TRAIN or len(val)<MIN_VAL:continue
         model=_fit(fit); cand=[(_apply(model,p),y) for _,p,y in val]; base=[(p,y) for _,p,y in val]
-        cm,bm=_metrics(cand),_metrics(base); cohort=[(i,p,y) for i,((_,bp,y), (p,_)) in enumerate(zip(base,cand)) if p>=threshold]
-        gain=sum((base[i][0]-y)**2-(p-y)**2 for i,p,y in cohort)/len(cohort) if len(cohort)>=MIN_VAL else None
+        cm,bm=_metrics(cand),_metrics(base)
+        cohort=[(index, candidate_probability, outcome) for index,(candidate_probability,outcome) in enumerate(cand) if candidate_probability>=threshold]
+        gain=sum((base[index][0]-outcome)**2-(candidate_probability-outcome)**2
+                 for index,candidate_probability,outcome in cohort)/len(cohort) if len(cohort)>=MIN_VAL else None
         cal=cm["ece"]<=bm["ece"]+.02 and cm["equalFrequencyEce"]<=bm["equalFrequencyEce"]+.02 and cm["equalFrequencyMaxGap"]<=bm["equalFrequencyMaxGap"]+.05
         folds.append({"fitObservations":len(fit),"validationObservations":len(val),"candidate":cm,"baseline":bm,
                       "calibrationNonInferior":cal,"thresholdObservations":len(cohort),"thresholdBrierImprovement":round(gain,6) if gain is not None else None})
