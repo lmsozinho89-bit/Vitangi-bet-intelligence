@@ -1118,3 +1118,29 @@ class BacktestTests(unittest.TestCase):
         self.assertFalse(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.04,
         }))
+
+
+    def test_beta_calibration_rejects_malformed_training_and_outer_rows(self):
+        from scripts.backtest import _compare_beta_calibration
+
+        malformed_training = _compare_beta_calibration([(1, 0.7, 1)])
+        self.assertEqual(malformed_training["status"], "INVALID_INPUT_DATA")
+        self.assertFalse(malformed_training["activationAllowed"])
+        self.assertEqual(
+            malformed_training["outerHoldout"]["status"],
+            "NOT_EVALUATED_INVALID_INPUT",
+        )
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.75, day % 2)
+            for day in range(240)
+        ]
+        malformed_outer = _compare_beta_calibration(
+            rows, outer_holdout_rows=[(0.8, 1, "extra")]
+        )
+        self.assertFalse(malformed_outer["activationAllowed"])
+        self.assertNotEqual(
+            malformed_outer["outerHoldout"]["status"],
+            "OUTER_HOLDOUT_EVALUATED",
+        )
