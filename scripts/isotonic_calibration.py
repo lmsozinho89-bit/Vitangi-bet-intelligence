@@ -53,10 +53,17 @@ def _apply(rows, mapping, shrinkage):
 
 
 def _metrics(rows, reference_rate=None):
+    """Return a stable metric schema; empty or degenerate samples fail closed."""
     if not rows:
         return {"observations": 0, "brierScore": None, "logLoss": None,
                 "equalFrequencyExpectedCalibrationError": None,
-                "equalFrequencyMaximumCalibrationGap": None}
+                "equalFrequencyMaximumCalibrationGap": None,
+                "brierSkillVsTrainingBaseRate": None}
+    if not _valid(rows):
+        return {"observations": len(rows), "brierScore": None, "logLoss": None,
+                "equalFrequencyExpectedCalibrationError": None,
+                "equalFrequencyMaximumCalibrationGap": None,
+                "brierSkillVsTrainingBaseRate": None}
     n = len(rows)
     brier = sum((p-y)**2 for p,y in rows)/n
     loss = -sum(y*math.log(max(1e-12,p))+(1-y)*math.log(max(1e-12,1-p)) for p,y in rows)/n
@@ -66,7 +73,8 @@ def _metrics(rows, reference_rate=None):
     gaps = [abs(sum(p for p,_ in b)/len(b)-sum(y for _,y in b)/len(b)) for b in bins]
     baseline_brier = (
         sum((reference_rate - y) ** 2 for _, y in rows) / n
-        if reference_rate is not None else None
+        if isinstance(reference_rate, (int, float)) and not isinstance(reference_rate, bool)
+        and math.isfinite(reference_rate) and 0 <= reference_rate <= 1 else None
     )
     brier_skill = (
         round(1 - brier / baseline_brier, 6)
@@ -81,6 +89,28 @@ def _metrics(rows, reference_rate=None):
 def compare_isotonic_calibration(dated_rows, threshold=0.70, outer_holdout_rows=None,
                                  minimum_training=120, minimum_validation=60,
                                  minimum_threshold=30):
+    if (not isinstance(threshold, (int, float)) or isinstance(threshold, bool)
+            or not math.isfinite(threshold) or not 0 <= threshold <= 1):
+        raise ValueError("threshold must be a finite probability in [0, 1].")
+    if not isinstance(dated_rows, (list, tuple)):
+        return {"model": "shrinkage_monotone_isotonic_v1",
+                "status": "INVALID_TRAINING_DATA", "threshold": threshold,
+                "foldCount": 0, "passingThresholdFolds": 0, "folds": [],
+                "outerHoldout": {"status": "NOT_EVALUATED_INVALID_TRAINING_DATA"},
+                "outerHoldoutUsedForSelection": False,
+                "diagnosticOnly": True, "activationAllowed": False}
+    if any(not isinstance(row, (list, tuple)) or len(row) != 3
+           or not isinstance(row[0], (date,)) and not hasattr(row[0], "year")
+           or not isinstance(row[1], (int, float)) or isinstance(row[1], bool)
+           or not math.isfinite(row[1]) or not 0 <= row[1] <= 1
+           or not isinstance(row[2], int) or isinstance(row[2], bool) or row[2] not in (0, 1)
+           for row in dated_rows):
+        return {"model": "shrinkage_monotone_isotonic_v1",
+                "status": "INVALID_TRAINING_DATA", "threshold": threshold,
+                "foldCount": 0, "passingThresholdFolds": 0, "folds": [],
+                "outerHoldout": {"status": "NOT_EVALUATED_INVALID_TRAINING_DATA"},
+                "outerHoldoutUsedForSelection": False,
+                "diagnosticOnly": True, "activationAllowed": False}
     ordered = sorted(dated_rows, key=lambda r: r[0])
     dates = sorted({r[0] for r in ordered})
     folds = []
@@ -106,21 +136,45 @@ def compare_isotonic_calibration(dated_rows, threshold=0.70, outer_holdout_rows=
                           if candidate[i][0] >= threshold or valid[i][0] >= threshold]
                 pmc = _metrics([a for a,_ in paired],rate)
                 pmb = _metrics([b for _,b in paired],rate)
+                paired_brier = (
+                    round(pmb["brierScore"] - pmc["brierScore"], 6)
+                    if pmb["brierScore"] is not None and pmc["brierScore"] is not None else None
+                )
+                paired_log_loss = (
+                    round(pmb["logLoss"] - pmc["logLoss"], 6)
+                    if pmb["logLoss"] is not None and pmc["logLoss"] is not None else None
+                )
                 strengths.append({"shrinkage":shrinkage,"threshold":cm,
-                    "pairedBrierImprovement":round(pmb["brierScore"]-pmc["brierScore"],6),
-                    "pairedLogLossImprovement":round(pmb["logLoss"]-pmc["logLoss"],6)})
-            eligible = [s for s in strengths if s["threshold"]["observations"] >= minimum_threshold
+                    "pairedBrierImprovement":paired_brier,
+                    "pairedLogLossImprovement":paired_log_loss,
+                    "pairedObservations":len(paired)})
+            eligible = [s for s in strengths
+                        if s["threshold"]["observations"] >= minimum_threshold
+                        and s["threshold"]["equalFrequencyExpectedCalibrationError"] is not None
                         and s["threshold"]["equalFrequencyExpectedCalibrationError"] <= .05
-                        and s["threshold"]["equalFrequencyMaximumCalibrationGap"] <= .10]
+                        and s["threshold"]["equalFrequencyMaximumCalibrationGap"] is not None
+                        and s["threshold"]["equalFrequencyMaximumCalibrationGap"] <= .10
+                        and s["threshold"]["brierSkillVsTrainingBaseRate"] is not None
+                        and s["threshold"]["brierSkillVsTrainingBaseRate"] > 0
+                        and s["pairedObservations"] >= minimum_threshold
+                        and s["pairedBrierImprovement"] is not None
+                        and s["pairedBrierImprovement"] > 0
+                        and s["pairedLogLossImprovement"] is not None
+                        and s["pairedLogLossImprovement"] > 0]
             selected = max(eligible,key=lambda s:(s["pairedBrierImprovement"],s["pairedLogLossImprovement"])) if eligible else None
             folds.append({"trainingObservations":len(train),"validationObservations":len(valid),
                           "strengths":strengths,"selected":selected})
     selected_folds = [f["selected"] for f in folds if f["selected"]]
     robust = (len(folds)>=2 and len(selected_folds)>=2
-              and sum(s["pairedBrierImprovement"]>0 for s in selected_folds)>=2
-              and sum(s["pairedLogLossImprovement"]>0 for s in selected_folds)>=2)
+              and all(s["pairedBrierImprovement"] is not None
+                      and s["pairedLogLossImprovement"] is not None
+                      and s["threshold"]["brierSkillVsTrainingBaseRate"] is not None
+                      and s["threshold"]["brierSkillVsTrainingBaseRate"] > 0
+                      for s in selected_folds)
+              and sum(s["pairedBrierImprovement"] > 0 for s in selected_folds) >= 2
+              and sum(s["pairedLogLossImprovement"] > 0 for s in selected_folds) >= 2)
     outer = {"status":"NOT_EVALUATED_INNER_GATES_FAILED"}
-    if robust and isinstance(outer_holdout_rows,list):
+    if robust and isinstance(outer_holdout_rows, list) and _valid(outer_holdout_rows):
         train=[(p,y) for _,p,y in ordered]
         mapping=_fit_bins(train)
         if mapping:
