@@ -41,7 +41,7 @@ class IsotonicCalibrationTests(unittest.TestCase):
     def test_brier_skill_uses_real_validation_outcomes_for_training_rate_baseline(self):
         from scripts.isotonic_calibration import _metrics
 
-        rows = [(0.8, 1), (0.8, 0), (0.8, 0), (0.8, 0)]
+        rows = [(0.8, 1), (0.8, 1), (0.8, 0), (0.8, 0)]
         # Use a non-0.5 training-only reference so this distinguishes the
         # proper observed-outcome Brier denominator from the old p*(1-p) shortcut.
         training_rate = 0.25
