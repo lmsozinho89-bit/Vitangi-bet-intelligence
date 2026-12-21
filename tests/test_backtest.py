@@ -383,6 +383,123 @@ class BacktestTests(unittest.TestCase):
             },
         }, sort_keys=True))
 
+
+    def test_home_scoring_candidate_probabilities_reconstruct_current_blend(self):
+        from scripts.backtest import (
+            _home_scoring_candidate_probabilities, HOME_SCORING_BASELINE_ID,
+        )
+
+        prediction = {
+            "sample": {"home_at_home": 5, "home_all": 8},
+            "teamScoringModel": {
+                "homePoissonProbability": 0.8,
+                "homeVenueScoringRate": 0.8,
+            },
+            "leagueBaseline": {"homeScoringRate": 0.7},
+            "markets": {
+                "home_team_to_score": {"rawProbability": 0.7844},
+            },
+        }
+        probabilities = _home_scoring_candidate_probabilities(prediction)
+        posterior = (4 + 4 * 0.7) / (5 + 4)
+        reconstructed = 0.65 * 0.8 + 0.35 * posterior
+        self.assertAlmostEqual(
+            probabilities[HOME_SCORING_BASELINE_ID], 0.7844, places=4
+        )
+        self.assertAlmostEqual(reconstructed, 0.7844, places=4)
+        self.assertTrue(all(0 <= value <= 1 for value in probabilities.values()))
+
+    def test_home_scoring_challenger_uses_inner_folds_then_one_outer_holdout(self):
+        from scripts.backtest import _compare_home_scoring_challengers, _chronological_cutoff
+
+        start = datetime(2026, 1, 1)
+        rows = []
+        for day in range(60):
+            for index in range(100):
+                outcome = int(index % (4 if day < 48 else 5) != 0)
+                probabilities = {
+                    "current_65_35_prior4": 0.70,
+                    "poisson_only": 0.78,
+                    "poisson_80_20_prior4": 0.70,
+                    "poisson_50_50_prior4": 0.70,
+                    "poisson_65_35_prior2": 0.70,
+                    "poisson_65_35_prior8": 0.70,
+                    "venue_posterior_only_prior4": 0.70,
+                }
+                rows.append((start + timedelta(days=day), probabilities, outcome))
+        cutoff = _chronological_cutoff(row[0] for row in rows)
+        report = _compare_home_scoring_challengers(rows, cutoff)
+
+        self.assertEqual(report["selectedCandidate"], "poisson_only")
+        self.assertEqual(report["innerFoldCount"], 3)
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertEqual(
+            report["outerHoldout"]["status"], "OUTER_HOLDOUT_CONFIRMED",
+            msg=f"Selected candidate failed outer-holdout confirmation: {report['outerHoldout']}",
+        )
+        self.assertEqual(report["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
+        self.assertGreater(
+            report["outerHoldout"]["improvements"]["thresholdBrierImprovement"], 0
+        )
+        self.assertFalse(report["activationAllowed"])
+
+    def test_home_scoring_challenger_does_not_rescue_candidate_with_bad_outer_holdout(self):
+        from scripts.backtest import _compare_home_scoring_challengers, _chronological_cutoff
+
+        start = datetime(2026, 1, 1)
+        rows = []
+        for day in range(60):
+            for index in range(100):
+                # The candidate is better throughout inner training but reverses
+                # on the untouched final 20%; it must not be accepted.
+                outcome = int(index < (75 if day < 48 else 20))
+                probabilities = {
+                    "current_65_35_prior4": 0.70,
+                    "poisson_only": 0.78,
+                    "poisson_80_20_prior4": 0.70,
+                    "poisson_50_50_prior4": 0.70,
+                    "poisson_65_35_prior2": 0.70,
+                    "poisson_65_35_prior8": 0.70,
+                    "venue_posterior_only_prior4": 0.70,
+                }
+                rows.append((start + timedelta(days=day), probabilities, outcome))
+        cutoff = _chronological_cutoff(row[0] for row in rows)
+        report = _compare_home_scoring_challengers(rows, cutoff)
+
+        self.assertEqual(report["selectedCandidate"], "poisson_only")
+        self.assertEqual(report["outerHoldout"]["status"], "OUTER_HOLDOUT_NOT_CONFIRMED")
+        self.assertEqual(report["status"], "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT")
+        self.assertLess(
+            report["outerHoldout"]["improvements"]["thresholdBrierImprovement"], 0
+        )
+        self.assertFalse(report["activationAllowed"])
+
+    def test_home_scoring_challenger_fails_closed_when_no_variant_improves(self):
+        from scripts.backtest import _compare_home_scoring_challengers, _chronological_cutoff
+
+        start = datetime(2026, 1, 1)
+        rows = []
+        for day in range(60):
+            for index in range(10):
+                outcome = int(index < 8)
+                probabilities = {
+                    "current_65_35_prior4": 0.70,
+                    "poisson_only": 0.70,
+                    "poisson_80_20_prior4": 0.70,
+                    "poisson_50_50_prior4": 0.70,
+                    "poisson_65_35_prior2": 0.70,
+                    "poisson_65_35_prior8": 0.70,
+                    "venue_posterior_only_prior4": 0.70,
+                }
+                rows.append((start + timedelta(days=day), probabilities, outcome))
+        cutoff = _chronological_cutoff(row[0] for row in rows)
+        report = _compare_home_scoring_challengers(rows, cutoff)
+
+        self.assertEqual(report["status"], "NO_ROBUST_CANDIDATE")
+        self.assertIsNone(report["selectedCandidate"])
+        self.assertEqual(report["outerHoldout"]["status"], "NOT_EVALUATED_NO_ROBUST_INNER_CANDIDATE")
+        self.assertFalse(report["activationAllowed"])
+
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
         result = outcomes(match)
