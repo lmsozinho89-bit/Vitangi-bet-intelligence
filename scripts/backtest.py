@@ -1897,8 +1897,8 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
             "positiveLogLossFolds":positive_log_loss,
             "positivePairedThresholdBrierFolds":positive_threshold,
             "eligibleOnInnerFolds":(
-                len(results) == 3 and positive_brier >= 2
-                and positive_log_loss >= 2 and positive_threshold >= 2
+                len(results) == 3 and positive_brier == 3
+                and positive_log_loss == 3 and positive_threshold == 3
             ),
         }
     eligible = [key for key,value in robustness.items() if value["eligibleOnInnerFolds"]]
@@ -1961,9 +1961,15 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
         "status":"CANDIDATE_SELECTED_INNER_FOLDS" if selected else "NO_ROBUST_OVER15_MODEL_CANDIDATE",
         "threshold":threshold,
         "candidateDefinitions":{
-            "league_rate_blend_20":"80% Poisson baseline + 20% prior-only league Over-1.5 rate",
-            "team_form_blend_20":"80% Poisson baseline + 20% mean recent team Over-1.5 rates",
-            "hierarchical_team_form_blend_25":"75% Poisson baseline + 25% team rates shrunk toward league rate with 8 prior matches",
+            **{
+                f"league_rate_blend_{weight}": (
+                    f"{100-weight}% raw Poisson baseline + {weight}% prior-only "
+                    "league Over-1.5 rate"
+                )
+                for weight in (10, 15, 20, 25, 30, 35)
+            },
+            "team_form_blend_20":"80% raw Poisson baseline + 20% mean recent home/away team Over-1.5 rates",
+            "hierarchical_team_form_blend_25":"75% raw Poisson baseline + 25% home/away team rates shrunk toward league rate with 8 prior matches",
         },
         "innerFolds":folds,
         "innerRobustness":robustness,
