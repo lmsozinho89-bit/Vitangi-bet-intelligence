@@ -63,7 +63,19 @@ def _calibration_for_market(calibration_report, market):
         return None, str(method or "IDENTITY_CALIBRATION_UNAVAILABLE")
     if method.get("selection") != "CHRONOLOGICALLY_VALIDATED_PLATT":
         return None, str(method.get("selection") or "IDENTITY_CALIBRATION_NOT_SELECTED")
-    if not all(isinstance(method.get(k), (int, float)) for k in ("intercept", "slope", "strength")):
+    parameters = (method.get("intercept"), method.get("slope"), method.get("strength"))
+    if not all(
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        for value in parameters
+    ):
+        return None, "IDENTITY_CALIBRATION_PARAMETERS_INVALID"
+    intercept, slope, strength = parameters
+    # A Platt map must remain monotone and its blend must be an explicit
+    # convex weight. Reject malformed/stale artifacts instead of clamping
+    # them into apparently usable calibration.
+    if slope <= 0 or not 0 <= strength <= 1:
         return None, "IDENTITY_CALIBRATION_PARAMETERS_INVALID"
     return method, "CHRONOLOGICALLY_VALIDATED_PLATT"
 
@@ -71,7 +83,17 @@ def _calibration_for_market(calibration_report, market):
 def _calibrate_probability(probability, scaler):
     if not isinstance(scaler, dict):
         return min(1.0, max(0.0, float(probability))), False
-    strength = max(0.0, min(1.0, float(scaler.get("strength", 1.0))))
+    parameters = (scaler.get("intercept"), scaler.get("slope"), scaler.get("strength"))
+    if not all(
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        for value in parameters
+    ):
+        return min(1.0, max(0.0, float(probability))), False
+    if parameters[1] <= 0 or not 0 <= parameters[2] <= 1:
+        return min(1.0, max(0.0, float(probability))), False
+    strength = float(scaler["strength"])
     raw_logit = _logit(probability)
     calibrated_logit = float(scaler["intercept"]) + float(scaler["slope"]) * raw_logit
     blended_logit = raw_logit + strength * (calibrated_logit - raw_logit)
