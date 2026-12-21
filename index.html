@@ -212,29 +212,23 @@ fetch('./data/fixtures.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
  const rawPredictions=Array.isArray(data.predictions)?data.predictions:[];
- // Reject duplicate fixture records before either the research table or market
- // allocation. Provider fixture IDs are authoritative; legacy rows use a
- // stable kickoff/team/competition identity.
- const seenFixtures=new Set();
- let duplicatePredictionsRemoved=0;
- const predictions=rawPredictions.filter((p,index)=>{
+ // Use the exact canonical fixture identity used by market allocation:
+ // normalized kickoff + home/away teams, independent of provider IDs or league metadata.
+ const futurePredictions=rawPredictions.filter(p=>{
+  if(!p||typeof p!=='object'||Array.isArray(p))return false;
   const kickoff=Number(p.timestamp);
-  if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
-  const providerId=p.fixtureId??p.fixture_id??p.id;
-  const identity=[p.date,p.leagueId??p.league,p.home,p.away]
-   .map(v=>String(v??'').trim().toLowerCase());
-  const hasLegacyIdentity=identity.some(Boolean);
-  const key=providerId!=null?'id:'+String(providerId):
-   hasLegacyIdentity?'legacy:'+identity.join('|'):'unidentified:'+index;
-  if(seenFixtures.has(key)){duplicatePredictionsRemoved++;return false;}
-  seenFixtures.add(key);return true;
+  return Number.isFinite(kickoff)&&kickoff>Date.now()/1000;
  });
+ const deduplicated=window.VitangiMarketAllocation.deduplicatePredictions(futurePredictions);
+ const predictions=deduplicated.predictions;
+ const duplicatePredictionsRemoved=deduplicated.duplicatesRemoved;
+ const unidentifiedPredictionsRemoved=deduplicated.unidentifiedRemoved;
  const experimentalHost=document.getElementById('experimental-estimates');
  const experimentalRows=predictions.filter(p=>p.status==='ESTIMATED');
- if(duplicatePredictionsRemoved){
+ if(duplicatePredictionsRemoved||unidentifiedPredictionsRemoved){
   const note=document.createElement('p');
   note.className='muted';
-  note.textContent=duplicatePredictionsRemoved+' duplicate fixture record(s) excluded from dashboard display.';
+  note.textContent=duplicatePredictionsRemoved+' duplicate fixture record(s) and '+unidentifiedPredictionsRemoved+' unidentified record(s) excluded from dashboard estimates.';
   experimentalHost.before(note);
  }
  experimentalHost.className='empty';
@@ -248,7 +242,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.70,straight_win:0.70,btts:0.70};
- const selected=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
+ const selected=window.VitangiMarketAllocation.allocateMarkets(futurePredictions,config,thresholds);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
