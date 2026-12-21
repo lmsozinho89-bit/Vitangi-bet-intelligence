@@ -880,6 +880,93 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["straight_win"], 0)
 
 
+
+    def test_over15_model_challengers_use_only_prior_empirical_features(self):
+        from scripts.backtest import _over15_candidate_probabilities
+
+        prediction = {
+            "status": "ESTIMATED",
+            "markets": {"over_1_5": {"rawProbability": 0.82}},
+            "form": {
+                "home": {"matches": 8, "over15Rate": 0.75},
+                "away": {"matches": 8, "over15Rate": 0.50},
+            },
+            "leagueBaseline": {"over15Rate": 0.60},
+        }
+        candidates = _over15_candidate_probabilities(prediction)
+        self.assertEqual(set(candidates), {
+            "league_rate_blend_20",
+            "team_form_blend_20",
+            "hierarchical_team_form_blend_25",
+        })
+        self.assertAlmostEqual(candidates["league_rate_blend_20"], 0.776)
+        self.assertAlmostEqual(candidates["team_form_blend_20"], 0.82 * 0.80 + 0.20 * 0.625)
+        self.assertTrue(all(0 <= value <= 1 for value in candidates.values()))
+
+    def test_over15_challenger_rejects_missing_or_invalid_prior_rates(self):
+        from scripts.backtest import _over15_candidate_probabilities
+
+        prediction = {
+            "status": "ESTIMATED",
+            "markets": {"over_1_5": {"rawProbability": 0.82}},
+            "form": {"home": {"matches": 8, "over15Rate": 0.75},
+                     "away": {"matches": 0, "over15Rate": 0.50}},
+            "leagueBaseline": {"over15Rate": 0.60},
+        }
+        self.assertEqual(_over15_candidate_probabilities(prediction), {})
+
+    def test_away_scoring_blend_candidates_use_away_evidence(self):
+        from scripts.backtest import _home_scoring_candidate_probabilities
+
+        prediction = {
+            "teamScoringModel": {
+                "awayScoringEvidence": {
+                    "poissonProbability": 0.80,
+                    "sampleCount": 5,
+                    "scoredCount": 4,
+                    "priorMatches": 4.0,
+                    "leaguePriorRate": 0.65,
+                    "venuePosterior": (4 + 4 * 0.65) / 9,
+                    "rawProbability": 0.65 * 0.80 + 0.35 * ((4 + 4 * 0.65) / 9),
+                    "sampleSource": "venue_sample",
+                }
+            }
+        }
+        candidates = _home_scoring_candidate_probabilities(prediction, side="AWAY")
+        self.assertIn("current_65_35_prior4", candidates)
+        self.assertIn("logit_pool_50_50_prior4", candidates)
+        self.assertAlmostEqual(
+            candidates["current_65_35_prior4"],
+            prediction["teamScoringModel"]["awayScoringEvidence"]["rawProbability"],
+        )
+        self.assertEqual(_home_scoring_candidate_probabilities(prediction, side="INVALID"), {})
+
+    def test_over15_challenger_reports_outer_holdout_without_using_it_for_selection(self):
+        from scripts.backtest import _evaluate_over15_model_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = []
+        for day in range(300):
+            # The deliberately fixed candidates are diagnostic; this synthetic
+            # stream verifies chronological partitioning and fail-closed status.
+            baseline = 0.78
+            candidates = {
+                "league_rate_blend_20": 0.76,
+                "team_form_blend_20": 0.77,
+                "hierarchical_team_form_blend_25": 0.75,
+            }
+            outcome = int(day % 5 != 0)
+            rows.append((start + timedelta(days=day), {"baseline": baseline, **candidates}, outcome))
+        from scripts.backtest import _chronological_cutoff
+        cutoff = _chronological_cutoff(row[0] for row in rows)
+        report = _evaluate_over15_model_challengers(rows, cutoff)
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertIn("innerRobustness", report)
+        self.assertIn(report["outerHoldout"]["status"], (
+            "OUTER_HOLDOUT_EVALUATED", "NOT_EVALUATED_NO_INNER_CANDIDATE"
+        ))
+
     def test_binary_log_loss_penalizes_confident_wrong_predictions(self):
         from scripts.backtest import _binary_log_loss
 
