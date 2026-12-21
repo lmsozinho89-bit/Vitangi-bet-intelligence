@@ -479,7 +479,7 @@ def _beta_threshold_calibration_passes(metrics):
     if not isinstance(metrics, dict):
         return False
     ece = metrics.get("equalFrequencyExpectedCalibrationError")
-    maximum_gap = metrics.get("equalFrequencyMaximumCalibrationGap")
+    maximum_gap = metrics.get("equalFrequencyMaximumCalibrationError")
     return (
         isinstance(ece, (int, float)) and not isinstance(ece, bool)
         and math.isfinite(ece) and ece <= 0.05
