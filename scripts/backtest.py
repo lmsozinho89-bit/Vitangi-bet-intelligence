@@ -1273,6 +1273,18 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
         "note": "Diagnostic challenger only. A candidate must improve Brier, log loss and threshold-selected Brier across chronological folds and then survive the untouched outer holdout. No live probability or approval gate is changed.",
     }
 
+def _btts_comparison_row(date, production_markets, challenger_markets, outcome):
+    """Build a BTTS comparison against the actual production prediction."""
+    baseline = production_markets.get("btts") if isinstance(production_markets, dict) else None
+    challenger = challenger_markets.get("btts") if isinstance(challenger_markets, dict) else None
+    if (date is None or not isinstance(baseline, dict) or not isinstance(challenger, dict)
+            or not _valid_probability(baseline.get("probability"))
+            or not _valid_probability(challenger.get("probability"))
+            or isinstance(outcome, bool) or outcome not in (0, 1)):
+        return None
+    return (date, float(baseline["probability"]), float(challenger["probability"]), int(outcome))
+
+
 def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_validation=30):
     """Compare predeclared BTTS challenger using matched chronological cohorts.
 
@@ -1328,11 +1340,11 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         baseline_log_loss = _binary_log_loss(baseline_rows)
         challenger_log_loss = _binary_log_loss(challenger_rows)
         threshold = THRESHOLDS["btts"]
-        threshold_union = [r for r in validation if r[1] >= threshold or r[2] >= threshold]
+        threshold_cohort = [r for r in validation if r[2] >= threshold]
         threshold_brier_improvement = (
-            sum((r[1] - r[3]) ** 2 for r in threshold_union) / len(threshold_union)
-            - sum((r[2] - r[3]) ** 2 for r in threshold_union) / len(threshold_union)
-            if threshold_union else None
+            sum((r[1] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+            - sum((r[2] - r[3]) ** 2 for r in threshold_cohort) / len(threshold_cohort)
+            if threshold_cohort else None
         )
         folds.append({
             "fitObservations": len(fit),
@@ -1343,7 +1355,8 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
             "baselineLogLoss": round(baseline_log_loss, 6),
             "challengerLogLoss": round(challenger_log_loss, 6),
             "logLossImprovement": round(baseline_log_loss - challenger_log_loss, 6),
-            "thresholdUnionObservations": len(threshold_union),
+            "candidateThresholdObservations": len(threshold_cohort),
+            "baselineThresholdObservations": sum(r[1] >= threshold for r in validation),
             "thresholdBrierImprovement": (
                 round(threshold_brier_improvement, 6)
                 if threshold_brier_improvement is not None else None
@@ -1365,7 +1378,7 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         and challenger_metrics.get("logLoss") is not None else None
     )
     threshold = THRESHOLDS["btts"]
-    threshold_holdout = [r for r in holdout if r[1] >= threshold or r[2] >= threshold]
+    threshold_holdout = [r for r in holdout if r[2] >= threshold]
     threshold_brier_improvement = (
         sum((r[1] - r[3]) ** 2 for r in threshold_holdout) / len(threshold_holdout)
         - sum((r[2] - r[3]) ** 2 for r in threshold_holdout) / len(threshold_holdout)
@@ -1385,7 +1398,9 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
     inner_brier_passes = sum(f["brierImprovement"] > 0 for f in folds)
     inner_log_loss_passes = sum(f["logLossImprovement"] > 0 for f in folds)
     inner_threshold_passes = sum(
-        f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0
+        f["candidateThresholdObservations"] >= minimum_validation
+        and f["thresholdBrierImprovement"] is not None
+        and f["thresholdBrierImprovement"] > 0
         for f in folds
     )
     eligible = (
@@ -1398,6 +1413,7 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         and sum(f["logLossImprovement"] for f in folds) / len(folds) > 0
         and brier_improvement is not None and brier_improvement > 0
         and log_loss_improvement is not None and log_loss_improvement > 0
+        and all(f["candidateThresholdObservations"] >= minimum_validation for f in folds)
         and len(threshold_holdout) >= minimum_validation
         and threshold_brier_improvement is not None and threshold_brier_improvement > 0
         and calibration_non_inferior
@@ -1423,7 +1439,8 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
             "challenger": challenger_metrics,
             "brierImprovement": round(brier_improvement, 6) if brier_improvement is not None else None,
             "logLossImprovement": round(log_loss_improvement, 6) if log_loss_improvement is not None else None,
-            "thresholdUnionObservations": len(threshold_holdout),
+            "candidateThresholdObservations": len(threshold_holdout),
+            "baselineThresholdObservations": sum(r[1] >= threshold for r in holdout),
             "threshold": threshold,
             "thresholdBrierImprovement": (
                 round(threshold_brier_improvement, 6)
@@ -1482,22 +1499,23 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
                 continue
             base_pairs = [(r[1], r[3]) for r in val]
             cand_pairs = [(r[2], r[3]) for r in val]
-            union = [r for r in val if r[1] >= threshold or r[2] >= threshold]
-            tb = (sum((r[1]-r[3])**2 for r in union) - sum((r[2]-r[3])**2 for r in union))/len(union) if union else None
+            threshold_cohort = [r for r in val if r[2] >= threshold]
+            tb = (sum((r[1]-r[3])**2 for r in threshold_cohort) - sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
             bb = sum((p-y)**2 for p,y in base_pairs)/len(base_pairs)
             cb = sum((p-y)**2 for p,y in cand_pairs)/len(cand_pairs)
             bl, cl = _binary_log_loss(base_pairs), _binary_log_loss(cand_pairs)
             folds.append({"fitObservations":len(fit),"validationObservations":len(val),
                           "brierImprovement":round(bb-cb,6),"logLossImprovement":round(bl-cl,6),
-                          "thresholdUnionObservations":len(union),
+                          "candidateThresholdObservations":len(threshold_cohort),
+                           "baselineThresholdObservations":sum(r[1] >= threshold for r in val),
                           "thresholdBrierImprovement":round(tb,6) if tb is not None else None})
         base_hold = [(r[1],r[3]) for r in holdout]
         cand_hold = [(r[2],r[3]) for r in holdout]
         base_rate = sum(r[3] for r in training)/len(training) if training else None
         bm = _calibration_diagnostics(base_hold, reference_rate=base_rate)
         cm = _calibration_diagnostics(cand_hold, reference_rate=base_rate)
-        union = [r for r in holdout if r[1] >= threshold or r[2] >= threshold]
-        threshold_gain = (sum((r[1]-r[3])**2 for r in union)-sum((r[2]-r[3])**2 for r in union))/len(union) if union else None
+        threshold_cohort = [r for r in holdout if r[2] >= threshold]
+        threshold_gain = (sum((r[1]-r[3])**2 for r in threshold_cohort)-sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
         calibration_ok = all(isinstance(bm.get(k),(int,float)) and isinstance(cm.get(k),(int,float))
                              and cm[k] <= bm[k]+0.02 for k in
                              ("absoluteCalibrationGap","expectedCalibrationError","maximumCalibrationError"))
@@ -1505,12 +1523,13 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
         log_gain = bm["logLoss"]-cm["logLoss"] if bm.get("logLoss") is not None and cm.get("logLoss") is not None else None
         bp = sum(f["brierImprovement"] > 0 for f in folds)
         lp = sum(f["logLossImprovement"] > 0 for f in folds)
-        tp = sum(f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0 for f in folds)
+        tp = sum(f["candidateThresholdObservations"] >= minimum_validation and f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0 for f in folds)
         eligible = (len(folds)==3 and len(holdout)>=minimum_validation and bp>=2 and lp>=2 and tp>=2
                     and sum(f["brierImprovement"] for f in folds)/len(folds)>0
                     and sum(f["logLossImprovement"] for f in folds)/len(folds)>0
                     and brier_gain is not None and brier_gain>0 and log_gain is not None and log_gain>0
-                    and len(union)>=minimum_validation and threshold_gain is not None and threshold_gain>0
+                    and all(f["candidateThresholdObservations"] >= minimum_validation for f in folds)
+                    and len(threshold_cohort)>=minimum_validation and threshold_gain is not None and threshold_gain>0
                     and calibration_ok)
         reports[name] = {
             "status":"DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER" if eligible else "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED",
@@ -1520,7 +1539,8 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
             "innerSummary":{"brierImprovingFolds":bp,"logLossImprovingFolds":lp,"thresholdBrierImprovingFolds":tp},
             "outerHoldout":{"baseline":bm,"challenger":cm,"brierImprovement":round(brier_gain,6) if brier_gain is not None else None,
                             "logLossImprovement":round(log_gain,6) if log_gain is not None else None,
-                            "thresholdUnionObservations":len(union),
+                            "candidateThresholdObservations":len(threshold_cohort),
+                             "baselineThresholdObservations":sum(r[1] >= threshold for r in holdout),
                             "thresholdBrierImprovement":round(threshold_gain,6) if threshold_gain is not None else None,
                             "selectionAgreementRate":round(sum(r[4] for r in holdout)/len(holdout),4) if holdout else None,
                             "calibrationNonInferior":calibration_ok},
@@ -1859,16 +1879,13 @@ def evaluate(history):
             market_rows["team_to_score"] = _best_team_score_entry(market_rows)
             variant_markets[variant_name] = market_rows
 
-        baseline_btts = baseline_markets.get("btts")
-        challenger_btts = variant_markets["poisson_plus_team_btts_form"].get("btts")
-        if (isinstance(baseline_btts, dict) and isinstance(challenger_btts, dict)
-                and _valid_probability(baseline_btts.get("probability"))
-                and _valid_probability(challenger_btts.get("probability"))):
-            btts_diagnostic_dated_samples.append((
-                when, float(baseline_btts["probability"]),
-                float(challenger_btts["probability"]),
-                int(actual["homeGoals"] >= 1 and actual["awayGoals"] >= 1),
-            ))
+        btts_comparison = _btts_comparison_row(
+            when, prediction_markets,
+            variant_markets["poisson_plus_team_btts_form"],
+            int(actual["homeGoals"] >= 1 and actual["awayGoals"] >= 1),
+        )
+        if btts_comparison is not None:
+            btts_diagnostic_dated_samples.append(btts_comparison)
 
         production_straight = prediction_markets.get("straight_win")
         if isinstance(production_straight, dict):
