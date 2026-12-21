@@ -1,0 +1,46 @@
+import unittest
+from datetime import date, timedelta
+
+from scripts.isotonic_calibration import (
+    _fit_bins, _apply, compare_isotonic_calibration,
+)
+
+
+class IsotonicCalibrationTests(unittest.TestCase):
+    def test_fit_is_monotone_and_requires_enough_training_data(self):
+        rows = [(i / 120, int(i % 5 != 0)) for i in range(120)]
+        mapping = _fit_bins(rows, minimum_bin=20)
+        self.assertIsNotNone(mapping)
+        self.assertTrue(all(mapping[i][1] <= mapping[i+1][1]
+                            for i in range(len(mapping)-1)))
+        self.assertIsNone(_fit_bins(rows[:50], minimum_bin=20))
+
+    def test_shrinkage_keeps_prediction_between_raw_and_isotonic_value(self):
+        mapping = [(0.3, 0.5), (0.7, 0.9)]
+        result = _apply([(0.3, 1)], mapping, 0.5)
+        self.assertAlmostEqual(result[0][0], 0.4)
+
+    def test_challenger_is_chronological_and_never_activates(self):
+        start = date(2025, 1, 1)
+        rows = []
+        for day in range(240):
+            p = 0.52 + (day % 80) / 200
+            outcome = int((day % 80) / 80 > 0.25)
+            rows.append((start + timedelta(days=day), p, outcome))
+        report = compare_isotonic_calibration(
+            rows, threshold=0.70,
+            outer_holdout_rows=[(0.75, 1)] * 100,
+            minimum_training=60, minimum_validation=30,
+            minimum_threshold=10,
+        )
+        self.assertFalse(report["activationAllowed"])
+        self.assertTrue(report["diagnosticOnly"])
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertEqual(report["model"], "shrinkage_monotone_isotonic_v1")
+
+    def test_invalid_training_probability_fails_closed(self):
+        self.assertIsNone(_fit_bins([(0.5, 0), (float("nan"), 1)]))
+
+
+if __name__ == "__main__":
+    unittest.main()
