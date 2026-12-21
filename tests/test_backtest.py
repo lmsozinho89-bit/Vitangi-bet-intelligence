@@ -5,6 +5,134 @@ from datetime import datetime, timedelta
 from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
+class BTTSDiagnosticTests(unittest.TestCase):
+    def test_btts_diagnostic_challenger_uses_matched_chronological_folds_and_untouched_holdout(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.80, 1)
+            for day in range(200)
+        ]
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["innerFoldCount"], 3)
+        self.assertEqual(result["outerHoldoutObservations"], 40)
+        self.assertFalse(result["outerHoldoutUsedForSelection"])
+        self.assertFalse(result["activationAllowed"])
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+        self.assertGreater(result["outerHoldout"]["brierImprovement"], 0)
+        self.assertGreater(result["outerHoldout"]["logLossImprovement"], 0)
+        self.assertTrue(result["outerHoldout"]["calibrationNonInferior"])
+        self.assertEqual(result["outerHoldout"]["threshold"], 0.70)
+        self.assertEqual(result["outerHoldout"]["thresholdUnionObservations"], 40)
+        self.assertGreater(result["outerHoldout"]["thresholdBrierImprovement"], 0)
+        self.assertEqual(result["innerSummary"]["brierImprovingFolds"], 3)
+        self.assertEqual(result["innerSummary"]["logLossImprovingFolds"], 3)
+        self.assertEqual(result["innerSummary"]["thresholdBrierImprovingFolds"], 3)
+
+    def test_btts_diagnostic_challenger_rejects_candidate_that_loses_outer_holdout(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 0.30, 1)
+            for day in range(200)
+        ]
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_btts_diagnostic_rejects_brier_gain_with_outer_log_loss_regression(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = []
+        for day in range(200):
+            for index in range(100):
+                if day < 160:
+                    outcome, challenger = 1, 0.80
+                else:
+                    outcome, challenger = int(index < 78), 0.95
+                rows.append((start + timedelta(days=day), 0.50, challenger, outcome))
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertGreater(result["outerHoldout"]["brierImprovement"], 0)
+        self.assertLess(result["outerHoldout"]["logLossImprovement"], 0)
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_btts_diagnostic_challenger_fails_closed_on_insufficient_dates(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        result = _btts_diagnostic_challenger([
+            (datetime(2025, 1, 1), 0.6, 0.7, 1),
+            (datetime(2025, 1, 2), 0.6, 0.7, 0),
+        ])
+        self.assertEqual(result["status"], "INSUFFICIENT_DISTINCT_DATES")
+        self.assertFalse(result["activationAllowed"])
+
+
+class StraightWinDiagnosticTests(unittest.TestCase):
+    def test_straight_win_challenger_must_improve_probability_and_threshold_cohort(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.30, 0.80, 0.20, 2, 0)
+            for day in range(200)
+        ]
+        result = _straight_win_diagnostic_challengers(
+            {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
+        )
+        candidate = result["candidates"]["poisson_plus_elo"]
+        self.assertEqual(candidate["innerFoldCount"], 3)
+        self.assertEqual(candidate["outerHoldoutObservations"], 40)
+        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+        self.assertGreater(candidate["outerHoldout"]["brierImprovement"], 0)
+        self.assertGreater(candidate["outerHoldout"]["logLossImprovement"], 0)
+        self.assertGreater(candidate["outerHoldout"]["thresholdBrierImprovement"], 0)
+        self.assertFalse(candidate["outerHoldoutUsedForSelection"])
+        self.assertFalse(candidate["activationAllowed"])
+
+    def test_straight_win_challenger_rejects_side_switch_that_loses_on_holdout(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 0.20, 0.20, 0.80, 2, 0)
+            for day in range(200)
+        ]
+        result = _straight_win_diagnostic_challengers(
+            {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
+        )
+        candidate = result["candidates"]["poisson_plus_elo"]
+        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertLess(candidate["outerHoldout"]["brierImprovement"], 0)
+        self.assertFalse(candidate["activationAllowed"])
+
+    def test_straight_win_challenger_fails_closed_on_invalid_probability_and_draws(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.7, 0.3, 0.8, 0.2, 1, 1)
+            for day in range(10)
+        ]
+        rows.append((start + timedelta(days=11), True, 0.3, 0.8, 0.2, 1, 0))
+        result = _straight_win_diagnostic_challengers(
+            {"candidate": rows}, minimum_training=2, minimum_validation=2
+        )
+        self.assertEqual(result["candidates"]["candidate"]["observations"], 10)
+        self.assertFalse(result["activationAllowed"])
+
+
+
+
 class BacktestTests(unittest.TestCase):
 
     def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
