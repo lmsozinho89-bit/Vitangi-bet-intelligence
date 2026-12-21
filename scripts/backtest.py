@@ -14,10 +14,12 @@ try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
     from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS, new_team_score_evidence_coverage, record_team_score_evidence_coverage
+    from .isotonic_calibration import compare_isotonic_calibration
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
     from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS, new_team_score_evidence_coverage, record_team_score_evidence_coverage
+    from isotonic_calibration import compare_isotonic_calibration
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -1968,6 +1970,11 @@ def evaluate(history):
                 dated_training_rows
             )
             diagnostics["betaCalibrationChallenger"] = _compare_beta_calibration(
+                dated_training_rows,
+                threshold=_threshold_for_market(market),
+                outer_holdout_rows=holdout_rows,
+            )
+            diagnostics["isotonicCalibrationChallenger"] = compare_isotonic_calibration(
                 dated_training_rows,
                 threshold=_threshold_for_market(market),
                 outer_holdout_rows=holdout_rows,
