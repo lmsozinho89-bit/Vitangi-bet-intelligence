@@ -2410,7 +2410,13 @@ def main():
         from .model_approval import build_approval_report
     except ImportError:
         from model_approval import build_approval_report
-    approval_report = build_approval_report(result)
+    coverage_path = Path("data/league_coverage.json")
+    if not coverage_path.exists():
+        raise SystemExit(
+            "data/league_coverage.json is missing; registered league coverage cannot be verified."
+        )
+    coverage_audit = json.loads(coverage_path.read_text(encoding="utf-8"))
+    approval_report = build_approval_report(result, coverage_audit=coverage_audit)
     Path("data/model_approval.json").write_text(
         json.dumps(approval_report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
