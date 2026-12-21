@@ -1356,6 +1356,99 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         "activationAllowed": False,
         "note": "Diagnostic only; candidate must improve Brier and log loss on inner folds and untouched holdout, with calibration non-inferior. It does not alter live probabilities, thresholds, market allocation, or approval.",
     }
+
+def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100, minimum_validation=30):
+    """Compare candidates on their chosen side; draws remain losses."""
+    reports = {}
+    threshold = THRESHOLDS["straight_win"]
+    for name, source_rows in (rows_by_candidate or {}).items():
+        rows = []
+        for row in source_rows:
+            if not isinstance(row, (tuple, list)) or len(row) != 7:
+                continue
+            date, bh, ba, ch, ca, hg, ag = row
+            if date is None or any(not _valid_probability(x) for x in (bh, ba, ch, ca)):
+                continue
+            if any(isinstance(x, bool) or not isinstance(x, int) or x < 0 for x in (hg, ag)):
+                continue
+            side = "HOME" if ch >= ca else "AWAY"
+            base = float(bh if side == "HOME" else ba)
+            candidate = float(ch if side == "HOME" else ca)
+            outcome = int(hg > ag) if side == "HOME" else int(ag > hg)
+            base_side = "HOME" if bh >= ba else "AWAY"
+            rows.append((date, base, candidate, outcome, int(side == base_side)))
+        rows.sort(key=lambda x: x[0])
+        dates = sorted({_calendar_date(r[0]) for r in rows})
+        if len(dates) < 5:
+            reports[name] = {"status": "INSUFFICIENT_DISTINCT_DATES", "observations": len(rows),
+                             "innerFoldCount": 0, "outerHoldoutUsedForSelection": False,
+                             "activationAllowed": False}
+            continue
+        cutoff = dates[max(1, min(len(dates)-1, int(len(dates)*0.8)))]
+        training = [r for r in rows if _calendar_date(r[0]) < cutoff]
+        holdout = [r for r in rows if _calendar_date(r[0]) >= cutoff]
+        train_dates = sorted({_calendar_date(r[0]) for r in training})
+        folds = []
+        for fit_fraction, end_fraction in ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00)):
+            if len(train_dates) < 5:
+                break
+            fi = max(1, min(len(train_dates)-1, int(len(train_dates)*fit_fraction)))
+            ei = min(len(train_dates), max(fi+1, int(len(train_dates)*end_fraction)))
+            fc = train_dates[fi]
+            ec = train_dates[ei] if ei < len(train_dates) else None
+            fit = [r for r in training if _calendar_date(r[0]) < fc]
+            val = [r for r in training if _calendar_date(r[0]) >= fc and (ec is None or _calendar_date(r[0]) < ec)]
+            if len(fit) < minimum_training or len(val) < minimum_validation:
+                continue
+            base_pairs = [(r[1], r[3]) for r in val]
+            cand_pairs = [(r[2], r[3]) for r in val]
+            union = [r for r in val if r[1] >= threshold or r[2] >= threshold]
+            tb = (sum((r[1]-r[3])**2 for r in union) - sum((r[2]-r[3])**2 for r in union))/len(union) if union else None
+            bb = sum((p-y)**2 for p,y in base_pairs)/len(base_pairs)
+            cb = sum((p-y)**2 for p,y in cand_pairs)/len(cand_pairs)
+            bl, cl = _binary_log_loss(base_pairs), _binary_log_loss(cand_pairs)
+            folds.append({"fitObservations":len(fit),"validationObservations":len(val),
+                          "brierImprovement":round(bb-cb,6),"logLossImprovement":round(bl-cl,6),
+                          "thresholdUnionObservations":len(union),
+                          "thresholdBrierImprovement":round(tb,6) if tb is not None else None})
+        base_hold = [(r[1],r[3]) for r in holdout]
+        cand_hold = [(r[2],r[3]) for r in holdout]
+        base_rate = sum(r[3] for r in training)/len(training) if training else None
+        bm = _calibration_diagnostics(base_hold, reference_rate=base_rate)
+        cm = _calibration_diagnostics(cand_hold, reference_rate=base_rate)
+        union = [r for r in holdout if r[1] >= threshold or r[2] >= threshold]
+        threshold_gain = (sum((r[1]-r[3])**2 for r in union)-sum((r[2]-r[3])**2 for r in union))/len(union) if union else None
+        calibration_ok = all(isinstance(bm.get(k),(int,float)) and isinstance(cm.get(k),(int,float))
+                             and cm[k] <= bm[k]+0.02 for k in
+                             ("absoluteCalibrationGap","expectedCalibrationError","maximumCalibrationError"))
+        brier_gain = bm["brierScore"]-cm["brierScore"] if bm.get("brierScore") is not None and cm.get("brierScore") is not None else None
+        log_gain = bm["logLoss"]-cm["logLoss"] if bm.get("logLoss") is not None and cm.get("logLoss") is not None else None
+        bp = sum(f["brierImprovement"] > 0 for f in folds)
+        lp = sum(f["logLossImprovement"] > 0 for f in folds)
+        tp = sum(f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0 for f in folds)
+        eligible = (len(folds)==3 and len(holdout)>=minimum_validation and bp>=2 and lp>=2 and tp>=2
+                    and sum(f["brierImprovement"] for f in folds)/len(folds)>0
+                    and sum(f["logLossImprovement"] for f in folds)/len(folds)>0
+                    and brier_gain is not None and brier_gain>0 and log_gain is not None and log_gain>0
+                    and len(union)>=minimum_validation and threshold_gain is not None and threshold_gain>0
+                    and calibration_ok)
+        reports[name] = {
+            "status":"DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER" if eligible else "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED",
+            "method":"candidate-side matched scoring; three rolling-origin inner folds; untouched final 20% holdout",
+            "observations":len(rows),"trainingObservations":len(training),"outerHoldoutObservations":len(holdout),
+            "outerHoldoutCutoff":cutoff.isoformat(),"innerFoldCount":len(folds),"innerFolds":folds,
+            "innerSummary":{"brierImprovingFolds":bp,"logLossImprovingFolds":lp,"thresholdBrierImprovingFolds":tp},
+            "outerHoldout":{"baseline":bm,"challenger":cm,"brierImprovement":round(brier_gain,6) if brier_gain is not None else None,
+                            "logLossImprovement":round(log_gain,6) if log_gain is not None else None,
+                            "thresholdUnionObservations":len(union),
+                            "thresholdBrierImprovement":round(threshold_gain,6) if threshold_gain is not None else None,
+                            "selectionAgreementRate":round(sum(r[4] for r in holdout)/len(holdout),4) if holdout else None,
+                            "calibrationNonInferior":calibration_ok},
+            "outerHoldoutUsedForSelection":False,"activationAllowed":False}
+    return {"method":"diagnostic only; fixed production threshold; no threshold search or holdout tuning",
+            "threshold":threshold,"candidates":reports,"activationAllowed":False}
+
+
 def _threshold_for_market(market):
     return THRESHOLDS["home_team_to_score"] if market == "team_to_score" else THRESHOLDS[market]
 
@@ -1637,6 +1730,7 @@ def evaluate(history):
     dated_threshold_samples = defaultdict(list)
     home_scoring_dated_samples = []
     btts_diagnostic_dated_samples = []
+    straight_win_diagnostic_dated_samples = defaultdict(list)
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1672,6 +1766,21 @@ def evaluate(history):
             market_rows = dict(variant_prediction.get("markets", {}))
             market_rows["team_to_score"] = _best_team_score_entry(market_rows)
             variant_markets[variant_name] = market_rows
+
+        production_straight = prediction_markets.get("straight_win")
+        if isinstance(production_straight, dict):
+            bh, ba = production_straight.get("homeWinProbability"), production_straight.get("awayWinProbability")
+            if _valid_probability(bh) and _valid_probability(ba):
+                for variant_name, markets in variant_markets.items():
+                    candidate_straight = markets.get("straight_win")
+                    if not isinstance(candidate_straight, dict):
+                        continue
+                    ch, ca = candidate_straight.get("homeWinProbability"), candidate_straight.get("awayWinProbability")
+                    if _valid_probability(ch) and _valid_probability(ca):
+                        straight_win_diagnostic_dated_samples[variant_name].append((
+                            when, float(bh), float(ba), float(ch), float(ca),
+                            int(actual["homeGoals"]), int(actual["awayGoals"]),
+                        ))
 
         baseline_btts = baseline_markets.get("btts")
         challenger_btts = variant_markets["poisson_plus_team_btts_form"].get("btts")
@@ -1931,6 +2040,9 @@ def evaluate(history):
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
         "bttsDiagnosticChallenger": _btts_diagnostic_challenger(btts_diagnostic_dated_samples),
+        "straightWinDiagnosticChallengers": _straight_win_diagnostic_challengers(
+            straight_win_diagnostic_dated_samples
+        ),
         "modelVariantComparison": {
             market: {
                 "ablations": {
