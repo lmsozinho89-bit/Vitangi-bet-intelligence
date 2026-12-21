@@ -13,7 +13,7 @@ from pathlib import Path
 try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
-    from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS
+    from .home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS, new_team_score_evidence_coverage, record_team_score_evidence_coverage
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
@@ -1558,6 +1558,7 @@ def evaluate(history):
     home_scoring_dated_samples = []
     home_scoring_feature_dated_samples = []
     away_scoring_feature_dated_samples = []
+    team_score_evidence_coverage = new_team_score_evidence_coverage()
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1579,6 +1580,13 @@ def evaluate(history):
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
+        home_evidence = (prediction.get("teamScoringModel") or {}).get("homeScoringEvidence") or {}
+        home_feature_vector = extract_home_scoring_features(prediction)
+        record_team_score_evidence_coverage(
+            team_score_evidence_coverage, "home", home_evidence,
+            home_evidence.get("rawProbability") if isinstance(home_evidence, dict) else None,
+            home_feature_vector,
+        )
         home_candidate_probabilities = _home_scoring_candidate_probabilities(prediction)
         if home_candidate_probabilities:
             home_outcome = int(actual["homeGoals"] >= 1)
@@ -1594,6 +1602,10 @@ def evaluate(history):
         away_evidence = (prediction.get("teamScoringModel") or {}).get("awayScoringEvidence") or {}
         away_probability = away_evidence.get("rawProbability")
         away_feature_vector = extract_away_scoring_features(prediction)
+        record_team_score_evidence_coverage(
+            team_score_evidence_coverage, "away", away_evidence, away_probability,
+            away_feature_vector,
+        )
         if (away_feature_vector is not None
                 and isinstance(away_probability, (int, float))
                 and not isinstance(away_probability, bool)
@@ -1867,6 +1879,7 @@ def evaluate(history):
         "skippedForInsufficientHistory": skipped,
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
+        "teamToScoreEvidenceCoverage": team_score_evidence_coverage,
         "modelVariantComparison": {
             market: {
                 "ablations": {
