@@ -1752,6 +1752,168 @@ def _deduplicate_history(rows):
     return unique, duplicates
 
 
+
+OVER15_MODEL_CHALLENGERS = (
+    "league_rate_blend_20",
+    "team_form_blend_20",
+    "hierarchical_team_form_blend_25",
+)
+
+
+def _over15_candidate_probabilities(prediction):
+    """Create prior-only empirical challengers for Over 1.5 without changing production."""
+    if not isinstance(prediction, dict) or prediction.get("status") != "ESTIMATED":
+        return {}
+    markets = prediction.get("markets") or {}
+    entry = markets.get("over_1_5") or {}
+    baseline = entry.get("rawProbability")
+    if not _valid_probability(baseline):
+        return {}
+    form = prediction.get("form") or {}
+    home = form.get("home") or {}
+    away = form.get("away") or {}
+    league = prediction.get("leagueBaseline") or {}
+    if not all(isinstance(value, dict) for value in (home, away, league)):
+        return {}
+    league_rate = league.get("over15Rate")
+    if not _valid_probability(league_rate):
+        return {}
+    def valid_profile(profile):
+        count, rate = profile.get("matches"), profile.get("over15Rate")
+        return (
+            isinstance(count, int) and not isinstance(count, bool) and count > 0
+            and _valid_probability(rate)
+        )
+    if not valid_profile(home) or not valid_profile(away):
+        return {}
+    prior_strength = 8.0
+    home_rate = (home["matches"] * home["over15Rate"] + prior_strength * league_rate) / (home["matches"] + prior_strength)
+    away_rate = (away["matches"] * away["over15Rate"] + prior_strength * league_rate) / (away["matches"] + prior_strength)
+    team_rate = (home_rate + away_rate) / 2.0
+    candidates = {
+        "league_rate_blend_20": 0.80 * baseline + 0.20 * league_rate,
+        "team_form_blend_20": 0.80 * baseline + 0.20 * (
+            home["over15Rate"] + away["over15Rate"]
+        ) / 2.0,
+        "hierarchical_team_form_blend_25": 0.75 * baseline + 0.25 * team_rate,
+    }
+    return {
+        key: min(1.0, max(0.0, value))
+        for key, value in candidates.items()
+        if math.isfinite(value) and 0.0 <= value <= 1.0
+    }
+
+
+def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
+                                        minimum_validation=30):
+    """Select a diagnostic Over-1.5 blend on inner chronological folds; test once outside."""
+    ordered = sorted(dated_rows, key=lambda row: row[0])
+    training = [row for row in ordered if outer_cutoff is not None and _calendar_date(row[0]) < outer_cutoff]
+    holdout = [row for row in ordered if outer_cutoff is not None and _calendar_date(row[0]) >= outer_cutoff]
+    dates = sorted({_calendar_date(row[0]) for row in training})
+    fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
+    folds = []
+    for fit_fraction, end_fraction in fold_specs:
+        if len(dates) < 8:
+            break
+        start = max(1, min(len(dates) - 1, int(len(dates) * fit_fraction)))
+        end = min(len(dates), max(start + 1, int(len(dates) * end_fraction)))
+        start_day = dates[start]
+        end_day = dates[end] if end < len(dates) else None
+        validation = [
+            row for row in training
+            if _calendar_date(row[0]) >= start_day
+            and (end_day is None or _calendar_date(row[0]) < end_day)
+        ]
+        if len(validation) < minimum_validation:
+            continue
+        baseline = [(row[1]["baseline"], row[2]) for row in validation]
+        candidate_results = {}
+        for candidate_id in OVER15_MODEL_CHALLENGERS:
+            pairs = [(row[1][candidate_id], row[2]) for row in validation if candidate_id in row[1]]
+            if len(pairs) != len(validation):
+                continue
+            brier = sum((p-y)**2 for p,y in pairs) / len(pairs)
+            base_brier = sum((p-y)**2 for p,y in baseline) / len(baseline)
+            loss = _binary_log_loss(pairs)
+            base_loss = _binary_log_loss(baseline)
+            picks = [(p,y) for p,y in pairs if p >= threshold]
+            candidate_results[candidate_id] = {
+                "observations": len(pairs),
+                "brierScore": round(brier, 6),
+                "logLoss": round(loss, 6),
+                "brierImprovement": round(base_brier-brier, 6),
+                "logLossImprovement": round(base_loss-loss, 6),
+                "thresholdSelections": len(picks),
+                "thresholdBrierScore": round(sum((p-y)**2 for p,y in picks)/len(picks), 6) if picks else None,
+                "thresholdHitRate": round(sum(y for _,y in picks)/len(picks), 6) if picks else None,
+            }
+        folds.append({"validationObservations":len(validation),"candidates":candidate_results})
+    robustness = {}
+    for candidate_id in OVER15_MODEL_CHALLENGERS:
+        results = [fold["candidates"][candidate_id] for fold in folds if candidate_id in fold["candidates"]]
+        positive_brier = sum(row["brierImprovement"] > 0 for row in results)
+        positive_log_loss = sum(row["logLossImprovement"] > 0 for row in results)
+        robustness[candidate_id] = {
+            "evaluatedFolds":len(results),
+            "positiveBrierFolds":positive_brier,
+            "positiveLogLossFolds":positive_log_loss,
+            "eligibleOnInnerFolds":len(results) >= 2 and positive_brier >= 2 and positive_log_loss >= 2,
+        }
+    eligible = [key for key,value in robustness.items() if value["eligibleOnInnerFolds"]]
+    selected = min(
+        eligible,
+        key=lambda key: (
+            sum(f["candidates"][key]["brierScore"] for f in folds if key in f["candidates"]) /
+            max(1, robustness[key]["evaluatedFolds"]),
+            sum(f["candidates"][key]["logLoss"] for f in folds if key in f["candidates"]) /
+            max(1, robustness[key]["evaluatedFolds"]),
+        ),
+    ) if eligible else None
+    outer = {"status":"NOT_EVALUATED_NO_INNER_CANDIDATE"}
+    if selected is not None and holdout and all(selected in row[1] for row in holdout):
+        raw = [(row[1]["baseline"], row[2]) for row in holdout]
+        candidate = [(row[1][selected], row[2]) for row in holdout]
+        threshold_rows = [(p,y) for p,y in candidate if p >= threshold]
+        training_rate = sum(row[2] for row in training) / len(training) if training else None
+        reference = [(training_rate,y) for _,y in raw] if training_rate is not None else []
+        outer = {
+            "status":"OUTER_HOLDOUT_EVALUATED",
+            "candidateId":selected,
+            "observations":len(candidate),
+            "baselineBrierScore":round(sum((p-y)**2 for p,y in raw)/len(raw),6),
+            "candidateBrierScore":round(sum((p-y)**2 for p,y in candidate)/len(candidate),6),
+            "baselineLogLoss":round(_binary_log_loss(raw),6),
+            "candidateLogLoss":round(_binary_log_loss(candidate),6),
+            "brierSkillVsTrainingBaseRate":(
+                round(1-(sum((p-y)**2 for p,y in candidate)/len(candidate))/(sum((p-y)**2 for p,y in reference)/len(reference)),6)
+                if reference and sum((p-y)**2 for p,y in reference)>0 else None
+            ),
+            "thresholdSelections":len(threshold_rows),
+            "thresholdHitRate":round(sum(y for _,y in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
+            "thresholdBrierScore":round(sum((p-y)**2 for p,y in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
+            "thresholdMeanProbability":round(sum(p for p,_ in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
+            "thresholdCalibration":_equal_frequency_calibration(threshold_rows),
+            "activationAllowed":False,
+        }
+    return {
+        "status":"CANDIDATE_SELECTED_INNER_FOLDS" if selected else "NO_ROBUST_OVER15_MODEL_CANDIDATE",
+        "threshold":threshold,
+        "candidateDefinitions":{
+            "league_rate_blend_20":"80% Poisson baseline + 20% prior-only league Over-1.5 rate",
+            "team_form_blend_20":"80% Poisson baseline + 20% mean recent team Over-1.5 rates",
+            "hierarchical_team_form_blend_25":"75% Poisson baseline + 25% team rates shrunk toward league rate with 8 prior matches",
+        },
+        "innerFolds":folds,
+        "innerRobustness":robustness,
+        "selectedCandidate":selected,
+        "outerHoldoutUsedForSelection":False,
+        "outerHoldout":outer,
+        "diagnosticOnly":True,
+        "activationAllowed":False,
+    }
+
+
 def evaluate(history):
     eligible = [m for m in history if valid_result(m) and parse_date(m)]
     ordered, duplicate_fixtures_removed = _deduplicate_history(
@@ -1807,6 +1969,7 @@ def evaluate(history):
         league_samples[league_key]
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
+    over15_model_dated_samples = []
     home_scoring_dated_samples = []
     home_scoring_feature_dated_samples = []
     away_scoring_feature_dated_samples = []
@@ -1832,6 +1995,13 @@ def evaluate(history):
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
+        over15_candidates = _over15_candidate_probabilities(prediction)
+        over15_baseline = (prediction.get("markets", {}).get("over_1_5") or {}).get("rawProbability")
+        if _valid_probability(over15_baseline) and len(over15_candidates) == len(OVER15_MODEL_CHALLENGERS):
+            over15_model_dated_samples.append((
+                when, {"baseline": float(over15_baseline), **over15_candidates},
+                actual_outcomes["over_1_5"],
+            ))
         home_evidence = (prediction.get("teamScoringModel") or {}).get("homeScoringEvidence") or {}
         home_feature_vector = extract_home_scoring_features(prediction)
         record_team_score_evidence_coverage(
@@ -2002,6 +2172,11 @@ def evaluate(history):
         ]
         scaler, calibration_method = _select_platt_scaler(dated_training_rows)
         if market in ("over_1_5", "home_team_to_score", "away_team_to_score"):
+            if market == "over_1_5":
+                diagnostics["goalModelChallenger"] = _evaluate_over15_model_challengers(
+                    over15_model_dated_samples, holdout_cutoff,
+                    threshold=THRESHOLDS["over_1_5"],
+                )
             # Team-to-Score challengers use each side own outcome stream.
             diagnostics["calibrationChallenger"] = _compare_calibration_strengths(
                 dated_training_rows
