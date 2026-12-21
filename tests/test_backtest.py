@@ -952,3 +952,23 @@ class BacktestTests(unittest.TestCase):
         self.assertFalse(report["outerHoldoutUsedForSelection"])
         self.assertTrue(report["diagnosticOnly"])
         self.assertFalse(report["activationAllowed"])
+
+
+    def test_beta_threshold_gate_reads_canonical_maximum_calibration_gap(self):
+        from scripts.backtest import _beta_threshold_calibration_passes
+
+        self.assertTrue(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationGap": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationGap": 0.11,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.051,
+            "equalFrequencyMaximumCalibrationGap": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "equalFrequencyExpectedCalibrationError": 0.04,
+        }))
