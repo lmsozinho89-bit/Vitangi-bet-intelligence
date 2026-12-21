@@ -1045,7 +1045,7 @@ def _rolling_oof_calibrated_rows(dated_rows, strength=None, minimum_training=100
 
 
 
-def _home_scoring_candidate_probabilities(prediction):
+def _home_scoring_candidate_probabilities(prediction, side="HOME"):
     """Build Home-to-Score challengers only from exact engine-emitted evidence.
 
     Rounded dashboard/sample fields are deliberately not accepted: if exact
@@ -1056,7 +1056,9 @@ def _home_scoring_candidate_probabilities(prediction):
     model = prediction.get("teamScoringModel")
     if not isinstance(model, dict):
         return {}
-    evidence = model.get("homeScoringEvidence")
+    if side not in ("HOME", "AWAY"):
+        return {}
+    evidence = model.get("homeScoringEvidence" if side == "HOME" else "awayScoringEvidence")
     if not isinstance(evidence, dict):
         return {}
     poisson = evidence.get("poissonProbability")
@@ -1218,13 +1220,15 @@ def _compare_home_scoring_challengers(dated_rows, outer_cutoff,
                                       minimum_training=100, minimum_validation=30,
                                       minimum_threshold_validation=30,
                                       minimum_brier_improvement=0.0005,
-                                      minimum_log_loss_improvement=0.0001):
+                                      minimum_log_loss_improvement=0.0001,
+                                      threshold=None):
     """Compare fixed Home-to-Score blends without touching the outer holdout.
 
     Candidate settings are predeclared. Selection uses only three non-overlapping
     rolling-origin windows inside the outer training segment. The final holdout
     is opened once, and only for the single inner-selected candidate.
     """
+    threshold = THRESHOLDS["home_team_to_score"] if threshold is None else threshold
     ordered = sorted(dated_rows, key=lambda row: row[0])
     training_rows = [
         row for row in ordered
@@ -1971,6 +1975,7 @@ def evaluate(history):
     dated_threshold_samples = defaultdict(list)
     over15_model_dated_samples = []
     home_scoring_dated_samples = []
+    away_scoring_dated_samples = []
     home_scoring_feature_dated_samples = []
     away_scoring_feature_dated_samples = []
     team_score_evidence_coverage = new_team_score_evidence_coverage()
@@ -2028,6 +2033,11 @@ def evaluate(history):
             team_score_evidence_coverage, "away", away_evidence, away_probability,
             away_feature_vector,
         )
+        away_candidate_probabilities = _home_scoring_candidate_probabilities(prediction, side="AWAY")
+        if away_candidate_probabilities:
+            away_scoring_dated_samples.append((
+                when, away_candidate_probabilities, int(actual["awayGoals"] >= 1)
+            ))
         if (away_feature_vector is not None
                 and isinstance(away_probability, (int, float))
                 and not isinstance(away_probability, bool)
@@ -2199,6 +2209,11 @@ def evaluate(history):
                     home_scoring_feature_dated_samples, holdout_cutoff
                 )
             if market == "away_team_to_score":
+                diagnostics["modelChallenger"] = _compare_home_scoring_challengers(
+                    away_scoring_dated_samples, holdout_cutoff,
+                    threshold=THRESHOLDS["away_team_to_score"],
+                )
+                diagnostics["modelChallenger"]["side"] = "AWAY"
                 diagnostics["featureBasedChallenger"] = evaluate_home_scoring_feature_challenger(
                     away_scoring_feature_dated_samples, holdout_cutoff,
                     model_id=AWAY_MODEL_ID, feature_keys=AWAY_FEATURE_KEYS,
