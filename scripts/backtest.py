@@ -496,6 +496,38 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
                               minimum_threshold_observations=30,
                               outer_holdout_rows=None):
     """Diagnostic beta-calibration challenger with chronological inner folds only."""
+    invalid_training = (
+        not isinstance(dated_training_rows, (list, tuple))
+        or any(
+            not isinstance(row, (list, tuple)) or len(row) != 3
+            or not isinstance(row[0], (date, datetime))
+            or not isinstance(row[1], (int, float)) or isinstance(row[1], bool)
+            or not math.isfinite(row[1]) or not 0 <= row[1] <= 1
+            or not isinstance(row[2], int) or isinstance(row[2], bool)
+            or row[2] not in (0, 1)
+            for row in (dated_training_rows if isinstance(dated_training_rows, (list, tuple)) else [])
+        )
+    )
+    valid_threshold = (
+        isinstance(threshold, (int, float)) and not isinstance(threshold, bool)
+        and math.isfinite(threshold) and 0 <= threshold <= 1
+    )
+    valid_minima = all(
+        isinstance(value, int) and not isinstance(value, bool) and value >= 1
+        for value in (minimum_training, minimum_validation, minimum_threshold_observations)
+    )
+    if invalid_training or not valid_threshold or not valid_minima:
+        return {
+            "model": "beta_calibration_identity_centred_v1",
+            "status": "INVALID_INPUT_DATA",
+            "threshold": threshold if valid_threshold else None,
+            "foldCount": 0, "qualifiedThresholdFoldCount": 0,
+            "positiveBrierFolds": 0, "positiveLogLossFolds": 0,
+            "thresholdCalibrationPassingFolds": 0, "folds": [],
+            "outerHoldout": {"status": "NOT_EVALUATED_INVALID_INPUT"},
+            "outerHoldoutUsedForSelection": False,
+            "diagnosticOnly": True, "activationAllowed": False,
+        }
     ordered = sorted(dated_training_rows, key=lambda row: row[0])
     dates = sorted({_calendar_date(row[0]) for row in ordered})
     fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
@@ -578,7 +610,18 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
         and threshold_calibrated >= 2
     )
     outer_report = {"status": "NOT_EVALUATED_INNER_GATES_FAILED"}
-    if eligible and isinstance(outer_holdout_rows, list):
+    valid_outer = (
+        isinstance(outer_holdout_rows, list)
+        and all(
+            isinstance(row, (list, tuple)) and len(row) == 2
+            and isinstance(row[0], (int, float)) and not isinstance(row[0], bool)
+            and math.isfinite(row[0]) and 0 <= row[0] <= 1
+            and isinstance(row[1], int) and not isinstance(row[1], bool)
+            and row[1] in (0, 1)
+            for row in outer_holdout_rows
+        )
+    )
+    if eligible and valid_outer:
         final_training = [(p, y) for _, p, y in ordered]
         final_calibrator = _fit_beta_calibrator(
             final_training, minimum_observations=minimum_training
