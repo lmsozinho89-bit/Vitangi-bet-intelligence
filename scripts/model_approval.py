@@ -173,6 +173,7 @@ def _feature_challenger_diagnostics(market_data):
             "candidateThresholdSelections": outer.get("candidateThresholdSelections"),
             "baselineThresholdSelections": outer.get("baselineThresholdSelections"),
             "pairedThresholdComparison": outer.get("pairedThresholdComparison"),
+            "betaCalibrationChallenger": row.get("betaCalibrationChallenger"),
             "diagnosticOnly": True,
             "activationAllowed": False,
         }
