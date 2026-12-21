@@ -157,8 +157,8 @@ def extract_away_scoring_features(prediction):
             and math.isfinite(value) and value >= 0 and int(value) == value
         )
 
-    if (not valid_count(sample_count) or not valid_count(scored_count)
-            or scored_count > sample_count):
+    if (not valid_count(sample_count) or sample_count < 1
+            or not valid_count(scored_count) or scored_count > sample_count):
         return None
     rate_groups = (away_venue, home_venue, away_all, home_all)
     rate_keys = ("failedToScoreRate", "cleanSheetRate", "over15Rate")
