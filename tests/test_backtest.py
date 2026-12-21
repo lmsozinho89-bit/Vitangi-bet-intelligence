@@ -166,9 +166,10 @@ class StraightWinDiagnosticTests(unittest.TestCase):
             {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
         )
         candidate = result["candidates"]["poisson_plus_elo"]
+        self.assertEqual(result["selectedCandidate"], "poisson_plus_elo")
         self.assertEqual(candidate["innerFoldCount"], 3)
         self.assertEqual(candidate["outerHoldoutObservations"], 40)
-        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_SURVIVED_INNER_AND_OUTER")
+        self.assertEqual(candidate["status"], "CANDIDATE_SURVIVED_OUTER_HOLDOUT")
         self.assertGreater(candidate["outerHoldout"]["brierImprovement"], 0)
         self.assertGreater(candidate["outerHoldout"]["logLossImprovement"], 0)
         self.assertGreater(candidate["outerHoldout"]["thresholdBrierImprovement"], 0)
@@ -187,9 +188,39 @@ class StraightWinDiagnosticTests(unittest.TestCase):
             {"poisson_plus_elo": rows}, minimum_training=10, minimum_validation=5
         )
         candidate = result["candidates"]["poisson_plus_elo"]
-        self.assertEqual(candidate["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
-        self.assertLess(candidate["outerHoldout"]["brierImprovement"], 0)
+        self.assertEqual(result["status"], "NO_ROBUST_INNER_CANDIDATE")
+        self.assertEqual(candidate["status"], "INNER_CANDIDATE_NOT_CONFIRMED")
+        self.assertEqual(candidate["outerHoldout"]["status"], "NOT_EVALUATED_PENDING_INNER_SELECTION")
         self.assertFalse(candidate["activationAllowed"])
+
+    def test_straight_win_outer_holdout_is_used_only_for_inner_selected_candidate(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        inner_winner = []
+        holdout_winner = []
+        for day in range(200):
+            if day < 160:
+                inner_winner.append((start + timedelta(days=day), 0.50, 0.30, 0.80, 0.20, 2, 0))
+                holdout_winner.append((start + timedelta(days=day), 0.50, 0.30, 0.20, 0.80, 2, 0))
+            else:
+                inner_winner.append((start + timedelta(days=day), 0.50, 0.30, 0.80, 0.20, 0, 2))
+                holdout_winner.append((start + timedelta(days=day), 0.50, 0.30, 0.20, 0.80, 0, 2))
+        result = _straight_win_diagnostic_challengers(
+            {"inner_winner": inner_winner, "holdout_winner": holdout_winner},
+            minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["selectedCandidate"], "inner_winner")
+        self.assertEqual(result["status"], "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT")
+        self.assertEqual(
+            result["candidates"]["holdout_winner"]["outerHoldout"]["status"],
+            "NOT_EVALUATED_NOT_SELECTED_ON_INNER_FOLDS",
+        )
+        self.assertEqual(
+            result["candidates"]["inner_winner"]["outerHoldout"]["status"],
+            "OUTER_HOLDOUT_NOT_CONFIRMED",
+        )
+        self.assertFalse(result["outerHoldoutUsedForSelection"])
 
     def test_straight_win_challenger_fails_closed_on_invalid_probability_and_draws(self):
         from scripts.backtest import _straight_win_diagnostic_challengers
