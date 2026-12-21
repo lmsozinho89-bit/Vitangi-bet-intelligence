@@ -374,6 +374,46 @@ def _metrics(rows):
     }
 
 
+def new_team_score_evidence_coverage():
+    """Track evidence availability without silently shrinking the evaluation cohort."""
+    return {
+        side: {"fixtures": 0, "evidence_present": 0, "valid_probability": 0,
+               "valid_features": 0, "missing_evidence": 0,
+               "invalid_probability": 0, "invalid_features": 0}
+        for side in ("home", "away")
+    }
+
+
+def record_team_score_evidence_coverage(coverage, side, evidence, probability, features):
+    """Count every evaluated fixture and distinguish missing from malformed evidence."""
+    if side not in ("home", "away") or not isinstance(coverage, dict):
+        return
+    row = coverage.setdefault(side, {})
+    for key in ("fixtures", "evidence_present", "valid_probability", "valid_features",
+                "missing_evidence", "invalid_probability", "invalid_features"):
+        row.setdefault(key, 0)
+    row["fixtures"] += 1
+    if not isinstance(evidence, dict) or not evidence:
+        row["missing_evidence"] += 1
+    else:
+        row["evidence_present"] += 1
+    valid_probability = (
+        isinstance(probability, (int, float)) and not isinstance(probability, bool)
+        and math.isfinite(probability) and 0.0 <= probability <= 1.0
+    )
+    if valid_probability:
+        row["valid_probability"] += 1
+    elif isinstance(evidence, dict) and evidence:
+        row["invalid_probability"] += 1
+    if isinstance(features, (list, tuple)) and features and all(
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+        and math.isfinite(value) for value in features
+    ):
+        row["valid_features"] += 1
+    else:
+        row["invalid_features"] += 1
+
+
 def evaluate_home_scoring_feature_challenger(
     dated_rows, outer_cutoff, minimum_training=100, minimum_validation=30,
     model_id=MODEL_ID, feature_keys=FEATURE_KEYS,
