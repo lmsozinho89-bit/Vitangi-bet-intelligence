@@ -4,6 +4,7 @@ This is diagnostic-only. The mapping is fitted on earlier observations and is
 never allowed to modify production probabilities or activate a market.
 """
 import math
+from datetime import date, datetime
 
 
 def _valid(rows):
@@ -100,7 +101,7 @@ def compare_isotonic_calibration(dated_rows, threshold=0.70, outer_holdout_rows=
                 "outerHoldoutUsedForSelection": False,
                 "diagnosticOnly": True, "activationAllowed": False}
     if any(not isinstance(row, (list, tuple)) or len(row) != 3
-           or not isinstance(row[0], (date,)) and not hasattr(row[0], "year")
+           or not isinstance(row[0], (date, datetime))
            or not isinstance(row[1], (int, float)) or isinstance(row[1], bool)
            or not math.isfinite(row[1]) or not 0 <= row[1] <= 1
            or not isinstance(row[2], int) or isinstance(row[2], bool) or row[2] not in (0, 1)
