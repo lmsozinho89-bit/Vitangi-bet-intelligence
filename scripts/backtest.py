@@ -1280,6 +1280,13 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         challenger_brier = sum((p - y) ** 2 for p, y in challenger_rows) / len(challenger_rows)
         baseline_log_loss = _binary_log_loss(baseline_rows)
         challenger_log_loss = _binary_log_loss(challenger_rows)
+        threshold = THRESHOLDS["btts"]
+        threshold_union = [r for r in validation if r[1] >= threshold or r[2] >= threshold]
+        threshold_brier_improvement = (
+            sum((r[1] - r[3]) ** 2 for r in threshold_union) / len(threshold_union)
+            - sum((r[2] - r[3]) ** 2 for r in threshold_union) / len(threshold_union)
+            if threshold_union else None
+        )
         folds.append({
             "fitObservations": len(fit),
             "validationObservations": len(validation),
@@ -1289,6 +1296,11 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
             "baselineLogLoss": round(baseline_log_loss, 6),
             "challengerLogLoss": round(challenger_log_loss, 6),
             "logLossImprovement": round(baseline_log_loss - challenger_log_loss, 6),
+            "thresholdUnionObservations": len(threshold_union),
+            "thresholdBrierImprovement": (
+                round(threshold_brier_improvement, 6)
+                if threshold_brier_improvement is not None else None
+            ),
         })
     baseline_holdout = [(r[1], r[3]) for r in holdout]
     challenger_holdout = [(r[2], r[3]) for r in holdout]
@@ -1305,6 +1317,13 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         if baseline_metrics.get("logLoss") is not None
         and challenger_metrics.get("logLoss") is not None else None
     )
+    threshold = THRESHOLDS["btts"]
+    threshold_holdout = [r for r in holdout if r[1] >= threshold or r[2] >= threshold]
+    threshold_brier_improvement = (
+        sum((r[1] - r[3]) ** 2 for r in threshold_holdout) / len(threshold_holdout)
+        - sum((r[2] - r[3]) ** 2 for r in threshold_holdout) / len(threshold_holdout)
+        if threshold_holdout else None
+    )
     calibration_tolerance = 0.02
     calibration_fields = (
         "absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
@@ -1318,15 +1337,22 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
     )
     inner_brier_passes = sum(f["brierImprovement"] > 0 for f in folds)
     inner_log_loss_passes = sum(f["logLossImprovement"] > 0 for f in folds)
+    inner_threshold_passes = sum(
+        f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"] > 0
+        for f in folds
+    )
     eligible = (
         len(folds) == 3
         and len(holdout) >= minimum_validation
         and inner_brier_passes >= 2
         and inner_log_loss_passes >= 2
+        and inner_threshold_passes >= 2
         and sum(f["brierImprovement"] for f in folds) / len(folds) > 0
         and sum(f["logLossImprovement"] for f in folds) / len(folds) > 0
         and brier_improvement is not None and brier_improvement > 0
         and log_loss_improvement is not None and log_loss_improvement > 0
+        and len(threshold_holdout) >= minimum_validation
+        and threshold_brier_improvement is not None and threshold_brier_improvement > 0
         and calibration_non_inferior
     )
     return {
@@ -1343,12 +1369,19 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         "innerSummary": {
             "brierImprovingFolds": inner_brier_passes,
             "logLossImprovingFolds": inner_log_loss_passes,
+            "thresholdBrierImprovingFolds": inner_threshold_passes,
         },
         "outerHoldout": {
             "baseline": baseline_metrics,
             "challenger": challenger_metrics,
             "brierImprovement": round(brier_improvement, 6) if brier_improvement is not None else None,
             "logLossImprovement": round(log_loss_improvement, 6) if log_loss_improvement is not None else None,
+            "thresholdUnionObservations": len(threshold_holdout),
+            "threshold": threshold,
+            "thresholdBrierImprovement": (
+                round(threshold_brier_improvement, 6)
+                if threshold_brier_improvement is not None else None
+            ),
             "calibrationTolerance": calibration_tolerance,
             "calibrationNonInferior": calibration_non_inferior,
         },
