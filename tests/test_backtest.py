@@ -120,6 +120,39 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["activationAllowed"])
 
 
+class StraightWinCalibrationGateTests(unittest.TestCase):
+    def test_equal_frequency_calibration_regression_vetoes_candidate(self):
+        from scripts.backtest import _calibration_metrics_non_inferior
+
+        baseline = {
+            "absoluteCalibrationGap": 0.01,
+            "expectedCalibrationError": 0.03,
+            "maximumCalibrationError": 0.08,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }
+        challenger = {
+            "absoluteCalibrationGap": 0.01,
+            "expectedCalibrationError": 0.02,
+            "maximumCalibrationError": 0.07,
+            "equalFrequencyExpectedCalibrationError": 0.07,
+            "equalFrequencyMaximumCalibrationError": 0.12,
+        }
+        fields = tuple(baseline)
+        self.assertFalse(_calibration_metrics_non_inferior(baseline, challenger, fields))
+
+    def test_calibration_gate_rejects_non_finite_and_boolean_metrics(self):
+        from scripts.backtest import _calibration_metrics_non_inferior
+
+        baseline = {"ece": 0.03}
+        self.assertFalse(_calibration_metrics_non_inferior(
+            baseline, {"ece": float("nan")}, ("ece",)
+        ))
+        self.assertFalse(_calibration_metrics_non_inferior(
+            baseline, {"ece": True}, ("ece",)
+        ))
+
+
 class StraightWinDiagnosticTests(unittest.TestCase):
     def test_straight_win_challenger_must_improve_probability_and_threshold_cohort(self):
         from scripts.backtest import _straight_win_diagnostic_challengers
