@@ -21,6 +21,15 @@ class EmpiricalBayesBttsTests(unittest.TestCase):
         self.assertEqual(report["observations"], 240)
         self.assertEqual(report["outerHoldoutObservations"], 48)
 
+    def test_validation_cohort_runs_when_all_three_inner_folds_are_populated(self):
+        start = datetime(2025, 1, 1)
+        rows = [(start + timedelta(days=i), [], 0.50 + (i % 10) * 0.04, int(i % 10 >= 5))
+                for i in range(600)]
+        report = evaluate_btts_empirical_bayes(rows)
+        self.assertEqual(len(report["innerFolds"]), 3)
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertFalse(report["activationAllowed"])
+
     def test_invalid_rows_are_rejected(self):
         start = datetime(2025, 1, 1)
         rows = [(start + timedelta(days=i), [], 0.55, i % 2) for i in range(30)]
