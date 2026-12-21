@@ -474,6 +474,20 @@ def _apply_beta_calibrator(rows, calibrator):
     return result
 
 
+def _beta_threshold_calibration_passes(metrics):
+    """Use the canonical equal-frequency calibration metric names."""
+    if not isinstance(metrics, dict):
+        return False
+    ece = metrics.get("equalFrequencyExpectedCalibrationError")
+    maximum_gap = metrics.get("equalFrequencyMaximumCalibrationGap")
+    return (
+        isinstance(ece, (int, float)) and not isinstance(ece, bool)
+        and math.isfinite(ece) and ece <= 0.05
+        and isinstance(maximum_gap, (int, float)) and not isinstance(maximum_gap, bool)
+        and math.isfinite(maximum_gap) and maximum_gap <= 0.10
+    )
+
+
 def _compare_beta_calibration(dated_training_rows, threshold=0.70,
                               minimum_training=100, minimum_validation=30,
                               minimum_threshold_observations=30,
@@ -552,9 +566,7 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
         for fold in qualified
     )
     threshold_calibrated = sum(
-        fold["candidateThreshold"]["equalFrequencyExpectedCalibrationError"] is not None
-        and fold["candidateThreshold"]["equalFrequencyExpectedCalibrationError"] <= 0.05
-        and fold["candidateThreshold"]["equalFrequencyMaximumCalibrationError"] <= 0.10
+        _beta_threshold_calibration_passes(fold["candidateThreshold"])
         for fold in qualified
     )
     eligible = (
