@@ -895,10 +895,17 @@ class BacktestTests(unittest.TestCase):
         }
         candidates = _over15_candidate_probabilities(prediction)
         self.assertEqual(set(candidates), {
+            "league_rate_blend_10",
+            "league_rate_blend_15",
             "league_rate_blend_20",
+            "league_rate_blend_25",
+            "league_rate_blend_30",
+            "league_rate_blend_35",
             "team_form_blend_20",
             "hierarchical_team_form_blend_25",
         })
+        self.assertAlmostEqual(candidates["league_rate_blend_10"], 0.80 * 0.82 + 0.10 * 0.60)
+        self.assertAlmostEqual(candidates["league_rate_blend_35"], 0.65 * 0.82 + 0.35 * 0.60)
         self.assertAlmostEqual(candidates["league_rate_blend_20"], 0.776)
         self.assertAlmostEqual(candidates["team_form_blend_20"], 0.82 * 0.80 + 0.20 * 0.625)
         self.assertTrue(all(0 <= value <= 1 for value in candidates.values()))
