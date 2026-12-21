@@ -1518,7 +1518,8 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
         threshold_gain = (sum((r[1]-r[3])**2 for r in threshold_cohort)-sum((r[2]-r[3])**2 for r in threshold_cohort))/len(threshold_cohort) if threshold_cohort else None
         calibration_ok = all(isinstance(bm.get(k),(int,float)) and isinstance(cm.get(k),(int,float))
                              and cm[k] <= bm[k]+0.02 for k in
-                             ("absoluteCalibrationGap","expectedCalibrationError","maximumCalibrationError"))
+                             ("absoluteCalibrationGap","expectedCalibrationError","maximumCalibrationError",
+                               "equalFrequencyExpectedCalibrationError","equalFrequencyMaximumCalibrationError"))
         brier_gain = bm["brierScore"]-cm["brierScore"] if bm.get("brierScore") is not None and cm.get("brierScore") is not None else None
         log_gain = bm["logLoss"]-cm["logLoss"] if bm.get("logLoss") is not None and cm.get("logLoss") is not None else None
         bp = sum(f["brierImprovement"] > 0 for f in folds)
