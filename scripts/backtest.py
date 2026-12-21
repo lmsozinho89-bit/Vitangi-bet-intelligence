@@ -480,8 +480,11 @@ def _beta_threshold_calibration_passes(metrics):
         return False
     ece = metrics.get("equalFrequencyExpectedCalibrationError")
     maximum_gap = metrics.get("equalFrequencyMaximumCalibrationError")
+    brier_skill = metrics.get("brierSkillScore")
     return (
-        isinstance(ece, (int, float)) and not isinstance(ece, bool)
+        isinstance(brier_skill, (int, float)) and not isinstance(brier_skill, bool)
+        and math.isfinite(brier_skill) and brier_skill > 0
+        and isinstance(ece, (int, float)) and not isinstance(ece, bool)
         and math.isfinite(ece) and ece <= 0.05
         and isinstance(maximum_gap, (int, float)) and not isinstance(maximum_gap, bool)
         and math.isfinite(maximum_gap) and maximum_gap <= 0.10
