@@ -300,21 +300,27 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
             key for key, value in result.items()
             if isinstance(value, dict) and value.get("leagueId") == league_id
         ), None)
-        if existing_key is not None:
-            continue
-        key = f"{league_id}::{name}"
+        key = existing_key if existing_key is not None else f"{league_id}::{name}"
         coverage_status = (
             "HAS_FIXTURES_IN_WINDOW" if league_id in fixture_ids else
             "NO_FIXTURES_IN_WINDOW" if league_id in without_ids else
             "NO_BACKTEST_ROWS"
         )
-        result[key] = {
-            "leagueId": league_id,
-            "league": name,
-            "markets": {},
-            "coverageStatus": coverage_status,
-            "fixtureCount": 0,
-        }
+        if existing_key is None:
+            result[key] = {
+                "leagueId": league_id,
+                "league": name,
+                "markets": {},
+                "coverageStatus": coverage_status,
+                "fixtureCount": 0,
+            }
+        else:
+            # Provider coverage is authoritative for the audited window.
+            # Never let a stale/pre-existing backtest row bypass a current
+            # zero-fixture or missing-row status.
+            result[key] = dict(result[key])
+            result[key]["coverageStatus"] = coverage_status
+            result[key].setdefault("fixtureCount", 0)
         if coverage_status != "HAS_FIXTURES_IN_WINDOW":
             missing_ids.append(league_id)
     return result, {
