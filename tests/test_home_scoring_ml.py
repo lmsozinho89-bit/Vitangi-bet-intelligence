@@ -114,6 +114,18 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         }
         self.assertIsNone(extract_away_scoring_features(impossible_count))
 
+        no_venue_sample = {
+            **base,
+            "teamScoringModel": {"awayScoringEvidence": {
+                **base["teamScoringModel"]["awayScoringEvidence"],
+                "sampleCount": 0, "scoredCount": 0,
+            }},
+        }
+        self.assertIsNone(extract_away_scoring_features(no_venue_sample))
+
+        missing_expected_goals = {**base, "expectedGoals": {}}
+        self.assertIsNone(extract_away_scoring_features(missing_expected_goals))
+
         invalid_rate = {
             **base,
             "form": {
