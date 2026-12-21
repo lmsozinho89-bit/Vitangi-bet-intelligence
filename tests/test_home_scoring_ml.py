@@ -305,10 +305,16 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         self.assertEqual(coverage["home"]["valid_probability"], 1)
         self.assertEqual(coverage["home"]["valid_features"], 1)
         self.assertEqual(coverage["home"]["missing_evidence"], 1)
-        self.assertEqual(coverage["home"]["invalid_features"], 1)
+        self.assertEqual(coverage["home"]["missing_features"], 1)
+        self.assertEqual(coverage["home"]["invalid_features"], 0)
         self.assertEqual(coverage["away"]["fixtures"], 1)
         self.assertEqual(coverage["away"]["invalid_probability"], 1)
         self.assertEqual(coverage["away"]["valid_features"], 1)
+        record_team_score_evidence_coverage(
+            coverage, "away", {"rawProbability": 0.7}, 0.7, [float("nan")]
+        )
+        self.assertEqual(coverage["away"]["invalid_features"], 1)
+        self.assertEqual(coverage["away"]["missing_features"], 0)
 
 
 if __name__ == "__main__":
