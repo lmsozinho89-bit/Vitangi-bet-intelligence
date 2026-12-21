@@ -1907,6 +1907,20 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
         raw = [(row[1]["baseline"], row[2]) for row in holdout]
         candidate = [(row[1][selected], row[2]) for row in holdout]
         threshold_rows = [(p,y) for p,y in candidate if p >= threshold]
+        baseline_threshold_rows = [(p,y) for p,y in raw if p >= threshold]
+        paired_threshold_rows = [
+            (base_p, candidate_p, outcome)
+            for (base_p, outcome), (candidate_p, _) in zip(raw, candidate)
+            if base_p >= threshold or candidate_p >= threshold
+        ]
+        paired_baseline_brier = (
+            sum((base_p-outcome)**2 for base_p,_,outcome in paired_threshold_rows)
+            / len(paired_threshold_rows) if paired_threshold_rows else None
+        )
+        paired_candidate_brier = (
+            sum((candidate_p-outcome)**2 for _,candidate_p,outcome in paired_threshold_rows)
+            / len(paired_threshold_rows) if paired_threshold_rows else None
+        )
         training_rate = sum(row[2] for row in training) / len(training) if training else None
         reference = [(training_rate,y) for _,y in raw] if training_rate is not None else []
         outer = {
@@ -1922,10 +1936,16 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
                 if reference and sum((p-y)**2 for p,y in reference)>0 else None
             ),
             "thresholdSelections":len(threshold_rows),
+            "baselineThresholdSelections":len(baseline_threshold_rows),
             "thresholdHitRate":round(sum(y for _,y in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
             "thresholdBrierScore":round(sum((p-y)**2 for p,y in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
             "thresholdMeanProbability":round(sum(p for p,_ in threshold_rows)/len(threshold_rows),6) if threshold_rows else None,
             "thresholdCalibration":_equal_frequency_calibration(threshold_rows),
+            "pairedThresholdObservations":len(paired_threshold_rows),
+            "pairedThresholdBrierImprovement":(
+                round(paired_baseline_brier-paired_candidate_brier,6)
+                if paired_threshold_rows else None
+            ),
             "activationAllowed":False,
         }
     return {
