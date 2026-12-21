@@ -18,6 +18,7 @@ try:
         BTTS_KEYS, STRAIGHT_KEYS, extract_btts_features, extract_straight_features,
         evaluate_market_challenger,
     )
+    from .btts_empirical_bayes import evaluate_btts_empirical_bayes
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
@@ -26,6 +27,7 @@ except ImportError:
         BTTS_KEYS, STRAIGHT_KEYS, extract_btts_features, extract_straight_features,
         evaluate_market_challenger,
     )
+    from btts_empirical_bayes import evaluate_btts_empirical_bayes
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -2344,6 +2346,9 @@ def evaluate(history):
         "bttsDiagnosticChallenger": _btts_diagnostic_challenger(btts_diagnostic_dated_samples),
         "bttsFeatureDiagnosticChallenger": evaluate_market_challenger(
             btts_feature_dated_samples, BTTS_KEYS, threshold=THRESHOLDS["btts"]
+        ),
+        "bttsEmpiricalBayesDiagnosticChallenger": evaluate_btts_empirical_bayes(
+            btts_feature_dated_samples, threshold=THRESHOLDS["btts"]
         ),
         "straightWinFeatureDiagnosticChallenger": evaluate_market_challenger(
             straight_win_feature_dated_samples, STRAIGHT_KEYS,
