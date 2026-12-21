@@ -86,6 +86,14 @@ class IsotonicCalibrationTests(unittest.TestCase):
             for fold in report["folds"] for strength in fold["strengths"]
         ))
 
+    def test_malformed_outer_row_shapes_fail_closed_without_crashing(self):
+        from scripts.isotonic_calibration import _valid, _fit_bins
+
+        self.assertFalse(_valid([(0.7, 1, "extra")]))
+        self.assertFalse(_valid([0.7, 1]))
+        self.assertFalse(_valid(None))
+        self.assertIsNone(_fit_bins([(0.7, 1, "extra")]))
+
     def test_malformed_rows_and_invalid_outer_holdout_fail_closed(self):
         malformed = compare_isotonic_calibration([(1, 0.7, 1)])
         self.assertEqual(malformed["status"], "INVALID_TRAINING_DATA")
