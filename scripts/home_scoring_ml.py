@@ -85,8 +85,8 @@ def extract_home_scoring_features(prediction):
             isinstance(value, (int, float)) and not isinstance(value, bool)
             and math.isfinite(value) and value >= 0 and int(value) == value
         )
-    if (not valid_count(sample_count) or not valid_count(scored_count)
-            or scored_count > sample_count):
+    if (not valid_count(sample_count) or sample_count < 1
+            or not valid_count(scored_count) or scored_count > sample_count):
         return None
     count = int(sample_count)
     scored = int(scored_count)
@@ -190,8 +190,8 @@ def extract_away_scoring_features(prediction):
     if not isinstance(expected, dict) or not isinstance(league, dict):
         return None
     expected_away = expected.get("away")
-    if (expected_away is not None
-            and (not isinstance(expected_away, (int, float))
+    if (expected_away is None
+            or (not isinstance(expected_away, (int, float))
                  or isinstance(expected_away, bool)
                  or not math.isfinite(expected_away) or expected_away < 0)):
         return None
