@@ -43,6 +43,26 @@ jobs:
 
           holdout = backtest.get("recentChronologicalHoldout", {}).get("markets", {})
           home = holdout.get("home_team_to_score", {})
+          over15 = holdout.get("over_1_5", {})
+          goal_challenger = over15.get("goalModelChallenger")
+          assert isinstance(goal_challenger, dict), (
+              "Regenerated Over-1.5 holdout is missing goalModelChallenger."
+          )
+          assert goal_challenger.get("diagnosticOnly") is True
+          assert goal_challenger.get("activationAllowed") is False
+          assert goal_challenger.get("outerHoldoutUsedForSelection") is False
+          assert isinstance(goal_challenger.get("innerRobustness"), dict)
+          assert isinstance(goal_challenger.get("outerHoldout"), dict)
+
+          away = holdout.get("away_team_to_score", {})
+          away_challenger = away.get("modelChallenger")
+          assert isinstance(away_challenger, dict), (
+              "Regenerated Away Team-to-Score holdout is missing its independent challenger."
+          )
+          assert away_challenger.get("side") == "AWAY"
+          assert away_challenger.get("outerHoldoutUsedForSelection") is False
+          assert away_challenger.get("activationAllowed") is False
+
           challenger = home.get("modelChallenger")
           assert isinstance(challenger, dict), (
               "Regenerated Home Team-to-Score holdout is missing modelChallenger."
