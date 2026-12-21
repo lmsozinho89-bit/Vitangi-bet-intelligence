@@ -12,6 +12,8 @@ from scripts.home_scoring_ml import (
     _metrics,
     _fit,
     _predict,
+    new_team_score_evidence_coverage,
+    record_team_score_evidence_coverage,
 )
 
 
@@ -286,6 +288,27 @@ class HomeScoringFeatureChallengerTests(unittest.TestCase):
         )
         self.assertEqual(report["status"], "INVALID_REGULARIZATION_GRID")
         self.assertFalse(report["activationAllowed"])
+
+
+    def test_team_score_evidence_coverage_counts_missing_and_invalid_rows(self):
+        coverage = new_team_score_evidence_coverage()
+        record_team_score_evidence_coverage(
+            coverage, "home", {"rawProbability": 0.76}, 0.76, [0.1, 0.2]
+        )
+        record_team_score_evidence_coverage(
+            coverage, "home", {}, None, None
+        )
+        record_team_score_evidence_coverage(
+            coverage, "away", {"rawProbability": float("nan")}, float("nan"), [0.1]
+        )
+        self.assertEqual(coverage["home"]["fixtures"], 2)
+        self.assertEqual(coverage["home"]["valid_probability"], 1)
+        self.assertEqual(coverage["home"]["valid_features"], 1)
+        self.assertEqual(coverage["home"]["missing_evidence"], 1)
+        self.assertEqual(coverage["home"]["invalid_features"], 1)
+        self.assertEqual(coverage["away"]["fixtures"], 1)
+        self.assertEqual(coverage["away"]["invalid_probability"], 1)
+        self.assertEqual(coverage["away"]["valid_features"], 1)
 
 
 if __name__ == "__main__":
