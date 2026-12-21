@@ -5,6 +5,31 @@ from datetime import datetime, timedelta
 from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
+class BTTSProductionBaselineTests(unittest.TestCase):
+    def test_btts_challenger_uses_actual_production_probability(self):
+        from scripts.backtest import _btts_comparison_row
+
+        row = _btts_comparison_row(
+            datetime(2026, 1, 1),
+            {"btts": {"probability": 0.61}},
+            {"btts": {"probability": 0.73}},
+            1,
+        )
+        self.assertEqual(row[1], 0.61)
+        self.assertEqual(row[2], 0.73)
+
+    def test_btts_comparison_rejects_missing_or_invalid_probability(self):
+        from scripts.backtest import _btts_comparison_row
+
+        self.assertIsNone(_btts_comparison_row(
+            datetime(2026, 1, 1), {}, {"btts": {"probability": 0.73}}, 1
+        ))
+        self.assertIsNone(_btts_comparison_row(
+            datetime(2026, 1, 1), {"btts": {"probability": True}},
+            {"btts": {"probability": 0.73}}, 1
+        ))
+
+
 class BTTSDiagnosticTests(unittest.TestCase):
     def test_btts_diagnostic_challenger_uses_matched_chronological_folds_and_untouched_holdout(self):
         from scripts.backtest import _btts_diagnostic_challenger
@@ -64,6 +89,24 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertGreater(result["outerHoldout"]["brierImprovement"], 0)
         self.assertLess(result["outerHoldout"]["logLossImprovement"], 0)
         self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_btts_diagnostic_rejects_tiny_threshold_cohorts(self):
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.80 if day % 10 == 0 else 0.50, 1)
+            for day in range(200)
+        ]
+        result = _btts_diagnostic_challenger(
+            rows, minimum_training=10, minimum_validation=5
+        )
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertTrue(all(
+            fold["candidateThresholdObservations"] < 5
+            for fold in result["innerFolds"]
+        ))
         self.assertFalse(result["activationAllowed"])
 
     def test_btts_diagnostic_challenger_fails_closed_on_insufficient_dates(self):
