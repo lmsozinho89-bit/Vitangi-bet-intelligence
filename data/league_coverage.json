@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-20T06:31:56.258655+00:00",
+  "updatedAt": "2026-12-21T06:57:54.429335+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
@@ -115,8 +115,8 @@
         "providerErrors": 12
       },
       "lineups": {
-        "availableFixtures": 9,
-        "coverageRate": 0.75,
+        "availableFixtures": 5,
+        "coverageRate": 0.417,
         "providerErrors": 0
       }
     },
@@ -124,17 +124,17 @@
   },
   "enrichmentErrors": [
     {
-      "fixtureId": 19722715,
+      "fixtureId": 19722049,
       "group": "xG",
       "error": "HTTP 403: optional xG data unavailable"
     },
     {
-      "fixtureId": 19722715,
+      "fixtureId": 19722049,
       "group": "expectedLineups",
       "error": "HTTP 403: optional expectedLineups data unavailable"
     },
     {
-      "fixtureId": 19722715,
+      "fixtureId": 19722049,
       "group": "prematchNews",
       "error": "HTTP 403: optional prematchNews data unavailable"
     }
