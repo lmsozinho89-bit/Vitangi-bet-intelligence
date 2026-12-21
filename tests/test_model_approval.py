@@ -440,6 +440,78 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
+    def test_malformed_registered_league_coverage_partition_fails_closed(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        invalid_audits = [
+            {
+                "availabilityAuditStatus": "available",
+                "availableLeagueCount": 2,
+                "availableLeagues": [{"id": 82, "name": "Bundesliga"}, {"id": 82, "name": "Duplicate"}],
+                "leaguesWithFixtures": [82],
+                "availableLeaguesWithoutFixturesInWindow": [{"id": 82, "name": "Duplicate"}],
+            },
+            {
+                "availabilityAuditStatus": "available",
+                "availableLeagueCount": 2,
+                "availableLeagues": [{"id": 82, "name": "Bundesliga"}, {"id": 271, "name": "Superliga"}],
+                "leaguesWithFixtures": [82],
+                "availableLeaguesWithoutFixturesInWindow": [],
+            },
+            {
+                "availabilityAuditStatus": "available",
+                "availableLeagueCount": 1,
+                "availableLeagues": [{"id": 82, "name": "Bundesliga"}],
+                "leaguesWithFixtures": [82, 999],
+                "availableLeaguesWithoutFixturesInWindow": [],
+            },
+        ]
+        for audit in invalid_audits:
+            with self.subTest(audit=audit):
+                report = build_approval_report({
+                    "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
+                    "leagueBreakdown": {"82::Bundesliga": {
+                        "leagueId": 82, "league": "Bundesliga", "markets": {}
+                    }},
+                }, coverage_audit=audit)
+                self.assertEqual(report["leagueCoverage"]["status"], "INVALID_COVERAGE_AUDIT")
+                self.assertEqual(report["readiness"], "NOT_READY")
+                self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+                self.assertFalse(report["activationAllowed"])
+
+    def test_provider_zero_fixture_status_overrides_existing_league_rows(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        existing = {
+            "leagueId": 1659,
+            "league": "Superliga Play-offs",
+            "markets": {name: {
+                "chronologicalHoldout": {
+                    "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+                }
+            } for name in REQUIRED_MARKETS},
+        }
+        report = build_approval_report({
+            "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
+            "leagueBreakdown": {"1659::Superliga Play-offs": existing},
+        }, coverage_audit={
+            "availabilityAuditStatus": "available",
+            "availableLeagueCount": 1,
+            "availableLeagues": [{"id": 1659, "name": "Superliga Play-offs"}],
+            "leaguesWithFixtures": [],
+            "availableLeaguesWithoutFixturesInWindow": [
+                {"id": 1659, "name": "Superliga Play-offs"}
+            ],
+        })
+        league = report["leagueAssessments"]["1659::Superliga Play-offs"]
+        self.assertEqual(league["coverageStatus"], "NO_FIXTURES_IN_WINDOW")
+        self.assertEqual(league["status"], "NOT_READY")
+        self.assertEqual(report["leagueCoverage"]["status"], "GAPS_DETECTED")
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertTrue(all(
+            item["status"] == "NOT_READY"
+            for item in report["marketLeagueReviewReadiness"].values()
+        ))
+        self.assertFalse(report["activationAllowed"])
+
     def test_unavailable_league_coverage_audit_fails_closed(self):
         report = build_approval_report({
             "recentChronologicalHoldout": {"markets": {}, "cutoff": "2026-12-01"},

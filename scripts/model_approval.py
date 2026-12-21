@@ -237,12 +237,57 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
     if not isinstance(available, list):
         return league_breakdown, {"status": "INVALID_AVAILABLE_LEAGUES", "registeredLeagueCount": 0,
                                   "fixtureLeagueCount": 0, "missingFixtureLeagueIds": []}
-    fixture_ids = coverage_audit.get("leaguesWithFixtures")
-    fixture_ids = set(fixture_ids) if isinstance(fixture_ids, list) else set()
-    without_fixtures = coverage_audit.get("availableLeaguesWithoutFixturesInWindow")
-    without_ids = {
-        row.get("id") for row in without_fixtures if isinstance(row, dict)
-    } if isinstance(without_fixtures, list) else set()
+
+    # A provider audit is an approval input, not descriptive metadata. Validate
+    # the complete league partition before using it: malformed, duplicate,
+    # omitted, or foreign IDs must never make coverage appear complete.
+    valid_rows = [
+        row for row in available
+        if isinstance(row, dict)
+        and isinstance(row.get("id"), int) and not isinstance(row.get("id"), bool)
+        and row.get("id") > 0
+        and isinstance(row.get("name"), str) and bool(row.get("name").strip())
+    ]
+    available_ids = [row["id"] for row in valid_rows]
+    fixture_values = coverage_audit.get("leaguesWithFixtures")
+    without_values = coverage_audit.get("availableLeaguesWithoutFixturesInWindow")
+    without_values = without_values if isinstance(without_values, list) else None
+    fixture_values = fixture_values if isinstance(fixture_values, list) else None
+    fixture_ids = fixture_values if fixture_values is not None else []
+    without_ids = [
+        row.get("id") for row in without_values
+        if isinstance(row, dict)
+    ] if without_values is not None else []
+    partition_valid = (
+        len(valid_rows) == len(available)
+        and len(set(available_ids)) == len(available_ids)
+        and fixture_values is not None
+        and without_values is not None
+        and all(isinstance(value, int) and not isinstance(value, bool) and value > 0
+                for value in fixture_ids)
+        and len(set(fixture_ids)) == len(fixture_ids)
+        and len(without_ids) == len(without_values)
+        and all(isinstance(value, int) and not isinstance(value, bool) and value > 0
+                for value in without_ids)
+        and len(set(without_ids)) == len(without_ids)
+        and set(fixture_ids).isdisjoint(without_ids)
+        and set(fixture_ids).issubset(set(available_ids))
+        and set(without_ids).issubset(set(available_ids))
+        and set(fixture_ids).union(without_ids) == set(available_ids)
+        and (
+            coverage_audit.get("availableLeagueCount") is None
+            or coverage_audit.get("availableLeagueCount") == len(available)
+        )
+    )
+    if not partition_valid:
+        return league_breakdown, {
+            "status": "INVALID_COVERAGE_AUDIT",
+            "registeredLeagueCount": len(available),
+            "fixtureLeagueCount": len(set(fixture_ids)) if fixture_values is not None else None,
+            "missingFixtureLeagueIds": [],
+        }
+    fixture_ids = set(fixture_ids)
+    without_ids = set(without_ids)
     result = dict(league_breakdown)
     missing_ids = []
     for row in available:
@@ -255,21 +300,27 @@ def _registered_league_breakdown(league_breakdown, coverage_audit):
             key for key, value in result.items()
             if isinstance(value, dict) and value.get("leagueId") == league_id
         ), None)
-        if existing_key is not None:
-            continue
-        key = f"{league_id}::{name}"
+        key = existing_key if existing_key is not None else f"{league_id}::{name}"
         coverage_status = (
             "HAS_FIXTURES_IN_WINDOW" if league_id in fixture_ids else
             "NO_FIXTURES_IN_WINDOW" if league_id in without_ids else
             "NO_BACKTEST_ROWS"
         )
-        result[key] = {
-            "leagueId": league_id,
-            "league": name,
-            "markets": {},
-            "coverageStatus": coverage_status,
-            "fixtureCount": 0,
-        }
+        if existing_key is None:
+            result[key] = {
+                "leagueId": league_id,
+                "league": name,
+                "markets": {},
+                "coverageStatus": coverage_status,
+                "fixtureCount": 0,
+            }
+        else:
+            # Provider coverage is authoritative for the audited window.
+            # Never let a stale/pre-existing backtest row bypass a current
+            # zero-fixture or missing-row status.
+            result[key] = dict(result[key])
+            result[key]["coverageStatus"] = coverage_status
+            result[key].setdefault("fixtureCount", 0)
         if coverage_status != "HAS_FIXTURES_IN_WINDOW":
             missing_ids.append(league_id)
     return result, {
@@ -350,7 +401,13 @@ def build_approval_report(backtest, coverage_audit=None):
         eligible_leagues = []
         for league_key, league in league_assessments.items():
             market_result = (league.get("markets") or {}).get(market) or {}
-            if market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW":
+            # Per-market evidence is reviewable only when the league itself
+            # passed its registered-window coverage gate. Stale market rows
+            # cannot override a provider audit showing zero fixtures or gaps.
+            if (
+                league.get("coverageStatus", "HAS_FIXTURES_IN_WINDOW") == "HAS_FIXTURES_IN_WINDOW"
+                and market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+            ):
                 eligible_leagues.append({
                     "leagueKey": league_key,
                     "leagueId": league.get("leagueId"),
