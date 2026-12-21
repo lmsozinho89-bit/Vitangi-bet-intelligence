@@ -38,6 +38,22 @@ class IsotonicCalibrationTests(unittest.TestCase):
         self.assertFalse(report["outerHoldoutUsedForSelection"])
         self.assertEqual(report["model"], "shrinkage_monotone_isotonic_v1")
 
+    def test_brier_skill_uses_real_validation_outcomes_for_training_rate_baseline(self):
+        from scripts.isotonic_calibration import _metrics
+
+        rows = [(0.8, 1), (0.8, 0), (0.8, 0), (0.8, 0)]
+        metrics = _metrics(rows, reference_rate=0.5)
+        candidate_brier = sum((p - y) ** 2 for p, y in rows) / len(rows)
+        baseline_brier = sum((0.5 - y) ** 2 for _, y in rows) / len(rows)
+        self.assertAlmostEqual(
+            metrics["brierSkillVsTrainingBaseRate"],
+            round(1 - candidate_brier / baseline_brier, 6),
+        )
+        self.assertNotEqual(
+            metrics["brierSkillVsTrainingBaseRate"],
+            round(1 - candidate_brier / (0.5 * 0.5), 6),
+        )
+
     def test_invalid_training_probability_fails_closed(self):
         self.assertIsNone(_fit_bins([(0.5, 0), (float("nan"), 1)]))
 
