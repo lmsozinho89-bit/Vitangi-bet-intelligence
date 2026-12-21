@@ -186,6 +186,11 @@ class ModelApprovalTests(unittest.TestCase):
         }
         markets["home_team_to_score"] = passing_market()
         markets["away_team_to_score"] = passing_market()
+        markets["away_team_to_score"]["betaCalibrationChallenger"] = {
+            "model": "beta_calibration_identity_centred_v1",
+            "status": "NO_ROBUST_BETA_CALIBRATION_CANDIDATE",
+            "activationAllowed": False,
+        }
         markets["away_team_to_score"]["featureBasedChallenger"] = {
             "model": "ridge_logistic_away_scoring_v1",
             "status": "CANDIDATE_SURVIVED_OUTER_HOLDOUT",
@@ -241,6 +246,11 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(diagnostic["innerFoldRobustness"]["positiveBrierFolds"], 3)
         self.assertTrue(diagnostic["diagnosticOnly"])
         self.assertFalse(diagnostic["activationAllowed"])
+        self.assertEqual(
+            diagnostic["betaCalibrationChallenger"]["model"],
+            "beta_calibration_identity_centred_v1",
+        )
+        self.assertFalse(diagnostic["betaCalibrationChallenger"]["activationAllowed"])
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
         self.assertFalse(report["activationAllowed"])
 
