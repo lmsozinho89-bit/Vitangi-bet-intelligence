@@ -120,6 +120,44 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["activationAllowed"])
 
 
+class BTTSCalibrationGateTests(unittest.TestCase):
+    def test_btts_uses_strict_shared_calibration_validation(self):
+        from unittest.mock import patch
+        from scripts.backtest import _btts_diagnostic_challenger
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.50, 0.70, day % 2)
+            for day in range(200)
+        ]
+        malformed = {
+            "brierScore": 0.25,
+            "logLoss": 0.6931,
+            "absoluteCalibrationGap": True,
+            "expectedCalibrationError": 0.02,
+            "maximumCalibrationError": 0.03,
+            "equalFrequencyExpectedCalibrationError": 0.02,
+            "equalFrequencyMaximumCalibrationError": 0.03,
+        }
+        with patch("scripts.backtest._calibration_diagnostics", return_value=malformed):
+            result = _btts_diagnostic_challenger(
+                rows, minimum_training=10, minimum_validation=5
+            )
+        self.assertFalse(result["outerHoldout"]["calibrationNonInferior"])
+        self.assertEqual(result["status"], "DIAGNOSTIC_CANDIDATE_NOT_CONFIRMED")
+        self.assertFalse(result["activationAllowed"])
+
+    def test_calibration_metrics_reject_values_outside_probability_range(self):
+        from scripts.backtest import _calibration_metrics_non_inferior
+
+        self.assertFalse(_calibration_metrics_non_inferior(
+            {"ece": 1.2}, {"ece": 1.1}, ("ece",)
+        ))
+        self.assertFalse(_calibration_metrics_non_inferior(
+            {"ece": 0.2}, {"ece": float("inf")}, ("ece",)
+        ))
+
+
 class StraightWinCalibrationGateTests(unittest.TestCase):
     def test_equal_frequency_calibration_regression_vetoes_candidate(self):
         from scripts.backtest import _calibration_metrics_non_inferior
