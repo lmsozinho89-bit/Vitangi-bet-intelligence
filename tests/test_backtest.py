@@ -260,6 +260,22 @@ class StraightWinDiagnosticTests(unittest.TestCase):
         )
         self.assertFalse(result["outerHoldoutUsedForSelection"])
 
+    def test_straight_win_rejects_probability_pairs_that_leave_no_draw_mass(self):
+        from scripts.backtest import _straight_win_diagnostic_challengers
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.70, 0.40, 0.75, 0.35, 2, 0)
+            for day in range(20)
+        ]
+        result = _straight_win_diagnostic_challengers(
+            {"overfull_candidate": rows}, minimum_training=2, minimum_validation=2
+        )
+        candidate = result["candidates"]["overfull_candidate"]
+        self.assertEqual(candidate["observations"], 0)
+        self.assertEqual(candidate["status"], "INSUFFICIENT_DISTINCT_DATES")
+        self.assertFalse(result["activationAllowed"])
+
     def test_straight_win_challenger_fails_closed_on_invalid_probability_and_draws(self):
         from scripts.backtest import _straight_win_diagnostic_challengers
 
