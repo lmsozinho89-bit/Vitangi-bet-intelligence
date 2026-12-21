@@ -7,6 +7,43 @@ from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calib
 
 class BacktestTests(unittest.TestCase):
 
+    def test_threshold_conditioned_beta_keeps_raw_selection_cohort_fixed(self):
+        from unittest.mock import patch
+        from scripts.backtest import _compare_threshold_conditioned_beta_calibration
+
+        start = datetime(2025, 1, 1)
+        rows = [
+            (start + timedelta(days=day), 0.80, 1 if day % 4 else 0)
+            for day in range(240)
+        ]
+        outer = [(0.80, 1 if day % 4 else 0) for day in range(100)]
+        with patch("scripts.backtest._fit_beta_calibrator",
+                   return_value={"a": 1.0, "b": 1.0, "intercept": 0.0}), \
+             patch("scripts.backtest._apply_beta_calibrator",
+                   side_effect=lambda values, calibrator: list(values)):
+            report = _compare_threshold_conditioned_beta_calibration(
+                rows, threshold=0.70, outer_holdout_rows=outer
+            )
+
+        self.assertEqual(report["model"], "threshold_conditioned_beta_v1")
+        self.assertTrue(report["diagnosticOnly"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertFalse(report["outerHoldoutUsedForSelection"])
+        self.assertFalse(report["selectionCohortChanged"])
+        self.assertEqual(report["foldCount"], 3)
+        self.assertTrue(all(
+            fold["trainingSelections"] > 0
+            and fold["validationSelections"] > 0
+            for fold in report["folds"]
+        ))
+        # Identity calibration cannot manufacture an improvement or open the holdout.
+        self.assertEqual(
+            report["status"], "NO_ROBUST_THRESHOLD_CONDITIONED_CANDIDATE"
+        )
+        self.assertEqual(
+            report["outerHoldout"]["status"], "NOT_EVALUATED_INNER_GATES_FAILED"
+        )
+
     def test_home_scoring_threshold_challengers_use_identical_comparison_cohort(self):
         from scripts.backtest import _paired_home_scoring_threshold_comparison
 
