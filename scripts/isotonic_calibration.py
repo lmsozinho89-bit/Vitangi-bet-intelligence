@@ -94,8 +94,6 @@ def compare_isotonic_calibration(dated_rows, threshold=0.70, outer_holdout_rows=
             for shrinkage in (.25,.50,.75,1.0):
                 candidate = _apply(valid,mapping,shrinkage)
                 picks = [r for r in candidate if r[0] >= threshold]
-                raw_picks = [r for r in valid if r[0] >= threshold or
-                             candidate[valid.index(r)][0] >= threshold]
                 cm = _metrics(picks,rate)
                 paired = [(candidate[i],valid[i]) for i in range(len(valid))
                           if candidate[i][0] >= threshold or valid[i][0] >= threshold]
