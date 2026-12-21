@@ -164,7 +164,24 @@ def _metrics(rows):
     for p,y in rows:
         bins[min(9, int(p*10))].append((p,y))
     ece = sum(len(b)/n * abs(sum(p for p,_ in b)/len(b)-sum(y for _,y in b)/len(b)) for b in bins if b)
-    return {"observations":n,"brier":round(brier,6),"logLoss":round(logloss,6),"ece":round(ece,6)}
+    ordered = sorted(rows, key=lambda item: item[0])
+    frequency_count = min(10, n)
+    frequency_bins = [
+        ordered[(index * n) // frequency_count:((index + 1) * n) // frequency_count]
+        for index in range(frequency_count)
+    ]
+    frequency_gaps = [
+        abs(sum(p for p,_ in bucket)/len(bucket)-sum(y for _,y in bucket)/len(bucket))
+        for bucket in frequency_bins if bucket
+    ]
+    frequency_ece = sum(
+        len(bucket)/n * gap for bucket, gap in zip(frequency_bins, frequency_gaps)
+    )
+    return {
+        "observations": n, "brier": round(brier, 6), "logLoss": round(logloss, 6),
+        "ece": round(ece, 6), "equalFrequencyEce": round(frequency_ece, 6),
+        "equalFrequencyMaxGap": round(max(frequency_gaps), 6) if frequency_gaps else None,
+    }
 
 
 def evaluate_market_challenger(dated_rows, feature_keys, threshold=THRESHOLD,
@@ -213,12 +230,21 @@ def evaluate_market_challenger(dated_rows, feature_keys, threshold=THRESHOLD,
         cohort=[(r[2],p,y) for r,(p,y) in zip(validation,candidate) if p>=threshold]
         gain=(sum((b-y)**2-(p-y)**2 for b,p,y in cohort)/len(cohort)) if len(cohort)>=minimum_validation else None
         cm,bm=_metrics(candidate),_metrics(base)
+        calibration_non_inferior = (
+            cm["ece"] <= bm["ece"] + 0.02
+            and cm["equalFrequencyEce"] <= bm["equalFrequencyEce"] + 0.02
+            and cm["equalFrequencyMaxGap"] <= bm["equalFrequencyMaxGap"] + 0.05
+        )
         folds.append({"fitObservations":len(fit),"validationObservations":len(validation),
-                      "candidate":cm,"baseline":bm,"thresholdObservations":len(cohort),
+                      "candidate":cm,"baseline":bm,"calibrationNonInferior":calibration_non_inferior,
+                      "thresholdObservations":len(cohort),
                       "thresholdBrierImprovement":round(gain,6) if gain is not None else None})
     fold_passes=sum(f["candidate"]["brier"]<f["baseline"]["brier"] and f["candidate"]["logLoss"]<f["baseline"]["logLoss"] for f in folds)
     threshold_passes=sum(f["thresholdObservations"]>=minimum_validation and f["thresholdBrierImprovement"] is not None and f["thresholdBrierImprovement"]>0 for f in folds)
-    inner_ok=(len(folds)==3 and fold_passes>=2 and threshold_passes>=2)
+    inner_ok=(
+        len(folds)==3 and fold_passes>=2 and threshold_passes>=2
+        and all(f["calibrationNonInferior"] for f in folds)
+    )
     report={"status":"NO_ROBUST_INNER_CANDIDATE","method":"fixed ridge-logistic prior-only features; three chronological folds; untouched final 20% holdout",
             "observations":len(valid),"trainingObservations":len(training),"outerHoldoutObservations":len(holdout),
             "outerHoldoutCutoff":cutoff.isoformat(),"innerFolds":folds,"innerFoldCount":len(folds),
@@ -236,7 +262,10 @@ def evaluate_market_challenger(dated_rows, feature_keys, threshold=THRESHOLD,
     confirmed=(len(candidate)==len(holdout) and len(holdout)>=minimum_validation
                and cm["brier"]<bm["brier"] and cm["logLoss"]<bm["logLoss"]
                and cm["ece"]<=bm["ece"]+0.02
-               and threshold_gain is not None and threshold_gain>0)
+               and cm["equalFrequencyEce"]<=bm["equalFrequencyEce"]+0.02
+               and cm["equalFrequencyMaxGap"]<=bm["equalFrequencyMaxGap"]+0.05
+               and threshold_gain is not None and threshold_gain>0
+               and len(threshold_rows)>=minimum_validation)
     report.update({"status":"DIAGNOSTIC_CANDIDATE_SURVIVED_OUTER" if confirmed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
                    "outerHoldout":{"candidate":cm,"baseline":bm,"thresholdObservations":len(threshold_rows),
                                    "thresholdBrierImprovement":round(threshold_gain,6) if threshold_gain is not None else None},
