@@ -284,9 +284,9 @@ def _calibration_metrics_non_inferior(baseline, challenger, fields, tolerance=0.
         base_value = baseline.get(field)
         candidate_value = challenger.get(field)
         if (not isinstance(base_value, (int, float)) or isinstance(base_value, bool)
-                or not math.isfinite(base_value) or base_value < 0
+                or not math.isfinite(base_value) or not 0 <= base_value <= 1
                 or not isinstance(candidate_value, (int, float)) or isinstance(candidate_value, bool)
-                or not math.isfinite(candidate_value) or candidate_value < 0
+                or not math.isfinite(candidate_value) or not 0 <= candidate_value <= 1
                 or candidate_value > base_value + tolerance):
             return False
     return True
@@ -1405,11 +1405,11 @@ def _btts_diagnostic_challenger(dated_rows, minimum_training=100, minimum_valida
         "absoluteCalibrationGap", "expectedCalibrationError", "maximumCalibrationError",
         "equalFrequencyExpectedCalibrationError", "equalFrequencyMaximumCalibrationError",
     )
-    calibration_non_inferior = all(
-        isinstance(baseline_metrics.get(key), (int, float))
-        and isinstance(challenger_metrics.get(key), (int, float))
-        and challenger_metrics[key] <= baseline_metrics[key] + calibration_tolerance
-        for key in calibration_fields
+    # Use the shared fail-closed validator: bool is an int subclass in Python,
+    # and NaN/inf or out-of-range diagnostics must never qualify as calibrated.
+    calibration_non_inferior = _calibration_metrics_non_inferior(
+        baseline_metrics, challenger_metrics, calibration_fields,
+        tolerance=calibration_tolerance,
     )
     inner_brier_passes = sum(f["brierImprovement"] > 0 for f in folds)
     inner_log_loss_passes = sum(f["logLossImprovement"] > 0 for f in folds)
