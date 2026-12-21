@@ -8,10 +8,18 @@ from datetime import date, datetime
 
 
 def _valid(rows):
-    return all(isinstance(p, (int, float)) and not isinstance(p, bool)
-               and math.isfinite(p) and 0 <= p <= 1
-               and isinstance(y, int) and not isinstance(y, bool) and y in (0, 1)
-               for p, y in rows)
+    """Validate arbitrary row input without allowing malformed shapes to crash."""
+    if not isinstance(rows, (list, tuple)):
+        return False
+    for row in rows:
+        if not isinstance(row, (list, tuple)) or len(row) != 2:
+            return False
+        p, y = row
+        if (not isinstance(p, (int, float)) or isinstance(p, bool)
+                or not math.isfinite(p) or not 0 <= p <= 1
+                or not isinstance(y, int) or isinstance(y, bool) or y not in (0, 1)):
+            return False
+    return True
 
 
 def _fit_bins(rows, minimum_bin=30):
