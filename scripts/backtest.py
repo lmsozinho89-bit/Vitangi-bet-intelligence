@@ -646,6 +646,128 @@ def _compare_beta_calibration(dated_training_rows, threshold=0.70,
     }
 
 
+
+def _compare_threshold_conditioned_beta_calibration(
+        dated_training_rows, threshold=0.70, minimum_training=100,
+        minimum_validation=30, minimum_threshold_observations=30,
+        outer_holdout_rows=None):
+    """Evaluate beta calibration fitted only on prior threshold-qualified rows.
+
+    The raw threshold cohort is held fixed in every fold and on the outer
+    holdout. This isolates conditional probability reliability from changes
+    in selection membership. It is diagnostic-only and never changes picks.
+    """
+    ordered = sorted(dated_training_rows, key=lambda row: row[0])
+    dates = sorted({_calendar_date(row[0]) for row in ordered})
+    folds = []
+    for fit_fraction, end_fraction in ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00)):
+        if len(dates) < 8:
+            break
+        start = max(1, min(len(dates) - 1, int(len(dates) * fit_fraction)))
+        end = min(len(dates), max(start + 1, int(len(dates) * end_fraction)))
+        fit_all = [(p, y) for day, p, y in ordered if _calendar_date(day) < dates[start]]
+        valid_all = [
+            (p, y) for day, p, y in ordered
+            if dates[start] <= _calendar_date(day) <
+            (dates[end] if end < len(dates) else dates[-1] + timedelta(days=1))
+        ]
+        fit_band = [row for row in fit_all if row[0] >= threshold]
+        valid_band = [row for row in valid_all if row[0] >= threshold]
+        if len(fit_band) < minimum_training or len(valid_band) < minimum_validation:
+            continue
+        calibrator = _fit_beta_calibrator(
+            fit_band, minimum_observations=minimum_training
+        )
+        if calibrator is None:
+            continue
+        candidate = _apply_beta_calibrator(valid_band, calibrator)
+        training_rate = sum(y for _, y in fit_band) / len(fit_band)
+        candidate_metrics = _calibration_diagnostics(
+            candidate, reference_rate=training_rate
+        )
+        baseline_metrics = _calibration_diagnostics(
+            valid_band, reference_rate=training_rate
+        )
+        folds.append({
+            "trainingSelections": len(fit_band),
+            "validationSelections": len(valid_band),
+            "candidate": candidate_metrics,
+            "baseline": baseline_metrics,
+            "brierImprovement": round(
+                baseline_metrics["brierScore"] - candidate_metrics["brierScore"], 6
+            ),
+            "logLossImprovement": round(
+                baseline_metrics["logLoss"] - candidate_metrics["logLoss"], 6
+            ),
+            "calibrationPass": _beta_threshold_calibration_passes(candidate_metrics),
+            "calibrator": calibrator,
+        })
+    qualified = [
+        fold for fold in folds
+        if fold["validationSelections"] >= minimum_threshold_observations
+    ]
+    positive_brier = sum(fold["brierImprovement"] > 0 for fold in qualified)
+    positive_log_loss = sum(fold["logLossImprovement"] > 0 for fold in qualified)
+    calibration_passes = sum(fold["calibrationPass"] for fold in qualified)
+    eligible = (
+        len(qualified) >= 2 and positive_brier >= 2
+        and positive_log_loss >= 2 and calibration_passes >= 2
+    )
+    outer = {"status": "NOT_EVALUATED_INNER_GATES_FAILED"}
+    if eligible and isinstance(outer_holdout_rows, list):
+        final_training_band = [
+            (p, y) for _, p, y in ordered if p >= threshold
+        ]
+        final_outer_band = [
+            row for row in outer_holdout_rows if row[0] >= threshold
+        ]
+        calibrator = _fit_beta_calibrator(
+            final_training_band, minimum_observations=minimum_training
+        )
+        if calibrator is not None and len(final_outer_band) >= minimum_validation:
+            calibrated = _apply_beta_calibrator(final_outer_band, calibrator)
+            training_rate = (
+                sum(y for _, y in final_training_band) / len(final_training_band)
+            )
+            outer = {
+                "status": "OUTER_HOLDOUT_EVALUATED",
+                "selectionCohort": "UNCHANGED_RAW_PROBABILITY_AT_OR_ABOVE_THRESHOLD",
+                "trainingSelections": len(final_training_band),
+                "holdoutSelections": len(final_outer_band),
+                "candidate": _calibration_diagnostics(
+                    calibrated, reference_rate=training_rate
+                ),
+                "baseline": _calibration_diagnostics(
+                    final_outer_band, reference_rate=training_rate
+                ),
+                "brierImprovement": round(
+                    _calibration_diagnostics(final_outer_band, reference_rate=training_rate)["brierScore"]
+                    - _calibration_diagnostics(calibrated, reference_rate=training_rate)["brierScore"], 6
+                ),
+                "logLossImprovement": round(
+                    _calibration_diagnostics(final_outer_band, reference_rate=training_rate)["logLoss"]
+                    - _calibration_diagnostics(calibrated, reference_rate=training_rate)["logLoss"], 6
+                ),
+                "calibrator": calibrator,
+            }
+    return {
+        "model": "threshold_conditioned_beta_v1",
+        "status": "CANDIDATE_SELECTED_INNER_FOLDS" if eligible else "NO_ROBUST_THRESHOLD_CONDITIONED_CANDIDATE",
+        "threshold": threshold,
+        "foldCount": len(folds),
+        "qualifiedThresholdFoldCount": len(qualified),
+        "positiveBrierFolds": positive_brier,
+        "positiveLogLossFolds": positive_log_loss,
+        "thresholdCalibrationPassingFolds": calibration_passes,
+        "folds": folds,
+        "outerHoldout": outer,
+        "outerHoldoutUsedForSelection": False,
+        "selectionCohortChanged": False,
+        "diagnosticOnly": True,
+        "activationAllowed": False,
+    }
+
+
 def _binary_log_loss(rows):
     """Return mean binary log loss with clipping for numerical stability."""
     if not rows:
@@ -2258,6 +2380,13 @@ def evaluate(history):
                 dated_training_rows,
                 threshold=_threshold_for_market(market),
                 outer_holdout_rows=holdout_rows,
+            )
+            diagnostics["thresholdConditionedBetaCalibrationChallenger"] = (
+                _compare_threshold_conditioned_beta_calibration(
+                    dated_training_rows,
+                    threshold=_threshold_for_market(market),
+                    outer_holdout_rows=holdout_rows,
+                )
             )
             diagnostics["isotonicCalibrationChallenger"] = compare_isotonic_calibration(
                 dated_training_rows,
