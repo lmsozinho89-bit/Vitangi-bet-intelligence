@@ -51,7 +51,7 @@ class BTTSDiagnosticTests(unittest.TestCase):
         self.assertGreater(result["outerHoldout"]["logLossImprovement"], 0)
         self.assertTrue(result["outerHoldout"]["calibrationNonInferior"])
         self.assertEqual(result["outerHoldout"]["threshold"], 0.70)
-        self.assertEqual(result["outerHoldout"]["thresholdUnionObservations"], 40)
+        self.assertEqual(result["outerHoldout"]["candidateThresholdObservations"], 40)
         self.assertGreater(result["outerHoldout"]["thresholdBrierImprovement"], 0)
         self.assertEqual(result["innerSummary"]["brierImprovingFolds"], 3)
         self.assertEqual(result["innerSummary"]["logLossImprovingFolds"], 3)
