@@ -378,7 +378,7 @@ def new_team_score_evidence_coverage():
     """Track evidence availability without silently shrinking the evaluation cohort."""
     return {
         side: {"fixtures": 0, "evidence_present": 0, "valid_probability": 0,
-               "valid_features": 0, "missing_evidence": 0,
+               "valid_features": 0, "missing_evidence": 0, "missing_features": 0,
                "invalid_probability": 0, "invalid_features": 0}
         for side in ("home", "away")
     }
@@ -390,7 +390,7 @@ def record_team_score_evidence_coverage(coverage, side, evidence, probability, f
         return
     row = coverage.setdefault(side, {})
     for key in ("fixtures", "evidence_present", "valid_probability", "valid_features",
-                "missing_evidence", "invalid_probability", "invalid_features"):
+                "missing_evidence", "missing_features", "invalid_probability", "invalid_features"):
         row.setdefault(key, 0)
     row["fixtures"] += 1
     if not isinstance(evidence, dict) or not evidence:
@@ -410,6 +410,8 @@ def record_team_score_evidence_coverage(coverage, side, evidence, probability, f
         and math.isfinite(value) for value in features
     ):
         row["valid_features"] += 1
+    elif not isinstance(evidence, dict) or not evidence:
+        row["missing_features"] += 1
     else:
         row["invalid_features"] += 1
 
