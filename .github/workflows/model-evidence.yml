@@ -6,6 +6,8 @@ on:
       - "scripts/backtest.py"
       - "scripts/model_approval.py"
       - "scripts/probability_engine.py"
+      - "scripts/market_feature_challengers.py"
+      - "scripts/btts_empirical_bayes.py"
       - "data/history.json"
       - ".github/workflows/model-evidence.yml"
   workflow_dispatch:
@@ -49,6 +51,26 @@ jobs:
           assert challenger.get("status"), "Home scoring challenger has no status."
           assert challenger.get("outerHoldoutUsedForSelection") is False, (
               "Challenger selection must not use the untouched outer holdout."
+          )
+
+          eb = backtest.get("bttsEmpiricalBayesDiagnosticChallenger")
+          assert isinstance(eb, dict), "Missing empirical-Bayes BTTS diagnostic challenger."
+          assert eb.get("outerHoldoutUsedForSelection") is False
+          assert eb.get("activationAllowed") is False
+
+          for key in ("bttsFeatureDiagnosticChallenger", "straightWinFeatureDiagnosticChallenger"):
+              feature_challenger = backtest.get(key)
+              assert isinstance(feature_challenger, dict), f"Missing {key} in regenerated backtest."
+              assert feature_challenger.get("outerHoldoutUsedForSelection") is False, (
+                  f"{key} must not use the untouched outer holdout for selection."
+              )
+              assert feature_challenger.get("activationAllowed") is False, (
+                  f"{key} must remain diagnostic-only."
+              )
+
+          coverage = approval.get("leagueCoverage", {})
+          assert coverage.get("status") != "NOT_SUPPLIED", (
+              "Registered league coverage audit must be included in approval evidence."
           )
 
           canonical = json.dumps(

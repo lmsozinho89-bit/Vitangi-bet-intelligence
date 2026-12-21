@@ -14,10 +14,20 @@ try:
     from .probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from .market_activation import MODEL_VERSION
     from .home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
+    from .market_feature_challengers import (
+        BTTS_KEYS, STRAIGHT_KEYS, extract_btts_features, extract_straight_features,
+        evaluate_market_challenger,
+    )
+    from .btts_empirical_bayes import evaluate_btts_empirical_bayes
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
     from home_scoring_ml import extract_home_scoring_features, evaluate_home_scoring_feature_challenger
+    from market_feature_challengers import (
+        BTTS_KEYS, STRAIGHT_KEYS, extract_btts_features, extract_straight_features,
+        evaluate_market_challenger,
+    )
+    from btts_empirical_bayes import evaluate_btts_empirical_bayes
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -1998,6 +2008,8 @@ def evaluate(history):
     home_scoring_feature_dated_samples = []
     btts_diagnostic_dated_samples = []
     straight_win_diagnostic_dated_samples = defaultdict(list)
+    btts_feature_dated_samples = []
+    straight_win_feature_dated_samples = []
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -2048,6 +2060,25 @@ def evaluate(history):
         )
         if btts_comparison is not None:
             btts_diagnostic_dated_samples.append(btts_comparison)
+        btts_features = extract_btts_features(prediction)
+        production_btts = prediction_markets.get("btts")
+        if btts_features is not None and isinstance(production_btts, dict):
+            btts_probability = production_btts.get("probability")
+            if _valid_probability(btts_probability):
+                btts_feature_dated_samples.append((
+                    when, btts_features, float(btts_probability),
+                    int(actual["homeGoals"] > 0 and actual["awayGoals"] > 0),
+                ))
+
+        straight_features = extract_straight_features(prediction)
+        if straight_features is not None:
+            straight_vector, straight_side = straight_features
+            straight_probability = (prediction_markets.get("straight_win") or {}).get("probability")
+            if _valid_probability(straight_probability):
+                straight_win_feature_dated_samples.append((
+                    when, straight_vector, float(straight_probability),
+                    _straight_win_outcome(actual, straight_side),
+                ))
 
         production_straight = prediction_markets.get("straight_win")
         if isinstance(production_straight, dict):
@@ -2313,6 +2344,16 @@ def evaluate(history):
         "minimumObservationsForManualReview": MIN_OBSERVATIONS_FOR_REVIEW,
         "markets": report,
         "bttsDiagnosticChallenger": _btts_diagnostic_challenger(btts_diagnostic_dated_samples),
+        "bttsFeatureDiagnosticChallenger": evaluate_market_challenger(
+            btts_feature_dated_samples, BTTS_KEYS, threshold=THRESHOLDS["btts"]
+        ),
+        "bttsEmpiricalBayesDiagnosticChallenger": evaluate_btts_empirical_bayes(
+            btts_feature_dated_samples, threshold=THRESHOLDS["btts"]
+        ),
+        "straightWinFeatureDiagnosticChallenger": evaluate_market_challenger(
+            straight_win_feature_dated_samples, STRAIGHT_KEYS,
+            threshold=THRESHOLDS["straight_win"],
+        ),
         "straightWinDiagnosticChallengers": _straight_win_diagnostic_challengers(
             straight_win_diagnostic_dated_samples
         ),
@@ -2374,7 +2415,13 @@ def main():
         from .model_approval import build_approval_report
     except ImportError:
         from model_approval import build_approval_report
-    approval_report = build_approval_report(result)
+    coverage_path = Path("data/league_coverage.json")
+    if not coverage_path.exists():
+        raise SystemExit(
+            "data/league_coverage.json is missing; registered league coverage cannot be verified."
+        )
+    coverage_audit = json.loads(coverage_path.read_text(encoding="utf-8"))
+    approval_report = build_approval_report(result, coverage_audit=coverage_audit)
     Path("data/model_approval.json").write_text(
         json.dumps(approval_report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
