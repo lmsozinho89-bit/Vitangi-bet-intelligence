@@ -64,11 +64,18 @@ def _metrics(rows, reference_rate=None):
     bins = [ordered[i*n//10:(i+1)*n//10] for i in range(10)]
     bins = [b for b in bins if b]
     gaps = [abs(sum(p for p,_ in b)/len(b)-sum(y for _,y in b)/len(b)) for b in bins]
+    baseline_brier = (
+        sum((reference_rate - y) ** 2 for _, y in rows) / n
+        if reference_rate is not None else None
+    )
+    brier_skill = (
+        round(1 - brier / baseline_brier, 6)
+        if baseline_brier is not None and baseline_brier > 0 else None
+    )
     return {"observations": n, "brierScore": round(brier,6), "logLoss": round(loss,6),
             "equalFrequencyExpectedCalibrationError": round(sum(g*len(b) for g,b in zip(gaps,bins))/n,6),
             "equalFrequencyMaximumCalibrationGap": round(max(gaps),6),
-            "brierSkillVsTrainingBaseRate": (round(1-brier/(reference_rate*(1-reference_rate)),6)
-                if reference_rate not in (None,0,1) else None)}
+            "brierSkillVsTrainingBaseRate": brier_skill}
 
 
 def compare_isotonic_calibration(dated_rows, threshold=0.70, outer_holdout_rows=None,
