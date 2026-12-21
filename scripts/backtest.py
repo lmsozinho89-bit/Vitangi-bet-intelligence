@@ -1488,6 +1488,11 @@ def _straight_win_diagnostic_challengers(rows_by_candidate, minimum_training=100
             date, bh, ba, ch, ca, hg, ag = row
             if date is None or any(not _valid_probability(x) for x in (bh, ba, ch, ca)):
                 continue
+            # Straight Win has three mutually exclusive outcomes: home win,
+            # draw, away win. Home/away probabilities must therefore leave
+            # non-negative probability mass for the draw.
+            if float(bh) + float(ba) > 1.0 + 1e-9 or float(ch) + float(ca) > 1.0 + 1e-9:
+                continue
             if any(isinstance(x, bool) or not isinstance(x, int) or x < 0 for x in (hg, ag)):
                 continue
             side = "HOME" if ch >= ca else "AWAY"
