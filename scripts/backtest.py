@@ -394,6 +394,131 @@ def _apply_platt_scaler(rows, scaler):
 
 
 
+
+def _fit_beta_calibrator(rows, minimum_observations=100, ridge=0.05, iterations=1600):
+    """Fit identity-centred beta calibration on training predictions only."""
+    if len(rows) < minimum_observations:
+        return None
+    if not math.isfinite(ridge) or ridge <= 0:
+        return None
+    xs = []
+    ys = []
+    for probability, outcome in rows:
+        if (not isinstance(probability, (int, float)) or isinstance(probability, bool)
+                or not math.isfinite(probability) or not 0 <= probability <= 1
+                or outcome not in (0, 1) or isinstance(outcome, bool)):
+            return None
+        p = max(1e-6, min(1 - 1e-6, float(probability)))
+        xs.append((math.log(p), -math.log1p(-p)))
+        ys.append(int(outcome))
+    # Identity is a=1, b=1, intercept=0. Ridge shrinks toward identity.
+    a, b, intercept = 1.0, 1.0, 0.0
+    for _ in range(iterations):
+        gradients = [0.0, 0.0, 0.0]
+        for (x1, x2), y in zip(xs, ys):
+            z = max(-35.0, min(35.0, a * x1 + b * x2 + intercept))
+            probability = 1.0 / (1.0 + math.exp(-z))
+            error = probability - y
+            gradients[0] += error * x1
+            gradients[1] += error * x2
+            gradients[2] += error
+        gradients[0] = gradients[0] / len(rows) + ridge * (a - 1.0)
+        gradients[1] = gradients[1] / len(rows) + ridge * (b - 1.0)
+        gradients[2] = gradients[2] / len(rows) + ridge * intercept
+        rate = 0.03
+        a = max(0.0, min(10.0, a - rate * gradients[0]))
+        b = max(0.0, min(10.0, b - rate * gradients[1]))
+        intercept = max(-5.0, min(5.0, intercept - rate * gradients[2]))
+    if not all(math.isfinite(value) for value in (a, b, intercept)):
+        return None
+    return {"a": a, "b": b, "intercept": intercept, "ridge": ridge}
+
+
+def _apply_beta_calibrator(rows, calibrator):
+    """Apply beta calibration without refitting or using evaluation outcomes."""
+    if not isinstance(calibrator, dict):
+        return list(rows)
+    result = []
+    for probability, outcome in rows:
+        p = max(1e-6, min(1 - 1e-6, float(probability)))
+        z = calibrator["a"] * math.log(p) - calibrator["b"] * math.log1p(-p) + calibrator["intercept"]
+        z = max(-35.0, min(35.0, z))
+        result.append((1.0 / (1.0 + math.exp(-z)), outcome))
+    return result
+
+
+def _compare_beta_calibration(dated_training_rows, threshold=0.70,
+                              minimum_training=100, minimum_validation=30,
+                              minimum_threshold_observations=30):
+    """Diagnostic beta-calibration challenger with chronological inner folds only."""
+    ordered = sorted(dated_training_rows, key=lambda row: row[0])
+    dates = sorted({_calendar_date(row[0]) for row in ordered})
+    fold_specs = ((0.50, 0.70), (0.70, 0.85), (0.85, 1.00))
+    folds = []
+    for fit_fraction, end_fraction in fold_specs:
+        if len(dates) < 8:
+            break
+        start = max(1, min(len(dates) - 1, int(len(dates) * fit_fraction)))
+        end = min(len(dates), max(start + 1, int(len(dates) * end_fraction)))
+        fit_rows = [(p, y) for day, p, y in ordered if _calendar_date(day) < dates[start]]
+        validation = [(p, y) for day, p, y in ordered
+                      if dates[start] <= _calendar_date(day) < (dates[end] if end < len(dates) else dates[-1] + timedelta(days=1))]
+        if len(fit_rows) < minimum_training or len(validation) < minimum_validation:
+            continue
+        calibrator = _fit_beta_calibrator(fit_rows, minimum_observations=minimum_training)
+        if calibrator is None:
+            continue
+        candidate = _apply_beta_calibrator(validation, calibrator)
+        candidate_full = _calibration_diagnostics(candidate)
+        baseline_full = _calibration_diagnostics(validation)
+        candidate_picks = [row for row in candidate if row[0] >= threshold]
+        baseline_picks = [row for row in validation if row[0] >= threshold]
+        candidate_threshold = _calibration_diagnostics(candidate_picks)
+        baseline_threshold = _calibration_diagnostics(baseline_picks)
+        folds.append({
+            "trainingObservations": len(fit_rows),
+            "validationObservations": len(validation),
+            "candidate": candidate_full,
+            "baseline": baseline_full,
+            "candidateThreshold": candidate_threshold,
+            "baselineThreshold": baseline_threshold,
+            "calibrator": calibrator,
+        })
+    qualified = [fold for fold in folds
+                 if fold["candidateThreshold"]["observations"] >= minimum_threshold_observations]
+    positive_brier = sum(
+        fold["candidate"]["brierScore"] < fold["baseline"]["brierScore"] for fold in folds
+    )
+    positive_log_loss = sum(
+        fold["candidate"]["logLoss"] < fold["baseline"]["logLoss"] for fold in folds
+    )
+    threshold_calibrated = sum(
+        fold["candidateThreshold"]["equalFrequencyExpectedCalibrationError"] is not None
+        and fold["candidateThreshold"]["equalFrequencyExpectedCalibrationError"] <= 0.05
+        and fold["candidateThreshold"]["equalFrequencyMaximumCalibrationError"] <= 0.10
+        for fold in qualified
+    )
+    eligible = (
+        len(folds) >= 2 and len(qualified) >= 2
+        and positive_brier >= 2 and positive_log_loss >= 2
+        and threshold_calibrated >= 2
+    )
+    return {
+        "model": "beta_calibration_identity_centred_v1",
+        "status": "CANDIDATE_SELECTED_INNER_FOLDS" if eligible else "NO_ROBUST_BETA_CALIBRATION_CANDIDATE",
+        "threshold": threshold,
+        "foldCount": len(folds),
+        "qualifiedThresholdFoldCount": len(qualified),
+        "positiveBrierFolds": positive_brier,
+        "positiveLogLossFolds": positive_log_loss,
+        "thresholdCalibrationPassingFolds": threshold_calibrated,
+        "folds": folds,
+        "outerHoldoutUsedForSelection": False,
+        "diagnosticOnly": True,
+        "activationAllowed": False,
+    }
+
+
 def _binary_log_loss(rows):
     """Return mean binary log loss with clipping for numerical stability."""
     if not rows:
@@ -1753,6 +1878,9 @@ def evaluate(history):
             # Team-to-Score challengers use each side own outcome stream.
             diagnostics["calibrationChallenger"] = _compare_calibration_strengths(
                 dated_training_rows
+            )
+            diagnostics["betaCalibrationChallenger"] = _compare_beta_calibration(
+                dated_training_rows, threshold=_threshold_for_market(market)
             )
             if market == "home_team_to_score":
                 diagnostics["modelChallenger"] = _compare_home_scoring_challengers(
