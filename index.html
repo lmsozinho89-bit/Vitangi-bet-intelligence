@@ -242,7 +242,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.70,straight_win:0.70,btts:0.70};
- const selected=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
+ const selected=window.VitangiMarketAllocation.allocateMarkets(futurePredictions,config,thresholds);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
