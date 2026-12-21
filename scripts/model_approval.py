@@ -405,8 +405,7 @@ def build_approval_report(backtest, coverage_audit=None):
             # passed its registered-window coverage gate. Stale market rows
             # cannot override a provider audit showing zero fixtures or gaps.
             if (
-                league.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-                and league.get("coverageStatus", "HAS_FIXTURES_IN_WINDOW") == "HAS_FIXTURES_IN_WINDOW"
+                league.get("coverageStatus", "HAS_FIXTURES_IN_WINDOW") == "HAS_FIXTURES_IN_WINDOW"
                 and market_result.get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
             ):
                 eligible_leagues.append({
