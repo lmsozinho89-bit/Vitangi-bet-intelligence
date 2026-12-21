@@ -1089,6 +1089,21 @@ class BacktestTests(unittest.TestCase):
         from scripts.backtest import _beta_threshold_calibration_passes
 
         self.assertTrue(_beta_threshold_calibration_passes({
+            "brierSkillScore": 0.012,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "brierSkillScore": 0.0,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
+            "brierSkillScore": -0.01,
+            "equalFrequencyExpectedCalibrationError": 0.04,
+            "equalFrequencyMaximumCalibrationError": 0.09,
+        }))
+        self.assertFalse(_beta_threshold_calibration_passes({
             "equalFrequencyExpectedCalibrationError": 0.04,
             "equalFrequencyMaximumCalibrationError": 0.09,
         }))
