@@ -42,16 +42,19 @@ class IsotonicCalibrationTests(unittest.TestCase):
         from scripts.isotonic_calibration import _metrics
 
         rows = [(0.8, 1), (0.8, 0), (0.8, 0), (0.8, 0)]
-        metrics = _metrics(rows, reference_rate=0.5)
+        # Use a non-0.5 training-only reference so this distinguishes the
+        # proper observed-outcome Brier denominator from the old p*(1-p) shortcut.
+        training_rate = 0.25
+        metrics = _metrics(rows, reference_rate=training_rate)
         candidate_brier = sum((p - y) ** 2 for p, y in rows) / len(rows)
-        baseline_brier = sum((0.5 - y) ** 2 for _, y in rows) / len(rows)
+        baseline_brier = sum((training_rate - y) ** 2 for _, y in rows) / len(rows)
         self.assertAlmostEqual(
             metrics["brierSkillVsTrainingBaseRate"],
             round(1 - candidate_brier / baseline_brier, 6),
         )
         self.assertNotEqual(
             metrics["brierSkillVsTrainingBaseRate"],
-            round(1 - candidate_brier / (0.5 * 0.5), 6),
+            round(1 - candidate_brier / (training_rate * (1 - training_rate)), 6),
         )
 
     def test_invalid_training_probability_fails_closed(self):
