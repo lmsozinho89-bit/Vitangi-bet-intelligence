@@ -17,7 +17,7 @@ try:
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
-    from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS
+    from home_scoring_ml import extract_home_scoring_features, extract_away_scoring_features, evaluate_home_scoring_feature_challenger, AWAY_MODEL_ID, AWAY_FEATURE_KEYS, new_team_score_evidence_coverage, record_team_score_evidence_coverage
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
