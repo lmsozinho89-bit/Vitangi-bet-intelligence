@@ -1842,6 +1842,19 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
             loss = _binary_log_loss(pairs)
             base_loss = _binary_log_loss(baseline)
             picks = [(p,y) for p,y in pairs if p >= threshold]
+            paired = [
+                (base_p, candidate_p, outcome)
+                for (base_p, outcome), (candidate_p, _) in zip(baseline, pairs)
+                if base_p >= threshold or candidate_p >= threshold
+            ]
+            paired_base_brier = (
+                sum((base_p-outcome)**2 for base_p,_,outcome in paired) / len(paired)
+                if paired else None
+            )
+            paired_candidate_brier = (
+                sum((candidate_p-outcome)**2 for _,candidate_p,outcome in paired) / len(paired)
+                if paired else None
+            )
             candidate_results[candidate_id] = {
                 "observations": len(pairs),
                 "brierScore": round(brier, 6),
@@ -1851,6 +1864,11 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
                 "thresholdSelections": len(picks),
                 "thresholdBrierScore": round(sum((p-y)**2 for p,y in picks)/len(picks), 6) if picks else None,
                 "thresholdHitRate": round(sum(y for _,y in picks)/len(picks), 6) if picks else None,
+                "pairedThresholdObservations": len(paired),
+                "pairedThresholdBrierImprovement": (
+                    round(paired_base_brier-paired_candidate_brier, 6)
+                    if paired else None
+                ),
             }
         folds.append({"validationObservations":len(validation),"candidates":candidate_results})
     robustness = {}
@@ -1858,11 +1876,21 @@ def _evaluate_over15_model_challengers(dated_rows, outer_cutoff, threshold=0.80,
         results = [fold["candidates"][candidate_id] for fold in folds if candidate_id in fold["candidates"]]
         positive_brier = sum(row["brierImprovement"] > 0 for row in results)
         positive_log_loss = sum(row["logLossImprovement"] > 0 for row in results)
+        positive_threshold = sum(
+            row["pairedThresholdBrierImprovement"] is not None
+            and row["pairedThresholdBrierImprovement"] > 0
+            and row["pairedThresholdObservations"] >= 30
+            for row in results
+        )
         robustness[candidate_id] = {
             "evaluatedFolds":len(results),
             "positiveBrierFolds":positive_brier,
             "positiveLogLossFolds":positive_log_loss,
-            "eligibleOnInnerFolds":len(results) >= 2 and positive_brier >= 2 and positive_log_loss >= 2,
+            "positivePairedThresholdBrierFolds":positive_threshold,
+            "eligibleOnInnerFolds":(
+                len(results) == 3 and positive_brier >= 2
+                and positive_log_loss >= 2 and positive_threshold >= 2
+            ),
         }
     eligible = [key for key,value in robustness.items() if value["eligibleOnInnerFolds"]]
     selected = min(
