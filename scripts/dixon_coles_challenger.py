@@ -103,13 +103,20 @@ def scoreline_probabilities(home_lambda, away_lambda, rho):
         raise ValueError("Scoreline inputs must be finite numbers.")
     if home_lambda <= 0 or away_lambda <= 0 or not -0.15 <= rho <= 0.15:
         raise ValueError("Scoreline inputs are outside the supported range.")
+    # Dixon-Coles tau factors must remain positive for all four corrected
+    # low-score cells. League-fitted rho can be too large for an individual
+    # fixture with unusually high lambdas, so constrain only the applied value.
+    lower_rho = max(-0.15, -(1.0 - EPSILON) / home_lambda,
+                    -(1.0 - EPSILON) / away_lambda)
+    upper_rho = min(0.15, (1.0 - EPSILON) / (home_lambda * away_lambda))
+    applied_rho = min(upper_rho, max(lower_rho, rho))
     maximum = max(12, int(max(home_lambda, away_lambda) + 10 * math.sqrt(max(home_lambda, away_lambda)) + 8))
     cells = []
     total = 0.0
     for hg in range(maximum + 1):
         ph = _poisson_pmf(hg, home_lambda)
         for ag in range(maximum + 1):
-            value = ph * _poisson_pmf(ag, away_lambda) * _tau(hg, ag, home_lambda, away_lambda, rho)
+            value = ph * _poisson_pmf(ag, away_lambda) * _tau(hg, ag, home_lambda, away_lambda, applied_rho)
             if value < 0:
                 raise ValueError("Dixon-Coles correction produced negative score mass.")
             cells.append((hg, ag, value))
@@ -128,7 +135,7 @@ def scoreline_probabilities(home_lambda, away_lambda, rho):
         else:
             away += p
     return {"btts": btts, "homeWin": home, "draw": draw, "awayWin": away,
-            "sum": home + draw + away}
+            "sum": home + draw + away, "rhoApplied": applied_rho}
 
 
 def evaluate_scoreline_challenger(rows, threshold=0.70, minimum=100):
