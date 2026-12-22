@@ -41,6 +41,8 @@
       ? "Approval report permits controlled review only"
       : "Independent model approval is blocked");
 
+    const pill = byId("vbi-live-pill");
+    if (pill) pill.textContent = healthy ? "Sportmonks healthy" : "Feed blocked";
     const panel = byId("vbi-live-summary");
     if (panel) {
       const stamp = Number.isFinite(freshAt)
@@ -68,6 +70,8 @@
     setText("vbi-stat-upcoming-note", "Check data refresh");
     setText("vbi-stat-analysed-note", "No unverified estimate shown");
     setText("vbi-stat-gate-note", "Approval cannot be confirmed");
+    const pill = byId("vbi-live-pill");
+    if (pill) pill.textContent = "Data unavailable";
     const panel = byId("vbi-live-summary");
     if (panel) {
       panel.innerHTML = "<strong>Dashboard data unavailable — NO BET</strong><span>VITANGI could not verify all required live data and approval files. Refresh after the provider workflow succeeds.</span>";
