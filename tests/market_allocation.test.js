@@ -41,7 +41,7 @@ test("uses the highest-probability side for Team to Score", () => {
   })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "team_score");
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.87);
 });
 
@@ -51,7 +51,7 @@ test("does not replace the strongest probability with a weaker validated side", 
     away_team_to_score: { ...market(0.80, 0.70), decision: "QUALIFIED", modelValidated: true },
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Alpha to score");
+  assert.equal(rows[0].selection, "Alpha to score at least one goal");
   assert.equal(rows[0].probability, 0.88);
   assert.equal(rows[0].modelValidated, false);
 });
@@ -172,7 +172,7 @@ test("ignores malformed market containers and array-valued market records", () =
   ], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "team_score");
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
 });
 
 test("handles a non-array prediction or configuration input safely", () => {
@@ -205,7 +205,7 @@ test("rejects malformed Team to Score side and keeps the valid opposing side", (
     away_team_to_score: market(0.76, 0.70),
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.76);
 });
 
@@ -231,7 +231,7 @@ test("a malformed higher-probability Team to Score side cannot hide a valid oppo
     away_team_to_score: market(0.76, 0.70),
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.76);
 });
 
