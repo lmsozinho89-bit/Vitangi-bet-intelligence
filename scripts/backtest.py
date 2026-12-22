@@ -19,6 +19,7 @@ try:
         evaluate_market_challenger,
     )
     from .btts_empirical_bayes import evaluate_btts_empirical_bayes
+    from .dixon_coles_challenger import fit_league_rho, scoreline_probabilities, evaluate_scoreline_challenger
 except ImportError:
     from probability_engine import FINISHED_STATUSES, THRESHOLDS, estimate_fixture, valid_result
     from market_activation import MODEL_VERSION
@@ -28,6 +29,7 @@ except ImportError:
         evaluate_market_challenger,
     )
     from btts_empirical_bayes import evaluate_btts_empirical_bayes
+    from dixon_coles_challenger import fit_league_rho, scoreline_probabilities, evaluate_scoreline_challenger
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
@@ -2010,6 +2012,8 @@ def evaluate(history):
     straight_win_diagnostic_dated_samples = defaultdict(list)
     btts_feature_dated_samples = []
     straight_win_feature_dated_samples = []
+    dixon_coles_btts_rows = []
+    dixon_coles_straight_rows = []
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -2045,6 +2049,42 @@ def evaluate(history):
                 ))
         prediction_markets = dict(prediction.get("markets", {}))
         prediction_markets["team_to_score"] = _best_team_score_entry(prediction_markets)
+
+        # Independent low-score-dependence challenger. rho is fitted from the
+        # fixture's prior league history only; this path is diagnostic-only.
+        expected_goals = prediction.get("expectedGoals") or {}
+        home_lambda, away_lambda = expected_goals.get("home"), expected_goals.get("away")
+        if (isinstance(home_lambda, (int, float)) and not isinstance(home_lambda, bool)
+                and math.isfinite(home_lambda) and 0 < home_lambda <= 5
+                and isinstance(away_lambda, (int, float)) and not isinstance(away_lambda, bool)
+                and math.isfinite(away_lambda) and 0 < away_lambda <= 5 and when is not None):
+            rho_fit = fit_league_rho(prior, actual.get("leagueId"), actual.get("league"))
+            dc = scoreline_probabilities(float(home_lambda), float(away_lambda), rho_fit["rho"])
+            # Compare raw model probabilities on both sides; production-calibrated
+            # probabilities would otherwise give the challenger a different input scale.
+            btts_base = (prediction_markets.get("btts") or {}).get("rawProbability")
+            if _valid_probability(btts_base):
+                dixon_coles_btts_rows.append((
+                    when, dc["btts"], float(btts_base),
+                    int(actual["homeGoals"] > 0 and actual["awayGoals"] > 0),
+                ))
+            straight_base = prediction_markets.get("straight_win") or {}
+            dc_side = "HOME" if dc["homeWin"] >= dc["awayWin"] else "AWAY"
+            dc_probability = dc["homeWin"] if dc_side == "HOME" else dc["awayWin"]
+            # Compare both models on the same selected side. Comparing the
+            # challenger-selected side's outcome against the baseline's
+            # max(home, away) probability is invalid when their side choices
+            # differ: it silently scores the baseline on a different event.
+            baseline_side_probability = (
+                straight_base.get("homeWinProbability")
+                if dc_side == "HOME"
+                else straight_base.get("awayWinProbability")
+            )
+            if _valid_probability(baseline_side_probability):
+                dixon_coles_straight_rows.append((
+                    when, dc_probability, float(baseline_side_probability),
+                    _straight_win_outcome(actual, dc_side),
+                ))
         baseline_markets = dict(baseline_prediction.get("markets", {}))
         baseline_markets["team_to_score"] = _best_team_score_entry(baseline_markets)
         variant_markets = {}
@@ -2353,6 +2393,12 @@ def evaluate(history):
         "straightWinFeatureDiagnosticChallenger": evaluate_market_challenger(
             straight_win_feature_dated_samples, STRAIGHT_KEYS,
             threshold=THRESHOLDS["straight_win"],
+        ),
+        "dixonColesBttsDiagnosticChallenger": evaluate_scoreline_challenger(
+            dixon_coles_btts_rows, threshold=THRESHOLDS["btts"]
+        ),
+        "dixonColesStraightWinDiagnosticChallenger": evaluate_scoreline_challenger(
+            dixon_coles_straight_rows, threshold=THRESHOLDS["straight_win"]
         ),
         "straightWinDiagnosticChallengers": _straight_win_diagnostic_challengers(
             straight_win_diagnostic_dated_samples
