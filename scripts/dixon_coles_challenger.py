@@ -146,23 +146,56 @@ def evaluate_scoreline_challenger(rows, threshold=0.70, minimum=100):
     if len(holdout) < minimum:
         return {"status": "INSUFFICIENT_HOLDOUT", "observations": len(valid),
                 "holdoutObservations": len(holdout), "activationAllowed": False}
-    def metrics(values):
+    training = [r for r in valid if r[0] < cutoff]
+    training_rate = sum(r[3] for r in training) / len(training) if training else None
+
+    def metrics(values, reference_rate=None):
         n = len(values)
         brier = sum((p-y)**2 for p,y in values)/n
         loss = -sum(y*math.log(max(EPSILON,p))+(1-y)*math.log(max(EPSILON,1-p)) for p,y in values)/n
-        return {"observations": n, "brier": round(brier, 6), "logLoss": round(loss, 6)}
+        bins = [[] for _ in range(10)]
+        for probability, outcome in values:
+            bins[min(9, int(probability * 10))].append((probability, outcome))
+        ece = mce = 0.0
+        for bucket in bins:
+            if not bucket:
+                continue
+            mean_p = sum(p for p,_ in bucket) / len(bucket)
+            observed = sum(y for _,y in bucket) / len(bucket)
+            gap = abs(mean_p - observed)
+            ece += len(bucket) / n * gap
+            mce = max(mce, gap)
+        result = {"observations": n, "brier": round(brier, 6), "logLoss": round(loss, 6),
+                  "ece10": round(ece, 6), "mce10": round(mce, 6)}
+        if reference_rate is not None:
+            reference_brier = sum((reference_rate-y)**2 for _,y in values) / n
+            result["trainingBaseRate"] = round(reference_rate, 6)
+            result["brierSkillVsTrainingBaseRate"] = (
+                round(1 - brier / reference_brier, 6) if reference_brier > 0 else None
+            )
+        return result
+
     candidate = [(r[1], r[3]) for r in holdout]
     baseline = [(r[2], r[3]) for r in holdout]
     selected = [(r[1], r[2], r[3]) for r in holdout if r[1] >= threshold]
     improvement = (sum((b-y)**2-(p-y)**2 for p,b,y in selected)/len(selected)
                    if len(selected) >= minimum else None)
-    cm, bm = metrics(candidate), metrics(baseline)
-    passed = cm["brier"] < bm["brier"] and cm["logLoss"] < bm["logLoss"] and improvement is not None and improvement > 0
+    cm = metrics(candidate, training_rate)
+    bm = metrics(baseline, training_rate)
+    skill = cm.get("brierSkillVsTrainingBaseRate")
+    passed = (
+        cm["brier"] < bm["brier"]
+        and cm["logLoss"] < bm["logLoss"]
+        and skill is not None and skill > 0
+        and improvement is not None and improvement > 0
+    )
     return {"status": "DIAGNOSTIC_CANDIDATE_SURVIVED_OUTER" if passed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
             "method": "prior-only league Dixon-Coles low-score dependence correction",
-            "observations": len(valid), "outerHoldoutObservations": len(holdout),
+            "observations": len(valid), "trainingObservations": len(training),
+            "outerHoldoutObservations": len(holdout),
             "outerHoldoutCutoff": cutoff.isoformat() if hasattr(cutoff, "isoformat") else str(cutoff),
             "candidate": cm, "baseline": bm, "threshold": threshold,
             "thresholdObservations": len(selected),
+            "minimumThresholdObservations": minimum,
             "thresholdBrierImprovement": round(improvement, 6) if improvement is not None else None,
             "outerHoldoutUsedForSelection": False, "activationAllowed": False}
