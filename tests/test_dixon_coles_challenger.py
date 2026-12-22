@@ -37,6 +37,10 @@ class DixonColesChallengerTests(unittest.TestCase):
         self.assertFalse(result["outerHoldoutUsedForSelection"])
         self.assertFalse(result["activationAllowed"])
         self.assertEqual(result["outerHoldoutObservations"], 40)
+        self.assertIn("brierSkillVsTrainingBaseRate", result["candidate"])
+        self.assertIn("ece10", result["candidate"])
+        self.assertIn("mce10", result["candidate"])
+        self.assertEqual(result["trainingObservations"], 160)
 
 
 if __name__ == "__main__":
