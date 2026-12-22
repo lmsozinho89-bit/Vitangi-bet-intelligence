@@ -41,35 +41,59 @@ def _tau(home_goals, away_goals, home_lambda, away_lambda, rho):
 
 
 def fit_league_rho(history, league_id=None, league_name=None):
-    """Estimate rho from a league's prior scorelines; return zero if underpowered."""
-    rows = [r for r in history if _valid(r) and (
-        (league_id is not None and r.get("leagueId") == league_id)
-        or (league_id is None and league_name and r.get("league") == league_name)
-    )]
-    if len(rows) < MIN_LEAGUE_MATCHES:
-        return {"rho": 0.0, "observations": len(rows), "status": "INSUFFICIENT_LEAGUE_SAMPLE"}
-    home_mean = sum(r["homeGoals"] for r in rows) / len(rows)
-    away_mean = sum(r["awayGoals"] for r in rows) / len(rows)
-    best = (float("-inf"), 0.0)
+    """Estimate rho from prior league scorelines using sufficient statistics.
+
+    The low-score correction depends on four scoreline counts and the two
+    league goal means. Aggregate once, then evaluate the rho grid without
+    rescanning every historical match for every candidate.
+    """
+    league_key = str(league_id) if league_id is not None else None
+    rows = [
+        r for r in history if _valid(r) and (
+            (league_key is not None and str(r.get("leagueId")) == league_key)
+            or (league_key is None and league_name and r.get("league") == league_name)
+        )
+    ]
+    observations = len(rows)
+    if observations < MIN_LEAGUE_MATCHES:
+        return {"rho": 0.0, "observations": observations, "status": "INSUFFICIENT_LEAGUE_SAMPLE"}
+
+    home_total = sum(r["homeGoals"] for r in rows)
+    away_total = sum(r["awayGoals"] for r in rows)
+    home_mean = home_total / observations
+    away_mean = away_total / observations
+    if home_mean <= 0 or away_mean <= 0:
+        return {"rho": 0.0, "observations": observations, "status": "INVALID_LEAGUE_GOAL_MEAN"}
+
+    low_score_counts = {
+        (0, 0): 0,
+        (0, 1): 0,
+        (1, 0): 0,
+        (1, 1): 0,
+    }
+    for row in rows:
+        score = (row["homeGoals"], row["awayGoals"])
+        if score in low_score_counts:
+            low_score_counts[score] += 1
+
+    best_likelihood, best_rho = float("-inf"), 0.0
     for rho in RHO_GRID:
-        likelihood = 0.0
-        valid = True
-        for row in rows:
-            hg, ag = row["homeGoals"], row["awayGoals"]
-            tau = _tau(hg, ag, home_mean, away_mean, rho)
-            if tau <= 0:
-                valid = False
-                break
-            likelihood += (
-                -home_mean - away_mean
-                + hg * math.log(max(home_mean, EPSILON))
-                + ag * math.log(max(away_mean, EPSILON))
-                - math.lgamma(hg + 1) - math.lgamma(ag + 1)
-                + math.log(tau)
-            )
-        if valid and likelihood > best[0]:
-            best = (likelihood, rho)
-    return {"rho": best[1], "observations": len(rows), "status": "FITTED"}
+        tau00 = 1.0 - home_mean * away_mean * rho
+        tau01 = 1.0 + home_mean * rho
+        tau10 = 1.0 + away_mean * rho
+        tau11 = 1.0 - rho
+        taus = (tau00, tau01, tau10, tau11)
+        if any(tau <= 0 for tau in taus):
+            continue
+        likelihood = (
+            low_score_counts[(0, 0)] * math.log(tau00)
+            + low_score_counts[(0, 1)] * math.log(tau01)
+            + low_score_counts[(1, 0)] * math.log(tau10)
+            + low_score_counts[(1, 1)] * math.log(tau11)
+        )
+        if likelihood > best_likelihood:
+            best_likelihood, best_rho = likelihood, rho
+    return {"rho": best_rho, "observations": observations, "status": "FITTED"}
 
 
 def scoreline_probabilities(home_lambda, away_lambda, rho):
