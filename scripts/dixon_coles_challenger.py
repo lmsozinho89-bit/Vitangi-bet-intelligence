@@ -194,6 +194,9 @@ def evaluate_scoreline_challenger(rows, threshold=0.70, minimum=100):
         cm["brier"] < bm["brier"]
         and cm["logLoss"] < bm["logLoss"]
         and skill is not None and skill > 0
+        # A challenger must not buy a lower aggregate loss with worse
+        # probability calibration on the same unseen holdout.
+        and cm["ece10"] <= bm["ece10"]
         and improvement is not None and improvement > 0
     )
     return {"status": "DIAGNOSTIC_CANDIDATE_SURVIVED_OUTER" if passed else "CANDIDATE_NOT_CONFIRMED_ON_OUTER_HOLDOUT",
