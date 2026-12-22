@@ -26,6 +26,9 @@ class DixonColesChallengerTests(unittest.TestCase):
         self.assertEqual(result["status"], "FITTED")
         self.assertEqual(result["observations"], 100)
         self.assertEqual(fit_league_rho(rows[:20], league_id=7)["rho"], 0.0)
+        string_id_result = fit_league_rho(rows, league_id="7")
+        self.assertEqual(string_id_result["observations"], 100)
+        self.assertEqual(string_id_result["status"], "FITTED")
 
     def test_holdout_gate_is_diagnostic_only(self):
         start = date(2025, 1, 1)
