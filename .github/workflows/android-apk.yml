@@ -103,7 +103,7 @@ jobs:
                   continue
               if "google()" not in source:
                   continue
-              path.write_text(source.replace("google()", "google()\\n        " + mirror))
+              path.write_text(source.replace("google()", "google()\n        " + mirror))
               changed += 1
           if changed == 0:
               raise SystemExit("Could not add Maven Central mirror to generated Android Gradle repositories")
