@@ -2054,12 +2054,15 @@ def evaluate(history):
         # fixture's prior league history only; this path is diagnostic-only.
         expected_goals = prediction.get("expectedGoals") or {}
         home_lambda, away_lambda = expected_goals.get("home"), expected_goals.get("away")
-        if (_valid_probability(home_lambda / 5 if isinstance(home_lambda, (int, float)) else None)
-                and _valid_probability(away_lambda / 5 if isinstance(away_lambda, (int, float)) else None)
-                and home_lambda > 0 and away_lambda > 0 and when is not None):
+        if (isinstance(home_lambda, (int, float)) and not isinstance(home_lambda, bool)
+                and math.isfinite(home_lambda) and 0 < home_lambda <= 5
+                and isinstance(away_lambda, (int, float)) and not isinstance(away_lambda, bool)
+                and math.isfinite(away_lambda) and 0 < away_lambda <= 5 and when is not None):
             rho_fit = fit_league_rho(prior, actual.get("leagueId"), actual.get("league"))
             dc = scoreline_probabilities(float(home_lambda), float(away_lambda), rho_fit["rho"])
-            btts_base = (prediction_markets.get("btts") or {}).get("probability")
+            # Compare raw model probabilities on both sides; production-calibrated
+            # probabilities would otherwise give the challenger a different input scale.
+            btts_base = (prediction_markets.get("btts") or {}).get("rawProbability")
             if _valid_probability(btts_base):
                 dixon_coles_btts_rows.append((
                     when, dc["btts"], float(btts_base),
@@ -2068,9 +2071,10 @@ def evaluate(history):
             straight_base = prediction_markets.get("straight_win") or {}
             dc_side = "HOME" if dc["homeWin"] >= dc["awayWin"] else "AWAY"
             dc_probability = max(dc["homeWin"], dc["awayWin"])
-            if _valid_probability(straight_base.get("probability")):
+            straight_baseline_raw = straight_base.get("rawProbability")
+            if _valid_probability(straight_baseline_raw):
                 dixon_coles_straight_rows.append((
-                    when, dc_probability, float(straight_base["probability"]),
+                    when, dc_probability, float(straight_baseline_raw),
                     _straight_win_outcome(actual, dc_side),
                 ))
         baseline_markets = dict(baseline_prediction.get("markets", {}))
