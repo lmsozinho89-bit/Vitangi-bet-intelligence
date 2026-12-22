@@ -74,17 +74,29 @@ table{color:var(--ink)}th{border-bottom:1px solid #34503a}td{border-bottom:1px s
 .rule{background:#142219;border:1px solid #294332}.rule strong{color:var(--green)}.rule span{color:#a8b9ac}
 footer{color:#84988a}
 @media(hover:hover){.stat,.section,.market{transition:border-color .18s ease,transform .18s ease}.stat:hover,.section:hover{border-color:#5e8c4c}.market:hover{border-color:var(--gold);transform:translateY(-2px)}}
+
+/* Functional live summary driven by current provider and approval JSON. */
+.vbi-live-card{border-color:#5a7139;background:linear-gradient(135deg,#172318,#0b130e)}
+.vbi-live-summary{display:grid;gap:8px;padding:15px;border:1px solid #38513a;border-radius:10px;background:#080f0a;color:#eaf4e9;font-size:13px;line-height:1.55}
+.vbi-live-summary strong{color:#a7ff4f;font-size:15px}
+.vbi-live-summary span{color:#b8c9ba}
+.vbi-live-summary[data-feed-state="blocked"]{border-color:#87514a;background:#1b100f}
+.vbi-live-summary[data-feed-state="blocked"] strong{color:#ff9a86}
+.vbi-market-status{font-size:12px!important;color:#e6d28a!important}
+.stat strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.vbi-live-summary{padding:12px}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
 <div class="topline"><div><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div><div class="install-tools"><button id="install-app" type="button">Install VITANGI</button><span id="install-help" role="status" aria-live="polite"></span></div></div>
 <div class="notice"><strong>Live data connection:</strong> VITANGI is connected to Sportmonks Football API. Experimental match probabilities are available for research and comparison. They are not approved betting tips; all bet decisions remain NO BET until independent validation passes. Bookmaker odds are not currently supplied.</div>
+<section class="section vbi-live-card"><div class="sectionhead"><h2>Live System Pulse</h2><span class="pill" id="vbi-live-pill">Checking provider</span></div><div id="vbi-live-summary" class="vbi-live-summary" aria-live="polite"><strong>Checking Sportmonks and model approval files…</strong><span>Dashboard counts appear only after current data and approval reports are verified.</span></div></section>
 <section class="stats" aria-label="VBI strategy overview">
-<div class="stat"><small>Daily Safe Tips target</small><strong>4–5 Odds</strong><em>Mixed markets · target only, never forced</em></div>
-<div class="stat"><small>Market thresholds</small><strong>70%+</strong><em>Market-specific thresholds apply</em></div>
-<div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
-<div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
+<div class="stat"><small>Fixtures today · SAST</small><strong id="vbi-stat-today">—</strong><em id="vbi-stat-today-note">Checking verified feed…</em></div>
+<div class="stat"><small>Upcoming fixtures</small><strong id="vbi-stat-upcoming">—</strong><em id="vbi-stat-upcoming-note">Checking current schedule…</em></div>
+<div class="stat"><small>Matches analysed</small><strong id="vbi-stat-analysed">—</strong><em id="vbi-stat-analysed-note">Experimental estimates only</em></div>
+<div class="stat"><small>Model decision gate</small><strong id="vbi-stat-gate">NO BET</strong><em id="vbi-stat-gate-note">Approval evidence required</em></div>
 </section>
 <section class="section">
 <div class="sectionhead"><h2>Coverage &amp; Model Audit</h2><span class="pill" id="audit-status">Loading audit</span></div>
@@ -306,5 +318,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }).catch(()=>{installHelp.textContent='Offline installation is unavailable until the app is opened online.';});
  });
 }</script>
+<script src="./scripts/dashboard_live_summary.js"></script>
 </body>
 </html>
