@@ -2070,11 +2070,19 @@ def evaluate(history):
                 ))
             straight_base = prediction_markets.get("straight_win") or {}
             dc_side = "HOME" if dc["homeWin"] >= dc["awayWin"] else "AWAY"
-            dc_probability = max(dc["homeWin"], dc["awayWin"])
-            straight_baseline_raw = straight_base.get("rawProbability")
-            if _valid_probability(straight_baseline_raw):
+            dc_probability = dc["homeWin"] if dc_side == "HOME" else dc["awayWin"]
+            # Compare both models on the same selected side. Comparing the
+            # challenger-selected side's outcome against the baseline's
+            # max(home, away) probability is invalid when their side choices
+            # differ: it silently scores the baseline on a different event.
+            baseline_side_probability = (
+                straight_base.get("homeWinProbability")
+                if dc_side == "HOME"
+                else straight_base.get("awayWinProbability")
+            )
+            if _valid_probability(baseline_side_probability):
                 dixon_coles_straight_rows.append((
-                    when, dc_probability, float(straight_baseline_raw),
+                    when, dc_probability, float(baseline_side_probability),
                     _straight_win_outcome(actual, dc_side),
                 ))
         baseline_markets = dict(baseline_prediction.get("markets", {}))
