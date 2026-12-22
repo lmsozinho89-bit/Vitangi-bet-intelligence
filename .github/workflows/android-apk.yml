@@ -86,6 +86,30 @@ jobs:
       - name: Synchronize local dashboard into Android project
         run: npx cap sync android
 
+      - name: Add resilient Maven Central mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          files = [Path("android/build.gradle"), Path("android/settings.gradle")]
+          mirror = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }"
+          changed = 0
+          for path in files:
+              if not path.exists():
+                  continue
+              source = path.read_text()
+              if mirror in source:
+                  continue
+              if "google()" not in source:
+                  continue
+              path.write_text(source.replace("google()", "google()\\n        " + mirror))
+              changed += 1
+          if changed == 0:
+              raise SystemExit("Could not add Maven Central mirror to generated Android Gradle repositories")
+          print(f"Added Maven Central mirror to {changed} Gradle configuration file(s).")
+          PY
+
       - name: Build installable debug APK
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace assembleDebug
