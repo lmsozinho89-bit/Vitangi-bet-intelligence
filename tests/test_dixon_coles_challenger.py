@@ -13,6 +13,9 @@ class DixonColesChallengerTests(unittest.TestCase):
         self.assertTrue(0 <= result["homeWin"] <= 1)
         self.assertTrue(0 <= result["draw"] <= 1)
         self.assertTrue(0 <= result["awayWin"] <= 1)
+        high_lambda = scoreline_probabilities(5.0, 5.0, 0.15)
+        self.assertTrue(0 <= high_lambda["rhoApplied"] <= 0.15)
+        self.assertAlmostEqual(high_lambda["sum"], 1.0, places=10)
 
     def test_independence_is_recovered_at_zero_rho(self):
         result = scoreline_probabilities(1.4, 1.1, 0.0)
