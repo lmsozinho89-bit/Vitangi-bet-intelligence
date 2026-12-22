@@ -97,6 +97,19 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           file "$APK"
+          unzip -t "$APK"
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          apk = Path("android/app/build/outputs/apk/debug/app-debug.apk")
+          with ZipFile(apk) as archive:
+              names = set(archive.namelist())
+              required = {"AndroidManifest.xml", "classes.dex"}
+              missing = required - names
+              if missing:
+                  raise SystemExit(f"APK missing required entries: {sorted(missing)}")
+          print(f"APK integrity verified: {apk.stat().st_size} bytes")
+          PY
           ls -lh "$APK"
 
       - name: Upload Android APK
