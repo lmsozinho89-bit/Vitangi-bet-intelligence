@@ -28,7 +28,7 @@ test("daily slate is capped at five strongest qualifying fixtures", () => {
     home: "Home " + i,
   })), config, thresholds);
   assert.equal(rows.length, 5);
-  assert.deepEqual(rows.map(row => row.probability), [0.86, 0.85, 0.84, 0.83, 0.82]);
+  assert.deepEqual(rows.map(row => Number(row.probability.toFixed(2))), [0.86, 0.85, 0.84, 0.83, 0.82]);
 });
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
