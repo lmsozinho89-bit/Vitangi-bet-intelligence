@@ -6,7 +6,7 @@ const APP_FILES = [
   "./icon.svg",
   "./pwa-icons/icon-192.png",
   "./pwa-icons/icon-512.png",
-  "./scripts/market_allocation.js"
+  "./scripts/market_allocation.js",\n  "./styles/launch_screen.css",\n  "./scripts/launch_screen.js"
 ];
 
 self.addEventListener("install", event => {
