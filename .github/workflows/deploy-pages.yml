@@ -53,6 +53,7 @@ jobs:
           cp -R data _site/data
           cp -R scripts _site/scripts
           cp -R pwa-icons _site/pwa-icons
+          cp -R assets _site/assets
           test -s _site/index.html
           test -s _site/manifest.webmanifest
           test -s _site/data/fixtures.json
@@ -60,6 +61,7 @@ jobs:
           test -s _site/scripts/market_allocation.js
           test -s _site/pwa-icons/icon-192.png
           test -s _site/pwa-icons/icon-512.png
+          test -s _site/assets/vitangi-hero.svg
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
