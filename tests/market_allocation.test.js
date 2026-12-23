@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
@@ -19,6 +19,16 @@ const fixture = (id, markets) => ({
 
 test("limit is exactly one strongest market per fixture", () => {
   assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
+});
+
+test("daily slate is capped at five strongest qualifying fixtures", () => {
+  assert.equal(MAX_DAILY_FIXTURES, 5);
+  const rows = allocateMarkets(Array.from({ length: 7 }, (_, i) => ({
+    ...fixture(2000 + i, { over_1_5: market(0.80 + i * 0.01, 0.80) }),
+    home: "Home " + i,
+  })), config, thresholds);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(rows.map(row => row.probability), [0.86, 0.85, 0.84, 0.83, 0.82]);
 });
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
