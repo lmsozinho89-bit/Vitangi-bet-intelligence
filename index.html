@@ -225,6 +225,10 @@ fetch('./data/fixtures.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
  const rawPredictions=Array.isArray(data.predictions)?data.predictions:[];
+ // The published five-fixture limit is a DAILY SAST slate, not a rolling
+ // five-fixture cap across several future dates. Keep tomorrow's fixtures out.
+ const saDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'});
+ const todaySast=saDay.format(new Date());
  // Reject duplicate fixture records before either the research table or market
  // allocation. Provider fixture IDs are authoritative; legacy rows use a
  // stable kickoff/team/competition identity.
@@ -233,6 +237,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const predictions=rawPredictions.filter((p,index)=>{
   const kickoff=Number(p.timestamp);
   if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
+  if(saDay.format(new Date(kickoff*1000))!==todaySast)return false;
   const providerId=p.fixtureId??p.fixture_id??p.id;
   const identity=[p.date,p.leagueId??p.league,p.home,p.away]
    .map(v=>String(v??'').trim().toLowerCase());
