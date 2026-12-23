@@ -8,6 +8,7 @@ on:
       - "icon.svg"
       - "data/**"
       - "scripts/**"
+      - "styles/**"
       - "assets/**"
       - "pwa-icons/**"
       - "package.json"
@@ -70,7 +71,7 @@ jobs:
           rm -rf web-build
           mkdir -p web-build
           cp index.html manifest.webmanifest sw.js icon.svg web-build/
-          cp -R data scripts pwa-icons assets web-build/
+          cp -R data scripts styles pwa-icons assets web-build/
           test -s web-build/index.html
           test -s web-build/manifest.webmanifest
           test -s web-build/data/fixtures.json
@@ -78,6 +79,8 @@ jobs:
           test -s web-build/data/model_approval.json
           test -s web-build/data/refresh_status.json
           test -s web-build/scripts/market_allocation.js
+          test -s web-build/scripts/launch_screen.js
+          test -s web-build/styles/launch_screen.css
           test -s web-build/assets/vitangi-hero.svg
           test -s web-build/pwa-icons/icon-192.png
           test -s web-build/pwa-icons/icon-512.png
@@ -131,10 +134,20 @@ jobs:
           apk = Path("android/app/build/outputs/apk/debug/app-debug.apk")
           with ZipFile(apk) as archive:
               names = set(archive.namelist())
-              required = {"AndroidManifest.xml", "classes.dex"}
+              required = {
+                  "AndroidManifest.xml", "classes.dex",
+                  "assets/public/index.html",
+                  "assets/public/scripts/launch_screen.js",
+                  "assets/public/styles/launch_screen.css",
+                  "assets/public/assets/vitangi-hero.svg",
+              }
               missing = required - names
               if missing:
                   raise SystemExit(f"APK missing required entries: {sorted(missing)}")
+              html = archive.read("assets/public/index.html").decode("utf-8")
+              for reference in ('./styles/launch_screen.css', './scripts/launch_screen.js'):
+                  if reference not in html:
+                      raise SystemExit(f"App shell does not reference required launch asset: {reference}")
           print(f"APK integrity verified: {apk.stat().st_size} bytes")
           PY
           ls -lh "$APK"
