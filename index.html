@@ -131,7 +131,7 @@ footer{color:#84988a}
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
 <script src="./scripts/market_allocation.js"></script>
-<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg',weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const fixtureHost=document.getElementById('fixtures');
 const statusHost=document.getElementById('feed-status');
 const predictionHost=document.getElementById('predictions');
@@ -227,8 +227,13 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const rawPredictions=Array.isArray(data.predictions)?data.predictions:[];
  // The published five-fixture limit is a DAILY SAST slate, not a rolling
  // five-fixture cap across several future dates. Keep tomorrow's fixtures out.
- const saDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'});
- const todaySast=saDay.format(new Date());
+ const saDay=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'});
+ function sastDateKey(value){
+  const parts=saDay.formatToParts(value);
+  const part=type=>parts.find(item=>item.type===type)?.value||'';
+  return part('year')+'-'+part('month')+'-'+part('day');
+ }
+ const todaySast=sastDateKey(new Date());
  // Reject duplicate fixture records before either the research table or market
  // allocation. Provider fixture IDs are authoritative; legacy rows use a
  // stable kickoff/team/competition identity.
@@ -237,7 +242,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const predictions=rawPredictions.filter((p,index)=>{
   const kickoff=Number(p.timestamp);
   if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
-  if(saDay.format(new Date(kickoff*1000))!==todaySast)return false;
+  if(sastDateKey(new Date(kickoff*1000))!==todaySast)return false;
   const providerId=p.fixtureId??p.fixture_id??p.id;
   const identity=[p.date,p.leagueId??p.league,p.home,p.away]
    .map(v=>String(v??'').trim().toLowerCase());
