@@ -13,6 +13,7 @@ on:
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
+      - ".github/workflows/deploy-pages.yml"
   push:
     branches: [main]
     paths:
