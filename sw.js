@@ -8,7 +8,8 @@ const APP_FILES = [
   "./pwa-icons/icon-512.png",
   "./scripts/market_allocation.js",
   "./styles/launch_screen.css",
-  "./scripts/launch_screen.js"
+  "./scripts/launch_screen.js",
+  "./assets/vitangi-hero.svg"
 ];
 
 self.addEventListener("install", event => {
