@@ -76,8 +76,9 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20,
 
     A women's, U21, or amateur league must not inherit a scoring prior dominated
     by unrelated men's competitions. When a type is known, only other leagues
-    with the same explicit type contribute to the prior. Missing type evidence
-    therefore disables cross-competition shrinkage rather than mixing groups.
+    with the same explicit type contribute. When the target type is unknown,
+    only legacy rows with no type metadata may contribute; classified rows are
+    never silently pooled into an unknown competition.
     """
     def belongs(row):
         if league_id is not None:
@@ -93,7 +94,11 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20,
     comparison = [
         row for row in valid_rows
         if not belongs(row)
-        and (competition_type is None or row.get("type") == competition_type)
+        and (
+            row.get("type") == competition_type
+            if competition_type is not None
+            else row.get("type") in (None, "")
+        )
     ]
     prior_n = len(comparison)
     weight = min(1.0, prior_n / max(1, prior_matches)) if prior_n else 0.0
@@ -134,7 +139,7 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20,
         "baselineMethod": (
             "competition rates shrunk toward leave-one-league-out same-type rates"
             if competition_type is not None
-            else "competition rates shrunk toward leave-one-league-out global rates"
+            else "competition rates shrunk toward leave-one-league-out legacy untyped rates"
         ),
         "status": "AVAILABLE",
     }
