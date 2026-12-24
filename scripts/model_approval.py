@@ -9,6 +9,11 @@ import json
 import math
 from pathlib import Path
 
+try:
+    from .probability_engine import THRESHOLDS
+except ImportError:
+    from probability_engine import THRESHOLDS
+
 REQUIRED_MARKETS = (
     "over_1_5",
     "over_2_5",
@@ -61,13 +66,22 @@ def _valid_metric(value):
     """Accept finite probability/calibration metrics in their valid range."""
     return _number(value) and 0 <= value <= 1
 
-def assess_market(market_data):
-    """Assess threshold-qualified picks using only their untouched holdout."""
+def assess_market(market_data, market="over_1_5"):
+    """Assess threshold-qualified picks against calibration and the required hit-rate floor."""
     market_data = market_data if isinstance(market_data, dict) else {}
     selected = market_data.get("thresholdSelectionHoldout")
     selected = selected if isinstance(selected, dict) else {}
     calibrated = selected.get("calibrated")
     calibrated = calibrated if isinstance(calibrated, dict) else {}
+    required_probability = THRESHOLDS.get(market)
+    confidence_interval = calibrated.get("observedSuccessRateCI95")
+    valid_confidence_interval = (
+        isinstance(confidence_interval, (list, tuple))
+        and len(confidence_interval) == 2
+        and _valid_metric(confidence_interval[0])
+        and _valid_metric(confidence_interval[1])
+        and confidence_interval[0] <= confidence_interval[1]
+    )
     checks = {
         "training_sample": _valid_count(
             selected.get("trainingObservations"),
@@ -78,6 +92,13 @@ def assess_market(market_data):
             REQUIREMENTS["minimum_holdout_selections"],
         ),
         "calibrated_holdout_available": bool(calibrated),
+        # A point estimate above the requested probability is not enough:
+        # the untouched holdout 95% Wilson lower bound must also clear it.
+        "hit_rate_confidence_floor": (
+            required_probability is not None
+            and valid_confidence_interval
+            and confidence_interval[0] >= required_probability
+        ),
         "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
         and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
         "calibration_gap": _valid_metric(calibrated.get("absoluteCalibrationGap"))
@@ -106,6 +127,10 @@ def assess_market(market_data):
         "trainingSelections": selected.get("trainingObservations", 0),
         "holdoutSelections": selected.get("observations", 0),
         "calibratedHoldout": calibrated or None,
+        "requiredProbability": required_probability,
+        "holdoutHitRateLowerBound95": (
+            confidence_interval[0] if valid_confidence_interval else None
+        ),
     }
 
 
@@ -127,7 +152,7 @@ def assess_team_to_score_sides(market_data):
         selected = selected if isinstance(selected, dict) else {}
         sides[side] = assess_market({
             "thresholdSelectionHoldout": selected
-        })
+        }, market=side)
     eligible_sides = [
         side for side, result in sides.items()
         if result["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
@@ -199,7 +224,7 @@ def assess_league(league_data):
         holdout = holdout if isinstance(holdout, dict) else {}
         assessments[market] = assess_market({
             "thresholdSelectionHoldout": holdout.get("thresholdSelectionHoldout")
-        })
+        }, market=market)
     team_to_score_sides = assess_team_to_score_sides(market_data)
     assessments["team_to_score"] = _team_to_score_market_assessment(team_to_score_sides)
     # Build this league's market-level view after the side-aware override.
@@ -247,7 +272,7 @@ def build_approval_report(backtest):
     market_data = recent.get("markets", {})
     market_data = market_data if isinstance(market_data, dict) else {}
     assessments = {
-        market: assess_market(market_data.get(market))
+        market: assess_market(market_data.get(market), market=market)
         for market in REQUIRED_MARKETS
     }
     team_to_score_sides = assess_team_to_score_sides(market_data)
