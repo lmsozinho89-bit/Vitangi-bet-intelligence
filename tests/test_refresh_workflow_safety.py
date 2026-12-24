@@ -58,6 +58,18 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         )
         self.assertIn("data/predictions.json", workflow)
 
+    def test_missing_sportmonks_secret_writes_error_status_before_failing(self):
+        workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
+        guard = workflow.index("Verify Sportmonks secret is available")
+        persist = workflow.index('"status": "ERROR"', guard)
+        failure = workflow.index("exit 2", persist)
+        always = workflow.index("Persist provider status even when refresh is blocked")
+        self.assertLess(guard, persist)
+        self.assertLess(persist, failure)
+        self.assertLess(failure, always)
+        self.assertIn("lastSuccessfulRefresh", workflow[persist:failure])
+        self.assertIn("Missing SPORTMONKS_API_TOKEN", workflow[persist:failure])
+
     def test_workflow_persists_provider_status_even_after_refresh_failure(self):
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
         self.assertIn("if: always()", workflow)
