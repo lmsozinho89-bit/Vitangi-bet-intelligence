@@ -193,7 +193,57 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def _team_goal_observations(history, team, venue=None, team_id=None):
+    """Return chronological team goal observations with source timestamps."""
+    rows = []
+    for match in history:
+        if not valid_result(match):
+            continue
+        is_home = (match.get("homeId") == team_id if team_id is not None and match.get("homeId") is not None else match["home"] == team)
+        is_away = (match.get("awayId") == team_id if team_id is not None and match.get("awayId") is not None else match["away"] == team)
+        if is_home and venue in (None, "home"):
+            rows.append((match["homeGoals"], match["awayGoals"], _recency_key(match)))
+        elif is_away and venue in (None, "away"):
+            rows.append((match["awayGoals"], match["homeGoals"], _recency_key(match)))
+    return sorted(rows, key=lambda item: item[2])
+
+
+def _recency_weighted_average(observations, prior_mean, prior_matches=4, reference_timestamp=None, half_life_days=120):
+    """Shrink recency-weighted goal rates toward a league prior."""
+    if not observations:
+        return float(prior_mean)
+    half_life_seconds = max(1.0, float(half_life_days) * 86400.0)
+    weighted_total = 0.0
+    weight_total = 0.0
+    for value, _opponent, timestamp in observations:
+        if reference_timestamp is None or timestamp == float("-inf") or reference_timestamp == float("-inf"):
+            weight = 1.0
+        else:
+            age_seconds = max(0.0, float(reference_timestamp) - float(timestamp))
+            weight = 0.5 ** (age_seconds / half_life_seconds)
+        weighted_total += float(value) * weight
+        weight_total += weight
+    prior_weight = max(0.0, float(prior_matches))
+    return (weighted_total + prior_weight * float(prior_mean)) / (weight_total + prior_weight)
+
+
+def _recency_weighted_binary_rate(observations, predicate, prior_rate=0.5, prior_weight=2.0, reference_timestamp=None, half_life_days=120):
+    """Estimate a binary rate with exponential time decay and explicit prior."""
+    half_life_seconds = max(1.0, float(half_life_days) * 86400.0)
+    successes = 0.0
+    weight_total = 0.0
+    for goals_for, goals_against, timestamp in observations:
+        if reference_timestamp is None or timestamp == float("-inf") or reference_timestamp == float("-inf"):
+            weight = 1.0
+        else:
+            age_seconds = max(0.0, float(reference_timestamp) - float(timestamp))
+            weight = 0.5 ** (age_seconds / half_life_seconds)
+        successes += weight * bool(predicate(goals_for, goals_against))
+        weight_total += weight
+    prior = max(0.0, float(prior_weight))
+    return (successes + prior * float(prior_rate)) / (weight_total + prior) if weight_total + prior else float(prior_rate)
+
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_recency_weighting=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -253,6 +303,15 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     away_defence = _shrunk_average(away_defence_sample, league_home_avg)
     away_attack = _shrunk_average(away_attack_sample, league_away_avg)
     home_defence = _shrunk_average(home_defence_sample, league_away_avg)
+    recency_samples = {}
+    if use_recency_weighting:
+        home_rows = (_team_goal_observations(history, home, "home", home_id) or _team_goal_observations(history, home, None, home_id))[-VENUE_WINDOW:]
+        away_rows = (_team_goal_observations(history, away, "away", away_id) or _team_goal_observations(history, away, None, away_id))[-VENUE_WINDOW:]
+        home_attack = _recency_weighted_average(home_rows, league_home_avg, reference_timestamp=fixture_time)
+        away_defence = _recency_weighted_average(away_rows, league_home_avg, reference_timestamp=fixture_time)
+        away_attack = _recency_weighted_average(away_rows, league_away_avg, reference_timestamp=fixture_time)
+        home_defence = _recency_weighted_average(home_rows, league_away_avg, reference_timestamp=fixture_time)
+        recency_samples = {"home": len(home_rows), "away": len(away_rows), "halfLifeDays": 120}
 
     home_lambda = max(0.05, min(5.0, home_attack * away_defence / league_home_avg))
     away_lambda = max(0.05, min(5.0, away_attack * home_defence / league_away_avg))
@@ -316,6 +375,12 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
     team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
+    if use_recency_weighting:
+        home_btts_rows = _team_goal_observations(history, home, None, home_id)[-FORM_WINDOW:]
+        away_btts_rows = _team_goal_observations(history, away, None, away_id)[-FORM_WINDOW:]
+        home_btts_rate = _recency_weighted_binary_rate(home_btts_rows, lambda gf, ga: gf > 0 and ga > 0, prior_rate=prior_btts, reference_timestamp=fixture_time)
+        away_btts_rate = _recency_weighted_binary_rate(away_btts_rows, lambda gf, ga: gf > 0 and ga > 0, prior_rate=prior_btts, reference_timestamp=fixture_time)
+        team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
     if use_btts_team_form and use_market_priors:
         # Modest effective sample weight for each side's recent BTTS frequency.
         btts_weight = float(form_evidence)
@@ -470,6 +535,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
+            "recencyWeightingApplied": bool(use_recency_weighting),
+            "recencyHalfLifeDays": 120 if use_recency_weighting else None,
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
@@ -485,6 +552,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "homeVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in home_scoring_sample]), 4) if home_scoring_sample else None,
             "awayVenueScoringRate": round(mean([1 if x[0] > 0 else 0 for x in away_scoring_sample]), 4) if away_scoring_sample else None,
             "priorMatches": 4,
+            "recencyWeightedSamples": recency_samples,
         },
         "form": {
             "home": team_profile(history, home, home_id, window=8),
