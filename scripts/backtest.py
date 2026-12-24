@@ -261,7 +261,7 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
     if not rows:
         return {
             "observations": 0, "brierScore": None, "meanPredictedProbability": None,
-            "observedSuccessRate": None, "absoluteCalibrationGap": None,
+            "observedSuccessRate": None, "observedSuccessRateCI95": None, "absoluteCalibrationGap": None,
             "expectedCalibrationError": None, "maximumCalibrationError": None,
             "equalFrequencyExpectedCalibrationError": None,
             "equalFrequencyMaximumCalibrationError": None, "equalFrequencyCalibrationBins": [],
@@ -293,6 +293,7 @@ def _calibration_diagnostics(rows, reference_rate=None, bins=10):
         "brierScore": round(brier, 4),
         "meanPredictedProbability": round(mean_predicted, 4),
         "observedSuccessRate": round(observed, 4),
+        "observedSuccessRateCI95": _wilson_interval(sum(outcomes_), count),
         "absoluteCalibrationGap": round(abs(mean_predicted - observed), 4),
         "expectedCalibrationError": round(ece, 4),
         "maximumCalibrationError": round(mce, 4),
