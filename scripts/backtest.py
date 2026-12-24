@@ -1021,6 +1021,8 @@ def evaluate(history):
         league_metadata[league_key] = {
             "leagueId": fixture.get("leagueId"),
             "league": fixture.get("league") or "Unknown",
+            "country": fixture.get("country") or "Unknown",
+            "competitionType": fixture.get("type") or "unknown",
         }
         league_samples[league_key]
     dated_samples = defaultdict(list)
@@ -1122,7 +1124,12 @@ def evaluate(history):
                     )
             league_samples[league_key][market].append(pair)
             league_dated_samples[league_key][market].append((when, probability, result))
-            league_metadata[league_key] = {"leagueId": actual.get("leagueId"), "league": actual.get("league") or "Unknown"}
+            league_metadata[league_key] = {
+                "leagueId": actual.get("leagueId"),
+                "league": actual.get("league") or "Unknown",
+                "country": actual.get("country") or "Unknown",
+                "competitionType": actual.get("type") or "unknown",
+            }
             if probability >= minimum:
                 league_threshold_samples[league_key][market].append(pair)
                 league_dated_threshold_samples[league_key][market].append((when, probability, result))
@@ -1252,6 +1259,8 @@ def evaluate(history):
         league_entry = {
             "leagueId": metadata["leagueId"],
             "league": metadata["league"],
+            "country": metadata.get("country", "Unknown"),
+            "competitionType": metadata.get("competitionType", "unknown"),
             "markets": {},
             "modelVariantComparison": {},
         }
