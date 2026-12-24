@@ -10,7 +10,7 @@ const config = [
   { key: "straight_win", label: p => p.selection + " to win" },
   { key: "btts", label: () => "BTTS" },
 ];
-const thresholds = { over_1_5: 0.80, team_score: 0.70, straight_win: 0.70, btts: 0.70 };
+const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
 const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
 const fixture = (id, markets) => ({
   fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
@@ -167,7 +167,7 @@ test("ignores malformed market containers and array-valued market records", () =
     fixture(903, {
       over_1_5: [{ probability: 0.99, minimum: 0.80 }],
       home_team_to_score: "0.99",
-      away_team_to_score: market(0.75, 0.70),
+      away_team_to_score: market(0.82, 0.70),
     }),
   ], config, thresholds);
   assert.equal(rows.length, 1);
@@ -202,11 +202,11 @@ test("rejects malformed probabilities without coercing strings or booleans", () 
 test("rejects malformed Team to Score side and keeps the valid opposing side", () => {
   const rows = allocateMarkets([fixture(992, {
     home_team_to_score: market("0.99", 0.70),
-    away_team_to_score: market(0.76, 0.70),
+    away_team_to_score: market(0.82, 0.70),
   })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].selection, "Beta to score");
-  assert.equal(rows[0].probability, 0.76);
+  assert.equal(rows[0].probability, 0.82);
 });
 
 test("rejects malformed market thresholds rather than coercing them", () => {
