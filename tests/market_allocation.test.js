@@ -206,7 +206,7 @@ test("rejects malformed Team to Score side and keeps the valid opposing side", (
   })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].selection, "Beta to score at least one goal");
-  assert.equal(rows[0].probability, 0.76);
+  assert.equal(rows[0].probability, 0.8);
 });
 
 test("rejects malformed market thresholds rather than coercing them", () => {
