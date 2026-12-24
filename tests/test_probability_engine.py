@@ -5,10 +5,10 @@ from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixtu
 
 class ProbabilityEngineTests(unittest.TestCase):
     def test_user_agreed_market_thresholds_are_consistent(self):
-        self.assertEqual(THRESHOLDS['btts'], 0.70)
-        self.assertEqual(THRESHOLDS['home_team_to_score'], 0.70)
-        self.assertEqual(THRESHOLDS['away_team_to_score'], 0.70)
-        self.assertEqual(THRESHOLDS['straight_win'], 0.70)
+        self.assertEqual(THRESHOLDS['btts'], 0.75)
+        self.assertEqual(THRESHOLDS['home_team_to_score'], 0.80)
+        self.assertEqual(THRESHOLDS['away_team_to_score'], 0.80)
+        self.assertEqual(THRESHOLDS['straight_win'], 0.75)
 
     def setUp(self):
         self.history = []
@@ -57,10 +57,10 @@ class ProbabilityEngineTests(unittest.TestCase):
             1.0, places=4
         )
         self.assertEqual(result["markets"]["either_team_to_score"]["minimum"], 0.80)
-        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.70)
-        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.70)
-        self.assertEqual(result["markets"]["btts"]["minimum"], 0.70)
-        self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.70)
+        self.assertEqual(result["markets"]["home_team_to_score"]["minimum"], 0.80)
+        self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.80)
+        self.assertEqual(result["markets"]["btts"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.75)
         for market in result["markets"].values():
             self.assertFalse(market["modelValidated"])
             self.assertEqual(market["decision"], "NO BET")
