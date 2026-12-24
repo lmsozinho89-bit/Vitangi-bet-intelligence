@@ -973,6 +973,7 @@ def _deduplicate_history(rows):
 def _competition_type_calibration_report(dated_samples, holdout_cutoff):
     """Fit and report separate chronological calibrators for each competition type."""
     report = {}
+    cutoff_date = _calendar_date(holdout_cutoff) if holdout_cutoff is not None else None
     for competition_type, markets in sorted(dated_samples.items()):
         # Unknown/legacy records are not a safe calibration pool.
         if not competition_type or competition_type in {"unknown", "none", "null"}:
@@ -982,11 +983,11 @@ def _competition_type_calibration_report(dated_samples, holdout_cutoff):
             dated = markets.get(market, [])
             training = [
                 (date, probability, outcome) for date, probability, outcome in dated
-                if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
+                if cutoff_date is not None and _calendar_date(date) < cutoff_date
             ]
             holdout = [
                 (probability, outcome) for date, probability, outcome in dated
-                if holdout_cutoff is not None and _calendar_date(date) >= holdout_cutoff
+                if cutoff_date is not None and _calendar_date(date) >= cutoff_date
             ]
             training_rate = (
                 sum(outcome for _, _, outcome in training) / len(training)
@@ -1231,7 +1232,7 @@ def evaluate(history):
         # on the untouched final 20% holdout.
         dated_training_rows = [
             (date, probability, result) for date, probability, result in dated
-            if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
+            if cutoff_date is not None and _calendar_date(date) < cutoff_date
         ]
         scaler, calibration_method = _select_platt_scaler(dated_training_rows)
         if market in ("over_1_5", "home_team_to_score", "away_team_to_score"):
