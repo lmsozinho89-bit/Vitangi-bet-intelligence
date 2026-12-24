@@ -43,6 +43,16 @@ class ReleaseManifestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_manifest(json.dumps(approval).encode(), "commit-123")
 
+    def test_dashboard_and_both_release_workflows_enforce_manifest(self):
+        dashboard = Path("index.html").read_text(encoding="utf-8")
+        pages = Path(".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
+        android = Path(".github/workflows/android-apk.yml").read_text(encoding="utf-8")
+        self.assertIn("releaseIntegrityPromise", dashboard)
+        self.assertIn("crypto.subtle.digest('SHA-256'", dashboard)
+        self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
+        self.assertIn("python scripts/generate_release_manifest.py", pages)
+        self.assertIn("python scripts/generate_release_manifest.py", android)
+
 
 if __name__ == "__main__":
     unittest.main()
