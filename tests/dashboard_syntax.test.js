@@ -43,7 +43,7 @@ test("service worker shell cache is versioned and old caches are cleared", () =>
 
 test("runtime market allocation thresholds match the agreed policy", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /const thresholds=\\{over_1_5:0\\.80,team_score:0\\.80,straight_win:0\\.75,btts:0\\.75\\};/);
+  assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.80,straight_win:0\.75,btts:0\.75\};/);
 });
 
 
