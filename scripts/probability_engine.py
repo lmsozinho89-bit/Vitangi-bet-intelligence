@@ -291,7 +291,7 @@ def estimate_dixon_coles_rho(history, league_id, competition_type=None, minimum_
         "rawRho": round(best_rho, 6),
         "observations": count,
         "shrinkageWeight": round(shrinkage, 6),
-        "method": "same_league_prior_history_dixon_coles_mle_shrunk_to_zero",
+        "method": "same_league_same_type_prior_history_dixon_coles_mle_shrunk_to_zero",
         "status": "AVAILABLE",
     }
 
