@@ -34,15 +34,28 @@ class BacktestTests(unittest.TestCase):
         )
         self.assertFalse(approval["activationAllowed"])
 
-    def test_equal_frequency_calibration_uses_balanced_bins(self):
+    def test_equal_frequency_calibration_does_not_split_tied_probabilities(self):
         from scripts.backtest import _equal_frequency_calibration
 
         rows = [(0.5, index % 2) for index in range(100)]
         result = _equal_frequency_calibration(rows, bins=10)
-        self.assertEqual(len(result["bins"]), 10)
-        self.assertEqual([item["observations"] for item in result["bins"]], [10] * 10)
+        self.assertEqual(len(result["bins"]), 1)
+        self.assertEqual(result["bins"][0]["observations"], 100)
         self.assertEqual(result["expectedCalibrationError"], 0.0)
         self.assertEqual(result["maximumCalibrationError"], 0.0)
+
+    def test_equal_frequency_calibration_balances_distinct_probability_groups(self):
+        from scripts.backtest import _equal_frequency_calibration
+
+        rows = [
+            (probability / 100, outcome)
+            for probability in range(10, 100, 10)
+            for outcome in range(10)
+        ]
+        result = _equal_frequency_calibration(rows, bins=10)
+        self.assertEqual(len(result["bins"]), 9)
+        self.assertEqual(sum(item["observations"] for item in result["bins"]), 90)
+        self.assertTrue(all(item["observations"] == 10 for item in result["bins"]))
 
     def test_equal_frequency_calibration_handles_small_and_empty_samples(self):
         from scripts.backtest import _equal_frequency_calibration
