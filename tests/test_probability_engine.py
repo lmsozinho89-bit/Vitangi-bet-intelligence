@@ -369,22 +369,22 @@ class ProbabilityEngineTests(unittest.TestCase):
         for day in range(1, 6):
             history.append({
                 "status": "FT", "home": "Alpha", "away": f"Rival{day}",
-                "homeGoals": 2, "awayGoals": 0, "leagueId": 77,
+                "homeGoals": 2, "awayGoals": 0, "leagueId": 77, "type": "men",
                 "date": f"2026-01-{day:02d}T12:00:00Z",
             })
             history.append({
                 "status": "FT", "home": f"Opponent{day}", "away": "Beta",
-                "homeGoals": 1, "awayGoals": 1, "leagueId": 77,
+                "homeGoals": 1, "awayGoals": 1, "leagueId": 77, "type": "men",
                 "date": f"2026-01-{day:02d}T14:00:00Z",
             })
         history.append({
             "status": "FT", "home": "Alpha", "away": "FutureRival",
-            "homeGoals": 99, "awayGoals": 0, "leagueId": 77,
+            "homeGoals": 99, "awayGoals": 0, "leagueId": 77, "type": "men",
             "date": "2026-02-02T12:00:00Z",
         })
         result = _estimate_fixture({
             "home": "Alpha", "away": "Beta",
-            "date": "2026-02-01T12:00:00Z",
+            "date": "2026-02-01T12:00:00Z", "type": "men",
             "timestamp": float("inf"),
         }, history)
         self.assertEqual(result["status"], "ESTIMATED")
