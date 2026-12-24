@@ -1046,7 +1046,13 @@ def evaluate(history):
         ),
         "missingKickoffPredictionCount": 0,
         "undatedHistoryUsedForPredictionCount": 0,
-        "futureOrSameKickoffHistoryUsedCount": 0,
+        "chronologyEnforcement": {
+            "missingKickoffTargetPolicy": "FAIL_CLOSED_NO_MARKETS",
+            "undatedHistoryPolicy": "EXCLUDED",
+            "futureOrSameKickoffHistoryPolicy": "EXCLUDED",
+            "competitionTypePolicy": "EXACT_MATCH_REQUIRED",
+            "targetLeagueBaselinePolicy": "NO_GLOBAL_FALLBACK",
+        },
         "status": "AUDITED",
     }
     samples = defaultdict(list)
