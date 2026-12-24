@@ -185,7 +185,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             no_priors["markets"]["btts"]["probability"],
         )
 
-    def test_elo_component_is_isolated_to_straight_win_market(self):
+    def test_elo_component_is_isolated_to_match_outcome_markets(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         without_elo = estimate_fixture(
             fixture, self.history, use_market_priors=False, use_elo=False
@@ -193,7 +193,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         with_elo = estimate_fixture(
             fixture, self.history, use_market_priors=False, use_elo=True
         )
-        self.assertEqual(with_elo["eloModel"]["affectsMarkets"], ["straight_win"])
+        self.assertEqual(with_elo["eloModel"]["affectsMarkets"], ["straight_win", "home_win", "away_win", "draw", "double_chance"])
         for market in (
             "over_1_5", "over_2_5", "under_2_5", "under_3_5",
             "either_team_to_score", "home_team_to_score",
