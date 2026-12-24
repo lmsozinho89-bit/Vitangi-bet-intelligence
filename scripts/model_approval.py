@@ -11,9 +11,20 @@ from pathlib import Path
 
 REQUIRED_MARKETS = (
     "over_1_5",
+    "over_2_5",
+    "under_2_5",
+    "under_3_5",
     "under_4_5",
+    "either_team_to_score",
+    "home_team_to_score",
+    "away_team_to_score",
     "team_to_score",
     "btts",
+    "btts_no",
+    "home_win",
+    "away_win",
+    "draw",
+    "double_chance",
     "straight_win",
 )
 

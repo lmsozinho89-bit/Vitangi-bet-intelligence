@@ -6,10 +6,18 @@ from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixtu
 class ProbabilityEngineTests(unittest.TestCase):
     def test_user_agreed_market_thresholds_are_consistent(self):
         self.assertEqual(THRESHOLDS['btts'], 0.75)
+        self.assertEqual(THRESHOLDS['btts_no'], 0.75)
+        self.assertEqual(THRESHOLDS['home_win'], 0.75)
+        self.assertEqual(THRESHOLDS['away_win'], 0.75)
+        self.assertEqual(THRESHOLDS['draw'], 0.75)
+        self.assertEqual(THRESHOLDS['double_chance'], 0.80)
         self.assertEqual(THRESHOLDS['home_team_to_score'], 0.80)
         self.assertEqual(THRESHOLDS['away_team_to_score'], 0.80)
         self.assertEqual(THRESHOLDS['straight_win'], 0.75)
         self.assertEqual(THRESHOLDS['under_4_5'], 0.80)
+        self.assertEqual(THRESHOLDS['over_2_5'], 0.75)
+        self.assertEqual(THRESHOLDS['under_2_5'], 0.75)
+        self.assertEqual(THRESHOLDS['under_3_5'], 0.75)
 
     def setUp(self):
         self.history = []
@@ -63,6 +71,29 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["markets"]["away_team_to_score"]["minimum"], 0.80)
         self.assertEqual(result["markets"]["btts"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["straight_win"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["btts_no"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["home_win"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["away_win"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["draw"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["double_chance"]["minimum"], 0.80)
+        self.assertAlmostEqual(
+            result["markets"]["btts"]["probability"] + result["markets"]["btts_no"]["probability"],
+            1.0, places=4,
+        )
+        self.assertAlmostEqual(
+            result["markets"]["home_win"]["rawProbability"]
+            + result["markets"]["away_win"]["rawProbability"]
+            + result["markets"]["draw"]["rawProbability"],
+            1.0, places=4,
+        )
+        self.assertIn(
+            result["markets"]["double_chance"]["selection"],
+            {"HOME_OR_DRAW", "AWAY_OR_DRAW"},
+        )
+        self.assertGreaterEqual(
+            result["markets"]["double_chance"]["rawProbability"],
+            result["markets"]["straight_win"]["rawProbability"],
+        )
         for market in result["markets"].values():
             self.assertFalse(market["modelValidated"])
             self.assertEqual(market["decision"], "NO BET")
@@ -154,7 +185,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             no_priors["markets"]["btts"]["probability"],
         )
 
-    def test_elo_component_is_isolated_to_straight_win_market(self):
+    def test_elo_component_is_isolated_to_match_outcome_markets(self):
         fixture = {"home": "Alpha", "away": "Beta"}
         without_elo = estimate_fixture(
             fixture, self.history, use_market_priors=False, use_elo=False
@@ -162,7 +193,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         with_elo = estimate_fixture(
             fixture, self.history, use_market_priors=False, use_elo=True
         )
-        self.assertEqual(with_elo["eloModel"]["affectsMarkets"], ["straight_win"])
+        self.assertEqual(with_elo["eloModel"]["affectsMarkets"], ["straight_win", "home_win", "away_win", "draw", "double_chance"])
         for market in (
             "over_1_5", "over_2_5", "under_2_5", "under_3_5",
             "either_team_to_score", "home_team_to_score",

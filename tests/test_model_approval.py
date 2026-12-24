@@ -88,11 +88,11 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["eligibleSides"], ["home_team_to_score"])
         self.assertIn("holdout_sample", result["sides"]["away_team_to_score"]["failedChecks"])
 
-    def test_team_to_score_is_one_required_market(self):
+    def test_team_to_score_sides_are_required_independently(self):
         from scripts.model_approval import REQUIRED_MARKETS
         self.assertIn("team_to_score", REQUIRED_MARKETS)
-        self.assertNotIn("home_team_to_score", REQUIRED_MARKETS)
-        self.assertNotIn("away_team_to_score", REQUIRED_MARKETS)
+        self.assertIn("home_team_to_score", REQUIRED_MARKETS)
+        self.assertIn("away_team_to_score", REQUIRED_MARKETS)
 
     def test_market_requires_all_independent_evidence_gates(self):
         result = assess_market(passing_market())
@@ -329,7 +329,7 @@ class ModelApprovalTests(unittest.TestCase):
             report["marketReviewReadiness"]["btts"]["status"], "NOT_READY"
         )
         self.assertEqual(
-            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 3
+            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], len(REQUIRED_MARKETS) - 1
         )
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")

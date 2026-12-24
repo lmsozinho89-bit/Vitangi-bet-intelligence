@@ -20,7 +20,8 @@ except ImportError:
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
     "under_4_5", "either_team_to_score", "home_team_to_score", "away_team_to_score",
-    "team_to_score", "btts", "straight_win",
+    "team_to_score", "btts", "btts_no", "home_win", "away_win", "draw",
+    "double_chance", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
 BACKTEST_LOOKBACK_DAYS = 365
@@ -96,6 +97,13 @@ def _market_outcome(match, market, entry, actual_outcomes):
         return _straight_win_outcome(match, entry.get("selection"))
     if market == "team_to_score":
         return _team_score_outcome(match, entry.get("selection"))
+    if market == "double_chance":
+        selection = entry.get("selection")
+        if selection == "HOME_OR_DRAW":
+            return int(match["homeGoals"] >= match["awayGoals"])
+        if selection == "AWAY_OR_DRAW":
+            return int(match["awayGoals"] >= match["homeGoals"])
+        raise ValueError("Double-chance selection must include HOME_OR_DRAW or AWAY_OR_DRAW.")
     return actual_outcomes[market]
 
 
@@ -111,6 +119,10 @@ def outcomes(match):
         "home_team_to_score": int(hg >= 1),
         "away_team_to_score": int(ag >= 1),
         "btts": int(hg >= 1 and ag >= 1),
+        "btts_no": int(not (hg >= 1 and ag >= 1)),
+        "home_win": int(hg > ag),
+        "away_win": int(ag > hg),
+        "draw": int(hg == ag),
         "straight_win": int(hg > ag) if hg != ag else 0,
     }
 
