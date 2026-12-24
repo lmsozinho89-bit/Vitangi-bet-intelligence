@@ -185,7 +185,7 @@ def normalize(item):
         "id":item.get("id"), "date":item.get("starting_at"),
         "timestamp":item.get("starting_at_timestamp"), "status":raw,
         "statusLong":state.get("name"), "leagueId":league.get("id"),
-        "league":league_name, "country":country, "season":season,
+        "league":league_name, "country":country, "season":season_name,
         "type":competition_type(league_name, season_name), "home":home.get("name"), "away":away.get("name"),
         "homeId":home.get("id"), "awayId":away.get("id"),
         "homeLogo":home.get("image_path"), "awayLogo":away.get("image_path"),
