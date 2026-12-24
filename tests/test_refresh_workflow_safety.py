@@ -63,13 +63,13 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("if: always()", workflow)
         self.assertIn("git add data/refresh_status.json", workflow)
 
-    def test_development_code_pushes_do_not_trigger_provider_requests(self):
+    def test_provider_refresh_is_only_scheduled_or_manually_dispatched(self):
         workflow = Path(".github/workflows/refresh-fixtures.yml").read_text(encoding="utf-8")
-        push = workflow.split("  push:", 1)[1].split("  workflow_dispatch:", 1)[0]
-        self.assertIn(".github/workflows/refresh-fixtures.yml", push)
-        self.assertNotIn("scripts/**", push)
-        self.assertNotIn("tests/**", push)
-        self.assertIn('cron: "0 5 * * *"', workflow)
+        triggers = workflow.split("jobs:", 1)[0]
+        self.assertNotIn("\\n  push:", triggers)
+        self.assertIn("workflow_dispatch:", triggers)
+        self.assertIn('cron: "0 5 * * *"', triggers)
+        self.assertIn("code pushes must not consume quota", triggers)
 
     def test_sportmonks_refresh_requests_country_and_season_metadata(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
