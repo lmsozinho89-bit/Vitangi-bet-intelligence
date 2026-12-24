@@ -4,7 +4,7 @@ from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"):
-    return {"schemaVersion": 2, "reportProvenance": {"sourceSha256": "a".repeat(64)}, "leagueAssessments": {"82::Bundesliga": {
+    return {"schemaVersion": 2, "reportProvenance": {"sourceSha256": "a" * 64}, "leagueAssessments": {"82::Bundesliga": {
         "leagueId": 82, "markets": {"over_1_5": {"status": status}}}}}
 
 def make_activation(**overrides):
