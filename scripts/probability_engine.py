@@ -63,8 +63,9 @@ def _calibration_for_market(calibration_report, market, competition_type=None):
     type_key = str(competition_type or "unknown").strip().lower()
     type_report = (
         (calibration_report.get("recentChronologicalHoldout") or {})
-        .get("competitionTypes", {})
-        .get(type_key, {})
+        .get("competitionTypes") or {}
+    )
+    type_report = type_report.get(type_key, {})
     )
     if not isinstance(type_report, dict) or not type_report:
         return None, "COMPETITION_TYPE_CALIBRATION_MISSING"
