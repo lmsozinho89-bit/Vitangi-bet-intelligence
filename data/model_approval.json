@@ -12,6 +12,8 @@
   },
   "modelApproval": "NOT_APPROVED",
   "activationAllowed": false,
+  "modelVersion": "vbi-poisson-2026-12-24.2",
+  "modelVersionMatchesCurrent": true,
   "readiness": "NOT_READY",
   "holdoutCutoff": "2026-08-03",
   "historyFixtures": 2215,
@@ -9023,6 +9025,7 @@
     "This report is a readiness assessment, not model approval.",
     "A software test pass or high historical hit rate cannot approve the model.",
     "Never treat missing, uncalibrated or undersampled evidence as a pass.",
-    "Approval must be explicit, versioned and independently reviewed."
+    "Approval must be explicit, versioned and independently reviewed.",
+    "Backtest evidence must match the exact current model version before sign-off or activation."
   ]
 }
