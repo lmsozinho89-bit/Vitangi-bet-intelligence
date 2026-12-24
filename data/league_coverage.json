@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-23T12:56:45.833639+00:00",
+  "updatedAt": "2026-12-24T12:37:04.533472+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
@@ -13,7 +13,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "domestic"
+      "subType": "domestic",
+      "country": "Germany"
     },
     {
       "id": 271,
@@ -22,7 +23,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "domestic"
+      "subType": "domestic",
+      "country": "Denmark"
     },
     {
       "id": 1659,
@@ -31,7 +33,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "play-offs"
+      "subType": "play-offs",
+      "country": "Denmark"
     },
     {
       "id": 8,
@@ -40,7 +43,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "domestic"
+      "subType": "domestic",
+      "country": "England"
     },
     {
       "id": 501,
@@ -49,7 +53,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "domestic"
+      "subType": "domestic",
+      "country": "Scotland"
     },
     {
       "id": 513,
@@ -58,7 +63,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "play-offs"
+      "subType": "play-offs",
+      "country": "Scotland"
     }
   ],
   "leaguesWithFixtures": [
@@ -76,7 +82,8 @@
       "sportId": 1,
       "active": true,
       "type": "league",
-      "subType": "play-offs"
+      "subType": "play-offs",
+      "country": "Denmark"
     }
   ],
   "lookbackDays": 730,

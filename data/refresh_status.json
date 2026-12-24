@@ -1,8 +1,15 @@
 {
   "provider": "Sportmonks",
   "status": "HEALTHY",
-  "lastAttemptAt": "2026-12-23T12:56:45.844958+00:00",
-  "lastSuccessfulRefresh": "2026-12-23T12:56:45.833639+00:00",
-  "snapshotUpdatedAt": "2026-12-23T12:56:45.833639+00:00",
-  "detail": null
+  "lastAttemptAt": "2026-12-24T12:37:04.545987+00:00",
+  "lastSuccessfulRefresh": "2026-12-24T12:37:04.533472+00:00",
+  "snapshotUpdatedAt": "2026-12-24T12:37:04.533472+00:00",
+  "detail": null,
+  "coverageStatus": "PARTIAL",
+  "availableLeagueCount": 6,
+  "fixtureLeagueCount": 5,
+  "upcomingFixtureCount": 58,
+  "historyFixtureCount": 2215,
+  "coverageTargetMinimum": 15,
+  "coverageGap": 9
 }
