@@ -41,7 +41,7 @@ test("dashboard clearly separates experimental catalogue markets from automated 
   assert.match(html, /BTTS No · 75%\+/);
   assert.match(html, /Draw · 75%\+/);
   assert.match(html, /Double Chance · 80%\+/);
-  assert.match(html, /standalone outcome probability calculated; independent backtest and approval required/);
+  assert.match(html, /Standalone outcome probability calculated; independent backtest and approval required/);
 });
 
 test("service worker shell cache is versioned and old caches are cleared", () => {
