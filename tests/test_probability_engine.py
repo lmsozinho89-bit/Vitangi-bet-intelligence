@@ -740,5 +740,28 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["status"], "INSUFFICIENT_LEAGUE_HISTORY")
 
 
+    def test_dixon_coles_fit_fails_closed_when_fixture_kickoff_is_missing(self):
+        from scripts.probability_engine import estimate_fixture
+        from unittest.mock import patch
+
+        with patch(
+            "scripts.probability_engine.estimate_dixon_coles_rho"
+        ) as fit_rho:
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta", "leagueId": 7},
+                self.history,
+                use_dixon_coles=True,
+            )
+
+        fit_rho.assert_not_called()
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertFalse(result["scorelineCorrelationModel"]["applied"])
+        self.assertEqual(
+            result["scorelineCorrelationModel"]["status"],
+            "MISSING_FIXTURE_TIME",
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
