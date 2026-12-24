@@ -48,7 +48,8 @@ class ModelApprovalTests(unittest.TestCase):
             "home_team_to_score": {"thresholdSelectionHoldout": {
                 "trainingObservations": 285, "observations": 227,
                 "calibrated": {
-                    "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
+                    "brierSkillScore": 0.0242, "observedSuccessRateCI95": [0.81, 0.90],
+                    "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                     "equalFrequencyExpectedCalibrationError": 0.0475,
                     "equalFrequencyMaximumCalibrationError": 0.0656,
@@ -79,7 +80,8 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
             "trainingObservations": 200, "observations": 150,
             "calibrated": {
-                "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
+                "brierSkillScore": 0.02, "observedSuccessRateCI95": [0.81, 0.90],
+                "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
                 "equalFrequencyExpectedCalibrationError": 0.02,
                 "equalFrequencyMaximumCalibrationError": 0.04,
