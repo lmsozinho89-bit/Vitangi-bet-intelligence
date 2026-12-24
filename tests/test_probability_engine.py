@@ -364,6 +364,35 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual([item[0] for item in selected], [1, 2, 3])
         self.assertEqual([item[0] for item in selected[-2:]], [2, 3])
 
+    def test_non_finite_provider_timestamp_cannot_bypass_kickoff_cutoff(self):
+        history = []
+        for day in range(1, 6):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"Rival{day}",
+                "homeGoals": 2, "awayGoals": 0,
+                "date": f"2026-01-{day:02d}T12:00:00Z",
+            })
+            history.append({
+                "status": "FT", "home": f"Opponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+                "date": f"2026-01-{day:02d}T14:00:00Z",
+            })
+        history.append({
+            "status": "FT", "home": "Alpha", "away": "FutureRival",
+            "homeGoals": 99, "awayGoals": 0,
+            "date": "2026-02-02T12:00:00Z",
+        })
+        result = _estimate_fixture({
+            "home": "Alpha", "away": "Beta",
+            "date": "2026-02-01T12:00:00Z",
+            "timestamp": float("inf"),
+        }, history)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["sample"]["home_all"], 5)
+        self.assertEqual(result["sample"]["away_all"], 5)
+        self.assertEqual(result["leagueBaseline"]["matches"], 10)
+
+
     def test_estimate_fixture_excludes_results_after_kickoff(self):
         history = []
         for day in range(1, 6):
