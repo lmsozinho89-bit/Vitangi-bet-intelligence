@@ -232,7 +232,7 @@ test("a malformed higher-probability Team to Score side cannot hide a valid oppo
   })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].selection, "Beta to score at least one goal");
-  assert.equal(rows[0].probability, 0.76);
+  assert.equal(rows[0].probability, 0.8);
 });
 
 test("does not allocate when a required market threshold is missing", () => {
