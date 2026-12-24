@@ -1,6 +1,7 @@
 import unittest
 
-from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report\nfrom scripts.probability_engine import MODEL_VERSION
+from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report
+from scripts.probability_engine import MODEL_VERSION
 from scripts.backtest import _fold_robustness_summary
 
 
