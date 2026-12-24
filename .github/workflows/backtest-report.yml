@@ -36,7 +36,8 @@ jobs:
       - name: Compile model and focused backtest tests
         run: |
           python -m compileall -q scripts tests
-          python -m unittest tests.test_backtest tests.test_model_approval -v
+          python -m unittest discover -s tests -p "test_backtest.py" -v
+          python -m unittest discover -s tests -p "test_model_approval.py" -v
       - name: Rebuild chronological reports from stored history
         run: python scripts/backtest.py
       - name: Regenerate upcoming predictions using the current calibration
