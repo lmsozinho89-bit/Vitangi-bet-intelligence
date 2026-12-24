@@ -755,11 +755,11 @@ class ProbabilityEngineTests(unittest.TestCase):
             side_effect=reject_correction,
         ):
             dated_history = [
-                {**row, "date": "2026-01-01T12:00:00Z", "type": "men"}
+                {**row, "leagueId": 7, "date": "2026-01-01T12:00:00Z", "type": "men"}
                 for row in self.history
             ]
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta", "type": "men",
+                {"home": "Alpha", "away": "Beta", "leagueId": 7, "type": "men",
                  "date": "2026-02-01T12:00:00Z"},
                 dated_history,
                 use_dixon_coles=True,
