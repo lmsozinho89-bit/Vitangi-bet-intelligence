@@ -46,6 +46,9 @@ jobs:
           print("PWA manifest and 192px/512px PNG icons verified.")
           PY
 
+      - name: Generate model release manifest
+        run: python scripts/generate_release_manifest.py
+
       - name: Prepare static dashboard
         run: |
           mkdir -p _site
