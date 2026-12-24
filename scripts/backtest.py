@@ -175,21 +175,57 @@ def _summarize_threshold(rows):
 
 
 def _equal_frequency_calibration(rows, bins=10):
-    """Supplement fixed-width reliability bins with balanced equal-count bins."""
+    """Build near-equal-count reliability bins without splitting tied forecasts.
+
+    Splitting identical probabilities across bins can manufacture apparent
+    local miscalibration from input ordering. Quantile boundaries therefore
+    fall only between distinct probability values; fewer bins are returned
+    when the data do not contain enough distinct forecast values.
+    """
     if not rows:
         return {"expectedCalibrationError": None, "maximumCalibrationError": None, "bins": []}
+
     ordered = sorted(
         ((max(1e-9, min(1 - 1e-9, float(p))), int(y)) for p, y in rows),
         key=lambda item: item[0],
     )
+    groups = []
+    for probability, outcome in ordered:
+        if not groups or groups[-1][0] != probability:
+            groups.append([probability, [outcome]])
+        else:
+            groups[-1][1].append(outcome)
+
     count = len(ordered)
-    bucket_count = min(max(1, int(bins)), count)
+    bucket_count = min(max(1, int(bins)), len(groups))
     details = []
     weighted_gaps = []
+    group_start = 0
+    consumed = 0
+
     for index in range(bucket_count):
-        start = index * count // bucket_count
-        end = (index + 1) * count // bucket_count
-        bucket = ordered[start:end]
+        remaining_bins = bucket_count - index - 1
+        target = count * (index + 1) / bucket_count
+        latest_end = len(groups) - remaining_bins
+        cumulative = consumed
+        best_end = group_start + 1
+        best_distance = float("inf")
+        for end in range(group_start + 1, latest_end + 1):
+            cumulative += len(groups[end - 1][1])
+            distance = abs(cumulative - target)
+            if distance < best_distance:
+                best_distance = distance
+                best_end = end
+            if cumulative >= target:
+                break
+
+        bucket = [
+            (probability, outcome)
+            for probability, outcomes_in_group in groups[group_start:best_end]
+            for outcome in outcomes_in_group
+        ]
+        consumed += len(bucket)
+        group_start = best_end
         predicted = sum(p for p, _ in bucket) / len(bucket)
         observed = sum(y for _, y in bucket) / len(bucket)
         gap = abs(predicted - observed)
@@ -200,6 +236,7 @@ def _equal_frequency_calibration(rows, bins=10):
             "absoluteGap": round(gap, 4),
         })
         weighted_gaps.append((len(bucket) / count, gap))
+
     return {
         "expectedCalibrationError": round(sum(weight * gap for weight, gap in weighted_gaps), 4),
         "maximumCalibrationError": round(max(gap for _, gap in weighted_gaps), 4),
