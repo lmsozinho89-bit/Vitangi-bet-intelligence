@@ -70,12 +70,14 @@ def team_profile(history, team, team_id=None, venue=None, window=8):
     }
 
 
-def league_baseline(history, league_id=None, league_name=None, prior_matches=20):
-    """Estimate league rates with empirical-Bayes shrinkage toward other leagues.
+def league_baseline(history, league_id=None, league_name=None, prior_matches=20,
+                    competition_type=None):
+    """Estimate league rates with shrinkage from comparable competition types.
 
-    The comparison prior excludes the target competition, preventing its raw
-    observations from being counted twice. When no other competition exists,
-    retain the observed league rates rather than inventing a prior.
+    A women's, U21, or amateur league must not inherit a scoring prior dominated
+    by unrelated men's competitions. When a type is known, only other leagues
+    with the same explicit type contribute to the prior. Missing type evidence
+    therefore disables cross-competition shrinkage rather than mixing groups.
     """
     def belongs(row):
         if league_id is not None:
@@ -88,7 +90,11 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20)
     if not n:
         return {"matches": 0, "status": "INSUFFICIENT_DATA"}
 
-    comparison = [row for row in valid_rows if not belongs(row)]
+    comparison = [
+        row for row in valid_rows
+        if not belongs(row)
+        and (competition_type is None or row.get("type") == competition_type)
+    ]
     prior_n = len(comparison)
     weight = min(1.0, prior_n / max(1, prior_matches)) if prior_n else 0.0
 
@@ -111,9 +117,10 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20)
 
     raw = metrics(rows)
     prior = metrics(comparison) if comparison else raw
+    effective_prior = prior_matches * weight
     shrunk = {
-        key: (raw[key] * n + prior[key] * prior_matches * weight)
-             / (n + prior_matches * weight)
+        key: (raw[key] * n + prior[key] * effective_prior)
+             / (n + effective_prior)
         for key in raw
     }
     return {
@@ -121,9 +128,14 @@ def league_baseline(history, league_id=None, league_name=None, prior_matches=20)
         **{key: round(value, 3) for key, value in shrunk.items()},
         "rawRates": {key: round(value, 3) for key, value in raw.items()},
         "comparisonMatches": prior_n,
-        "priorMatches": round(prior_matches * weight, 2),
-        "shrinkageWeight": round((prior_matches * weight) / (n + prior_matches * weight), 4),
-        "baselineMethod": "competition rates shrunk toward leave-one-league-out global rates",
+        "comparisonType": competition_type,
+        "priorMatches": round(effective_prior, 2),
+        "shrinkageWeight": round(effective_prior / (n + effective_prior), 4),
+        "baselineMethod": (
+            "competition rates shrunk toward leave-one-league-out same-type rates"
+            if competition_type is not None
+            else "competition rates shrunk toward leave-one-league-out global rates"
+        ),
         "status": "AVAILABLE",
     }
 
