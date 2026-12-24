@@ -1101,6 +1101,8 @@ def evaluate(history):
                 dated_threshold_samples[market].append((when, probability, result))
             league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
             for variant_name, variant_prediction in ablation_predictions.items():
+                if variant_prediction.get("status") != "ESTIMATED":
+                    continue
                 variant_entry = variant_markets[variant_name].get(market)
                 if not variant_entry or variant_entry.get("probability") is None:
                     continue
