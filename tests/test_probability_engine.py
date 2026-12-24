@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _estimate_dixon_coles_rho
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -311,6 +311,44 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
 
+    def test_dixon_coles_candidate_excludes_post_kickoff_league_results(self):
+        history = []
+        scores = [(1, 1)] * 50 + [(0, 0)] * 10 + [(0, 1)] * 10 + [(1, 0)] * 10
+        for index, (home_goals, away_goals) in enumerate(scores):
+            home = "Alpha" if index < 5 else f"Home{index}"
+            away = "Beta" if 5 <= index < 10 else f"Away{index}"
+            history.append({
+                "id": index + 1, "leagueId": 77, "status": "FT",
+                "date": f"2026-01-{(index % 28) + 1:02d}T12:00:00Z",
+                "home": home, "away": away,
+                "homeGoals": home_goals, "awayGoals": away_goals,
+            })
+        future = [{
+            "id": 1000 + index, "leagueId": 77, "status": "FT",
+            "date": f"2026-03-{(index % 20) + 2:02d}T12:00:00Z",
+            "home": "Alpha", "away": f"Future{index}",
+            "homeGoals": 8, "awayGoals": 0,
+        } for index in range(80)]
+        fixture = {
+            "home": "Alpha", "away": "Beta", "leagueId": 77,
+            "date": "2026-03-01T12:00:00Z",
+        }
+        without_future = estimate_fixture(fixture, history, use_dixon_coles_btts=True)
+        with_future = estimate_fixture(fixture, history + future, use_dixon_coles_btts=True)
+        self.assertEqual(without_future["marketPriorModel"]["dixonColesStatus"], "ESTIMATED")
+        self.assertEqual(
+            with_future["marketPriorModel"]["dixonColesObservations"],
+            without_future["marketPriorModel"]["dixonColesObservations"],
+        )
+        self.assertEqual(
+            with_future["marketPriorModel"]["dixonColesRho"],
+            without_future["marketPriorModel"]["dixonColesRho"],
+        )
+        self.assertEqual(
+            with_future["markets"]["btts"]["rawProbability"],
+            without_future["markets"]["btts"]["rawProbability"],
+        )
+
     def test_live_probabilities_apply_version_matched_calibration_before_thresholds(self):
         calibration_report = {
             "modelVersion": MODEL_VERSION,
@@ -384,6 +422,39 @@ class ProbabilityEngineTests(unittest.TestCase):
         home_only = team_matches(self.history, "Alpha", "home")
         self.assertTrue(all(item[2] == "home" for item in home_only))
 
+
+    def test_dixon_coles_candidate_fails_closed_with_sparse_league_history(self):
+        result = _estimate_dixon_coles_rho([], 99, 1.4, 1.1)
+        self.assertEqual(result["rho"], 0.0)
+        self.assertEqual(result["observations"], 0)
+        self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
+
+    def test_dixon_coles_candidate_never_pools_without_a_league_id(self):
+        result = _estimate_dixon_coles_rho([], None, 1.4, 1.1)
+        self.assertEqual(result["rho"], 0.0)
+        self.assertEqual(result["status"], "MISSING_LEAGUE_ID")
+
+    def test_dixon_coles_candidate_estimates_low_score_dependence_from_league_only(self):
+        history = []
+        scores = [(1, 1)] * 50 + [(0, 0)] * 10 + [(0, 1)] * 10 + [(1, 0)] * 10
+        for index, (home_goals, away_goals) in enumerate(scores):
+            history.append({
+                "id": index + 1, "leagueId": 77, "status": "FT",
+                "date": f"2026-01-{(index % 28) + 1:02d}T12:00:00Z",
+                "home": f"Home{index}", "away": f"Away{index}",
+                "homeGoals": home_goals, "awayGoals": away_goals,
+            })
+        # Unrelated competition results must not influence this league's fit.
+        history.extend([{
+            "id": 1000 + index, "leagueId": 88, "status": "FT",
+            "date": f"2026-02-{(index % 28) + 1:02d}T12:00:00Z",
+            "home": f"OtherHome{index}", "away": f"OtherAway{index}",
+            "homeGoals": 5, "awayGoals": 0,
+        } for index in range(80)])
+        result = _estimate_dixon_coles_rho(history, 77, 0.625, 0.625)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["observations"], 80)
+        self.assertLess(result["rho"], 0.0)
 
     def test_team_btts_form_candidate_uses_both_teams_recent_btts_rates(self):
         fixture = {"home": "Alpha", "away": "Beta"}

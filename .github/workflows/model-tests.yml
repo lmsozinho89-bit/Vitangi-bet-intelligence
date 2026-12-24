@@ -24,7 +24,7 @@ concurrency:
 jobs:
   model-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,6 +46,19 @@ jobs:
           python -m unittest discover -s tests -p "test_probability_engine.py" -v
           python -m unittest discover -s tests -p "test_over15_calibration_challenger.py" -v
           python -m unittest discover -s tests -p "test_team_score_calibration_challenger.py" -v
+      - name: Run full chronological challenger backtest on pull requests
+        if: github.event_name == 'pull_request'
+        run: python scripts/backtest.py
+      - name: Publish full backtest diagnostics
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vbi-full-challenger-backtest
+          path: |
+            data/backtest.json
+            data/model_approval.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

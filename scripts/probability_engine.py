@@ -193,7 +193,65 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def _estimate_dixon_coles_rho(history, league_id, home_mean, away_mean, minimum_matches=60):
+    """Estimate a conservatively shrunk low-score dependence correction.
+
+    Fit only on prior results from the fixture's own competition. The
+    independent-Poisson baseline is adjusted for 0-0, 0-1, 1-0 and 1-1
+    scorelines; sparse competitions deliberately fall back to rho=0.
+    """
+    if (not isinstance(home_mean, (int, float)) or not math.isfinite(home_mean)
+            or not isinstance(away_mean, (int, float)) or not math.isfinite(away_mean)
+            or home_mean <= 0 or away_mean <= 0):
+        return {"rho": 0.0, "observations": 0, "status": "INVALID_BASELINE"}
+    # Never estimate a competition-specific dependency from a pooled,
+    # cross-league history when the fixture has no competition identifier.
+    if league_id is None:
+        return {"rho": 0.0, "observations": 0, "status": "MISSING_LEAGUE_ID"}
+    league_rows = [
+        row for row in history
+        if valid_result(row) and row.get("leagueId") == league_id
+    ]
+    league_rows = sorted(league_rows, key=_recency_key)[-200:]
+    observations = len(league_rows)
+    if observations < minimum_matches:
+        return {"rho": 0.0, "observations": observations, "status": "INSUFFICIENT_SAMPLE"}
+    counts = {
+        "00": sum(row["homeGoals"] == 0 and row["awayGoals"] == 0 for row in league_rows),
+        "01": sum(row["homeGoals"] == 0 and row["awayGoals"] == 1 for row in league_rows),
+        "10": sum(row["homeGoals"] == 1 and row["awayGoals"] == 0 for row in league_rows),
+        "11": sum(row["homeGoals"] == 1 and row["awayGoals"] == 1 for row in league_rows),
+    }
+    lower = max(-0.15, -1.0 / home_mean + 1e-6, -1.0 / away_mean + 1e-6)
+    upper = min(0.15, 1.0 / (home_mean * away_mean) - 1e-6, 1.0 - 1e-6)
+    if lower >= upper:
+        return {"rho": 0.0, "observations": observations, "status": "INVALID_CORRECTION_BOUNDS"}
+    best_rho, best_score = 0.0, float("-inf")
+    for step in range(31):
+        rho = lower + (upper - lower) * step / 30
+        factors = (
+            1 - home_mean * away_mean * rho,
+            1 + home_mean * rho,
+            1 + away_mean * rho,
+            1 - rho,
+        )
+        if any(factor <= 0 for factor in factors):
+            continue
+        score = sum(counts[key] * math.log(factor)
+                    for key, factor in zip(("00", "01", "10", "11"), factors))
+        if score > best_score:
+            best_rho, best_score = rho, score
+    # Shrink noisy league estimates toward independence. This is a challenger,
+    # not a live default, and cannot bypass market calibration/approval gates.
+    shrunk_rho = best_rho * observations / (observations + 100.0)
+    return {
+        "rho": max(lower, min(upper, shrunk_rho)),
+        "observations": observations,
+        "status": "ESTIMATED",
+    }
+
+
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles_btts=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -313,6 +371,16 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         for i in range(1, len(hp))
         for j in range(1, len(ap))
     )
+    independent_poisson_btts = raw_btts
+    dixon_coles = (
+        _estimate_dixon_coles_rho(history, fixture.get("leagueId"), league_home_avg, league_away_avg)
+        if use_dixon_coles_btts else
+        {"rho": 0.0, "observations": 0, "status": "DISABLED"}
+    )
+    if use_dixon_coles_btts and len(hp) > 1 and len(ap) > 1:
+        # Under the Dixon-Coles correction only the 1-1 cell contributes
+        # directly to BTTS; the four low-score tau adjustments conserve mass.
+        raw_btts = max(0.0, min(1.0, raw_btts - dixon_coles["rho"] * hp[1] * ap[1]))
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
     team_btts_form_rate = (home_btts_rate + away_btts_rate) / 2
@@ -465,11 +533,21 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "outcomePriorMatches": outcome_prior_evidence,
+            "independentPoissonBttsProbability": round(independent_poisson_btts, 4),
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "bttsProbabilitySource": (
+                "dixon_coles_joint_scoreline_plus_team_form" if use_dixon_coles_btts and use_btts_team_form else
+                "dixon_coles_joint_scoreline_distribution" if use_dixon_coles_btts else
+                "joint_independent_poisson_plus_team_form" if use_btts_team_form else
+                "joint_independent_poisson_scoreline_distribution"
+            ),
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
+            "dixonColesBttsApplied": bool(use_dixon_coles_btts),
+            "dixonColesRho": round(dixon_coles["rho"], 6),
+            "dixonColesObservations": dixon_coles["observations"],
+            "dixonColesStatus": dixon_coles["status"],
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
