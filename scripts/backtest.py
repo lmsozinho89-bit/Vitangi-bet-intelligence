@@ -971,6 +971,48 @@ def _deduplicate_history(rows):
     return unique, duplicates
 
 
+def _competition_type_calibration_report(dated_samples, holdout_cutoff):
+    """Fit and report separate chronological calibrators for each competition type."""
+    report = {}
+    cutoff_date = _calendar_date(holdout_cutoff) if holdout_cutoff is not None else None
+    for competition_type, markets in sorted(dated_samples.items()):
+        # Unknown/legacy records are not a safe calibration pool.
+        if not competition_type or competition_type in {"unknown", "none", "null"}:
+            continue
+        type_markets = {}
+        for market in MARKET_NAMES:
+            dated = markets.get(market, [])
+            training = [
+                (date, probability, outcome) for date, probability, outcome in dated
+                if cutoff_date is not None and _calendar_date(date) < cutoff_date
+            ]
+            holdout = [
+                (probability, outcome) for date, probability, outcome in dated
+                if cutoff_date is not None and _calendar_date(date) >= cutoff_date
+            ]
+            training_rate = (
+                sum(outcome for _, _, outcome in training) / len(training)
+                if training else None
+            )
+            scaler, selection = _select_platt_scaler(training)
+            calibrated = _apply_platt_scaler(holdout, scaler) if scaler is not None else holdout
+            diagnostics = _calibration_diagnostics(calibrated, reference_rate=training_rate)
+            diagnostics.update({
+                "trainingObservations": len(training),
+                "calibrationMethod": (
+                    {**scaler, "selection": selection}
+                    if scaler is not None else selection
+                ),
+                "calibrationReview": _calibration_review({
+                    "observations": len(holdout),
+                    "trainingObservations": len(training),
+                    "calibratedHoldout": diagnostics,
+                }),
+            })
+            type_markets[market] = diagnostics
+        report[competition_type] = {"markets": type_markets}
+    return report
+
 def evaluate(history):
     eligible = [m for m in history if valid_result(m) and parse_date(m)]
     ordered, duplicate_fixtures_removed = _deduplicate_history(
@@ -1028,6 +1070,7 @@ def evaluate(history):
         league_samples[league_key]
     dated_samples = defaultdict(list)
     dated_threshold_samples = defaultdict(list)
+    competition_type_dated_samples = defaultdict(lambda: defaultdict(list))
     skipped = 0
     for index, actual in enumerate(ordered):
         when = parse_date(actual)
@@ -1072,6 +1115,10 @@ def evaluate(history):
             pair = (probability, result)
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
+            competition_type = str(actual.get("type") or "unknown").strip().lower()
+            competition_type_dated_samples[competition_type][market].append(
+                (when, probability, result)
+            )
             for variant_name, variant_prediction in ablation_predictions.items():
                 if variant_prediction.get("status") != "ESTIMATED":
                     continue
@@ -1176,14 +1223,15 @@ def evaluate(history):
     # recent holdout. Keeping each calendar date intact prevents simultaneous
     # fixtures from leaking across the train/holdout boundary.
     holdout_cutoff = _chronological_cutoff(parse_date(row) for row in ordered)
+    cutoff_date = _calendar_date(holdout_cutoff) if holdout_cutoff is not None else None
     holdout_report = {}
     for market in MARKET_NAMES:
         dated = dated_samples[market]
         if holdout_cutoff is None:
             train_rows, holdout_rows = [], []
         else:
-            train_rows = [(p, y) for date, p, y in dated if _calendar_date(date) < holdout_cutoff]
-            holdout_rows = [(p, y) for date, p, y in dated if _calendar_date(date) >= holdout_cutoff]
+            train_rows = [(p, y) for date, p, y in dated if _calendar_date(date) < cutoff_date]
+            holdout_rows = [(p, y) for date, p, y in dated if _calendar_date(date) >= cutoff_date]
         training_rate = (sum(y for _, y in train_rows) / len(train_rows)) if train_rows else None
         diagnostics = _calibration_diagnostics(holdout_rows, reference_rate=training_rate)
         diagnostics["status"] = "READY_FOR_REVIEW" if len(holdout_rows) >= 50 else "INSUFFICIENT_SAMPLE"
@@ -1351,6 +1399,9 @@ def evaluate(history):
             "method": "Final 20% of dated history; benchmark event rates come only from the earlier 80%",
             "cutoff": holdout_cutoff.isoformat() if holdout_cutoff else None,
             "markets": holdout_report,
+            "competitionTypes": _competition_type_calibration_report(
+                competition_type_dated_samples, holdout_cutoff
+            ),
         },
         "leagueBreakdown": league_report,
         "modelValidation": "NOT_APPROVED",
