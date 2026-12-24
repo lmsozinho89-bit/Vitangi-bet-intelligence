@@ -329,6 +329,49 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
 
+    def test_recency_candidate_excludes_post_kickoff_results(self):
+        history = []
+        for day in range(1, 6):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"Rival{day}",
+                "homeGoals": 2, "awayGoals": 0,
+                "date": f"2026-01-{day:02d}T12:00:00Z",
+                "leagueId": 77,
+            })
+            history.append({
+                "status": "FT", "home": f"Opponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+                "date": f"2026-01-{day:02d}T14:00:00Z",
+                "leagueId": 77,
+            })
+        fixture = {
+            "home": "Alpha", "away": "Beta", "leagueId": 77,
+            "date": "2026-02-01T12:00:00Z",
+        }
+        future = {
+            "status": "FT", "home": "Alpha", "away": "FutureRival",
+            "homeGoals": 8, "awayGoals": 0,
+            "date": "2026-02-02T12:00:00Z", "leagueId": 77,
+        }
+        clean = estimate_fixture(fixture, history, use_recency_weighting=True)
+        contaminated = estimate_fixture(
+            fixture, history + [future], use_recency_weighting=True
+        )
+
+        self.assertEqual(clean["status"], "ESTIMATED")
+        self.assertEqual(contaminated["status"], "ESTIMATED")
+        self.assertEqual(
+            clean["expectedGoals"], contaminated["expectedGoals"]
+        )
+        self.assertEqual(
+            clean["markets"]["btts"]["probability"],
+            contaminated["markets"]["btts"]["probability"],
+        )
+        self.assertEqual(
+            clean["teamScoringModel"]["recencyWeightedSamples"],
+            contaminated["teamScoringModel"]["recencyWeightedSamples"],
+        )
+
     def test_live_probabilities_apply_version_matched_calibration_before_thresholds(self):
         calibration_report = {
             "modelVersion": MODEL_VERSION,
