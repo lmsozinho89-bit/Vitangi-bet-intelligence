@@ -1,0 +1,46 @@
+name: VITANGI BTTS challenger historical backtest
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/btts-challenger-backtest.yml"
+      - "scripts/backtest.py"
+      - "scripts/probability_engine.py"
+      - "scripts/match_intelligence.py"
+      - "data/history.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vbi-btts-challenger-backtest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  historical-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and run backtest regression tests
+        run: |
+          python -m compileall -q scripts tests
+          python -m unittest discover -s tests -p "test_backtest.py" -v
+          python -m unittest discover -s tests -p "test_probability_engine.py" -v
+      - name: Run full walk-forward backtest including BTTS challengers
+        run: python scripts/backtest.py
+      - name: Publish diagnostic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: vbi-btts-challenger-backtest
+          path: |
+            data/backtest.json
+            data/model_approval.json
+          if-no-files-found: error
+          retention-days: 14
