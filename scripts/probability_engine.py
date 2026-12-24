@@ -55,15 +55,21 @@ def _sigmoid(value):
     return z / (1 + z)
 
 
-def _calibration_for_market(calibration_report, market):
+def _calibration_for_market(calibration_report, market, competition_type=None):
     if not isinstance(calibration_report, dict):
         return None, "CALIBRATION_REPORT_MISSING"
     if calibration_report.get("modelVersion") != MODEL_VERSION:
         return None, "CALIBRATION_MODEL_VERSION_MISMATCH"
-    row = (
-        ((calibration_report.get("recentChronologicalHoldout") or {}).get("markets") or {}).get(market)
-        or {}
-    )
+    type_key = str(competition_type or "").strip().lower()
+    if type_key in {"", "unknown", "none", "null"}:
+        return None, "COMPETITION_TYPE_UNKNOWN"
+    type_report = (
+        (calibration_report.get("recentChronologicalHoldout") or {})
+        .get("competitionTypes") or {}
+    ).get(type_key, {})
+    if not isinstance(type_report, dict) or not type_report:
+        return None, "COMPETITION_TYPE_CALIBRATION_MISSING"
+    row = ((type_report.get("markets") or {}).get(market) or {})
     method = row.get("calibrationMethod")
     if not isinstance(method, dict):
         return None, str(method or "IDENTITY_CALIBRATION_UNAVAILABLE")
@@ -397,12 +403,24 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     calibration_applied_markets = {}
     for market, raw_probability in values.items():
         threshold = THRESHOLDS[market]
-        scaler, calibration_method = _calibration_for_market(calibration_report, market)
+        scaler, calibration_method = _calibration_for_market(
+            calibration_report, market, fixture.get("type")
+        )
         probability, calibration_applied = _calibrate_probability(raw_probability, scaler)
         threshold_met = probability >= threshold
         approval_market = market
-        model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
+        approval_passed = market_is_approved(
+            approval_market, fixture.get("leagueId"), activation or {}, approval_report or {}
+        )
+        model_validated = approval_passed and calibration_applied
         qualified = threshold_met and model_validated
+        validation_reason = (
+            "APPROVED_AND_COMPETITION_TYPE_CALIBRATED"
+            if model_validated else
+            "COMPETITION_TYPE_CALIBRATION_NOT_VALIDATED"
+            if not calibration_applied else
+            "MARKET_APPROVAL_NOT_GRANTED"
+        )
         entry = {
             "probability": round(probability, 4),
             "rawProbability": round(raw_probability, 4),
@@ -411,6 +429,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "minimum": threshold,
             "thresholdMet": threshold_met,
             "modelValidated": model_validated,
+            "validationReason": validation_reason,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
         calibration_applied_markets[market] = calibration_applied
