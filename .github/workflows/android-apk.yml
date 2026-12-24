@@ -62,6 +62,8 @@ jobs:
           python scripts/generate_pwa_icons.py
 
       - name: Generate model release manifest
+        env:
+          VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: python scripts/generate_release_manifest.py
 
       - name: Assemble complete local dashboard bundle
