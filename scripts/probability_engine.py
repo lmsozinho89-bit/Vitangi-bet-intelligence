@@ -82,9 +82,13 @@ def _valid_calibration_parameters(method):
     if any(
         not isinstance(value, (int, float))
         or isinstance(value, bool)
-        or not math.isfinite(value)
         for value in values
     ):
+        return False
+    try:
+        if not all(math.isfinite(value) for value in values):
+            return False
+    except (OverflowError, TypeError, ValueError):
         return False
     intercept, slope, strength = values
     return slope >= 0 and 0 <= strength <= 1
@@ -95,17 +99,25 @@ def _calibrate_probability(probability, scaler):
     if (
         not isinstance(probability, (int, float))
         or isinstance(probability, bool)
-        or not math.isfinite(probability)
         or not 0 <= probability <= 1
     ):
         raise ValueError("probability must be a finite number between zero and one.")
+    try:
+        if not math.isfinite(probability):
+            raise ValueError("probability must be a finite number between zero and one.")
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise ValueError("probability must be a finite number between zero and one.") from exc
     raw_probability = float(probability)
     if not _valid_calibration_parameters(scaler):
         return raw_probability, False
     strength = float(scaler["strength"])
     raw_logit = _logit(raw_probability)
     calibrated_logit = float(scaler["intercept"]) + float(scaler["slope"]) * raw_logit
+    if not math.isfinite(calibrated_logit):
+        return raw_probability, False
     blended_logit = raw_logit + strength * (calibrated_logit - raw_logit)
+    if not math.isfinite(blended_logit):
+        return raw_probability, False
     calibrated = _sigmoid(blended_logit)
     if not math.isfinite(calibrated):
         return raw_probability, False
