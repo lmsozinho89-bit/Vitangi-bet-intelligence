@@ -71,6 +71,19 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertNotIn("tests/**", push)
         self.assertIn('cron: "0 5 * * *"', workflow)
 
+    def test_sportmonks_refresh_requests_country_and_season_metadata(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn('"include":"participants;league.country;season;state;scores"', source)
+        self.assertIn('{"include":"country", "per_page":50, "page":page}', source)
+        self.assertIn('"country":(league.get("country") or {}).get("name")', source)
+
+    def test_provider_health_exposes_subscription_coverage_separately(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn('"coverageStatus": coverage_status', source)
+        self.assertIn('"availableLeagueCount"', source)
+        self.assertIn('"coverageGap"', source)
+        self.assertIn('coverage_status = "AVAILABLE" if league_audit_error is None and len(available_leagues) >= 15 else "PARTIAL"', source)
+
 
 if __name__ == "__main__":
     unittest.main()
