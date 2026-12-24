@@ -15,6 +15,8 @@ class BacktestTests(unittest.TestCase):
             "id": 9001,
             "leagueId": 1659,
             "league": "Superliga Play-offs",
+            "country": "Denmark",
+            "type": "men",
             "status": "FT",
             "date": "2026-05-01T18:00:00Z",
             "home": "Alpha",
@@ -27,8 +29,12 @@ class BacktestTests(unittest.TestCase):
 
         self.assertIn(key, backtest["leagueBreakdown"])
         self.assertEqual(backtest["leagueBreakdown"][key]["markets"], {})
+        self.assertEqual(backtest["leagueBreakdown"][key]["country"], "Denmark")
+        self.assertEqual(backtest["leagueBreakdown"][key]["competitionType"], "men")
         approval = build_approval_report(backtest)
         self.assertEqual(approval["leagueAssessments"][key]["status"], "NOT_READY")
+        self.assertEqual(approval["leagueAssessments"][key]["country"], "Denmark")
+        self.assertEqual(approval["leagueAssessments"][key]["competitionType"], "men")
         self.assertEqual(
             approval["leagueAssessments"][key]["missingMarkets"],
             ["over_1_5", "over_2_5", "under_2_5", "under_3_5", "under_4_5", "either_team_to_score", "home_team_to_score", "away_team_to_score", "team_to_score", "btts", "btts_no", "home_win", "away_win", "draw", "double_chance", "straight_win"],
