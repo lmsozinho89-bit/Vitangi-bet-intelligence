@@ -374,6 +374,19 @@ class ProbabilityEngineTests(unittest.TestCase):
             "date": "2026-02-02T12:00:00Z", "leagueId": 77,
         })
 
+        # Undated records cannot be proven to predate kickoff and must not
+        # contaminate either team form or the competition scoring baseline.
+        history.extend([
+            {
+                "status": "FT", "home": "Alpha", "away": "UndatedRival",
+                "homeGoals": 9, "awayGoals": 0, "leagueId": 77,
+            },
+            {
+                "status": "FT", "home": "UndatedOpponent", "away": "Beta",
+                "homeGoals": 0, "awayGoals": 9, "leagueId": 77,
+            },
+        ])
+
         result = estimate_fixture({
             "home": "Alpha", "away": "Beta", "leagueId": 77,
             "date": "2026-02-01T12:00:00Z",
@@ -536,6 +549,196 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertGreaterEqual(outcomes["homeWin"], 0.0)
         self.assertGreaterEqual(outcomes["draw"], 0.0)
         self.assertGreaterEqual(outcomes["awayWin"], 0.0)
+
+    def test_dixon_coles_correction_preserves_a_valid_joint_scoreline_distribution(self):
+        from scripts.probability_engine import dixon_coles_joint_probabilities
+        home = [0.30, 0.40, 0.30]
+        away = [0.40, 0.40, 0.20]
+        independent = dixon_coles_joint_probabilities(home, away, None)
+        corrected = dixon_coles_joint_probabilities(home, away, -0.10)
+        self.assertAlmostEqual(sum(sum(row) for row in independent), 1.0, places=12)
+        self.assertAlmostEqual(sum(sum(row) for row in corrected), 1.0, places=12)
+        self.assertTrue(all(value >= 0 for row in corrected for value in row))
+        self.assertNotEqual(corrected, independent)
+
+    def test_dixon_coles_rejects_invalid_probability_distributions(self):
+        from scripts.probability_engine import dixon_coles_joint_probabilities
+
+        invalid_distributions = [
+            [0.2, 0.2],
+            [0.5, -0.5, 1.0],
+            [float("nan"), 0.0, 1.0],
+            [True, 0.0],
+        ]
+        for invalid in invalid_distributions:
+            with self.subTest(distribution=invalid):
+                with self.assertRaises(ValueError):
+                    dixon_coles_joint_probabilities(invalid, [0.5, 0.5], 0.0)
+
+        with self.assertRaises(ValueError):
+            dixon_coles_joint_probabilities([0.5, 0.5], [0.2, 0.2], 0.0)
+
+
+    def test_dixon_coles_fit_uses_only_dated_prior_history_at_fixture_cutoff(self):
+        history = []
+        for i in range(120):
+            history.append({
+                "status": "FT", "leagueId": 7,
+                "home": "Alpha" if i < 5 else f"Home{i}",
+                "away": "Beta" if 5 <= i < 10 else f"Away{i}",
+                "homeGoals": i % 3, "awayGoals": (i + 1) % 3,
+                "date": f"2026-01-{(i % 28) + 1:02d}T12:00:00Z",
+            })
+        history.extend([
+            {
+                "status": "FT", "leagueId": 7, "home": "Alpha",
+                "away": "Undated", "homeGoals": 9, "awayGoals": 0,
+            },
+            {
+                "status": "FT", "leagueId": 7, "home": "Future",
+                "away": "Beta", "homeGoals": 0, "awayGoals": 9,
+                "date": "2026-03-01T12:00:00Z",
+            },
+        ])
+        result = estimate_fixture({
+            "home": "Alpha", "away": "Beta", "leagueId": 7,
+            "date": "2026-02-01T12:00:00Z",
+        }, history, use_dixon_coles=True, use_market_priors=False, use_elo=False)
+
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["scorelineCorrelationModel"]["observations"], 120)
+        self.assertEqual(
+            result["scorelineCorrelationModel"]["method"],
+            "same_league_prior_history_dixon_coles_mle_shrunk_to_zero",
+        )
+
+
+    def test_dixon_coles_uninformative_low_score_likelihood_keeps_neutral_rho(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho
+        history = [
+            {"status": "FT", "leagueId": 8, "home": f"H{i}", "away": f"A{i}",
+             "homeGoals": 2, "awayGoals": 2}
+            for i in range(100)
+        ]
+        result = estimate_dixon_coles_rho(history, 8)
+        self.assertEqual(result["status"], "AVAILABLE")
+        self.assertEqual(result["rawRho"], 0.0)
+        self.assertEqual(result["rho"], 0.0)
+
+    def test_dixon_coles_fit_fails_closed_below_same_league_sample_minimum(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho
+        history = [
+            {"status": "FT", "leagueId": 7, "home": f"H{i}", "away": f"A{i}",
+             "homeGoals": i % 3, "awayGoals": (i + 1) % 3}
+            for i in range(99)
+        ]
+        result = estimate_dixon_coles_rho(history, 7)
+        self.assertIsNone(result["rho"])
+        self.assertEqual(result["observations"], 99)
+        self.assertEqual(result["status"], "INSUFFICIENT_LEAGUE_HISTORY")
+
+    def test_unsafe_dixon_coles_fixture_fit_falls_back_without_breaking_estimation(self):
+        from scripts.probability_engine import estimate_fixture, dixon_coles_joint_probabilities
+        from unittest.mock import patch
+
+        def reject_correction(home, away, rho):
+            if rho is not None:
+                raise ValueError("fixture-specific low-score factor is non-positive")
+            return dixon_coles_joint_probabilities(home, away, None)
+
+        with patch(
+            "scripts.probability_engine.estimate_dixon_coles_rho",
+            return_value={"rho": 0.10, "rawRho": 0.15, "observations": 200, "status": "AVAILABLE"},
+        ), patch(
+            "scripts.probability_engine.dixon_coles_joint_probabilities",
+            side_effect=reject_correction,
+        ):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta"}, self.history,
+                use_dixon_coles=True,
+            )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertFalse(result["scorelineCorrelationModel"]["applied"])
+        self.assertEqual(
+            result["scorelineCorrelationModel"]["status"],
+            "UNSAFE_FOR_FIXTURE_LAMBDAS",
+        )
+        self.assertAlmostEqual(result["matchOutcomeProbabilities"]["sum"], 1.0, places=6)
+
+    def test_dixon_coles_fit_is_shrunk_and_estimation_keeps_market_probabilities_coherent(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho, estimate_fixture
+        history = []
+        scores = [(0, 0)] * 40 + [(1, 1)] * 40 + [(1, 0)] * 10 + [(0, 1)] * 10 + [(2, 1)] * 10 + [(1, 2)] * 10
+        for index, (home_goals, away_goals) in enumerate(scores):
+            history.append({
+                "status": "FT", "leagueId": 7,
+                "home": f"Club{index}", "away": f"Opponent{index}",
+                "homeGoals": home_goals, "awayGoals": away_goals,
+            })
+        history.extend({**row, "leagueId": 7} for row in self.history)
+        fit = estimate_dixon_coles_rho(history, 7)
+        self.assertEqual(fit["status"], "AVAILABLE")
+        self.assertEqual(fit["observations"], 144)
+        self.assertLessEqual(abs(fit["rho"]), abs(fit["rawRho"]))
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta", "leagueId": 7, "type": "men"},
+            history, use_dixon_coles=True,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertTrue(result["scorelineCorrelationModel"]["applied"])
+        self.assertAlmostEqual(result["matchOutcomeProbabilities"]["sum"], 1.0, places=6)
+        self.assertAlmostEqual(
+            result["markets"]["over_2_5"]["rawProbability"]
+            + result["markets"]["under_2_5"]["rawProbability"],
+            1.0, places=6,
+        )
+        self.assertAlmostEqual(
+            result["markets"]["btts"]["rawProbability"]
+            + result["markets"]["btts_no"]["rawProbability"],
+            1.0, places=6,
+        )
+
+
+    def test_dixon_coles_fit_uses_only_the_requested_league_history(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho
+
+        target_league = [
+            {
+                "status": "FT", "leagueId": 7,
+                "home": f"TargetHome{i}", "away": f"TargetAway{i}",
+                "homeGoals": 0 if i % 2 == 0 else 2,
+                "awayGoals": 0 if i % 3 == 0 else 1,
+            }
+            for i in range(120)
+        ]
+        unrelated_league = [
+            {
+                "status": "FT", "leagueId": 99,
+                "home": f"OtherHome{i}", "away": f"OtherAway{i}",
+                "homeGoals": 5, "awayGoals": 0,
+            }
+            for i in range(500)
+        ]
+
+        target_only = estimate_dixon_coles_rho(target_league, 7)
+        mixed_history = estimate_dixon_coles_rho(
+            target_league + unrelated_league, 7
+        )
+
+        self.assertEqual(target_only["observations"], 120)
+        self.assertEqual(mixed_history["observations"], 120)
+        self.assertEqual(target_only["rho"], mixed_history["rho"])
+        self.assertEqual(target_only["rawRho"], mixed_history["rawRho"])
+
+    def test_dixon_coles_fit_rejects_missing_league_identity(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho
+
+        result = estimate_dixon_coles_rho(self.history, None)
+
+        self.assertIsNone(result["rho"])
+        self.assertEqual(result["observations"], 0)
+        self.assertEqual(result["status"], "INSUFFICIENT_LEAGUE_HISTORY")
+
 
 if __name__ == "__main__":
     unittest.main()
