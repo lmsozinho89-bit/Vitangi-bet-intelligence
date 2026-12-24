@@ -987,6 +987,7 @@ def evaluate(history):
         "poisson_goal_priors_plus_elo_without_outcome_priors": defaultdict(list),
         "poisson_market_priors_and_elo": defaultdict(list),
         "poisson_plus_team_btts_form": defaultdict(list),
+        "poisson_recency_weighted_form": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
@@ -1039,6 +1040,7 @@ def evaluate(history):
             ),
             "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
             "poisson_plus_team_btts_form": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False, use_btts_team_form=True),
+            "poisson_recency_weighted_form": estimate_fixture(actual, prior, use_market_priors=True, use_elo=True, use_recency_weighting=True),
         }
         if (prediction.get("status") != "ESTIMATED"
                 or baseline_prediction.get("status") != "ESTIMATED"
