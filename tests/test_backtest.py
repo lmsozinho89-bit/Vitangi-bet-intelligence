@@ -29,8 +29,8 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(men["observations"], 2)
         self.assertEqual(women["observations"], 2)
         self.assertNotEqual(
-            men["calibratedHoldout"]["meanPredictedProbability"],
-            women["calibratedHoldout"]["meanPredictedProbability"],
+            men["meanPredictedProbability"],
+            women["meanPredictedProbability"],
         )
 
 
