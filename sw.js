@@ -1,9 +1,11 @@
-const CACHE_NAME = "vbi-shell-v13";
+const CACHE_NAME = "vbi-shell-v14";
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./pwa-icons/icon-192.png",
+  "./pwa-icons/icon-512.png",
   "./scripts/market_allocation.js"
 ];
 
