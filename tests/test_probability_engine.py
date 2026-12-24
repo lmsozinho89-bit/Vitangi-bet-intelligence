@@ -653,8 +653,14 @@ class ProbabilityEngineTests(unittest.TestCase):
             "scripts.probability_engine.dixon_coles_joint_probabilities",
             side_effect=reject_correction,
         ):
+            dated_history = [
+                {**row, "date": "2026-01-01T12:00:00Z"}
+                for row in self.history
+            ]
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta"}, self.history,
+                {"home": "Alpha", "away": "Beta",
+                 "date": "2026-02-01T12:00:00Z"},
+                dated_history,
                 use_dixon_coles=True,
             )
         self.assertEqual(result["status"], "ESTIMATED")
@@ -676,12 +682,17 @@ class ProbabilityEngineTests(unittest.TestCase):
                 "homeGoals": home_goals, "awayGoals": away_goals,
             })
         history.extend({**row, "leagueId": 7} for row in self.history)
+        history = [
+            {**row, "date": "2026-01-01T12:00:00Z"}
+            for row in history
+        ]
         fit = estimate_dixon_coles_rho(history, 7)
         self.assertEqual(fit["status"], "AVAILABLE")
         self.assertEqual(fit["observations"], 144)
         self.assertLessEqual(abs(fit["rho"]), abs(fit["rawRho"]))
         result = estimate_fixture(
-            {"home": "Alpha", "away": "Beta", "leagueId": 7, "type": "men"},
+            {"home": "Alpha", "away": "Beta", "leagueId": 7, "type": "men",
+             "date": "2026-02-01T12:00:00Z"},
             history, use_dixon_coles=True,
         )
         self.assertEqual(result["status"], "ESTIMATED")
