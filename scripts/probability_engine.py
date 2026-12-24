@@ -239,11 +239,19 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_dixon_coles_rho(history, league_id, minimum_observations=100, prior_strength=200.0):
-    """Fit a conservative low-score dependence correction from prior same-league results."""
+def estimate_dixon_coles_rho(history, league_id, competition_type=None, minimum_observations=100, prior_strength=200.0):
+    """Fit low-score dependence from prior same-league, same-competition-type results."""
     if league_id is None or not isinstance(history, list):
         return {"rho": None, "rawRho": None, "observations": 0, "status": "INSUFFICIENT_LEAGUE_HISTORY"}
-    rows = [row for row in history if valid_result(row) and str(row.get("leagueId")) == str(league_id)]
+    type_key = str(competition_type or "").strip().lower()
+    if type_key in {"", "unknown", "none", "null"}:
+        return {"rho": None, "rawRho": None, "observations": 0, "status": "COMPETITION_TYPE_UNKNOWN"}
+    rows = [
+        row for row in history
+        if valid_result(row)
+        and str(row.get("leagueId")) == str(league_id)
+        and str(row.get("type") or "").strip().lower() == type_key
+    ]
     count = len(rows)
     if count < minimum_observations:
         return {"rho": None, "rawRho": None, "observations": count, "status": "INSUFFICIENT_LEAGUE_HISTORY"}
@@ -420,7 +428,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         }
     else:
         correlation_report = estimate_dixon_coles_rho(
-            history, fixture.get("leagueId")
+            history, fixture.get("leagueId"), fixture.get("type")
         )
     scoreline_rho = correlation_report.get("rho")
     try:
