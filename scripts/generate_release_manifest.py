@@ -41,7 +41,7 @@ def main():
     backtest_path = Path("data/backtest.json")
     if not approval_path.is_file() or not backtest_path.is_file():
         raise SystemExit("Cannot build release manifest: approval or backtest artifact is missing.")
-    source_commit = os.environ.get("GITHUB_SHA", "").strip()
+    source_commit = os.environ.get("VITANGI_SOURCE_COMMIT", "").strip() or os.environ.get("GITHUB_SHA", "").strip()
     if not source_commit:
         source_commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
