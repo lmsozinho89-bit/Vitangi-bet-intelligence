@@ -15,6 +15,9 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(THRESHOLDS['away_team_to_score'], 0.80)
         self.assertEqual(THRESHOLDS['straight_win'], 0.75)
         self.assertEqual(THRESHOLDS['under_4_5'], 0.80)
+        self.assertEqual(THRESHOLDS['over_2_5'], 0.75)
+        self.assertEqual(THRESHOLDS['under_2_5'], 0.75)
+        self.assertEqual(THRESHOLDS['under_3_5'], 0.75)
 
     def setUp(self):
         self.history = []
