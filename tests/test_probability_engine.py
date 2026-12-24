@@ -9,6 +9,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(THRESHOLDS['home_team_to_score'], 0.80)
         self.assertEqual(THRESHOLDS['away_team_to_score'], 0.80)
         self.assertEqual(THRESHOLDS['straight_win'], 0.75)
+        self.assertEqual(THRESHOLDS['under_4_5'], 0.80)
 
     def setUp(self):
         self.history = []
@@ -52,6 +53,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["markets"]["over_2_5"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["under_2_5"]["minimum"], 0.75)
         self.assertEqual(result["markets"]["under_3_5"]["minimum"], 0.75)
+        self.assertEqual(result["markets"]["under_4_5"]["minimum"], 0.80)
         self.assertAlmostEqual(
             result["markets"]["over_2_5"]["probability"] + result["markets"]["under_2_5"]["probability"],
             1.0, places=4
