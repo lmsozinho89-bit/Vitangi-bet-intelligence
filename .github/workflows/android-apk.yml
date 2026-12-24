@@ -61,6 +61,9 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow
           python scripts/generate_pwa_icons.py
 
+      - name: Generate model release manifest
+        run: python scripts/generate_release_manifest.py
+
       - name: Assemble complete local dashboard bundle
         shell: bash
         run: |
