@@ -987,6 +987,7 @@ def evaluate(history):
         "poisson_goal_priors_plus_elo_without_outcome_priors": defaultdict(list),
         "poisson_market_priors_and_elo": defaultdict(list),
         "poisson_plus_team_btts_form": defaultdict(list),
+        "poisson_plus_dixon_coles_btts": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
