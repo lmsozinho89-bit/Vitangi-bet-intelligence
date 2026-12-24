@@ -1,6 +1,19 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _calibration_for_market
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture as _estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _calibration_for_market
+
+
+def estimate_fixture(fixture, history, *args, **kwargs):
+    """Give legacy synthetic unit fixtures an explicit chronological cutoff."""
+    fixture = dict(fixture)
+    history = [dict(row) for row in history]
+    if not any(key in fixture for key in ("date", "timestamp")):
+        fixture["date"] = "2026-02-01T12:00:00Z"
+        for row in history:
+            if not any(key in row for key in ("date", "timestamp")):
+                row["date"] = "2026-01-01T12:00:00Z"
+    return _estimate_fixture(fixture, history, *args, **kwargs)
+
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -797,14 +810,15 @@ class ProbabilityEngineTests(unittest.TestCase):
         with patch(
             "scripts.probability_engine.estimate_dixon_coles_rho"
         ) as fit_rho:
-            result = estimate_fixture(
+            result = _estimate_fixture(
                 {"home": "Alpha", "away": "Beta", "leagueId": 7},
                 self.history,
                 use_dixon_coles=True,
             )
 
         fit_rho.assert_not_called()
-        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["status"], "MISSING_FIXTURE_TIME")
+        self.assertEqual(result["markets"], {})
         self.assertFalse(result["scorelineCorrelationModel"]["applied"])
         self.assertEqual(
             result["scorelineCorrelationModel"]["status"],
