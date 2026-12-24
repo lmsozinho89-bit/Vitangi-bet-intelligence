@@ -34,6 +34,14 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.match(html, /Straight Win · 75%\+/);
 });
 
+test("dashboard clearly separates experimental catalogue markets from automated selections", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /Four Automated Selection Markets/);
+  assert.match(html, /Experimental probability available; independent approval pending/);
+  assert.match(html, /minimum threshold to be configured/);
+  assert.match(html, /standalone calibration and approval pending/);
+});
+
 test("service worker shell cache is versioned and old caches are cleared", () => {
   const worker = fs.readFileSync("sw.js", "utf8");
   assert.match(worker, /const CACHE_NAME = "vbi-shell-v[0-9]+";/);
