@@ -22,6 +22,7 @@ class BacktestTests(unittest.TestCase):
             "awayGoals": 0,
         }]
         backtest = evaluate(sparse_history)
+        self.assertIn("poisson_recency_weighted_form", backtest["modelVariantComparison"]["over_1_5"]["ablations"])
         key = "1659::Superliga Play-offs"
 
         self.assertIn(key, backtest["leagueBreakdown"])
