@@ -181,7 +181,7 @@ Promise.all([
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 
-Promise.all([
+const releaseIntegrityPromise=Promise.all([
  fetch('./data/model_approval.json',{cache:'no-store'}).then(async r=>{
   if(!r.ok)throw new Error('Approval report unavailable');
   const bytes=await r.arrayBuffer();
@@ -204,6 +204,9 @@ Promise.all([
     report.modelVersionMatchesCurrent!==true){
   throw new Error('Dashboard and approval artifact model-version integrity mismatch');
  }
+ return {report,manifest};
+});
+releaseIntegrityPromise.then(({report,manifest})=>{
  const host=document.getElementById('approval-summary');
  const marketNames={over_1_5:'Over 1.5',over_2_5:'Over 2.5',under_2_5:'Under 2.5',under_3_5:'Under 3.5',btts:'BTTS Yes',btts_no:'BTTS No',home_team_to_score:'Home Team to Score',away_team_to_score:'Away Team to Score',home_win:'Home Win',away_win:'Away Win',draw:'Draw',double_chance:'Double Chance',under_4_5:'Under 4.5',team_to_score:'Team to Score',straight_win:'Straight Win'};
  const markets=report.markets||{};
@@ -240,7 +243,7 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
  auditBacktestHtml=report;renderAudit();
  document.getElementById('audit-status').textContent='Audit report loaded · NOT APPROVED';
 }).catch(()=>{document.getElementById('audit-status').textContent='Backtest pending';});
-fetch('./data/fixtures.json',{cache:'no-store'})
+releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}))
 .then(r=>{if(!r.ok)throw new Error('Cannot verify live fixture feed');return r.json();})
 .then(feed=>{
  const snapshotTime=Date.parse(feed.updatedAt||'');if(!Number.isFinite(snapshotTime)||Date.now()-snapshotTime>36*60*60*1000)throw new Error('Fixture snapshot is missing or older than 36 hours; suppressing stale predictions');
