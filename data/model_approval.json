@@ -1779,6 +1779,204 @@
     "marketsEligibleForIndependentHumanReview": 1,
     "marketsNotReady": 15
   },
+  "coreTwelveMarketSummary": {
+    "marketsRequired": 12,
+    "marketsEligibleForIndependentHumanReview": 0,
+    "marketsNotReady": 12,
+    "markets": {
+      "over_1_5": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "hit_rate_confidence_floor",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 390,
+        "holdoutSelections": 292,
+        "requiredProbability": 0.8,
+        "holdoutHitRateLowerBound95": 0.7925
+      },
+      "over_2_5": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "under_2_5": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "under_3_5": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 22,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": 0.4295
+      },
+      "btts": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "btts_no": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "home_team_to_score": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "hit_rate_confidence_floor"
+        ],
+        "trainingSelections": 295,
+        "holdoutSelections": 239,
+        "requiredProbability": 0.8,
+        "holdoutHitRateLowerBound95": 0.7756
+      },
+      "away_team_to_score": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 27,
+        "holdoutSelections": 22,
+        "requiredProbability": 0.8,
+        "holdoutHitRateLowerBound95": 0.6666
+      },
+      "home_win": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 11,
+        "holdoutSelections": 7,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": 0.4869
+      },
+      "away_win": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 1,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "draw": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "training_sample",
+          "holdout_sample",
+          "hit_rate_confidence_floor",
+          "positive_brier_skill",
+          "calibration_gap",
+          "expected_calibration_error",
+          "maximum_calibration_error",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 0,
+        "holdoutSelections": 0,
+        "requiredProbability": 0.75,
+        "holdoutHitRateLowerBound95": null
+      },
+      "double_chance": {
+        "status": "NOT_READY",
+        "failedChecks": [
+          "hit_rate_confidence_floor",
+          "equal_frequency_expected_calibration_error",
+          "equal_frequency_maximum_calibration_error"
+        ],
+        "trainingSelections": 181,
+        "holdoutSelections": 114,
+        "requiredProbability": 0.8,
+        "holdoutHitRateLowerBound95": 0.7741
+      }
+    }
+  },
   "missingMarkets": [],
   "leagueAssessments": {
     "271::Superliga": {
