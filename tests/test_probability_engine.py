@@ -609,7 +609,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["scorelineCorrelationModel"]["observations"], 120)
         self.assertEqual(
             result["scorelineCorrelationModel"]["method"],
-            "same_league_prior_history_dixon_coles_mle_shrunk_to_zero",
+            "same_league_same_type_prior_history_dixon_coles_mle_shrunk_to_zero",
         )
 
 
