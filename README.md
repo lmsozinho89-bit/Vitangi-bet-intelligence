@@ -7,15 +7,15 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 
 ## Agreed selection rules
 - Each fixture receives **at most one** selection: the single strongest qualifying option after comparing all four markets. If none qualifies, the fixture is NO BET.
-- The four competing markets are Over 1.5 Goals, BTTS, Straight Win and Team to Score.
+- The currently implemented decision engine compares four markets: Over 1.5 Goals, BTTS, Straight Win and Team to Score. The other eight catalogue markets are not yet enabled for automated selection.
 - Over 1.5 Goals minimum estimated probability: 80%.
-- Team to Score minimum estimated probability: 70%.
-- Both Teams to Score minimum estimated probability: 70%.
-- Straight Win minimum estimated probability: 70%.
+- Team to Score minimum estimated probability: 80%.
+- Both Teams to Score minimum estimated probability: 75%.
+- Straight Win minimum estimated probability: 75%.
 - Team to Score is one market; choose the higher-probability scoring side for that fixture.
 - Each fixture appears in only one market section. Daily selections can be mixed across all four sections when supported by qualifying evidence.
 - If no market passes its own threshold, or model approval is missing, the fixture is NO BET. Never force a pick.
-- Daily Safe Tips mixed-market target: decimal odds 4.00–5.00, never forced.
+- Daily Safe Tips mixed-market target: decimal odds 3.00–4.00, never forced.
 - Market shortlist guide: aim for 4 distinct Over 1.5 fixtures, 4–5 distinct Team to Score fixtures, 3–4 distinct Straight Win fixtures, and only independently qualifying BTTS fixtures. These are coverage goals, not quotas; no weak match is added to fill a list.
 - Include men's and women's competitions and U21 competitions wherever the Sportmonks account exposes the fixtures and usable data. Exclude U18/U19 competitions; never imply worldwide coverage beyond the leagues enabled by the data-provider subscription.
 - Under-18 and Under-19 competitions are excluded. Current enabled Sportmonks competitions are retained; league expansion is reserved for the subscriber stage.
@@ -30,10 +30,10 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - GitHub Actions expects the private SPORTMONKS_API_TOKEN repository secret.
 - The probability engine applies only version-matched, training-only calibration from the latest chronological backtest before checking market thresholds. Missing or stale calibration is explicitly marked and does not enable a market.
 - The model remains experimental and unvalidated until independent holdout approval passes. No market is represented as an approved betting tip before that gate passes.
-- The allocator compares all four markets for each fixture and assigns at most one highest-probability qualifying market; fixtures with no qualifying market remain NO BET. It never duplicates a fixture across market sections.
+- The allocator compares the four currently implemented markets for each fixture and assigns at most one highest-probability qualifying market; fixtures with no qualifying market remain NO BET. The other eight catalogue markets remain display-only until independently modelled and validated. It never duplicates a fixture across market sections.
 - Team to Score is treated as one market and chooses the higher-probability home or away scoring side.
 - Duplicate rows are grouped by normalized kickoff + home-team + away-team identity, regardless of missing or conflicting competition metadata or differing provider IDs; provider ID is a fallback only when match identity is incomplete.
-- Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 4–5 combined-odds target is not a reason to force selections.
+- Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 3–4 combined-odds target is not a reason to force selections.
 
 See API_SETUP.md for setup instructions.
 
