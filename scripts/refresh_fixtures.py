@@ -5,6 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from competition_classification import excluded, competition_type
+
 STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
 
@@ -71,19 +73,6 @@ start_date, end_date = today - timedelta(days=HISTORY_LOOKBACK_DAYS), today + ti
 BASE = "https://api.sportmonks.com/v3/football/fixtures/between/{start}/{end}"
 HEADERS = {"Authorization": TOKEN, "Accept": "application/json"}
 FINISHED = {"FT", "AET", "PEN"}
-
-def norm(s):
-    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
-
-def excluded(name):
-    return bool(re.search(r"\b(?:u\s*18|under\s*18|u\s*19|under\s*19)\b", norm(name)))
-
-def comp_type(name):
-    n = norm(name)
-    if any(x in n for x in ("women", "woman", "feminine", "femenina", "femminile", "ladies")): return "women"
-    if re.search(r"\b(?:u\s*21|under\s*21)\b", n): return "u21"
-    if any(x in n for x in ("amateur", "regional", "county", "district", "non league")): return "amateur"
-    return "men"
 
 def get_page(page, range_start, range_end):
     query = urllib.parse.urlencode({"include":"participants;league.country;season;state;scores", "per_page":50, "page":page})
@@ -170,7 +159,10 @@ def normalize(item):
     if not home.get("name") or not away.get("name"): return None
     league = item.get("league") or {}
     league_name = league.get("name") or "Unknown competition"
-    if excluded(league_name): return None
+    season = item.get("season")
+    season_name = season.get("name") if isinstance(season, dict) else season
+    # Age/gender labels may be exposed on either the league or its season.
+    if excluded(league_name, season_name): return None
     state = item.get("state") or {}
     raw = str(state.get("short_name") or state.get("developer_name") or state.get("name") or "").upper()
     if raw in ("FINISHED", "FULL TIME", "FULLTIME"): raw = "FT"
@@ -189,14 +181,12 @@ def normalize(item):
         return vals[-1] if vals else None
     country = league.get("country")
     if isinstance(country, dict): country = country.get("name")
-    season = item.get("season")
-    if isinstance(season, dict): season = season.get("name")
     return {
         "id":item.get("id"), "date":item.get("starting_at"),
         "timestamp":item.get("starting_at_timestamp"), "status":raw,
         "statusLong":state.get("name"), "leagueId":league.get("id"),
         "league":league_name, "country":country, "season":season,
-        "type":comp_type(league_name), "home":home.get("name"), "away":away.get("name"),
+        "type":competition_type(league_name, season_name), "home":home.get("name"), "away":away.get("name"),
         "homeId":home.get("id"), "awayId":away.get("id"),
         "homeLogo":home.get("image_path"), "awayLogo":away.get("image_path"),
         "homeGoals":goals("home"), "awayGoals":goals("away")
