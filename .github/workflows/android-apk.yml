@@ -113,7 +113,17 @@ jobs:
               missing = required - names
               if missing:
                   raise SystemExit(f"APK missing required entries: {sorted(missing)}")
-          print(f"APK integrity verified: {apk.stat().st_size} bytes")
+          with ZipFile(apk) as archive:
+              dashboard = archive.read("assets/public/index.html").decode("utf-8")
+              manifest = __import__("json").loads(archive.read("assets/public/data/release_manifest.json"))
+              if 'id="vbi-cover"' not in dashboard or "vbi-enter" not in dashboard:
+                  raise SystemExit("APK dashboard is missing the separate VITANGI cover screen.")
+              if "slice(0,5)" not in dashboard:
+                  raise SystemExit("APK dashboard is missing the five-fixture daily shortlist cap.")
+              expected = __import__("os").environ.get("VITANGI_SOURCE_COMMIT", "")
+              if expected and manifest.get("sourceCommit") != expected:
+                  raise SystemExit("APK release manifest source commit does not match the PR head.")
+          print(f"APK integrity and bundled dashboard verified: {apk.stat().st_size} bytes")
           PY
           ls -lh "$APK"
 
