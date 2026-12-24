@@ -453,7 +453,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         "eloModel": {
             **elo,
             "applied": bool(use_elo),
-            "affectsMarkets": ["straight_win"],
+            "affectsMarkets": ["straight_win", "home_win", "away_win", "draw", "double_chance"],
             "blendWeight": ELO_BLEND_WEIGHT if use_elo else 0.0,
             "homeWinComponent": round(elo_home_win, 6),
             "awayWinComponent": round(elo_away_win, 6),
