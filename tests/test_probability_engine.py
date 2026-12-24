@@ -369,17 +369,17 @@ class ProbabilityEngineTests(unittest.TestCase):
         for day in range(1, 6):
             history.append({
                 "status": "FT", "home": "Alpha", "away": f"Rival{day}",
-                "homeGoals": 2, "awayGoals": 0,
+                "homeGoals": 2, "awayGoals": 0, "leagueId": 77,
                 "date": f"2026-01-{day:02d}T12:00:00Z",
             })
             history.append({
                 "status": "FT", "home": f"Opponent{day}", "away": "Beta",
-                "homeGoals": 1, "awayGoals": 1,
+                "homeGoals": 1, "awayGoals": 1, "leagueId": 77,
                 "date": f"2026-01-{day:02d}T14:00:00Z",
             })
         history.append({
             "status": "FT", "home": "Alpha", "away": "FutureRival",
-            "homeGoals": 99, "awayGoals": 0,
+            "homeGoals": 99, "awayGoals": 0, "leagueId": 77,
             "date": "2026-02-02T12:00:00Z",
         })
         result = _estimate_fixture({
