@@ -146,7 +146,11 @@ def valid_result(match):
 def _recency_key(match):
     timestamp = match.get("timestamp")
     if isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool):
-        return float(timestamp)
+        try:
+            if math.isfinite(float(timestamp)):
+                return float(timestamp)
+        except (OverflowError, TypeError, ValueError):
+            pass
     value = match.get("date")
     if isinstance(value, str):
         try:
@@ -239,7 +243,111 @@ def poisson_probabilities(lam):
     return [p / total for p in probs]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False):
+def estimate_dixon_coles_rho(history, league_id, competition_type=None, minimum_observations=100, prior_strength=200.0):
+    """Fit low-score dependence from prior same-league, same-competition-type results."""
+    if league_id is None or not isinstance(history, list):
+        return {"rho": None, "rawRho": None, "observations": 0, "status": "INSUFFICIENT_LEAGUE_HISTORY"}
+    type_key = str(competition_type or "").strip().lower()
+    if type_key in {"", "unknown", "none", "null"}:
+        return {"rho": None, "rawRho": None, "observations": 0, "status": "COMPETITION_TYPE_UNKNOWN"}
+    rows = [
+        row for row in history
+        if valid_result(row)
+        and str(row.get("leagueId")) == str(league_id)
+        and str(row.get("type") or "").strip().lower() == type_key
+    ]
+    count = len(rows)
+    if count < minimum_observations:
+        return {"rho": None, "rawRho": None, "observations": count, "status": "INSUFFICIENT_LEAGUE_HISTORY"}
+    home_mean = mean([row["homeGoals"] for row in rows])
+    away_mean = mean([row["awayGoals"] for row in rows])
+    if not math.isfinite(home_mean) or not math.isfinite(away_mean) or home_mean <= 0 or away_mean <= 0:
+        return {"rho": None, "rawRho": None, "observations": count, "status": "INVALID_LEAGUE_BASELINE"}
+    low_score_counts = {(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 0}
+    for row in rows:
+        key = (row["homeGoals"], row["awayGoals"])
+        if key in low_score_counts:
+            low_score_counts[key] += 1
+    # Start at the neutral model so a flat/unsupported likelihood never
+    # selects an arbitrary edge of the rho search grid.
+    best_rho, best_score = 0.0, 0.0
+    for step in range(-50, 51):
+        candidate = step * 0.005
+        factors = {
+            (0, 0): 1 - home_mean * away_mean * candidate,
+            (0, 1): 1 + home_mean * candidate,
+            (1, 0): 1 + away_mean * candidate,
+            (1, 1): 1 - candidate,
+        }
+        if any(value <= 0 or not math.isfinite(value) for value in factors.values()):
+            continue
+        score = sum(observed * math.log(factors[key]) for key, observed in low_score_counts.items())
+        if (
+            score > best_score + 1e-12
+            or (abs(score - best_score) <= 1e-12 and abs(candidate) < abs(best_rho))
+        ):
+            best_score, best_rho = score, candidate
+    if not math.isfinite(best_score):
+        return {"rho": None, "rawRho": None, "observations": count, "status": "INVALID_CORRELATION_FIT"}
+    shrinkage = count / (count + max(1.0, float(prior_strength)))
+    return {
+        "rho": round(best_rho * shrinkage, 6),
+        "rawRho": round(best_rho, 6),
+        "observations": count,
+        "shrinkageWeight": round(shrinkage, 6),
+        "method": "same_league_same_type_prior_history_dixon_coles_mle_shrunk_to_zero",
+        "status": "AVAILABLE",
+    }
+
+
+def dixon_coles_joint_probabilities(home_probabilities, away_probabilities, rho):
+    """Return a normalized scoreline matrix with a bounded low-score correction."""
+    if not isinstance(home_probabilities, list) or not isinstance(away_probabilities, list):
+        raise ValueError("Poisson score probabilities must be lists.")
+    if not home_probabilities or not away_probabilities:
+        raise ValueError("Poisson score probabilities cannot be empty.")
+    for distribution in (home_probabilities, away_probabilities):
+        if any(
+            not isinstance(value, (int, float))
+            or isinstance(value, bool)
+            or not math.isfinite(value)
+            or value < 0
+            for value in distribution
+        ):
+            raise ValueError("Poisson score probabilities must be finite non-negative numbers.")
+        if abs(sum(distribution) - 1.0) > 1e-8:
+            raise ValueError("Poisson score probabilities must sum to one.")
+    if rho is not None and (
+        not isinstance(rho, (int, float)) or isinstance(rho, bool)
+        or not math.isfinite(rho) or not -0.25 <= rho <= 0.25
+    ):
+        raise ValueError("Dixon-Coles rho must be finite and within [-0.25, 0.25].")
+    joint = [
+        [float(home_probabilities[i]) * float(away_probabilities[j]) for j in range(len(away_probabilities))]
+        for i in range(len(home_probabilities))
+    ]
+    if rho is not None and len(home_probabilities) > 1 and len(away_probabilities) > 1:
+        home_mean = sum(i * probability for i, probability in enumerate(home_probabilities))
+        away_mean = sum(i * probability for i, probability in enumerate(away_probabilities))
+        factors = (
+            1 - home_mean * away_mean * rho,
+            1 + home_mean * rho,
+            1 + away_mean * rho,
+            1 - rho,
+        )
+        if any(not math.isfinite(value) or value <= 0 for value in factors):
+            raise ValueError("Dixon-Coles correction produced a non-positive low-score factor.")
+        joint[0][0] *= factors[0]
+        joint[0][1] *= factors[1]
+        joint[1][0] *= factors[2]
+        joint[1][1] *= factors[3]
+    total = sum(sum(row) for row in joint)
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("Joint scoreline probability mass is invalid.")
+    return [[value / total for value in row] for row in joint]
+
+
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles=False):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -252,11 +360,46 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # Backtests already pass a prior-only window, but every caller (including
     # live prediction generation) must be protected from future-result leakage.
     fixture_time = _recency_key(fixture)
-    if fixture_time != float("-inf"):
-        history = [
-            row for row in history
-            if _recency_key(row) < fixture_time
-        ]
+    if fixture_time == float("-inf"):
+        # No caller may estimate a market without a provable target kickoff.
+        # Do not let the ordinary baseline continue with an unfiltered feed
+        # merely because the experimental Dixon-Coles correction is disabled.
+        return {
+            "status": "MISSING_FIXTURE_TIME",
+            "reason": "A valid fixture kickoff is required to establish a historical-data cutoff.",
+            "markets": {},
+            "sample": {"home": 0, "away": 0},
+            "scorelineCorrelationModel": {
+                "rho": None, "rawRho": None, "observations": 0,
+                "status": "MISSING_FIXTURE_TIME", "applied": False,
+            },
+        }
+
+    # A known competition type is mandatory. Team form and all other
+    # features may use same-type history only; unknown or cross-type records
+    # are not safe substitutes for the target competition.
+    target_type = str(fixture.get("type") or "").strip().lower()
+    if target_type in {"", "unknown", "none", "null"}:
+        return {
+            "status": "COMPETITION_TYPE_UNKNOWN",
+            "reason": "A classified competition type is required for isolated model evidence.",
+            "markets": {},
+            "sample": {"home": 0, "away": 0},
+            "scorelineCorrelationModel": {
+                "rho": None, "rawRho": None, "observations": 0,
+                "status": "COMPETITION_TYPE_UNKNOWN", "applied": False,
+            },
+        }
+
+    # Only dated results strictly before kickoff and from the same explicit
+    # competition type are usable. Same-time, future, malformed, undated,
+    # unknown-type and cross-type rows are excluded.
+    history = [
+        row for row in history
+        if _recency_key(row) != float("-inf")
+        and _recency_key(row) < fixture_time
+        and str(row.get("type") or "").strip().lower() == target_type
+    ]
 
     home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
     # Use the most recent eight matches overall and the most recent five
@@ -274,18 +417,24 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
 
     # Model attack and defensive weakness relative to league venue averages.
     # Small venue samples are shrunk toward the relevant league baseline.
-    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"), competition_type=fixture.get("type"))
-    valid_history = [row for row in history if valid_result(row)]
-    if league.get("matches", 0):
-        league_home_avg = league["homeGoalsPerMatch"]
-        league_away_avg = league["awayGoalsPerMatch"]
-        league_prior_source = "competition"
-    elif valid_history:
-        league_home_avg = mean([row["homeGoals"] for row in valid_history])
-        league_away_avg = mean([row["awayGoals"] for row in valid_history])
-        league_prior_source = "global_history_fallback"
-    else:
-        return {"status": "INSUFFICIENT_DATA", "markets": {}}
+    league = league_baseline(
+        history, fixture.get("leagueId"), fixture.get("league"),
+        competition_type=fixture.get("type"),
+    )
+    # Never replace a missing target-league baseline with a pooled global
+    # history average. Comparable same-type priors are already handled by
+    # league_baseline's explicit shrinkage; absent target-league evidence
+    # remains an insufficient-data outcome.
+    if not league.get("matches", 0):
+        return {
+            "status": "INSUFFICIENT_COMPETITION_HISTORY",
+            "reason": "No valid prior results exist for the target league and competition type.",
+            "sample": {"home": len(home_form), "away": len(away_form)},
+            "markets": {},
+        }
+    league_home_avg = league["homeGoalsPerMatch"]
+    league_away_avg = league["awayGoalsPerMatch"]
+    league_prior_source = "competition"
 
     if league_home_avg <= 0 or league_away_avg <= 0:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -305,9 +454,43 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     hp = poisson_probabilities(home_lambda)
     ap = poisson_probabilities(away_lambda)
 
-    raw_home_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i > j)
-    raw_draw_probability = sum(hp[i] * ap[i] for i in range(min(len(hp), len(ap))))
-    raw_away_win = sum(hp[i] * ap[j] for i in range(len(hp)) for j in range(len(ap)) if i < j)
+    if not use_dixon_coles:
+        correlation_report = {
+            "rho": None, "rawRho": None, "observations": 0,
+            "status": "DISABLED",
+        }
+    elif fixture_time == float("-inf"):
+        # A correlation fit must have a provable kickoff cutoff. Without a
+        # valid fixture timestamp, same-league history may include results
+        # from after kickoff, so the experimental correction fails closed.
+        correlation_report = {
+            "rho": None, "rawRho": None, "observations": 0,
+            "status": "MISSING_FIXTURE_TIME",
+        }
+    else:
+        correlation_report = estimate_dixon_coles_rho(
+            history, fixture.get("leagueId"), fixture.get("type")
+        )
+    scoreline_rho = correlation_report.get("rho")
+    try:
+        joint = dixon_coles_joint_probabilities(hp, ap, scoreline_rho)
+    except ValueError as exc:
+        if scoreline_rho is None:
+            raise
+        # A league-level fit may be unsafe for an unusually high-scoring
+        # fixture. The experimental challenger must never break the feed or
+        # backtest: fall back to independent Poisson for this fixture only.
+        correlation_report = {
+            **correlation_report,
+            "rho": None,
+            "status": "UNSAFE_FOR_FIXTURE_LAMBDAS",
+            "detail": str(exc),
+        }
+        scoreline_rho = None
+        joint = dixon_coles_joint_probabilities(hp, ap, None)
+    raw_home_win = sum(joint[i][j] for i in range(len(joint)) for j in range(len(joint[i])) if i > j)
+    raw_draw_probability = sum(joint[i][i] for i in range(min(len(joint), len(joint[0]))))
+    raw_away_win = sum(joint[i][j] for i in range(len(joint)) for j in range(len(joint[i])) if i < j)
 
     # Shrink extreme match-outcome and BTTS estimates toward observed league
     # base rates. This is a prior, not a replacement for the team-level model.
@@ -338,8 +521,12 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # actual scoring frequency at the relevant venue, shrunk toward league rates.
     home_scoring_sample = home_at_home or home_form
     away_scoring_sample = away_away or away_form
-    poisson_home_score = 1 - hp[0]
-    poisson_away_score = 1 - ap[0]
+    if scoreline_rho is not None:
+        poisson_home_score = 1 - sum(joint[0])
+        poisson_away_score = 1 - sum(row[0] for row in joint)
+    else:
+        poisson_home_score = 1 - hp[0]
+        poisson_away_score = 1 - ap[0]
     home_team_to_score = _scoring_probability(
         poisson_home_score, home_scoring_sample, league.get("homeScoringRate")
     )
@@ -349,15 +536,19 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     p_home_blank = 1 - home_team_to_score
     p_away_blank = 1 - away_team_to_score
     # Either Team to Score: at least one of the two teams scores one or more goals.
-    either_team_to_score = 1 - (p_home_blank * p_away_blank)
+    either_team_to_score = (
+        1 - joint[0][0]
+        if scoreline_rho is not None
+        else 1 - (p_home_blank * p_away_blank)
+    )
     # BTTS must come from the same joint scoreline distribution used by
     # the goal model. Venue-adjusted marginal Team-to-Score probabilities are
     # intentionally not multiplied here: doing so mixes two different models
     # and can distort the joint event probability.
     raw_btts = sum(
-        hp[i] * ap[j]
-        for i in range(1, len(hp))
-        for j in range(1, len(ap))
+        joint[i][j]
+        for i in range(1, len(joint))
+        for j in range(1, len(joint[i]))
     )
     home_btts_rate = smoothed_rate(home_form, lambda item: item[0] > 0 and item[1] > 0)
     away_btts_rate = smoothed_rate(away_form, lambda item: item[0] > 0 and item[1] > 0)
@@ -379,9 +570,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         )
     total_probs = [
         sum(
-            hp[i] * ap[total - i]
-            for i in range(max(0, total - len(ap) + 1), min(len(hp) - 1, total) + 1)
-            if 0 <= total - i < len(ap)
+            joint[i][j]
+            for i in range(len(joint))
+            for j in range(len(joint[i]))
+            if i + j == total
         )
         for total in range(len(hp) + len(ap) - 1)
     ]
@@ -508,6 +700,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "draw": round(draw_probability, 6),
             "awayWin": round(away_win, 6),
             "sum": round(home_win + draw_probability + away_win, 6),
+        },
+        "scorelineCorrelationModel": {
+            **correlation_report,
+            "applied": scoreline_rho is not None,
         },
         "eloModel": {
             **elo,

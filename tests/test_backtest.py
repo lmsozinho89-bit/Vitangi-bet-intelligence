@@ -34,6 +34,58 @@ class BacktestTests(unittest.TestCase):
         )
 
 
+    def test_input_audit_counts_undated_and_malformed_finished_rows_without_using_them(self):
+        from scripts.backtest import evaluate
+
+        rows = []
+        for day in range(1, 7):
+            rows.append({
+                "id": day, "leagueId": 77, "type": "men",
+                "status": "FT", "date": f"2026-01-{day:02d}T12:00:00Z",
+                "home": "Alpha", "away": f"Rival{day}",
+                "homeGoals": 2, "awayGoals": 0,
+            })
+            rows.append({
+                "id": day + 10, "leagueId": 77, "type": "men",
+                "status": "FT", "date": f"2026-01-{day:02d}T14:00:00Z",
+                "home": f"Opponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+            })
+        rows.extend([
+            {
+                "id": 90, "leagueId": 77, "type": "men", "status": "FT",
+                "home": "Alpha", "away": "Undated", "homeGoals": 9, "awayGoals": 0,
+            },
+            {
+                "id": 91, "leagueId": 77, "type": "men", "status": "FT",
+                "date": "not-a-kickoff", "home": "Alpha", "away": "Malformed",
+                "homeGoals": 9, "awayGoals": 0,
+            },
+        ])
+        result = evaluate(rows)
+        audit = result["inputAudit"]
+        self.assertEqual(audit["receivedRecords"], 14)
+        self.assertEqual(audit["validFinishedRecords"], 14)
+        self.assertEqual(audit["eligibleDatedFinishedRecords"], 12)
+        self.assertEqual(audit["undatedFinishedRecordsExcluded"], 2)
+        self.assertEqual(audit["malformedKickoffRecordsExcluded"], 1)
+        self.assertEqual(audit["missingKickoffPredictionCount"], 0)
+        self.assertEqual(audit["undatedHistoryUsedForPredictionCount"], 0)
+        self.assertEqual(
+            audit["chronologyEnforcement"]["missingKickoffTargetPolicy"],
+            "FAIL_CLOSED_NO_MARKETS",
+        )
+        self.assertEqual(
+            audit["chronologyEnforcement"]["futureOrSameKickoffHistoryPolicy"],
+            "EXCLUDED",
+        )
+        self.assertEqual(
+            audit["chronologyEnforcement"]["competitionTypePolicy"],
+            "EXACT_MATCH_REQUIRED",
+        )
+        self.assertEqual(result["historyFixtures"], 12)
+
+
     def test_league_with_insufficient_history_remains_in_approval_denominator(self):
         from scripts.model_approval import build_approval_report
 

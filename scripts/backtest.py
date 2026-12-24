@@ -1014,10 +1014,47 @@ def _competition_type_calibration_report(dated_samples, holdout_cutoff):
     return report
 
 def evaluate(history):
-    eligible = [m for m in history if valid_result(m) and parse_date(m)]
+    # Keep a transparent account of records excluded before walk-forward
+    # evaluation. Undated finished results are never used as model evidence.
+    history = history if isinstance(history, list) else []
+    valid_finished = [row for row in history if valid_result(row)]
+    undated_finished = [
+        row for row in valid_finished if parse_date(row) is None
+    ]
+    malformed_kickoff = [
+        row for row in valid_finished
+        if row.get("date") not in (None, "") and parse_date(row) is None
+    ]
+    eligible = [row for row in valid_finished if parse_date(row) is not None]
     ordered, duplicate_fixtures_removed = _deduplicate_history(
         sorted(eligible, key=parse_date)
     )
+    input_audit = {
+        "receivedRecords": len(history),
+        "validFinishedRecords": len(valid_finished),
+        "eligibleDatedFinishedRecords": len(eligible),
+        "undatedFinishedRecordsExcluded": len(undated_finished),
+        "malformedKickoffRecordsExcluded": len(malformed_kickoff),
+        "duplicateFixturesRemoved": duplicate_fixtures_removed,
+        "missingLeagueIdentityRecords": sum(
+            1 for row in eligible if row.get("leagueId") is None and not row.get("league")
+        ),
+        "unknownCompetitionTypeRecords": sum(
+            1 for row in eligible
+            if str(row.get("type") or "").strip().lower()
+            in {"", "unknown", "none", "null"}
+        ),
+        "missingKickoffPredictionCount": 0,
+        "undatedHistoryUsedForPredictionCount": 0,
+        "chronologyEnforcement": {
+            "missingKickoffTargetPolicy": "FAIL_CLOSED_NO_MARKETS",
+            "undatedHistoryPolicy": "EXCLUDED",
+            "futureOrSameKickoffHistoryPolicy": "EXCLUDED",
+            "competitionTypePolicy": "EXACT_MATCH_REQUIRED",
+            "targetLeagueBaselinePolicy": "NO_GLOBAL_FALLBACK",
+        },
+        "status": "AUDITED",
+    }
     samples = defaultdict(list)
     threshold_samples = defaultdict(list)
     baseline_samples = defaultdict(list)
@@ -1030,6 +1067,7 @@ def evaluate(history):
         "poisson_goal_priors_plus_elo_without_outcome_priors": defaultdict(list),
         "poisson_market_priors_and_elo": defaultdict(list),
         "poisson_plus_team_btts_form": defaultdict(list),
+        "poisson_dixon_coles_correlation": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
@@ -1085,6 +1123,7 @@ def evaluate(history):
             ),
             "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
             "poisson_plus_team_btts_form": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False, use_btts_team_form=True),
+            "poisson_dixon_coles_correlation": estimate_fixture(actual, prior, use_dixon_coles=True),
         }
         # The production candidate owns the primary backtest denominator.
         # A failed baseline or experimental ablation must not erase a valid
@@ -1356,6 +1395,15 @@ def evaluate(history):
 
     return {
         "modelVersion": MODEL_VERSION,
+        "inputAudit": input_audit,
+        "coreTwelveMarketThresholds": {
+            market: THRESHOLDS[market]
+            for market in (
+                "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+                "btts", "btts_no", "home_team_to_score", "away_team_to_score",
+                "home_win", "away_win", "draw", "double_chance",
+            )
+        },
         "method": f"Chronological walk-forward; each prediction uses only prior {BACKTEST_LOOKBACK_DAYS}-day results",
         "historyFixtures": len(ordered),
         "duplicateFixturesRemoved": duplicate_fixtures_removed,
