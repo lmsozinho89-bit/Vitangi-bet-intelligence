@@ -14,6 +14,11 @@ REQUIRED_MARKETS = (
     "under_4_5",
     "team_to_score",
     "btts",
+    "btts_no",
+    "home_win",
+    "away_win",
+    "draw",
+    "double_chance",
     "straight_win",
 )
 
