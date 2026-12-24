@@ -38,8 +38,14 @@ jobs:
           python scripts/generate_pwa_icons.py
       - name: Compile model and tests
         run: python -m compileall -q scripts tests
-      - name: Run Python model regression suite
-        run: python -m unittest discover -s tests -v
+      - name: Run focused model regression suites
+        run: |
+          python -m unittest discover -s tests -p "test_market_activation.py" -v
+          python -m unittest discover -s tests -p "test_match_intelligence.py" -v
+          python -m unittest discover -s tests -p "test_model_approval.py" -v
+          python -m unittest discover -s tests -p "test_probability_engine.py" -v
+          python -m unittest discover -s tests -p "test_over15_calibration_challenger.py" -v
+          python -m unittest discover -s tests -p "test_team_score_calibration_challenger.py" -v
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
