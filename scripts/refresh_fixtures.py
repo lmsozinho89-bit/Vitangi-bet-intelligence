@@ -256,6 +256,28 @@ history = [m for m in items if m.get("status") in FINISHED and isinstance(m.get(
 upcoming = [m for m in items if m.get("date") and start_date.isoformat() <= m["date"][:10] <= end_date.isoformat() and m.get("status") not in FINISHED]
 league_count = len({m.get("leagueId") for m in items if m.get("leagueId") is not None})
 
+# Refuse to replace a known-good snapshot with an unexpectedly empty or tiny
+# provider response. This guard runs before any refreshed data files are written.
+def stored_count(path, key):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8")).get(key, 0)
+        return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return 0
+
+previous_history_count = stored_count(Path("data/history.json"), "fixtureCount")
+if not items or not history:
+    detail = "Sportmonks returned no usable fixtures or completed results; existing snapshots preserved."
+    write_refresh_status("ERROR", detail)
+    raise RuntimeError(detail)
+if previous_history_count >= 100 and len(history) < max(25, int(previous_history_count * 0.10)):
+    detail = (
+        f"Sportmonks history safety check failed: received {len(history)} completed fixtures "
+        f"against {previous_history_count} in the previous snapshot; existing snapshots preserved."
+    )
+    write_refresh_status("ERROR", detail)
+    raise RuntimeError(detail)
+
 # Optional match enrichment is deliberately isolated from the core fixture feed.
 # If a data include is unavailable on the account, base fixtures still refresh normally.
 ENRICHMENT_GROUPS = {
