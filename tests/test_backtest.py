@@ -30,7 +30,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(approval["leagueAssessments"][key]["status"], "NOT_READY")
         self.assertEqual(
             approval["leagueAssessments"][key]["missingMarkets"],
-            ["over_1_5", "team_to_score", "btts", "straight_win"],
+            ["over_1_5", "under_4_5", "team_to_score", "btts", "straight_win"],
         )
         self.assertFalse(approval["activationAllowed"])
 
