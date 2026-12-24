@@ -356,15 +356,28 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     # Backtests already pass a prior-only window, but every caller (including
     # live prediction generation) must be protected from future-result leakage.
     fixture_time = _recency_key(fixture)
-    if fixture_time != float("-inf"):
-        # Unknown timestamps cannot be proven to precede kickoff. Exclude
-        # them rather than treating -inf as safely historical; this protects
-        # live estimates and chronological backtests from undated leakage.
-        history = [
-            row for row in history
-            if _recency_key(row) != float("-inf")
-            and _recency_key(row) < fixture_time
-        ]
+    if fixture_time == float("-inf"):
+        # No caller may estimate a market without a provable target kickoff.
+        # Do not let the ordinary baseline continue with an unfiltered feed
+        # merely because the experimental Dixon-Coles correction is disabled.
+        return {
+            "status": "MISSING_FIXTURE_TIME",
+            "reason": "A valid fixture kickoff is required to establish a historical-data cutoff.",
+            "markets": {},
+            "sample": {"home": 0, "away": 0},
+            "scorelineCorrelationModel": {
+                "rho": None, "rawRho": None, "observations": 0,
+                "status": "MISSING_FIXTURE_TIME", "applied": False,
+            },
+        }
+
+    # Only dated results strictly before kickoff are usable. Same-time,
+    # future, malformed and undated rows are excluded.
+    history = [
+        row for row in history
+        if _recency_key(row) != float("-inf")
+        and _recency_key(row) < fixture_time
+    ]
 
     home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
     # Use the most recent eight matches overall and the most recent five
