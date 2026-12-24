@@ -705,13 +705,15 @@
       }
     },
     "team_to_score": {
-      "status": "NOT_READY",
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
       "checks": {
+        "at_least_one_side_independently_eligible": true,
         "home_side_independently_eligible": true,
         "away_side_independently_eligible": false
       },
-      "failedChecks": [
-        "away_team_to_score_not_independently_eligible"
+      "failedChecks": [],
+      "ineligibleSides": [
+        "away_team_to_score"
       ],
       "sideSelectionCounts": {
         "home_team_to_score": {
@@ -726,7 +728,7 @@
       "eligibleSides": [
         "home_team_to_score"
       ],
-      "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+      "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
     },
     "btts": {
       "status": "NOT_READY",
@@ -1335,7 +1337,7 @@
         "holdoutSelections": 22
       }
     },
-    "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+    "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
   },
   "marketReviewReadiness": {
     "over_1_5": {
@@ -1435,10 +1437,8 @@
       "sideSelectionCounts": null
     },
     "team_to_score": {
-      "status": "NOT_READY",
-      "failedChecks": [
-        "away_team_to_score_not_independently_eligible"
-      ],
+      "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+      "failedChecks": [],
       "trainingSelections": null,
       "holdoutSelections": null,
       "sideSelectionCounts": {
@@ -1641,8 +1641,8 @@
     }
   },
   "marketSummary": {
-    "marketsEligibleForIndependentHumanReview": 2,
-    "marketsNotReady": 14
+    "marketsEligibleForIndependentHumanReview": 3,
+    "marketsNotReady": 13
   },
   "missingMarkets": [],
   "leagueAssessments": {
@@ -2210,12 +2210,16 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
+            "at_least_one_side_independently_eligible": false,
             "home_side_independently_eligible": false,
             "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
+          ],
+          "ineligibleSides": [
+            "home_team_to_score",
+            "away_team_to_score"
           ],
           "sideSelectionCounts": {
             "home_team_to_score": {
@@ -2228,7 +2232,7 @@
             }
           },
           "eligibleSides": [],
-          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+          "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
         },
         "btts": {
           "status": "NOT_READY",
@@ -2697,7 +2701,7 @@
             "holdoutSelections": 0
           }
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -2815,8 +2819,7 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
           ],
           "trainingSelections": null,
           "holdoutSelections": null,
@@ -3601,12 +3604,16 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
+            "at_least_one_side_independently_eligible": false,
             "home_side_independently_eligible": false,
             "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
+          ],
+          "ineligibleSides": [
+            "home_team_to_score",
+            "away_team_to_score"
           ],
           "sideSelectionCounts": {
             "home_team_to_score": {
@@ -3619,7 +3626,7 @@
             }
           },
           "eligibleSides": [],
-          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+          "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
         },
         "btts": {
           "status": "NOT_READY",
@@ -4169,7 +4176,7 @@
             "holdoutSelections": 31
           }
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -4288,8 +4295,7 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
           ],
           "trainingSelections": null,
           "holdoutSelections": null,
@@ -4655,12 +4661,16 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
+            "at_least_one_side_independently_eligible": false,
             "home_side_independently_eligible": false,
             "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
+          ],
+          "ineligibleSides": [
+            "home_team_to_score",
+            "away_team_to_score"
           ],
           "sideSelectionCounts": {
             "home_team_to_score": {
@@ -4673,7 +4683,7 @@
             }
           },
           "eligibleSides": [],
-          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+          "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
         },
         "btts": {
           "status": "NOT_READY",
@@ -4944,7 +4954,7 @@
             "holdoutSelections": 0
           }
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -5086,8 +5096,7 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
           ],
           "trainingSelections": null,
           "holdoutSelections": null,
@@ -5850,12 +5859,16 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
+            "at_least_one_side_independently_eligible": false,
             "home_side_independently_eligible": false,
             "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
+          ],
+          "ineligibleSides": [
+            "home_team_to_score",
+            "away_team_to_score"
           ],
           "sideSelectionCounts": {
             "home_team_to_score": {
@@ -5868,7 +5881,7 @@
             }
           },
           "eligibleSides": [],
-          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+          "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
         },
         "btts": {
           "status": "NOT_READY",
@@ -6414,7 +6427,7 @@
             "holdoutSelections": 7
           }
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -6529,8 +6542,7 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
           ],
           "trainingSelections": null,
           "holdoutSelections": null,
@@ -7259,12 +7271,16 @@
         "team_to_score": {
           "status": "NOT_READY",
           "checks": {
+            "at_least_one_side_independently_eligible": false,
             "home_side_independently_eligible": false,
             "away_side_independently_eligible": false
           },
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
+          ],
+          "ineligibleSides": [
+            "home_team_to_score",
+            "away_team_to_score"
           ],
           "sideSelectionCounts": {
             "home_team_to_score": {
@@ -7277,7 +7293,7 @@
             }
           },
           "eligibleSides": [],
-          "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate."
+          "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates."
         },
         "btts": {
           "status": "NOT_READY",
@@ -7838,7 +7854,7 @@
             "holdoutSelections": 6
           }
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market."
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model."
       },
       "marketReviewReadiness": {
         "over_1_5": {
@@ -7953,8 +7969,7 @@
         "team_to_score": {
           "status": "NOT_READY",
           "failedChecks": [
-            "home_team_to_score_not_independently_eligible",
-            "away_team_to_score_not_independently_eligible"
+            "no_side_independently_eligible"
           ],
           "trainingSelections": null,
           "holdoutSelections": null,
