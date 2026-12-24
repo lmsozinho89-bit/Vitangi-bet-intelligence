@@ -974,6 +974,9 @@ def _competition_type_calibration_report(dated_samples, holdout_cutoff):
     """Fit and report separate chronological calibrators for each competition type."""
     report = {}
     for competition_type, markets in sorted(dated_samples.items()):
+        # Unknown/legacy records are not a safe calibration pool.
+        if not competition_type or competition_type in {"unknown", "none", "null"}:
+            continue
         type_markets = {}
         for market in MARKET_NAMES:
             dated = markets.get(market, [])
