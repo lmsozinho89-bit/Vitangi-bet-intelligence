@@ -322,16 +322,22 @@ class ModelApprovalTests(unittest.TestCase):
             report["teamToScoreSideAssessments"]["status"],
             "PARTIAL_SIDE_EVIDENCE_ONLY",
         )
-        self.assertEqual(report["markets"]["team_to_score"]["status"], "NOT_READY")
+        self.assertEqual(
+            report["markets"]["team_to_score"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        self.assertEqual(
+            report["markets"]["team_to_score"]["eligibleSides"],
+            ["home_team_to_score"],
+        )
         self.assertIn(
             "away_team_to_score_not_independently_eligible",
             report["markets"]["team_to_score"]["failedChecks"],
         )
         self.assertNotIn("trainingSelections", report["markets"]["team_to_score"])
         self.assertNotIn("holdoutSelections", report["markets"]["team_to_score"])
-        # The combined Team-to-Score market stays blocked, while unrelated
-        # independently eligible market/league pairs remain visible as partial
-        # readiness. Partial readiness is never model approval or activation.
+        # One side may qualify for a single Team-to-Score pick, but global
+        # model approval still requires both sides and all other evidence gates.
         self.assertEqual(
             report["readiness"], "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW"
         )
