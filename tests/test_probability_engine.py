@@ -1,9 +1,31 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _calibration_for_market
 
 
 class ProbabilityEngineTests(unittest.TestCase):
+
+    def test_calibration_requires_matching_competition_type(self):
+        method_men = {"intercept": 0.1, "slope": 1.0, "strength": 0.5, "selection": "CHRONOLOGICALLY_VALIDATED_PLATT"}
+        method_women = {"intercept": -0.2, "slope": 0.9, "strength": 0.4, "selection": "CHRONOLOGICALLY_VALIDATED_PLATT"}
+        report = {
+            "modelVersion": MODEL_VERSION,
+            "recentChronologicalHoldout": {
+                "markets": {"over_1_5": {"calibrationMethod": method_men}},
+                "competitionTypes": {
+                    "men": {"markets": {"over_1_5": {"calibrationMethod": method_men}}},
+                    "women": {"markets": {"over_1_5": {"calibrationMethod": method_women}}},
+                },
+            },
+        }
+        men, men_reason = _calibration_for_market(report, "over_1_5", "men")
+        women, women_reason = _calibration_for_market(report, "over_1_5", "women")
+        self.assertEqual(men_reason, "CHRONOLOGICALLY_VALIDATED_PLATT")
+        self.assertEqual(women_reason, "CHRONOLOGICALLY_VALIDATED_PLATT")
+        self.assertNotEqual(men["intercept"], women["intercept"])
+        self.assertEqual(_calibration_for_market(report, "over_1_5", "unknown"), (None, "COMPETITION_TYPE_UNKNOWN"))
+        self.assertEqual(_calibration_for_market(report, "over_1_5", "u21"), (None, "COMPETITION_TYPE_CALIBRATION_MISSING"))
+
     def test_user_agreed_market_thresholds_are_consistent(self):
         self.assertEqual(THRESHOLDS['btts'], 0.75)
         self.assertEqual(THRESHOLDS['btts_no'], 0.75)
@@ -60,15 +82,15 @@ class ProbabilityEngineTests(unittest.TestCase):
                 report = {
                     "modelVersion": MODEL_VERSION,
                     "recentChronologicalHoldout": {
-                        "markets": {"over_1_5": {
+                        "competitionTypes": {"men": {"markets": {"over_1_5": {
                             "calibrationMethod": {
                                 "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                                 **params,
                             }
-                        }}
+                        }}}},
                     },
                 }
-                scaler, reason = _calibration_for_market(report, "over_1_5")
+                scaler, reason = _calibration_for_market(report, "over_1_5", "men")
                 self.assertIsNone(scaler)
                 self.assertEqual(reason, "IDENTITY_CALIBRATION_PARAMETERS_INVALID")
 
@@ -366,7 +388,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         calibration_report = {
             "modelVersion": MODEL_VERSION,
             "recentChronologicalHoldout": {
-                "markets": {
+                "competitionTypes": {"men": {"markets": {
                     "over_1_5": {"calibrationMethod": {
                         "intercept": -1.0, "slope": 0.5, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -379,11 +401,11 @@ class ProbabilityEngineTests(unittest.TestCase):
                         "intercept": 0.5, "slope": 1.1, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                     }},
-                }
+                }}}
             },
         }
         result = estimate_fixture(
-            {"home": "Alpha", "away": "Beta"}, self.history,
+            {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
             calibration_report=calibration_report,
         )
         over = result["markets"]["over_1_5"]
@@ -424,9 +446,24 @@ class ProbabilityEngineTests(unittest.TestCase):
             "scripts.probability_engine.market_is_approved",
             side_effect=lambda market, *args, **kwargs: market == "away_team_to_score",
         ):
+            calibration = {
+                "modelVersion": MODEL_VERSION,
+                "recentChronologicalHoldout": {
+                    "competitionTypes": {"men": {"markets": {
+                        "home_team_to_score": {"calibrationMethod": {
+                            "intercept": 0.0, "slope": 1.0, "strength": 0.5,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }},
+                        "away_team_to_score": {"calibrationMethod": {
+                            "intercept": 0.0, "slope": 1.0, "strength": 0.5,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }},
+                    }}}
+                },
+            }
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta"}, self.history,
-                activation={}, approval_report={},
+                {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
+                activation={}, approval_report={}, calibration_report=calibration,
             )
         self.assertFalse(result["markets"]["home_team_to_score"]["modelValidated"])
         self.assertTrue(result["markets"]["away_team_to_score"]["modelValidated"])

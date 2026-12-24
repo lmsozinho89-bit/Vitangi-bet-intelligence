@@ -3,10 +3,36 @@ from unittest.mock import patch
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _best_team_score_entry, _team_score_outcome, _market_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
+from scripts.backtest import _best_team_score_entry, _team_score_outcome, _market_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate, _competition_type_calibration_report
 
 
 class BacktestTests(unittest.TestCase):
+
+    def test_competition_type_calibrations_keep_training_and_holdout_samples_separate(self):
+        from datetime import datetime
+        cutoff = datetime(2025, 1, 9)
+        samples = {
+            "men": {"over_1_5": [
+                (datetime(2025, 1, day), 0.80, 1 if day % 2 else 0)
+                for day in range(1, 11)
+            ]},
+            "women": {"over_1_5": [
+                (datetime(2025, 1, day), 0.60, 1 if day % 3 else 0)
+                for day in range(1, 11)
+            ]},
+        }
+        report = _competition_type_calibration_report(samples, cutoff)
+        men = report["men"]["markets"]["over_1_5"]
+        women = report["women"]["markets"]["over_1_5"]
+        self.assertEqual(men["trainingObservations"], 8)
+        self.assertEqual(women["trainingObservations"], 8)
+        self.assertEqual(men["observations"], 2)
+        self.assertEqual(women["observations"], 2)
+        self.assertNotEqual(
+            men["meanPredictedProbability"],
+            women["meanPredictedProbability"],
+        )
+
 
     def test_league_with_insufficient_history_remains_in_approval_denominator(self):
         from scripts.model_approval import build_approval_report
