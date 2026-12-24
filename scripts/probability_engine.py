@@ -305,8 +305,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     home_defence = _shrunk_average(home_defence_sample, league_away_avg)
     recency_samples = {}
     if use_recency_weighting:
-        home_rows = (_team_goal_observations(history, home, "home", home_id) or _team_goal_observations(history, home, None, home_id))[-VENUE_WINDOW:]
-        away_rows = (_team_goal_observations(history, away, "away", away_id) or _team_goal_observations(history, away, None, away_id))[-VENUE_WINDOW:]
+        home_venue_rows = _team_goal_observations(history, home, "home", home_id)
+        away_venue_rows = _team_goal_observations(history, away, "away", away_id)
+        home_rows = home_venue_rows[-VENUE_WINDOW:] if home_venue_rows else _team_goal_observations(history, home, None, home_id)[-FORM_WINDOW:]
+        away_rows = away_venue_rows[-VENUE_WINDOW:] if away_venue_rows else _team_goal_observations(history, away, None, away_id)[-FORM_WINDOW:]
         home_attack = _recency_weighted_average(home_rows, league_home_avg, reference_timestamp=fixture_time)
         away_defence = _recency_weighted_average(away_rows, league_home_avg, reference_timestamp=fixture_time)
         away_attack = _recency_weighted_average(away_rows, league_away_avg, reference_timestamp=fixture_time)
