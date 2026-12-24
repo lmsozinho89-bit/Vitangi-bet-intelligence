@@ -10,7 +10,7 @@ const config = [
   { key: "straight_win", label: p => p.selection + " to win" },
   { key: "btts", label: () => "BTTS" },
 ];
-const thresholds = { over_1_5: 0.80, team_score: 0.70, straight_win: 0.70, btts: 0.70 };
+const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
 const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
 const fixture = (id, markets) => ({
   fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
@@ -41,7 +41,7 @@ test("uses the highest-probability side for Team to Score", () => {
   })], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "team_score");
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.87);
 });
 
@@ -51,7 +51,7 @@ test("does not replace the strongest probability with a weaker validated side", 
     away_team_to_score: { ...market(0.80, 0.70), decision: "QUALIFIED", modelValidated: true },
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Alpha to score");
+  assert.equal(rows[0].selection, "Alpha to score at least one goal");
   assert.equal(rows[0].probability, 0.88);
   assert.equal(rows[0].modelValidated, false);
 });
@@ -167,12 +167,12 @@ test("ignores malformed market containers and array-valued market records", () =
     fixture(903, {
       over_1_5: [{ probability: 0.99, minimum: 0.80 }],
       home_team_to_score: "0.99",
-      away_team_to_score: market(0.75, 0.70),
+      away_team_to_score: market(0.80, 0.80),
     }),
   ], config, thresholds);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "team_score");
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
 });
 
 test("handles a non-array prediction or configuration input safely", () => {
@@ -202,10 +202,10 @@ test("rejects malformed probabilities without coercing strings or booleans", () 
 test("rejects malformed Team to Score side and keeps the valid opposing side", () => {
   const rows = allocateMarkets([fixture(992, {
     home_team_to_score: market("0.99", 0.70),
-    away_team_to_score: market(0.76, 0.70),
+    away_team_to_score: market(0.80, 0.80),
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.76);
 });
 
@@ -228,10 +228,10 @@ test("does not allocate a market when fixture identity cannot be established", (
 test("a malformed higher-probability Team to Score side cannot hide a valid opposing side", () => {
   const rows = allocateMarkets([fixture(994, {
     home_team_to_score: market(0.90, "0.70"),
-    away_team_to_score: market(0.76, 0.70),
+    away_team_to_score: market(0.80, 0.80),
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Beta to score");
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
   assert.equal(rows[0].probability, 0.76);
 });
 
