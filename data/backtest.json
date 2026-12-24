@@ -1,5 +1,5 @@
 {
-  "modelVersion": "vbi-poisson-2026-12-14.2",
+  "modelVersion": "vbi-poisson-2026-12-24.1",
   "method": "Chronological walk-forward; each prediction uses only prior 365-day results",
   "historyFixtures": 2215,
   "duplicateFixturesRemoved": 0,
