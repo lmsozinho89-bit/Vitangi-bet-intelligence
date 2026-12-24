@@ -393,7 +393,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             history.append({
                 "status": "FT", "home": "Alpha", "away": f"WomenRival{day}",
                 "homeGoals": 9, "awayGoals": 0, "leagueId": 77, "type": "women",
-                "date": f"2026-01-{day:03d}T16:00:00Z",
+                "date": f"2026-01-{day:02d}T16:00:00Z",
             })
         result = _estimate_fixture({
             "home": "Alpha", "away": "Beta", "leagueId": 77, "type": "men",
