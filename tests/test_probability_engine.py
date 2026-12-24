@@ -759,7 +759,7 @@ class ProbabilityEngineTests(unittest.TestCase):
                 for row in self.history
             ]
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta",
+                {"home": "Alpha", "away": "Beta", "type": "men",
                  "date": "2026-02-01T12:00:00Z"},
                 dated_history,
                 use_dixon_coles=True,
@@ -884,7 +884,8 @@ class ProbabilityEngineTests(unittest.TestCase):
              "date": "2026-02-01T12:00:00Z"},
             dated_history, use_dixon_coles=True, use_market_priors=False, use_elo=False,
         )
-        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["status"], "COMPETITION_TYPE_UNKNOWN")
+        self.assertEqual(result["markets"], {})
         self.assertFalse(result["scorelineCorrelationModel"]["applied"])
         self.assertEqual(
             result["scorelineCorrelationModel"]["status"],
