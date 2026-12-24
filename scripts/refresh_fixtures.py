@@ -64,8 +64,8 @@ if not TOKEN:
 
 TZ = ZoneInfo("Africa/Johannesburg")
 today = datetime.now(TZ).date()
-DEFAULT_HISTORY_LOOKBACK_DAYS = 730
-FALLBACK_HISTORY_LOOKBACK_DAYS = 365
+DEFAULT_HISTORY_LOOKBACK_DAYS = 1095
+FALLBACK_HISTORY_LOOKBACK_DAYS = 730
 HISTORY_LOOKBACK_DAYS = int(os.environ.get("HISTORY_LOOKBACK_DAYS", str(DEFAULT_HISTORY_LOOKBACK_DAYS)))
 if not FALLBACK_HISTORY_LOOKBACK_DAYS <= HISTORY_LOOKBACK_DAYS <= 1460:
     raise ValueError("HISTORY_LOOKBACK_DAYS must be between 365 and 1460 days.")
@@ -198,22 +198,21 @@ def normalize(item):
         "homeGoals":goals("home"), "awayGoals":goals("away")
     }
 
-effective_history_lookback_days = HISTORY_LOOKBACK_DAYS
+from history_window import fetch_history_window
+
 try:
-    try:
-        all_items = fetch_fixture_window(start_date, end_date)
-    except urllib.error.HTTPError as exc:
-        # Some Sportmonks plans restrict older fixture history. Retry the
-        # normal live-feed window rather than sacrificing today's fixtures.
-        if exc.code != 403 or HISTORY_LOOKBACK_DAYS <= FALLBACK_HISTORY_LOOKBACK_DAYS:
-            raise
-        effective_history_lookback_days = FALLBACK_HISTORY_LOOKBACK_DAYS
-        start_date = today - timedelta(days=effective_history_lookback_days)
+    all_items, effective_history_lookback_days, start_date = fetch_history_window(
+        fetch_fixture_window,
+        today=today,
+        window_end=end_date,
+        requested_days=HISTORY_LOOKBACK_DAYS,
+        fallback_days=FALLBACK_HISTORY_LOOKBACK_DAYS,
+    )
+    if effective_history_lookback_days < HISTORY_LOOKBACK_DAYS:
         print(
             "::warning::Sportmonks denied the extended history window (HTTP 403); "
-            "retrying with the supported 365-day window. Existing live-feed behavior is preserved."
+            "the incomplete attempt was discarded and the complete 730-day window was fetched."
         )
-        all_items = fetch_fixture_window(start_date, end_date)
 except urllib.error.HTTPError as exc:
     # Report provider details without printing request headers or the token.
     try:
