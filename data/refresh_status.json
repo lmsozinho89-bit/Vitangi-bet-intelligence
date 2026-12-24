@@ -5,11 +5,13 @@
   "lastSuccessfulRefresh": "2026-12-24T12:40:38.953462+00:00",
   "snapshotUpdatedAt": "2026-12-24T12:40:38.953462+00:00",
   "detail": null,
-  "coverageStatus": "PARTIAL",
+  "coverageStatus": "AVAILABLE",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
   "upcomingFixtureCount": 58,
   "historyFixtureCount": 2215,
-  "coverageTargetMinimum": 15,
-  "coverageGap": 9
+  "subscriptionCoverageComplete": true,
+  "subscriptionCoverageStatus": "AVAILABLE",
+  "expansionTargetMinimum": 15,
+  "expansionGap": 9
 }
