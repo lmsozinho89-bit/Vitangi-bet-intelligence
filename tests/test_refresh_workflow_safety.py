@@ -33,6 +33,18 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         compile(source, "scripts/refresh_fixtures.py", "exec")
 
+    def test_optional_enrichment_404_stops_only_remaining_calls_for_that_fixture(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn('elif exc.code == 404:', source)
+        self.assertIn('"fixtureLookupStatus"] = "NOT_FOUND"', source)
+        self.assertIn('"fixtureLookupHttpStatus"] = 404', source)
+        self.assertIn('"skippedGroupsAfterNotFound"]', source)
+        self.assertIn("stop_optional_calls = True", source)
+        # 404 is fixture-specific; unlike 403, it must not disable the
+        # enrichment group globally for other fixtures.
+        handler = source[source.index('elif exc.code == 404:'):source.index('# A rate limit or authentication error')]
+        self.assertNotIn("denied_enrichment_groups.add(group)", handler)
+
     def test_provider_status_is_written_for_rate_limit_error_and_success(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         self.assertIn('write_refresh_status("RATE_LIMITED"', source)
