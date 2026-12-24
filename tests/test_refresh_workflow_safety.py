@@ -105,7 +105,10 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn('"coverageStatus": coverage_status', source)
         self.assertIn('"availableLeagueCount"', source)
         self.assertIn('"coverageGap"', source)
-        self.assertIn('coverage_status = "AVAILABLE" if league_audit_error is None and len(available_leagues) >= 15 else "PARTIAL"', source)
+        self.assertIn('coverage_status = "AVAILABLE" if league_audit_error is None else "UNVERIFIED"', source)
+        self.assertIn('"subscriptionCoverageComplete": league_audit_error is None', source)
+        self.assertIn('"expansionTargetMinimum": 15', source)
+        self.assertNotIn('len(available_leagues) >= 15', source)
 
 
 if __name__ == "__main__":
