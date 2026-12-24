@@ -82,15 +82,15 @@ class ProbabilityEngineTests(unittest.TestCase):
                 report = {
                     "modelVersion": MODEL_VERSION,
                     "recentChronologicalHoldout": {
-                        "markets": {"over_1_5": {
+                        "competitionTypes": {"men": {"markets": {"over_1_5": {
                             "calibrationMethod": {
                                 "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                                 **params,
                             }
-                        }}
+                        }}}},
                     },
                 }
-                scaler, reason = _calibration_for_market(report, "over_1_5")
+                scaler, reason = _calibration_for_market(report, "over_1_5", "men")
                 self.assertIsNone(scaler)
                 self.assertEqual(reason, "IDENTITY_CALIBRATION_PARAMETERS_INVALID")
 
@@ -388,7 +388,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         calibration_report = {
             "modelVersion": MODEL_VERSION,
             "recentChronologicalHoldout": {
-                "markets": {
+                "competitionTypes": {"men": {"markets": {
                     "over_1_5": {"calibrationMethod": {
                         "intercept": -1.0, "slope": 0.5, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -401,11 +401,11 @@ class ProbabilityEngineTests(unittest.TestCase):
                         "intercept": 0.5, "slope": 1.1, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                     }},
-                }
+                }}}
             },
         }
         result = estimate_fixture(
-            {"home": "Alpha", "away": "Beta"}, self.history,
+            {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
             calibration_report=calibration_report,
         )
         over = result["markets"]["over_1_5"]
@@ -446,9 +446,24 @@ class ProbabilityEngineTests(unittest.TestCase):
             "scripts.probability_engine.market_is_approved",
             side_effect=lambda market, *args, **kwargs: market == "away_team_to_score",
         ):
+            calibration = {
+                "modelVersion": MODEL_VERSION,
+                "recentChronologicalHoldout": {
+                    "competitionTypes": {"men": {"markets": {
+                        "home_team_to_score": {"calibrationMethod": {
+                            "intercept": 0.0, "slope": 1.0, "strength": 0.5,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }},
+                        "away_team_to_score": {"calibrationMethod": {
+                            "intercept": 0.0, "slope": 1.0, "strength": 0.5,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }},
+                    }}}
+                },
+            }
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta"}, self.history,
-                activation={}, approval_report={},
+                {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
+                activation={}, approval_report={}, calibration_report=calibration,
             )
         self.assertFalse(result["markets"]["home_team_to_score"]["modelValidated"])
         self.assertTrue(result["markets"]["away_team_to_score"]["modelValidated"])
