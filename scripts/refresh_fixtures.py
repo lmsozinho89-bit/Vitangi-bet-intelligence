@@ -366,11 +366,28 @@ for fixture in select_enrichment_fixtures(upcoming, ENRICHMENT_FIXTURE_LIMIT):
         except urllib.error.HTTPError as exc:
             message = f"HTTP {exc.code}: optional {group} data unavailable"
             record["errors"][group] = message
-            enrichment_errors.append({"fixtureId": fixture["id"], "group": group, "error": message})
+            enrichment_errors.append({
+                "fixtureId": fixture["id"], "group": group,
+                "httpStatus": exc.code, "error": message,
+            })
             if exc.code == 403:
+                # The subscription denied this include: suppress repeated calls
+                # for this group, but continue independent optional groups.
                 denied_enrichment_groups.add(group)
+            elif exc.code == 404:
+                # A missing fixture resource makes further include requests
+                # for this same fixture redundant. Stop only this fixture's
+                # remaining enrichment calls; do not globally disable the
+                # group because another fixture may resolve successfully.
+                remaining_groups = list(ENRICHMENT_GROUPS)
+                record["fixtureLookupStatus"] = "NOT_FOUND"
+                record["fixtureLookupHttpStatus"] = 404
+                record["skippedGroupsAfterNotFound"] = remaining_groups[
+                    remaining_groups.index(group) + 1:
+                ]
+                stop_optional_calls = True
             # A rate limit or authentication error applies across all optional groups.
-            if exc.code in {401, 429}:
+            elif exc.code in {401, 429}:
                 stop_optional_calls = True
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
             message = f"{type(exc).__name__}: optional {group} data unavailable"
