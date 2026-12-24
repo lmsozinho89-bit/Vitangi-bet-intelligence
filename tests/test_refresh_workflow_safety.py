@@ -109,6 +109,8 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn('"subscriptionCoverageComplete": league_audit_error is None', source)
         self.assertIn('"expansionTargetMinimum": 15', source)
         self.assertNotIn('len(available_leagues) >= 15', source)
+        self.assertIn("if not enabled:", source)
+        self.assertIn("subscription coverage cannot be verified", source)
 
 
 if __name__ == "__main__":
