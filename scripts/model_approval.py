@@ -278,30 +278,6 @@ def assess_league(league_data):
                 item["status"] == "NOT_READY" for item in assessments.values()
             ),
         },
-        # Keep the launch-market headline separate from helper/diagnostic
-        # markets so internal evidence cannot be mistaken for product readiness.
-        "coreTwelveMarketSummary": {
-            "marketsRequired": len(CORE_TWELVE_MARKETS),
-            "marketsEligibleForIndependentHumanReview": sum(
-                assessments[market]["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
-                for market in CORE_TWELVE_MARKETS
-            ),
-            "marketsNotReady": sum(
-                assessments[market]["status"] == "NOT_READY"
-                for market in CORE_TWELVE_MARKETS
-            ),
-            "markets": {
-                market: {
-                    "status": assessments[market]["status"],
-                    "failedChecks": assessments[market]["failedChecks"],
-                    "trainingSelections": assessments[market].get("trainingSelections"),
-                    "holdoutSelections": assessments[market].get("holdoutSelections"),
-                    "requiredProbability": assessments[market].get("requiredProbability"),
-                    "holdoutHitRateLowerBound95": assessments[market].get("holdoutHitRateLowerBound95"),
-                }
-                for market in CORE_TWELVE_MARKETS
-            },
-        },
         "missingMarkets": missing,
         "note": "League evidence is assessed independently; pooled results cannot substitute for league-specific evidence.",
     }
@@ -416,6 +392,30 @@ def build_approval_report(backtest):
             "marketsNotReady": sum(
                 item["status"] == "NOT_READY" for item in assessments.values()
             ),
+        },
+        # Keep the launch-market headline separate from helper/diagnostic
+        # markets so internal evidence cannot be mistaken for product readiness.
+        "coreTwelveMarketSummary": {
+            "marketsRequired": len(CORE_TWELVE_MARKETS),
+            "marketsEligibleForIndependentHumanReview": sum(
+                assessments[market]["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for market in CORE_TWELVE_MARKETS
+            ),
+            "marketsNotReady": sum(
+                assessments[market]["status"] == "NOT_READY"
+                for market in CORE_TWELVE_MARKETS
+            ),
+            "markets": {
+                market: {
+                    "status": assessments[market]["status"],
+                    "failedChecks": assessments[market]["failedChecks"],
+                    "trainingSelections": assessments[market].get("trainingSelections"),
+                    "holdoutSelections": assessments[market].get("holdoutSelections"),
+                    "requiredProbability": assessments[market].get("requiredProbability"),
+                    "holdoutHitRateLowerBound95": assessments[market].get("holdoutHitRateLowerBound95"),
+                }
+                for market in CORE_TWELVE_MARKETS
+            },
         },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,
