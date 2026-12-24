@@ -3,7 +3,7 @@
   "reportProvenance": {
     "generator": "scripts/model_approval.py",
     "sourceArtifact": "data/backtest.json",
-    "sourceSha256": "d0271f3ca682647aab4b14213747dd6888f04df0d7719fc34901d7380b8fc70a",
+    "sourceSha256": "c626fc575fc7ea4d7459cf56a28996020ebbd6a1ebf8233b78cc1d3e05ddeeb8",
     "modelVersion": "vbi-poisson-2026-12-24.1",
     "method": "Chronological walk-forward; each prediction uses only prior 365-day results",
     "historyFixtures": 2215,
@@ -1649,6 +1649,8 @@
     "271::Superliga": {
       "leagueId": 271,
       "league": "Superliga",
+      "country": "Denmark",
+      "competitionType": "men",
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {
@@ -2956,6 +2958,8 @@
     "501::Premiership": {
       "leagueId": 501,
       "league": "Premiership",
+      "country": "Scotland",
+      "competitionType": "men",
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {
@@ -4432,6 +4436,8 @@
     "513::Premiership Play-Offs": {
       "leagueId": 513,
       "league": "Premiership Play-Offs",
+      "country": "Scotland",
+      "competitionType": "men",
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {
@@ -5258,6 +5264,8 @@
     "8::Premier League": {
       "leagueId": 8,
       "league": "Premier League",
+      "country": "England",
+      "competitionType": "men",
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {
@@ -6676,6 +6684,8 @@
     "82::Bundesliga": {
       "leagueId": 82,
       "league": "Bundesliga",
+      "country": "Germany",
+      "competitionType": "men",
       "status": "NOT_READY",
       "markets": {
         "over_1_5": {

@@ -20035,6 +20035,8 @@
     "271::Superliga": {
       "leagueId": 271,
       "league": "Superliga",
+      "country": "Denmark",
+      "competitionType": "men",
       "markets": {
         "over_1_5": {
           "observations": 337,
@@ -35592,6 +35594,8 @@
     "501::Premiership": {
       "leagueId": 501,
       "league": "Premiership",
+      "country": "Scotland",
+      "competitionType": "men",
       "markets": {
         "over_1_5": {
           "observations": 420,
@@ -51233,12 +51237,16 @@
     "513::Premiership Play-Offs": {
       "leagueId": 513,
       "league": "Premiership Play-Offs",
+      "country": "Scotland",
+      "competitionType": "men",
       "markets": {},
       "modelVariantComparison": {}
     },
     "8::Premier League": {
       "leagueId": 8,
       "league": "Premier League",
+      "country": "England",
+      "competitionType": "men",
       "markets": {
         "over_1_5": {
           "observations": 673,
@@ -67081,6 +67089,8 @@
     "82::Bundesliga": {
       "leagueId": 82,
       "league": "Bundesliga",
+      "country": "Germany",
+      "competitionType": "men",
       "markets": {
         "over_1_5": {
           "observations": 534,
