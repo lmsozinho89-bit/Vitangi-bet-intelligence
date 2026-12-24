@@ -43,6 +43,57 @@ class ProbabilityEngineTests(unittest.TestCase):
             {"status": "NS", "date": "not-a-date"}, now
         ))
 
+    def test_calibration_rejects_non_finite_boolean_and_rank_reversing_parameters(self):
+        from scripts.probability_engine import _calibration_for_market, _valid_calibration_parameters
+
+        invalid = [
+            {"intercept": float("nan"), "slope": 1.0, "strength": 1.0},
+            {"intercept": 0.0, "slope": float("inf"), "strength": 1.0},
+            {"intercept": 0.0, "slope": -0.1, "strength": 1.0},
+            {"intercept": 0.0, "slope": 1.0, "strength": 1.01},
+            {"intercept": True, "slope": 1.0, "strength": 1.0},
+            {"intercept": 10**1000, "slope": 1.0, "strength": 1.0},
+        ]
+        for params in invalid:
+            with self.subTest(params=params):
+                self.assertFalse(_valid_calibration_parameters(params))
+                report = {
+                    "modelVersion": MODEL_VERSION,
+                    "recentChronologicalHoldout": {
+                        "markets": {"over_1_5": {
+                            "calibrationMethod": {
+                                "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                                **params,
+                            }
+                        }}
+                    },
+                }
+                scaler, reason = _calibration_for_market(report, "over_1_5")
+                self.assertIsNone(scaler)
+                self.assertEqual(reason, "IDENTITY_CALIBRATION_PARAMETERS_INVALID")
+
+    def test_invalid_calibration_falls_back_to_raw_probability_without_activation(self):
+        from scripts.probability_engine import _calibrate_probability
+
+        for scaler in (
+            {"intercept": 0.0, "slope": -1.0, "strength": 1.0},
+            {"intercept": float("nan"), "slope": 1.0, "strength": 1.0},
+            {"intercept": 0.0, "slope": 1.0, "strength": 2.0},
+            {"intercept": 1e308, "slope": 1e308, "strength": 1.0},
+        ):
+            with self.subTest(scaler=scaler):
+                probability, applied = _calibrate_probability(0.83, scaler)
+                self.assertEqual(probability, 0.83)
+                self.assertFalse(applied)
+
+    def test_calibration_rejects_invalid_input_probability(self):
+        from scripts.probability_engine import _calibrate_probability
+
+        for probability in (float("nan"), float("inf"), -0.01, 1.01, True):
+            with self.subTest(probability=probability):
+                with self.assertRaises(ValueError):
+                    _calibrate_probability(probability, None)
+
     def test_finished_match_validation(self):
         self.assertTrue(valid_result(self.history[0]))
         self.assertFalse(valid_result({"status":"NS","homeGoals":None,"awayGoals":None}))
