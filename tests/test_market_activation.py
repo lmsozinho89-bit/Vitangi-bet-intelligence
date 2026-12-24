@@ -4,7 +4,7 @@ from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"):
-    return {"schemaVersion": 2, "reportProvenance": {"sourceSha256": "a" * 64}, "leagueAssessments": {"82::Bundesliga": {
+    return {"schemaVersion": 2, "reportProvenance": {"sourceSha256": "a" * 64, "modelVersion": MODEL_VERSION}, "leagueAssessments": {"82::Bundesliga": {
         "leagueId": 82, "markets": {"over_1_5": {"status": status}}}}}
 
 def make_activation(**overrides):
@@ -98,6 +98,13 @@ class MarketActivationTests(unittest.TestCase):
         self.assertFalse(market_is_approved("over_1_5", 82, activation, changed_report))
         activation["approvedMarkets"][0]["evidenceSha256"] = "invalid"
         self.assertFalse(market_is_approved("over_1_5", 82, activation, report))
+
+    def test_stale_backtest_model_version_blocks_activation_even_with_current_approval(self):
+        report = make_report()
+        report["reportProvenance"]["modelVersion"] = "old-model-version"
+        self.assertFalse(
+            market_is_approved("over_1_5", 82, make_activation(), report)
+        )
 
     def test_missing_or_malformed_evidence_provenance_fails_closed(self):
         report = make_report()

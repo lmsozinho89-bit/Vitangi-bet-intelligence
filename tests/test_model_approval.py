@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report
+from scripts.probability_engine import MODEL_VERSION
 from scripts.backtest import _fold_robustness_summary
 
 
@@ -195,6 +196,7 @@ class ModelApprovalTests(unittest.TestCase):
             for side in ("home_team_to_score", "away_team_to_score")
         })
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
             "leagueBreakdown": {"82::Bundesliga": {
@@ -224,6 +226,7 @@ class ModelApprovalTests(unittest.TestCase):
             for side in ("home_team_to_score", "away_team_to_score")
         }
         backtest = {
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
@@ -258,6 +261,7 @@ class ModelApprovalTests(unittest.TestCase):
             } for name in REQUIRED_MARKETS
         }
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
@@ -303,6 +307,7 @@ class ModelApprovalTests(unittest.TestCase):
             "thresholdSelectionHoldout": weak_side["thresholdSelectionHoldout"]
         }}
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01", "markets": markets
@@ -345,6 +350,7 @@ class ModelApprovalTests(unittest.TestCase):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         markets["btts"] = {}
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
@@ -396,6 +402,7 @@ class ModelApprovalTests(unittest.TestCase):
                 "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
             }}
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
@@ -422,6 +429,7 @@ class ModelApprovalTests(unittest.TestCase):
     def test_missing_league_evidence_blocks_global_readiness(self):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
             "leagueBreakdown": {},
@@ -433,6 +441,7 @@ class ModelApprovalTests(unittest.TestCase):
         markets = {name: passing_market() for name in REQUIRED_MARKETS}
         markets["btts"] = {}
         report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {"cutoff": "2026-12-01", "markets": markets},
         })
@@ -495,6 +504,21 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(build_approval_report([])["modelApproval"], "NOT_APPROVED")
 
 
+    def test_stale_backtest_model_version_blocks_model_readiness(self):
+        backtest = {
+            "modelVersion": "old-model-version",
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": {name: passing_market() for name in REQUIRED_MARKETS},
+            },
+            "leagueBreakdown": {},
+        }
+        report = build_approval_report(backtest)
+        self.assertFalse(report["modelVersionMatchesCurrent"])
+        self.assertEqual(report["readiness"], "NOT_READY")
+        self.assertFalse(report["activationAllowed"])
+
     def test_approval_report_has_reproducible_backtest_fingerprint(self):
         backtest = {
             "modelVersion": "test-model",
@@ -523,6 +547,7 @@ class ModelApprovalTests(unittest.TestCase):
             for name in REQUIRED_MARKETS
         }
         backtest = {
+            "modelVersion": MODEL_VERSION,
             "historyFixtures": 1000,
             "recentChronologicalHoldout": {
                 "cutoff": "2026-12-01",
