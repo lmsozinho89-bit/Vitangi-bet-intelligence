@@ -416,11 +416,47 @@ class ProbabilityEngineTests(unittest.TestCase):
             side_effect=lambda market, *args, **kwargs: market == "away_team_to_score",
         ):
             result = estimate_fixture(
-                {"home": "Alpha", "away": "Beta"}, self.history,
+                {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
                 activation={}, approval_report={},
+                calibration_report={
+                    "modelVersion": MODEL_VERSION,
+                    "recentChronologicalHoldout": {
+                        "competitionTypes": {"men": {"markets": {
+                            "away_team_to_score": {"calibrationMethod": {
+                                "intercept": 0.2, "slope": 1.0, "strength": 1.0,
+                                "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                            }}
+                        }}}
+                    },
+                },
             )
         self.assertFalse(result["markets"]["home_team_to_score"]["modelValidated"])
         self.assertTrue(result["markets"]["away_team_to_score"]["modelValidated"])
+
+    def test_market_approval_without_type_calibration_cannot_qualify(self):
+        with patch(
+            "scripts.probability_engine.market_is_approved",
+            return_value=True,
+        ):
+            result = estimate_fixture(
+                {"home": "Alpha", "away": "Beta", "type": "women"}, self.history,
+                activation={}, approval_report={},
+                calibration_report={
+                    "modelVersion": MODEL_VERSION,
+                    "recentChronologicalHoldout": {
+                        "competitionTypes": {"men": {"markets": {
+                            "over_1_5": {"calibrationMethod": {
+                                "intercept": -1.0, "slope": 0.8, "strength": 1.0,
+                                "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                            }}
+                        }}}
+                    },
+                },
+            )
+        entry = result["markets"]["over_1_5"]
+        self.assertFalse(entry["modelValidated"])
+        self.assertEqual(entry["validationReason"], "COMPETITION_TYPE_CALIBRATION_NOT_VALIDATED")
+        self.assertEqual(entry["decision"], "NO BET")
 
     def test_team_matches_does_not_count_wrong_venue(self):
         home_only = team_matches(self.history, "Alpha", "home")
