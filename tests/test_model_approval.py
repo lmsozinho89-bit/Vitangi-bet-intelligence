@@ -329,7 +329,7 @@ class ModelApprovalTests(unittest.TestCase):
             report["marketReviewReadiness"]["btts"]["status"], "NOT_READY"
         )
         self.assertEqual(
-            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 2
+            report["marketSummary"]["marketsEligibleForIndependentHumanReview"], 3
         )
         self.assertEqual(report["readiness"], "NOT_READY")
         self.assertEqual(report["modelApproval"], "NOT_APPROVED")
