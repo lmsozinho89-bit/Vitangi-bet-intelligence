@@ -200,7 +200,9 @@ def _estimate_dixon_coles_rho(history, league_id, home_mean, away_mean, minimum_
     independent-Poisson baseline is adjusted for 0-0, 0-1, 1-0 and 1-1
     scorelines; sparse competitions deliberately fall back to rho=0.
     """
-    if not _number(home_mean) or not _number(away_mean) or home_mean <= 0 or away_mean <= 0:
+    if (not isinstance(home_mean, (int, float)) or not math.isfinite(home_mean)
+            or not isinstance(away_mean, (int, float)) or not math.isfinite(away_mean)
+            or home_mean <= 0 or away_mean <= 0):
         return {"rho": 0.0, "observations": 0, "status": "INVALID_BASELINE"}
     league_rows = [
         row for row in history
@@ -532,10 +534,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
-        "dixonColesBttsApplied": bool(use_dixon_coles_btts),
-        "dixonColesRho": round(dixon_coles["rho"], 6),
-        "dixonColesObservations": dixon_coles["observations"],
-        "dixonColesStatus": dixon_coles["status"],
+            "dixonColesBttsApplied": bool(use_dixon_coles_btts),
+            "dixonColesRho": round(dixon_coles["rho"], 6),
+            "dixonColesObservations": dixon_coles["observations"],
+            "dixonColesStatus": dixon_coles["status"],
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
