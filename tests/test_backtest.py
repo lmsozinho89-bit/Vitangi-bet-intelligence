@@ -2,7 +2,7 @@ import unittest
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
-from scripts.backtest import _best_team_score_entry, _team_score_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
+from scripts.backtest import _best_team_score_entry, _team_score_outcome, _market_outcome, _calibrated_threshold_evidence, _rolling_oof_calibrated_rows, _deduplicate_history, _straight_win_outcome, outcomes, _summarize_threshold, _wilson_interval, _calibration_diagnostics, _fit_platt_scaler, _apply_platt_scaler, _calibration_review, _chronological_cutoff, _chronological_split, _league_market_holdout, _variant_holdout_summary, evaluate
 
 
 class BacktestTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(approval["leagueAssessments"][key]["status"], "NOT_READY")
         self.assertEqual(
             approval["leagueAssessments"][key]["missingMarkets"],
-            ["over_1_5", "under_4_5", "team_to_score", "btts", "straight_win"],
+            ["over_1_5", "under_4_5", "team_to_score", "btts", "btts_no", "home_win", "away_win", "draw", "double_chance", "straight_win"],
         )
         self.assertFalse(approval["activationAllowed"])
 
@@ -80,6 +80,18 @@ class BacktestTests(unittest.TestCase):
         self.assertGreater(evidence["rawHoldoutSelections"], 0)
         self.assertEqual(evidence["holdout"], [])
         self.assertEqual(evidence["threshold"], 0.80)
+
+    def test_twelve_market_outcomes_and_double_chance_are_scored_correctly(self):
+        match = {"homeGoals": 2, "awayGoals": 1}
+        actual = outcomes(match)
+        self.assertEqual(actual["btts_no"], 0)
+        self.assertEqual(actual["home_win"], 1)
+        self.assertEqual(actual["away_win"], 0)
+        self.assertEqual(actual["draw"], 0)
+        self.assertEqual(_market_outcome(match, "double_chance", {"selection": "HOME_OR_DRAW"}, actual), 1)
+        self.assertEqual(_market_outcome(match, "double_chance", {"selection": "AWAY_OR_DRAW"}, actual), 0)
+        draw = {"homeGoals": 1, "awayGoals": 1}
+        self.assertEqual(_market_outcome(draw, "double_chance", {"selection": "AWAY_OR_DRAW"}, outcomes(draw)), 1)
 
     def test_best_team_score_entry_selects_highest_probability_side(self):
         entry = _best_team_score_entry({
