@@ -112,7 +112,7 @@ footer{color:#84988a}
 <div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
-<section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">VITANGI compares the four market estimates internally, then displays each fixture under only its single strongest qualifying market below. Raw cross-market estimates are hidden here so the same match is never presented as multiple betting options.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
+<section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">EXPERIMENTAL VIEW: VITANGI compares the four market estimates and displays the strongest threshold-reaching estimate for each fixture, even when model approval is still pending. These are research estimates only — NOT APPROVED, not safe-bet confirmations, and not bookmaker-verified selections. A fixture appears in only one market.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
 <section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Aim: 4 different matches · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Team to Score (At Least 1 Goal)</h2><span class="pill">Home OR away · 80%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Aim: 3–4 different matches · 75%+</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
@@ -245,7 +245,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
   experimentalHost.before(note);
  }
  experimentalHost.className='empty';
- experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Each fixture is assigned to at most one strongest qualifying market. See the four unique-market shortlists below; a match cannot appear in another market.';
+ experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Experimental estimates only — approval is not required to display them. Each fixture is assigned to at most one strongest threshold-reaching market; a match cannot appear in another market.';
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
   {id:'market-team-score',key:'team_score',title:'Team to Score at Least One Goal',label:p=>p.team+' to score at least one goal'},
@@ -269,7 +269,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
    return;
   }
   host.className='tablewrap';
-  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Data coverage</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>{const s=x.sample||{},d=x.dataAvailability||{};const coverage='Form '+(s.home_all??'—')+'/'+(s.away_all??'—')+' · venue '+(s.home_at_home??'—')+'/'+(s.away_away??'—')+' · xG '+(d.xg?'available':'not supplied');return '<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(x.selection)+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(coverage)+'</td><td>'+escapeHtml(x.modelValidated?x.decision:'NO BET · model unvalidated')+'</td></tr>';}).join('')+'</tbody></table>';
+  host.innerHTML='<table><thead><tr><th>Match</th><th>Competition</th><th>Selection</th><th>Probability</th><th>Minimum</th><th>Data coverage</th><th>Decision</th></tr></thead><tbody>'+rows.map(x=>{const s=x.sample||{},d=x.dataAvailability||{};const coverage='Form '+(s.home_all??'—')+'/'+(s.away_all??'—')+' · venue '+(s.home_at_home??'—')+'/'+(s.away_away??'—')+' · xG '+(d.xg?'available':'not supplied');return '<tr><td><strong>'+escapeHtml(x.home)+'</strong> vs <strong>'+escapeHtml(x.away)+'</strong></td><td>'+escapeHtml(x.league||'—')+'</td><td>'+escapeHtml(x.selection)+'</td><td><strong>'+fmt(x.probability)+'</strong></td><td>'+fmt(x.minimum)+'</td><td>'+escapeHtml(coverage)+'</td><td>'+escapeHtml(x.modelValidated?x.decision:'EXPERIMENTAL · NOT APPROVED')+'</td></tr>';}).join('')+'</tbody></table>';
  }
  config.forEach(render);
  document.getElementById('model-status')?.remove();
