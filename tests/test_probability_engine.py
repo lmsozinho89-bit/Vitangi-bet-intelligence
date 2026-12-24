@@ -52,6 +52,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             {"intercept": 0.0, "slope": -0.1, "strength": 1.0},
             {"intercept": 0.0, "slope": 1.0, "strength": 1.01},
             {"intercept": True, "slope": 1.0, "strength": 1.0},
+            {"intercept": 10**1000, "slope": 1.0, "strength": 1.0},
         ]
         for params in invalid:
             with self.subTest(params=params):
@@ -78,6 +79,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             {"intercept": 0.0, "slope": -1.0, "strength": 1.0},
             {"intercept": float("nan"), "slope": 1.0, "strength": 1.0},
             {"intercept": 0.0, "slope": 1.0, "strength": 2.0},
+            {"intercept": 1e308, "slope": 1e308, "strength": 1.0},
         ):
             with self.subTest(scaler=scaler):
                 probability, applied = _calibrate_probability(0.83, scaler)
