@@ -228,7 +228,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
 
     # Model attack and defensive weakness relative to league venue averages.
     # Small venue samples are shrunk toward the relevant league baseline.
-    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"))
+    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"), competition_type=fixture.get("type"))
     valid_history = [row for row in history if valid_result(row)]
     if league.get("matches", 0):
         league_home_avg = league["homeGoalsPerMatch"]
