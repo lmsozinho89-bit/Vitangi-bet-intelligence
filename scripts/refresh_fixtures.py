@@ -414,6 +414,11 @@ coverage = {
     "availableLeaguesWithoutFixturesInWindow": [x for x in available_leagues if x["id"] not in fixture_league_ids] if league_audit_error is None else [],
     "lookbackDays": effective_history_lookback_days,
     "upcomingDays": 14,
+    "subscriptionCoverageComplete": league_audit_error is None,
+    "subscriptionCoverageStatus": "AVAILABLE" if league_audit_error is None else "UNVERIFIED",
+    "expansionTargetMinimum": 15,
+    "expansionGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
+    # Backward-compatible aliases: these now describe expansion, not launch readiness.
     "coverageTargetMinimum": 15,
     "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
     "enrichmentAuditStatus": ("partial" if enrichment_errors and any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else ("available" if any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else "unavailable")),
@@ -425,7 +430,9 @@ coverage = {
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"coverage":enrichment_coverage,"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-coverage_status = "AVAILABLE" if league_audit_error is None and len(available_leagues) >= 15 else "PARTIAL" if league_audit_error is None else "UNVERIFIED"
+# A successful provider audit proves the full set of competitions enabled on
+# this subscription. The 15-league figure is a future expansion target only.
+coverage_status = "AVAILABLE" if league_audit_error is None else "UNVERIFIED"
 write_refresh_status(
     "HEALTHY", success=True, snapshot_updated_at=updated,
     metrics={
@@ -434,6 +441,11 @@ write_refresh_status(
         "fixtureLeagueCount": league_count,
         "upcomingFixtureCount": len(upcoming),
         "historyFixtureCount": len(history),
+        "subscriptionCoverageComplete": league_audit_error is None,
+        "subscriptionCoverageStatus": "AVAILABLE" if league_audit_error is None else "UNVERIFIED",
+        "expansionTargetMinimum": 15,
+        "expansionGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
+        # Backward-compatible aliases now represent future expansion only.
         "coverageTargetMinimum": 15,
         "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
     },
