@@ -11,6 +11,7 @@ def passing_market():
             "observations": 100,
             "calibrated": {
                 "brierSkillScore": 0.02,
+                "observedSuccessRateCI95": [0.81, 0.90],
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
                 "maximumCalibrationError": 0.08,
@@ -98,6 +99,24 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_market_requires_confidence_lower_bound_to_clear_its_probability_floor(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = [0.79, 0.86]
+        result = assess_market(market, market="over_1_5")
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertEqual(result["requiredProbability"], 0.80)
+        self.assertEqual(result["holdoutHitRateLowerBound95"], 0.79)
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
+
+    def test_missing_or_malformed_hit_rate_interval_fails_closed(self):
+        for interval in (None, [0.85], [0.9, 0.8], [True, 0.9], ["0.8", 0.9]):
+            with self.subTest(interval=interval):
+                market = passing_market()
+                market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = interval
+                result = assess_market(market, market="over_1_5")
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()
