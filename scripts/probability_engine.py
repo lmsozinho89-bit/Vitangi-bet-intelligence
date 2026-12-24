@@ -409,8 +409,18 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         probability, calibration_applied = _calibrate_probability(raw_probability, scaler)
         threshold_met = probability >= threshold
         approval_market = market
-        model_validated = market_is_approved(approval_market, fixture.get("leagueId"), activation or {}, approval_report or {})
+        approval_passed = market_is_approved(
+            approval_market, fixture.get("leagueId"), activation or {}, approval_report or {}
+        )
+        model_validated = approval_passed and calibration_applied
         qualified = threshold_met and model_validated
+        validation_reason = (
+            "APPROVED_AND_COMPETITION_TYPE_CALIBRATED"
+            if model_validated else
+            "COMPETITION_TYPE_CALIBRATION_NOT_VALIDATED"
+            if not calibration_applied else
+            "MARKET_APPROVAL_NOT_GRANTED"
+        )
         entry = {
             "probability": round(probability, 4),
             "rawProbability": round(raw_probability, 4),
@@ -419,6 +429,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "minimum": threshold,
             "thresholdMet": threshold_met,
             "modelValidated": model_validated,
+            "validationReason": validation_reason,
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
         calibration_applied_markets[market] = calibration_applied
