@@ -18,7 +18,7 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
         return False
     if activation.get("schemaVersion") != 1 or activation.get("modelVersion") != model_version:
         return False
-    if approval_report.get("schemaVersion") != 1 or league_id is None:
+    if approval_report.get("schemaVersion") != 2 or league_id is None:
         return False
     matches = [item for item in activation.get("approvedMarkets", [])
                if isinstance(item, dict) and item.get("market") == market
