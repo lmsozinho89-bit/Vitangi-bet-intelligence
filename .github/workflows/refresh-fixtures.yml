@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/refresh-fixtures.yml'
+      - 'scripts/refresh_fixtures.py'
   workflow_dispatch:
   schedule:
     # Daily refresh at 07:00 South Africa time (UTC+2).
