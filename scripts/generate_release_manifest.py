@@ -31,6 +31,7 @@ def build_manifest(approval_bytes, backtest_bytes, source_commit):
         "modelVersion": version,
         "approvalSha256": hashlib.sha256(approval_bytes).hexdigest(),
         "backtestSha256": provenance["sourceSha256"],
+        "backtestFileSha256": hashlib.sha256(backtest_bytes).hexdigest(),
         "sourceCommit": source_commit,
     }
 
