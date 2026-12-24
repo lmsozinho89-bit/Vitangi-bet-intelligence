@@ -1216,14 +1216,15 @@ def evaluate(history):
     # recent holdout. Keeping each calendar date intact prevents simultaneous
     # fixtures from leaking across the train/holdout boundary.
     holdout_cutoff = _chronological_cutoff(parse_date(row) for row in ordered)
+    cutoff_date = _calendar_date(holdout_cutoff) if holdout_cutoff is not None else None
     holdout_report = {}
     for market in MARKET_NAMES:
         dated = dated_samples[market]
         if holdout_cutoff is None:
             train_rows, holdout_rows = [], []
         else:
-            train_rows = [(p, y) for date, p, y in dated if _calendar_date(date) < holdout_cutoff]
-            holdout_rows = [(p, y) for date, p, y in dated if _calendar_date(date) >= holdout_cutoff]
+            train_rows = [(p, y) for date, p, y in dated if _calendar_date(date) < cutoff_date]
+            holdout_rows = [(p, y) for date, p, y in dated if _calendar_date(date) >= cutoff_date]
         training_rate = (sum(y for _, y in train_rows) / len(train_rows)) if train_rows else None
         diagnostics = _calibration_diagnostics(holdout_rows, reference_rate=training_rate)
         diagnostics["status"] = "READY_FOR_REVIEW" if len(holdout_rows) >= 50 else "INSUFFICIENT_SAMPLE"
