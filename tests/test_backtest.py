@@ -397,6 +397,10 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["btts"], 1)
         self.assertEqual(result["straight_win"], 1)
 
+    def test_under_4_5_outcome_includes_four_goals_but_not_five(self):
+        self.assertEqual(outcomes({"homeGoals": 2, "awayGoals": 2})["under_4_5"], 1)
+        self.assertEqual(outcomes({"homeGoals": 3, "awayGoals": 2})["under_4_5"], 0)
+
     def test_threshold_summary_uses_only_qualifying_predictions(self):
         result = _summarize_threshold([(0.82, 1), (0.91, 0), (0.85, 1)])
         self.assertEqual(result["observations"], 3)
