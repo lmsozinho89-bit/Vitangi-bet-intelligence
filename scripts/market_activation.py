@@ -16,9 +16,16 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
     """Require explicit human approval and current league-specific holdout evidence."""
     if not isinstance(activation, dict) or not isinstance(approval_report, dict):
         return False
-    if activation.get("schemaVersion") != 1 or activation.get("modelVersion") != model_version:
+    if activation.get("schemaVersion") != 2 or activation.get("modelVersion") != model_version:
         return False
     if approval_report.get("schemaVersion") != 2 or league_id is None:
+        return False
+    provenance = approval_report.get("reportProvenance")
+    if not isinstance(provenance, dict):
+        return False
+    evidence_sha = provenance.get("sourceSha256")
+    if (not isinstance(evidence_sha, str) or len(evidence_sha) != 64
+            or any(char not in "0123456789abcdef" for char in evidence_sha.lower())):
         return False
     matches = [item for item in activation.get("approvedMarkets", [])
                if isinstance(item, dict) and item.get("market") == market
@@ -27,6 +34,8 @@ def market_is_approved(market, league_id, activation, approval_report, model_ver
         return False
     item = matches[0]
     if item.get("approved") is not True or item.get("modelVersion") != model_version:
+        return False
+    if item.get("evidenceSha256") != evidence_sha:
         return False
     if not isinstance(item.get("approvedBy"), str) or not item["approvedBy"].strip():
         return False
