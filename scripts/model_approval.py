@@ -33,6 +33,24 @@ REQUIRED_MARKETS = (
     "straight_win",
 )
 
+# The twelve core product markets requested for the VBI launch. Other
+# assessments remain useful diagnostics, but must not inflate the product
+# readiness headline (for example, either_team_to_score is a diagnostic).
+CORE_TWELVE_MARKETS = (
+    "over_1_5",
+    "over_2_5",
+    "under_2_5",
+    "under_3_5",
+    "btts",
+    "btts_no",
+    "home_team_to_score",
+    "away_team_to_score",
+    "home_win",
+    "away_win",
+    "draw",
+    "double_chance",
+)
+
 REQUIREMENTS = {
     "minimum_training_selections": 100,
     "minimum_holdout_selections": 100,
@@ -374,6 +392,30 @@ def build_approval_report(backtest):
             "marketsNotReady": sum(
                 item["status"] == "NOT_READY" for item in assessments.values()
             ),
+        },
+        # Keep the launch-market headline separate from helper/diagnostic
+        # markets so internal evidence cannot be mistaken for product readiness.
+        "coreTwelveMarketSummary": {
+            "marketsRequired": len(CORE_TWELVE_MARKETS),
+            "marketsEligibleForIndependentHumanReview": sum(
+                assessments[market]["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for market in CORE_TWELVE_MARKETS
+            ),
+            "marketsNotReady": sum(
+                assessments[market]["status"] == "NOT_READY"
+                for market in CORE_TWELVE_MARKETS
+            ),
+            "markets": {
+                market: {
+                    "status": assessments[market]["status"],
+                    "failedChecks": assessments[market]["failedChecks"],
+                    "trainingSelections": assessments[market].get("trainingSelections"),
+                    "holdoutSelections": assessments[market].get("holdoutSelections"),
+                    "requiredProbability": assessments[market].get("requiredProbability"),
+                    "holdoutHitRateLowerBound95": assessments[market].get("holdoutHitRateLowerBound95"),
+                }
+                for market in CORE_TWELVE_MARKETS
+            },
         },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,

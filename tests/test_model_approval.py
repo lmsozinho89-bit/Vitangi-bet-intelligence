@@ -515,5 +515,41 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertFalse(first["activationAllowed"])
 
 
+
+    def test_core_twelve_market_summary_excludes_internal_diagnostic_markets(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        league_markets = {
+            name: {"chronologicalHoldout": passing_market()["thresholdSelectionHoldout"]}
+            for name in REQUIRED_MARKETS
+        }
+        backtest = {
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": markets,
+            },
+            "leagueBreakdown": {
+                "82::Bundesliga": {
+                    "leagueId": 82,
+                    "league": "Bundesliga",
+                    "country": "Germany",
+                    "competitionType": "men",
+                    "markets": league_markets,
+                }
+            },
+        }
+        report = build_approval_report(backtest)
+        summary = report["coreTwelveMarketSummary"]
+        self.assertEqual(summary["marketsRequired"], 12)
+        self.assertEqual(summary["marketsEligibleForIndependentHumanReview"], 12)
+        self.assertEqual(summary["marketsNotReady"], 0)
+        self.assertEqual(len(summary["markets"]), 12)
+        self.assertNotIn("either_team_to_score", summary["markets"])
+        self.assertNotIn("team_to_score", summary["markets"])
+        self.assertNotIn("straight_win", summary["markets"])
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
+
 if __name__ == "__main__":
     unittest.main()
