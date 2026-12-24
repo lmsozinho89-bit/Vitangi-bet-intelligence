@@ -405,11 +405,23 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     hp = poisson_probabilities(home_lambda)
     ap = poisson_probabilities(away_lambda)
 
-    correlation_report = (
-        estimate_dixon_coles_rho(history, fixture.get("leagueId"))
-        if use_dixon_coles else
-        {"rho": None, "rawRho": None, "observations": 0, "status": "DISABLED"}
-    )
+    if not use_dixon_coles:
+        correlation_report = {
+            "rho": None, "rawRho": None, "observations": 0,
+            "status": "DISABLED",
+        }
+    elif fixture_time == float("-inf"):
+        # A correlation fit must have a provable kickoff cutoff. Without a
+        # valid fixture timestamp, same-league history may include results
+        # from after kickoff, so the experimental correction fails closed.
+        correlation_report = {
+            "rho": None, "rawRho": None, "observations": 0,
+            "status": "MISSING_FIXTURE_TIME",
+        }
+    else:
+        correlation_report = estimate_dixon_coles_rho(
+            history, fixture.get("leagueId")
+        )
     scoreline_rho = correlation_report.get("rho")
     try:
         joint = dixon_coles_joint_probabilities(hp, ap, scoreline_rho)
