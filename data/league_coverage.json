@@ -88,8 +88,6 @@
   ],
   "lookbackDays": 730,
   "upcomingDays": 14,
-  "coverageTargetMinimum": 15,
-  "coverageGap": 9,
   "enrichmentAuditStatus": "partial",
   "enrichmentFixtureCount": 12,
   "enrichmentRequestedFixtureCount": 12,
@@ -98,32 +96,32 @@
     "features": {
       "statistics": {
         "availableFixtures": 0,
-        "coverageRate": 0.0,
+        "coverageRate": 0,
         "providerErrors": 0
       },
       "xG": {
         "availableFixtures": 0,
-        "coverageRate": 0.0,
+        "coverageRate": 0,
         "providerErrors": 12
       },
       "expectedLineups": {
         "availableFixtures": 0,
-        "coverageRate": 0.0,
+        "coverageRate": 0,
         "providerErrors": 12
       },
       "sidelined": {
         "availableFixtures": 12,
-        "coverageRate": 1.0,
+        "coverageRate": 1,
         "providerErrors": 0
       },
       "prematchNews": {
         "availableFixtures": 0,
-        "coverageRate": 0.0,
+        "coverageRate": 0,
         "providerErrors": 12
       },
       "lineups": {
         "availableFixtures": 12,
-        "coverageRate": 1.0,
+        "coverageRate": 1,
         "providerErrors": 0
       }
     },
@@ -145,5 +143,7 @@
       "group": "prematchNews",
       "error": "HTTP 403: optional prematchNews data unavailable"
     }
-  ]
+  ],
+  "expansionTargetMinimum": 15,
+  "expansionGap": 9
 }
