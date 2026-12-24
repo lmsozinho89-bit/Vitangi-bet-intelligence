@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _estimate_dixon_coles_rho
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -384,6 +384,34 @@ class ProbabilityEngineTests(unittest.TestCase):
         home_only = team_matches(self.history, "Alpha", "home")
         self.assertTrue(all(item[2] == "home" for item in home_only))
 
+
+    def test_dixon_coles_candidate_fails_closed_with_sparse_league_history(self):
+        result = _estimate_dixon_coles_rho([], 99, 1.4, 1.1)
+        self.assertEqual(result["rho"], 0.0)
+        self.assertEqual(result["observations"], 0)
+        self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
+
+    def test_dixon_coles_candidate_estimates_low_score_dependence_from_league_only(self):
+        history = []
+        scores = [(1, 1)] * 50 + [(0, 0)] * 10 + [(0, 1)] * 10 + [(1, 0)] * 10
+        for index, (home_goals, away_goals) in enumerate(scores):
+            history.append({
+                "id": index + 1, "leagueId": 77, "status": "FT",
+                "date": f"2026-01-{(index % 28) + 1:02d}T12:00:00Z",
+                "home": f"Home{index}", "away": f"Away{index}",
+                "homeGoals": home_goals, "awayGoals": away_goals,
+            })
+        # Unrelated competition results must not influence this league's fit.
+        history.extend([{
+            "id": 1000 + index, "leagueId": 88, "status": "FT",
+            "date": f"2026-02-{(index % 28) + 1:02d}T12:00:00Z",
+            "home": f"OtherHome{index}", "away": f"OtherAway{index}",
+            "homeGoals": 5, "awayGoals": 0,
+        } for index in range(80)])
+        result = _estimate_dixon_coles_rho(history, 77, 0.625, 0.625)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["observations"], 80)
+        self.assertLess(result["rho"], 0.0)
 
     def test_team_btts_form_candidate_uses_both_teams_recent_btts_rates(self):
         fixture = {"home": "Alpha", "away": "Beta"}
