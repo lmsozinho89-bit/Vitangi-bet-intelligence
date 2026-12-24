@@ -391,6 +391,11 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["observations"], 0)
         self.assertEqual(result["status"], "INSUFFICIENT_SAMPLE")
 
+    def test_dixon_coles_candidate_never_pools_without_a_league_id(self):
+        result = _estimate_dixon_coles_rho([], None, 1.4, 1.1)
+        self.assertEqual(result["rho"], 0.0)
+        self.assertEqual(result["status"], "MISSING_LEAGUE_ID")
+
     def test_dixon_coles_candidate_estimates_low_score_dependence_from_league_only(self):
         history = []
         scores = [(1, 1)] * 50 + [(0, 0)] * 10 + [(0, 1)] * 10 + [(1, 0)] * 10
