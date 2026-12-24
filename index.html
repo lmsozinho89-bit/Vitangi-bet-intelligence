@@ -177,7 +177,7 @@ Promise.all([
  enrichmentLine+
  
  '<p><strong>Coverage policy:</strong> VITANGI is using the currently enabled Sportmonks competitions. League expansion is intentionally postponed until the subscriber stage.</p>';
- document.getElementById('audit-status').textContent=auditState==='available'?(Number(coverage?.availableLeagueCount||0)<15?'Coverage '+Number(coverage?.availableLeagueCount||0)+'/15 · add leagues':'Coverage target met'):'Fixture feed active · league audit limited';
+ document.getElementById('audit-status').textContent=auditState==='available'?'Current plan verified · '+Number(coverage?.availableLeagueCount||0)+' enabled leagues':'Fixture feed active · league audit limited';
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 
