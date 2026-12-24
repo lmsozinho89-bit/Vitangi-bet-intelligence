@@ -294,16 +294,26 @@ class ModelApprovalTests(unittest.TestCase):
             report["teamToScoreSideAssessments"]["status"],
             "PARTIAL_SIDE_EVIDENCE_ONLY",
         )
-        self.assertEqual(report["markets"]["team_to_score"]["status"], "NOT_READY")
-        self.assertIn(
-            "away_team_to_score_not_independently_eligible",
-            report["markets"]["team_to_score"]["failedChecks"],
+        self.assertEqual(
+            report["markets"]["team_to_score"]["status"],
+            "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW",
+        )
+        self.assertEqual(
+            report["markets"]["team_to_score"]["eligibleSides"],
+            ["home_team_to_score"],
+        )
+        self.assertEqual(
+            report["markets"]["team_to_score"]["ineligibleSides"],
+            ["away_team_to_score"],
         )
         self.assertNotIn("trainingSelections", report["markets"]["team_to_score"])
         self.assertNotIn("holdoutSelections", report["markets"]["team_to_score"])
-        # The combined Team-to-Score market stays blocked, while unrelated
-        # independently eligible market/league pairs remain visible as partial
-        # readiness. Partial readiness is never model approval or activation.
+        # Generic Team-to-Score may select the passing home side only.
+        # The weak away-side market and global model remain blocked.
+        self.assertEqual(
+            report["marketLeagueReviewReadiness"]["team_to_score"]["eligibleLeagueCount"],
+            1,
+        )
         self.assertEqual(
             report["readiness"], "PARTIALLY_READY_FOR_INDEPENDENT_HUMAN_REVIEW"
         )
