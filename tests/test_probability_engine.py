@@ -383,8 +383,8 @@ class ProbabilityEngineTests(unittest.TestCase):
             "date": "2026-02-02T12:00:00Z",
         })
         result = _estimate_fixture({
-            "home": "Alpha", "away": "Beta",
-            "date": "2026-02-01T12:00:00Z", "type": "men",
+            "home": "Alpha", "away": "Beta", "leagueId": 77, "type": "men",
+            "date": "2026-02-01T12:00:00Z",
             "timestamp": float("inf"),
         }, history)
         self.assertEqual(result["status"], "ESTIMATED")
