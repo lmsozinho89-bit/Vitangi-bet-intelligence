@@ -4,7 +4,7 @@ from pathlib import Path
 from scripts.market_activation import MODEL_VERSION, market_is_approved
 
 def make_report(status="ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"):
-    return {"schemaVersion": 1, "leagueAssessments": {"82::Bundesliga": {
+    return {"schemaVersion": 2, "leagueAssessments": {"82::Bundesliga": {
         "leagueId": 82, "markets": {"over_1_5": {"status": status}}}}}
 
 def make_activation(**overrides):
@@ -66,6 +66,11 @@ class MarketActivationTests(unittest.TestCase):
         self.assertTrue(market_is_approved("home_team_to_score", 82, activation, report))
         activation["approvedMarkets"][0]["market"] = "away_team_to_score"
         self.assertFalse(market_is_approved("away_team_to_score", 82, activation, report))
+
+    def test_old_approval_report_schema_fails_closed(self):
+        report = make_report()
+        report["schemaVersion"] = 1
+        self.assertFalse(market_is_approved("over_1_5", 82, make_activation(), report))
 
     def test_requires_explicit_approval_and_current_league_evidence(self):
         self.assertTrue(market_is_approved("over_1_5", 82, make_activation(), make_report()))
