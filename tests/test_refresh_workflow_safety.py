@@ -36,7 +36,7 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         self.assertIn('write_refresh_status("RATE_LIMITED"', source)
         self.assertIn('write_refresh_status("ERROR"', source)
-        self.assertIn('write_refresh_status("HEALTHY"', source)
+        self.assertRegex(source, r'write_refresh_status\(\s*"HEALTHY"')
 
     def test_dashboard_suppresses_predictions_without_a_healthy_refresh(self):
         dashboard = Path("index.html").read_text(encoding="utf-8")
