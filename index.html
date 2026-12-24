@@ -190,19 +190,12 @@ const releaseIntegrityPromise=Promise.all([
    .map(value=>value.toString(16).padStart(2,'0')).join('');
   return {report:JSON.parse(new TextDecoder().decode(bytes)),digest};
  }),
- fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{
+ fetch('./data/backtest.json',{cache:'no-store'}).then(async r=>{
   if(!r.ok)throw new Error('Backtest artifact unavailable');
-  return r.json();
- }).then(async backtest=>{
-  const canonical=value=>{
-   if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
-   if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}';
-   return JSON.stringify(value);
-  };
-  const raw=new TextEncoder().encode(canonical(backtest));
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)))
+  const bytes=await r.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
    .map(value=>value.toString(16).padStart(2,'0')).join('');
-  return {backtest,digest};
+  return {backtest:JSON.parse(new TextDecoder().decode(bytes)),digest};
  }),
  fetch('./data/release_manifest.json',{cache:'no-store'}).then(r=>{
   if(!r.ok)throw new Error('Release manifest unavailable');
@@ -215,7 +208,7 @@ const releaseIntegrityPromise=Promise.all([
     manifest.modelVersion!==report.reportProvenance?.modelVersion ||
     manifest.approvalSha256!==approval.digest ||
     manifest.backtestSha256!==report.reportProvenance?.sourceSha256 ||
-    manifest.backtestSha256!==backtestResult.digest ||
+    manifest.backtestFileSha256!==backtestResult.digest ||
     backtestResult.backtest.modelVersion!==report.modelVersion ||
     report.modelVersionMatchesCurrent!==true){
   throw new Error('Dashboard and approval artifact model-version integrity mismatch');
