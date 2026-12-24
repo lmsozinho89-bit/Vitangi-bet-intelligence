@@ -37,6 +37,42 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertAlmostEqual(result["awayWinRate"], 1 / 3, places=3)
         self.assertEqual(league_baseline(self.history, 999)["matches"], 0)
 
+    def test_competition_type_priors_do_not_mix_women_with_mens_leagues(self):
+        women_target = [
+            {"status":"FT","home":"W1","away":"W2","homeGoals":1,"awayGoals":0,"leagueId":20,"league":"Women's League","type":"women"},
+            {"status":"FT","home":"W3","away":"W4","homeGoals":1,"awayGoals":1,"leagueId":20,"league":"Women's League","type":"women"},
+        ]
+        comparable_women = [
+            {"status":"FT","home":"X1","away":"X2","homeGoals":0,"awayGoals":0,"leagueId":21,"league":"Other Women's League","type":"women"},
+            {"status":"FT","home":"X3","away":"X4","homeGoals":0,"awayGoals":0,"leagueId":21,"league":"Other Women's League","type":"women"},
+        ]
+        unrelated_men = [
+            {"status":"FT","home":f"M{i}","away":f"N{i}","homeGoals":5,"awayGoals":4,"leagueId":22,"league":"Men's League","type":"men"}
+            for i in range(20)
+        ]
+        result = league_baseline(
+            women_target + comparable_women + unrelated_men,
+            20,
+            competition_type="women",
+        )
+        self.assertEqual(result["comparisonMatches"], 2)
+        self.assertEqual(result["comparisonType"], "women")
+        self.assertEqual(result["baselineMethod"], "competition rates shrunk toward leave-one-league-out same-type rates")
+        self.assertLess(result["goalsPerMatch"], 2.0)
+
+    def test_known_competition_type_does_not_fall_back_to_unrelated_types(self):
+        target = [
+            {"status":"FT","home":"W1","away":"W2","homeGoals":1,"awayGoals":0,"leagueId":30,"type":"women"},
+            {"status":"FT","home":"W3","away":"W4","homeGoals":0,"awayGoals":1,"leagueId":30,"type":"women"},
+        ]
+        men = [
+            {"status":"FT","home":"M1","away":"M2","homeGoals":5,"awayGoals":4,"leagueId":31,"type":"men"}
+        ]
+        result = league_baseline(target + men, 30, competition_type="women")
+        self.assertEqual(result["comparisonMatches"], 0)
+        self.assertEqual(result["priorMatches"], 0)
+        self.assertEqual(result["bttsRate"], result["rawRates"]["bttsRate"])
+
     def test_small_league_rates_are_shrunk_toward_other_competitions(self):
         other = [
             {"status":"FT","home":"C","away":"D","homeGoals":2,"awayGoals":1,"leagueId":9,"league":"Other"},
