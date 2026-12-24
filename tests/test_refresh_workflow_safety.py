@@ -69,7 +69,7 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn(".github/workflows/refresh-fixtures.yml", push)
         self.assertNotIn("scripts/**", push)
         self.assertNotIn("tests/**", push)
-        self.assertIn('cron: "0 6 * * *"', workflow)
+        self.assertIn('cron: "0 5 * * *"', workflow)
 
 
 if __name__ == "__main__":
