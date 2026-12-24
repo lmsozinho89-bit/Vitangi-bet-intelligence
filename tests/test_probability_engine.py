@@ -12,6 +12,11 @@ def estimate_fixture(fixture, history, *args, **kwargs):
         for row in history:
             if not any(key in row for key in ("date", "timestamp")):
                 row["date"] = "2026-01-01T12:00:00Z"
+    fixture.setdefault("leagueId", 999)
+    fixture.setdefault("type", "men")
+    for row in history:
+        row.setdefault("leagueId", fixture["leagueId"])
+        row.setdefault("type", fixture["type"])
     return _estimate_fixture(fixture, history, *args, **kwargs)
 
 
@@ -363,6 +368,60 @@ class ProbabilityEngineTests(unittest.TestCase):
         selected = team_matches(rows, "Alpha")
         self.assertEqual([item[0] for item in selected], [1, 2, 3])
         self.assertEqual([item[0] for item in selected[-2:]], [2, 3])
+
+    def test_missing_competition_type_fails_closed(self):
+        result = _estimate_fixture({
+            "home": "Alpha", "away": "Beta", "leagueId": 77,
+            "date": "2026-02-01T12:00:00Z",
+        }, self.history)
+        self.assertEqual(result["status"], "COMPETITION_TYPE_UNKNOWN")
+        self.assertEqual(result["markets"], {})
+
+    def test_cross_type_history_cannot_contaminate_team_form_or_league_baseline(self):
+        history = []
+        for day in range(1, 7):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"MenRival{day}",
+                "homeGoals": 2, "awayGoals": 0, "leagueId": 77, "type": "men",
+                "date": f"2026-01-{day:02d}T12:00:00Z",
+            })
+            history.append({
+                "status": "FT", "home": f"MenOpponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1, "leagueId": 77, "type": "men",
+                "date": f"2026-01-{day:02d}T14:00:00Z",
+            })
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"WomenRival{day}",
+                "homeGoals": 9, "awayGoals": 0, "leagueId": 77, "type": "women",
+                "date": f"2026-01-{day:03d}T16:00:00Z",
+            })
+        result = _estimate_fixture({
+            "home": "Alpha", "away": "Beta", "leagueId": 77, "type": "men",
+            "date": "2026-02-01T12:00:00Z",
+        }, history)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["sample"]["home_all"], 6)
+        self.assertEqual(result["leagueBaseline"]["matches"], 12)
+
+    def test_missing_target_league_history_does_not_fall_back_to_global_results(self):
+        history = []
+        for day in range(1, 7):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"Rival{day}",
+                "homeGoals": 2, "awayGoals": 0, "leagueId": 88, "type": "men",
+                "date": f"2026-01-{day:02d}T12:00:00Z",
+            })
+            history.append({
+                "status": "FT", "home": f"Opponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1, "leagueId": 88, "type": "men",
+                "date": f"2026-01-{day:02d}T14:00:00Z",
+            })
+        result = _estimate_fixture({
+            "home": "Alpha", "away": "Beta", "leagueId": 77, "type": "men",
+            "date": "2026-02-01T12:00:00Z",
+        }, history)
+        self.assertEqual(result["status"], "INSUFFICIENT_COMPETITION_HISTORY")
+        self.assertEqual(result["markets"], {})
 
     def test_non_finite_provider_timestamp_cannot_bypass_kickoff_cutoff(self):
         history = []
