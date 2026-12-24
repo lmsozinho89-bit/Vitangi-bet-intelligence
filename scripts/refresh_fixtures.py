@@ -424,9 +424,6 @@ coverage = {
     "subscriptionCoverageStatus": "AVAILABLE" if league_audit_error is None else "UNVERIFIED",
     "expansionTargetMinimum": 15,
     "expansionGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
-    # Backward-compatible aliases: these now describe expansion, not launch readiness.
-    "coverageTargetMinimum": 15,
-    "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
     "enrichmentAuditStatus": ("partial" if enrichment_errors and any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else ("available" if any(any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows) else "unavailable")),
     "enrichmentFixtureCount": sum(x.get("status") == "available" and any(x.get(k) for k in ("statistics", "xGFixture", "expectedLineups", "sidelined", "prematchNews", "lineups")) for x in enrichment_rows),
     "enrichmentRequestedFixtureCount": len(enrichment_rows),
@@ -451,9 +448,6 @@ write_refresh_status(
         "subscriptionCoverageStatus": "AVAILABLE" if league_audit_error is None else "UNVERIFIED",
         "expansionTargetMinimum": 15,
         "expansionGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
-        # Backward-compatible aliases now represent future expansion only.
-        "coverageTargetMinimum": 15,
-        "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
     },
 )
 print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Coverage: {coverage_status}. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
