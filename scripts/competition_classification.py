@@ -14,7 +14,7 @@ def _normalise(value):
 def excluded(*labels):
     """Reject U18/U19 labels wherever they occur in competition metadata."""
     combined = " ".join(_normalise(label) for label in labels)
-    return bool(re.search(r"\\b(?:u\\s*18|under\\s*18|u\\s*19|under\\s*19)\\b", combined))
+    return bool(re.search(r"\b(?:u\s*18|under\s*18|u\s*19|under\s*19)\b", combined))
 
 
 def competition_type(*labels):
@@ -26,7 +26,7 @@ def competition_type(*labels):
         "kvinnor", "vrouw", "dames", "donne",
     )):
         return "women"
-    if re.search(r"\\b(?:u\\s*21|under\\s*21)\\b", combined):
+    if re.search(r"\b(?:u\s*21|under\s*21)\b", combined):
         return "u21"
     if any(token in combined for token in (
         "amateur", "regional", "county", "district", "non league",
