@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -407,6 +408,54 @@ class BacktestTests(unittest.TestCase):
                 for key, value in report["markets"].items()
             },
         }, sort_keys=True))
+
+    def test_failed_experimental_ablation_does_not_drop_valid_candidate_rows(self):
+        history = [
+            {
+                "id": index,
+                "leagueId": 82,
+                "league": "Test League",
+                "status": "FT",
+                "date": f"2026-01-{index:02d}T12:00:00Z",
+                "home": f"Home {index}",
+                "away": f"Away {index}",
+                "homeGoals": 2,
+                "awayGoals": 1,
+            }
+            for index in range(1, 7)
+        ]
+        market_names = (
+            "over_1_5", "over_2_5", "under_2_5", "under_3_5",
+            "under_4_5", "either_team_to_score", "home_team_to_score",
+            "away_team_to_score", "btts", "btts_no", "home_win",
+            "away_win", "draw", "double_chance", "straight_win",
+        )
+        markets = {
+            name: {"probability": 0.80, "minimum": 0.75}
+            for name in market_names
+        }
+        markets["home_team_to_score"] = {"probability": 0.84, "minimum": 0.80}
+        markets["away_team_to_score"] = {"probability": 0.82, "minimum": 0.80}
+        markets["double_chance"]["selection"] = "HOME_OR_DRAW"
+        markets["straight_win"]["selection"] = "HOME"
+
+        def prediction_side_effect(*args, **kwargs):
+            if kwargs.get("use_btts_team_form"):
+                return {"status": "INSUFFICIENT_DATA", "markets": {}}
+            return {"status": "ESTIMATED", "markets": markets}
+
+        with patch("scripts.backtest.estimate_fixture", side_effect=prediction_side_effect):
+            report = evaluate(history)
+
+        self.assertEqual(report["markets"]["over_1_5"]["observations"], len(history))
+        self.assertEqual(
+            report["modelVariantComparison"]["btts"]["ablations"][
+                "poisson_plus_team_btts_form"
+            ]["observations"],
+            0,
+        )
+        self.assertEqual(report["skippedForInsufficientHistory"], 0)
+        self.assertEqual(report["modelValidation"], "NOT_APPROVED")
 
     def test_market_outcomes(self):
         match = {"homeGoals": 2, "awayGoals": 1}
