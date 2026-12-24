@@ -73,6 +73,42 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["priorMatches"], 0)
         self.assertEqual(result["bttsRate"], result["rawRates"]["bttsRate"])
 
+
+    def test_unknown_competition_type_never_borrows_from_classified_leagues(self):
+        unknown_target = [
+            {"status":"FT","home":"U1","away":"U2","homeGoals":1,"awayGoals":0,"leagueId":40},
+            {"status":"FT","home":"U3","away":"U4","homeGoals":0,"awayGoals":1,"leagueId":40},
+        ]
+        classified_men = [
+            {"status":"FT","home":f"M{i}","away":f"N{i}","homeGoals":5,"awayGoals":4,"leagueId":41,"type":"men"}
+            for i in range(20)
+        ]
+        result = league_baseline(unknown_target + classified_men, 40)
+        self.assertEqual(result["comparisonMatches"], 0)
+        self.assertEqual(result["priorMatches"], 0)
+        self.assertEqual(result["goalsPerMatch"], result["rawRates"]["goalsPerMatch"])
+        self.assertEqual(
+            result["baselineMethod"],
+            "competition rates shrunk toward leave-one-league-out legacy untyped rates",
+        )
+
+    def test_unknown_competition_type_uses_only_legacy_untyped_comparators(self):
+        unknown_target = [
+            {"status":"FT","home":"U1","away":"U2","homeGoals":1,"awayGoals":0,"leagueId":42},
+            {"status":"FT","home":"U3","away":"U4","homeGoals":0,"awayGoals":1,"leagueId":42},
+        ]
+        legacy_comparator = [
+            {"status":"FT","home":"L1","away":"L2","homeGoals":1,"awayGoals":0,"leagueId":43}
+        ]
+        classified_men = [
+            {"status":"FT","home":f"M{i}","away":f"N{i}","homeGoals":5,"awayGoals":4,"leagueId":44,"type":"men"}
+            for i in range(20)
+        ]
+        result = league_baseline(unknown_target + legacy_comparator + classified_men, 42)
+        self.assertEqual(result["comparisonMatches"], 1)
+        self.assertEqual(result["priorMatches"], 1.0)
+        self.assertAlmostEqual(result["goalsPerMatch"], 1.0, places=3)
+
     def test_small_league_rates_are_shrunk_toward_other_competitions(self):
         other = [
             {"status":"FT","home":"C","away":"D","homeGoals":2,"awayGoals":1,"leagueId":9,"league":"Other"},
@@ -86,7 +122,7 @@ class MatchIntelligenceTests(unittest.TestCase):
         self.assertGreater(result["bttsRate"], raw_rate)
         self.assertLess(result["bttsRate"], other_rate)
         self.assertEqual(result["comparisonMatches"], 3)
-        self.assertEqual(result["baselineMethod"], "competition rates shrunk toward leave-one-league-out global rates")
+        self.assertEqual(result["baselineMethod"], "competition rates shrunk toward leave-one-league-out legacy untyped rates")
 
     def test_league_baseline_does_not_shrink_when_no_comparison_league_exists(self):
         result = league_baseline(self.history, 8)
