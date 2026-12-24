@@ -204,10 +204,13 @@ def _estimate_dixon_coles_rho(history, league_id, home_mean, away_mean, minimum_
             or not isinstance(away_mean, (int, float)) or not math.isfinite(away_mean)
             or home_mean <= 0 or away_mean <= 0):
         return {"rho": 0.0, "observations": 0, "status": "INVALID_BASELINE"}
+    # Never estimate a competition-specific dependency from a pooled,
+    # cross-league history when the fixture has no competition identifier.
+    if league_id is None:
+        return {"rho": 0.0, "observations": 0, "status": "MISSING_LEAGUE_ID"}
     league_rows = [
         row for row in history
-        if valid_result(row)
-        and (league_id is None or row.get("leagueId") == league_id)
+        if valid_result(row) and row.get("leagueId") == league_id
     ]
     league_rows = sorted(league_rows, key=_recency_key)[-200:]
     observations = len(league_rows)
