@@ -69,19 +69,47 @@ def _calibration_for_market(calibration_report, market):
         return None, str(method or "IDENTITY_CALIBRATION_UNAVAILABLE")
     if method.get("selection") != "CHRONOLOGICALLY_VALIDATED_PLATT":
         return None, str(method.get("selection") or "IDENTITY_CALIBRATION_NOT_SELECTED")
-    if not all(isinstance(method.get(k), (int, float)) for k in ("intercept", "slope", "strength")):
+    if not _valid_calibration_parameters(method):
         return None, "IDENTITY_CALIBRATION_PARAMETERS_INVALID"
     return method, "CHRONOLOGICALLY_VALIDATED_PLATT"
 
 
+def _valid_calibration_parameters(method):
+    """Reject non-finite, boolean, rank-reversing or out-of-range Platt parameters."""
+    if not isinstance(method, dict):
+        return False
+    values = [method.get(key) for key in ("intercept", "slope", "strength")]
+    if any(
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or not math.isfinite(value)
+        for value in values
+    ):
+        return False
+    intercept, slope, strength = values
+    return slope >= 0 and 0 <= strength <= 1
+
+
 def _calibrate_probability(probability, scaler):
-    if not isinstance(scaler, dict):
-        return min(1.0, max(0.0, float(probability))), False
-    strength = max(0.0, min(1.0, float(scaler.get("strength", 1.0))))
-    raw_logit = _logit(probability)
+    """Apply only validated calibration; malformed parameters fall back to raw probability."""
+    if (
+        not isinstance(probability, (int, float))
+        or isinstance(probability, bool)
+        or not math.isfinite(probability)
+        or not 0 <= probability <= 1
+    ):
+        raise ValueError("probability must be a finite number between zero and one.")
+    raw_probability = float(probability)
+    if not _valid_calibration_parameters(scaler):
+        return raw_probability, False
+    strength = float(scaler["strength"])
+    raw_logit = _logit(raw_probability)
     calibrated_logit = float(scaler["intercept"]) + float(scaler["slope"]) * raw_logit
     blended_logit = raw_logit + strength * (calibrated_logit - raw_logit)
-    return min(1.0, max(0.0, _sigmoid(blended_logit))), strength > 0
+    calibrated = _sigmoid(blended_logit)
+    if not math.isfinite(calibrated):
+        return raw_probability, False
+    return min(1.0, max(0.0, calibrated)), strength > 0
 
 
 def valid_result(match):
