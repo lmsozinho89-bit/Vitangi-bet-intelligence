@@ -220,6 +220,8 @@ def assess_league(league_data):
     return {
         "leagueId": (league_data or {}).get("leagueId"),
         "league": (league_data or {}).get("league", "Unknown"),
+        "country": (league_data or {}).get("country", "Unknown"),
+        "competitionType": (league_data or {}).get("competitionType", "unknown"),
         "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if ready else "NOT_READY",
         "markets": assessments,
         "teamToScoreSideAssessments": team_to_score_sides,
