@@ -35,6 +35,27 @@ jobs:
         run: |
           if [ -z "$SPORTMONKS_API_TOKEN" ]; then
             echo "SPORTMONKS_API_TOKEN is missing or empty in repository Actions secrets."
+            python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path = Path("data/refresh_status.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          previous = {}
+          try:
+              previous = json.loads(path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError):
+              pass
+          payload = {
+              "provider": "Sportmonks",
+              "status": "ERROR",
+              "lastAttemptAt": datetime.now(timezone.utc).isoformat(),
+              "lastSuccessfulRefresh": previous.get("lastSuccessfulRefresh"),
+              "snapshotUpdatedAt": previous.get("snapshotUpdatedAt"),
+              "detail": "Missing SPORTMONKS_API_TOKEN GitHub Actions secret; provider request was not attempted."
+          }
+          path.write_text(json.dumps(payload, indent=2) + "\\n", encoding="utf-8")
+          PY
             exit 2
           fi
           echo "Sportmonks API secret is present (value hidden)."
