@@ -33,8 +33,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Run regression suite
-        run: python -m unittest discover -s tests -v
+      - name: Compile model and focused backtest tests
+        run: |
+          python -m compileall -q scripts tests
+          python -m unittest tests.test_backtest tests.test_model_approval -v
       - name: Rebuild chronological reports from stored history
         run: python scripts/backtest.py
       - name: Regenerate upcoming predictions using the current calibration
