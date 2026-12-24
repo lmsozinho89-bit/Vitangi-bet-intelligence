@@ -27,6 +27,7 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertEqual(manifest["modelVersion"], "vbi-test-1")
         self.assertEqual(manifest["approvalSha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(manifest["backtestSha256"], backtest_hash)
+        self.assertEqual(manifest["backtestFileSha256"], hashlib.sha256(backtest_raw).hexdigest())
         self.assertEqual(manifest["sourceCommit"], "commit-123")
 
     def test_manifest_rejects_model_version_mismatch(self):
