@@ -150,32 +150,38 @@ def assess_team_to_score_sides(market_data):
             }
             for side, result in sides.items()
         },
-        "note": "Home and away require separate approval evidence. Counts and calibration are never pooled; one passing side cannot approve the combined market.",
+        "note": "Home and away are assessed independently. A passing side may qualify a generic Team-to-Score pick on that side, but never approves the opposite-side market or the global model.",
     }
 
 
 def _team_to_score_market_assessment(side_assessment):
-    """Require both independently evaluated sides; never report pooled sample counts."""
+    """Qualify a generic Team-to-Score pick only on a side that passes independently."""
     side_assessment = side_assessment if isinstance(side_assessment, dict) else {}
     sides = side_assessment.get("sides", {})
     sides = sides if isinstance(sides, dict) else {}
-    all_sides_eligible = side_assessment.get("allSidesEligible") is True
-    failed_sides = [
+    eligible_sides = [
         side for side in ("home_team_to_score", "away_team_to_score")
-        if not isinstance(sides.get(side), dict)
-        or sides[side].get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        if isinstance(sides.get(side), dict)
+        and sides[side].get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
     ]
+    ineligible_sides = [
+        side for side in ("home_team_to_score", "away_team_to_score")
+        if side not in eligible_sides
+    ]
+    has_eligible_side = bool(eligible_sides)
     return {
-        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if all_sides_eligible else "NOT_READY",
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if has_eligible_side else "NOT_READY",
         "checks": {
-            "home_side_independently_eligible": "home_team_to_score" not in failed_sides,
-            "away_side_independently_eligible": "away_team_to_score" not in failed_sides,
+            "at_least_one_side_independently_eligible": has_eligible_side,
+            "home_side_independently_eligible": "home_team_to_score" in eligible_sides,
+            "away_side_independently_eligible": "away_team_to_score" in eligible_sides,
         },
-        "failedChecks": [f"{side}_not_independently_eligible" for side in failed_sides],
+        "failedChecks": [] if has_eligible_side else ["no_side_independently_eligible"],
+        "ineligibleSides": ineligible_sides,
         # Deliberately no aggregate trainingSelections/holdoutSelections.
         "sideSelectionCounts": side_assessment.get("sideSelectionCounts", {}),
-        "eligibleSides": side_assessment.get("eligibleSides", []),
-        "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate.",
+        "eligibleSides": eligible_sides,
+        "note": "Generic Team-to-Score may select only an independently eligible side. Home and away evidence and counts are never pooled; side-specific markets retain their own gates.",
     }
 
 
