@@ -77,6 +77,15 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn('{"include":"country", "per_page":50, "page":page}', source)
         self.assertIn('"country":(league.get("country") or {}).get("name")', source)
 
+    def test_refresh_rejects_empty_or_severely_thinned_history_before_writing(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        guard = source.index("previous_history_count = stored_count")
+        first_data_write = source.index('Path("data/history.json").write_text')
+        self.assertLess(guard, first_data_write)
+        self.assertIn("if not items or not history:", source)
+        self.assertIn("len(history) < max(25, int(previous_history_count * 0.10))", source)
+        self.assertIn("existing snapshots preserved", source)
+
     def test_provider_health_exposes_subscription_coverage_separately(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         self.assertIn('"coverageStatus": coverage_status', source)
