@@ -9,7 +9,7 @@ STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
 
 
-def write_refresh_status(status, detail=None, success=False, snapshot_updated_at=None):
+def write_refresh_status(status, detail=None, success=False, snapshot_updated_at=None, metrics=None):
     previous = {}
     try:
         previous = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
@@ -36,6 +36,8 @@ def write_refresh_status(status, detail=None, success=False, snapshot_updated_at
     if success:
         payload["lastSuccessfulRefresh"] = snapshot_updated_at or payload["lastAttemptAt"]
         payload["snapshotUpdatedAt"] = snapshot_updated_at
+    if isinstance(metrics, dict):
+        payload.update(metrics)
     STATUS_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -84,7 +86,7 @@ def comp_type(name):
     return "men"
 
 def get_page(page, range_start, range_end):
-    query = urllib.parse.urlencode({"include":"participants;league;state;scores", "per_page":50, "page":page})
+    query = urllib.parse.urlencode({"include":"participants;league.country;season;state;scores", "per_page":50, "page":page})
     url = BASE.format(start=range_start, end=range_end)
     req = urllib.request.Request(f"{url}?{query}", headers=HEADERS)
     with urllib.request.urlopen(req, timeout=45) as response:
@@ -126,7 +128,7 @@ def get_my_leagues():
     """
     leagues, page = [], 1
     while page <= 100:
-        query = urllib.parse.urlencode({"per_page":50, "page":page})
+        query = urllib.parse.urlencode({"include":"country", "per_page":50, "page":page})
         req = urllib.request.Request("https://api.sportmonks.com/v3/football/leagues?" + query, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=45) as response:
             payload = json.loads(response.read().decode("utf-8"))
@@ -150,7 +152,8 @@ def get_my_leagues():
             "id":league.get("id"), "name":league.get("name"),
             "countryId":league.get("country_id"), "sportId":sport_id,
             "active":league.get("active"), "type":league.get("type"),
-            "subType":league.get("sub_type")
+            "subType":league.get("sub_type"),
+            "country":(league.get("country") or {}).get("name") if isinstance(league.get("country"), dict) else None
         })
     return sorted(
         {x["id"]:x for x in result if x.get("id") is not None}.values(),
@@ -410,5 +413,17 @@ coverage = {
 Path("data/league_coverage.json").write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/enrichment.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3 optional fixture includes","includeGroups":ENRICHMENT_GROUPS,"fixtureCount":len(enrichment_rows),"coverage":enrichment_coverage,"fixtures":enrichment_rows},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 Path("data/fixtures.json").write_text(json.dumps({"updatedAt":updated,"timezone":"Africa/Johannesburg","source":"Sportmonks Football API v3","fixtureCount":len(upcoming),"historyCount":len(history),"historyLeagueCount":league_count,"datesRequested":[start_date.isoformat(),end_date.isoformat()],"errors":[],"fixtures":upcoming},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-write_refresh_status("HEALTHY", success=True, snapshot_updated_at=updated)
-print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
+coverage_status = "AVAILABLE" if league_audit_error is None and len(available_leagues) >= 15 else "PARTIAL" if league_audit_error is None else "UNVERIFIED"
+write_refresh_status(
+    "HEALTHY", success=True, snapshot_updated_at=updated,
+    metrics={
+        "coverageStatus": coverage_status,
+        "availableLeagueCount": len(available_leagues) if league_audit_error is None else None,
+        "fixtureLeagueCount": league_count,
+        "upcomingFixtureCount": len(upcoming),
+        "historyFixtureCount": len(history),
+        "coverageTargetMinimum": 15,
+        "coverageGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
+    },
+)
+print(f"Sportmonks access: {len(available_leagues)} leagues enabled; fixtures found in {league_count} leagues. Coverage: {coverage_status}. Saved {len(upcoming)} upcoming fixtures and {len(history)} completed results.")
