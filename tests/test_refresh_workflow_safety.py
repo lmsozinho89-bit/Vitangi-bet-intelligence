@@ -76,6 +76,8 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn('"include":"participants;league.country;season;state;scores"', source)
         self.assertIn('{"include":"country", "per_page":50, "page":page}', source)
         self.assertIn('"country":(league.get("country") or {}).get("name")', source)
+        self.assertIn("excluded(league_name, season_name)", source)
+        self.assertIn("competition_type(league_name, season_name)", source)
 
     def test_refresh_rejects_empty_or_severely_thinned_history_before_writing(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
