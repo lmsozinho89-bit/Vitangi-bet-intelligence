@@ -683,10 +683,10 @@ class ProbabilityEngineTests(unittest.TestCase):
             })
         history.extend({**row, "leagueId": 7} for row in self.history)
         history = [
-            {**row, "date": "2026-01-01T12:00:00Z"}
+            {**row, "date": "2026-01-01T12:00:00Z", "type": "men"}
             for row in history
         ]
-        fit = estimate_dixon_coles_rho(history, 7)
+        fit = estimate_dixon_coles_rho(history, 7, "men")
         self.assertEqual(fit["status"], "AVAILABLE")
         self.assertEqual(fit["observations"], 144)
         self.assertLessEqual(abs(fit["rho"]), abs(fit["rawRho"]))
@@ -774,10 +774,14 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIsNone(direct["rho"])
         self.assertEqual(direct["status"], "COMPETITION_TYPE_UNKNOWN")
 
+        dated_history = [
+            {**row, "date": "2026-01-01T12:00:00Z", "type": "men"}
+            for row in self.history
+        ]
         result = estimate_fixture(
             {"home": "Alpha", "away": "Beta", "leagueId": 7,
              "date": "2026-02-01T12:00:00Z"},
-            self.history, use_dixon_coles=True, use_market_priors=False, use_elo=False,
+            dated_history, use_dixon_coles=True, use_market_priors=False, use_elo=False,
         )
         self.assertEqual(result["status"], "ESTIMATED")
         self.assertFalse(result["scorelineCorrelationModel"]["applied"])
