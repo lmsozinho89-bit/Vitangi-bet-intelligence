@@ -60,7 +60,9 @@ def _calibration_for_market(calibration_report, market, competition_type=None):
         return None, "CALIBRATION_REPORT_MISSING"
     if calibration_report.get("modelVersion") != MODEL_VERSION:
         return None, "CALIBRATION_MODEL_VERSION_MISMATCH"
-    type_key = str(competition_type or "unknown").strip().lower()
+    type_key = str(competition_type or "").strip().lower()
+    if type_key in {"", "unknown", "none", "null"}:
+        return None, "COMPETITION_TYPE_UNKNOWN"
     type_report = (
         (calibration_report.get("recentChronologicalHoldout") or {})
         .get("competitionTypes") or {}
