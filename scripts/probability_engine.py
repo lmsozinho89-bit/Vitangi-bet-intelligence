@@ -371,6 +371,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         for i in range(1, len(hp))
         for j in range(1, len(ap))
     )
+    independent_poisson_btts = raw_btts
     dixon_coles = (
         _estimate_dixon_coles_rho(history, fixture.get("leagueId"), league_home_avg, league_away_avg)
         if use_dixon_coles_btts else
@@ -532,9 +533,15 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "formEvidenceMatches": form_evidence,
             "leaguePriorMatches": prior_evidence,
             "outcomePriorMatches": outcome_prior_evidence,
+            "independentPoissonBttsProbability": round(independent_poisson_btts, 4),
             "rawBttsProbability": round(raw_btts, 4),
             "adjustedBttsProbability": round(btts, 4),
-            "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
+            "bttsProbabilitySource": (
+                "dixon_coles_joint_scoreline_plus_team_form" if use_dixon_coles_btts and use_btts_team_form else
+                "dixon_coles_joint_scoreline_distribution" if use_dixon_coles_btts else
+                "joint_independent_poisson_plus_team_form" if use_btts_team_form else
+                "joint_independent_poisson_scoreline_distribution"
+            ),
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
             "dixonColesBttsApplied": bool(use_dixon_coles_btts),
