@@ -146,7 +146,11 @@ def valid_result(match):
 def _recency_key(match):
     timestamp = match.get("timestamp")
     if isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool):
-        return float(timestamp)
+        try:
+            if math.isfinite(float(timestamp)):
+                return float(timestamp)
+        except (OverflowError, TypeError, ValueError):
+            pass
     value = match.get("date")
     if isinstance(value, str):
         try:
