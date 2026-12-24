@@ -1040,9 +1040,10 @@ def evaluate(history):
             "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
             "poisson_plus_team_btts_form": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False, use_btts_team_form=True),
         }
-        if (prediction.get("status") != "ESTIMATED"
-                or baseline_prediction.get("status") != "ESTIMATED"
-                or any(value.get("status") != "ESTIMATED" for value in ablation_predictions.values())):
+        # The production candidate owns the primary backtest denominator.
+        # A failed baseline or experimental ablation must not erase a valid
+        # candidate prediction; score each comparator only when it is available.
+        if prediction.get("status") != "ESTIMATED":
             skipped += 1
             continue
         actual_outcomes = outcomes(actual)
@@ -1052,6 +1053,8 @@ def evaluate(history):
         baseline_markets["team_to_score"] = _best_team_score_entry(baseline_markets)
         variant_markets = {}
         for variant_name, variant_prediction in ablation_predictions.items():
+            if variant_prediction.get("status") != "ESTIMATED":
+                continue
             market_rows = dict(variant_prediction.get("markets", {}))
             market_rows["team_to_score"] = _best_team_score_entry(market_rows)
             variant_markets[variant_name] = market_rows
@@ -1067,6 +1070,8 @@ def evaluate(history):
             samples[market].append(pair)
             dated_samples[market].append((when, probability, result))
             for variant_name, variant_prediction in ablation_predictions.items():
+                if variant_prediction.get("status") != "ESTIMATED":
+                    continue
                 variant_entry = variant_markets[variant_name].get(market)
                 if not variant_entry or variant_entry.get("probability") is None:
                     continue
@@ -1096,6 +1101,8 @@ def evaluate(history):
                 dated_threshold_samples[market].append((when, probability, result))
             league_key = (actual.get("leagueId"), actual.get("league") or "Unknown")
             for variant_name, variant_prediction in ablation_predictions.items():
+                if variant_prediction.get("status") != "ESTIMATED":
+                    continue
                 variant_entry = variant_markets[variant_name].get(market)
                 if not variant_entry or variant_entry.get("probability") is None:
                     continue
