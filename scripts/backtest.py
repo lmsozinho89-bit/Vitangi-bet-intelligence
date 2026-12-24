@@ -1259,6 +1259,8 @@ def evaluate(history):
         league_entry = {
             "leagueId": metadata["leagueId"],
             "league": metadata["league"],
+            "country": metadata.get("country", "Unknown"),
+            "competitionType": metadata.get("competitionType", "unknown"),
             "markets": {},
             "modelVariantComparison": {},
         }
