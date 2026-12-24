@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report
+from scripts.model_approval import REQUIRED_MARKETS, assess_market, assess_team_to_score_sides, build_approval_report, _team_to_score_market_assessment
 from scripts.backtest import _fold_robustness_summary
 
 
@@ -73,6 +73,34 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertFalse(result["allSidesEligible"])
         self.assertEqual(result["sideSelectionCounts"]["home_team_to_score"]["trainingSelections"], 285)
         self.assertEqual(result["sideSelectionCounts"]["away_team_to_score"]["trainingSelections"], 49)
+
+    def test_team_to_score_market_is_reviewable_when_one_side_qualifies(self):
+        sides = assess_team_to_score_sides({
+            "home_team_to_score": passing_market(),
+            "away_team_to_score": {"thresholdSelectionHoldout": {
+                "trainingObservations": 49, "observations": 27,
+                "calibrated": {
+                    "brierSkillScore": -0.02, "absoluteCalibrationGap": 0.07,
+                    "expectedCalibrationError": 0.07, "maximumCalibrationError": 0.08,
+                    "equalFrequencyExpectedCalibrationError": 0.07,
+                    "equalFrequencyMaximumCalibrationError": 0.08,
+                },
+            }},
+        })
+        result = _team_to_score_market_assessment(sides)
+        self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
+        self.assertEqual(result["eligibleSides"], ["home_team_to_score"])
+        self.assertTrue(result["checks"]["at_least_one_side_independently_eligible"])
+        self.assertIn("away_team_to_score_not_independently_eligible", result["failedChecks"])
+        # This must not weaken the separate whole-model sign-off gate.
+        self.assertFalse(sides["allSidesEligible"])
+
+    def test_team_to_score_market_stays_closed_when_neither_side_qualifies(self):
+        sides = assess_team_to_score_sides({})
+        result = _team_to_score_market_assessment(sides)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertEqual(result["eligibleSides"], [])
+        self.assertFalse(result["checks"]["at_least_one_side_independently_eligible"])
 
     def test_missing_team_to_score_side_evidence_fails_closed(self):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
