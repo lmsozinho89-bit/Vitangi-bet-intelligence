@@ -155,27 +155,34 @@ def assess_team_to_score_sides(market_data):
 
 
 def _team_to_score_market_assessment(side_assessment):
-    """Require both independently evaluated sides; never report pooled sample counts."""
+    """Allow a pick from either independently qualified side; never pool their evidence."""
     side_assessment = side_assessment if isinstance(side_assessment, dict) else {}
     sides = side_assessment.get("sides", {})
     sides = sides if isinstance(sides, dict) else {}
-    all_sides_eligible = side_assessment.get("allSidesEligible") is True
+    eligible_sides = [
+        side for side in ("home_team_to_score", "away_team_to_score")
+        if isinstance(sides.get(side), dict)
+        and sides[side].get("status") == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+    ]
     failed_sides = [
         side for side in ("home_team_to_score", "away_team_to_score")
-        if not isinstance(sides.get(side), dict)
-        or sides[side].get("status") != "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+        if side not in eligible_sides
     ]
+    # Team-to-Score is a choice of one team, not a requirement that both teams
+    # qualify. The global model sign-off remains stricter and still checks
+    # allSidesEligible separately; this only fixes per-market/per-league review.
     return {
-        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if all_sides_eligible else "NOT_READY",
+        "status": "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW" if eligible_sides else "NOT_READY",
         "checks": {
-            "home_side_independently_eligible": "home_team_to_score" not in failed_sides,
-            "away_side_independently_eligible": "away_team_to_score" not in failed_sides,
+            "at_least_one_side_independently_eligible": bool(eligible_sides),
+            "home_side_independently_eligible": "home_team_to_score" in eligible_sides,
+            "away_side_independently_eligible": "away_team_to_score" in eligible_sides,
         },
         "failedChecks": [f"{side}_not_independently_eligible" for side in failed_sides],
         # Deliberately no aggregate trainingSelections/holdoutSelections.
         "sideSelectionCounts": side_assessment.get("sideSelectionCounts", {}),
-        "eligibleSides": side_assessment.get("eligibleSides", []),
-        "note": "Both home and away sides must independently pass all evidence gates. Side counts remain separate.",
+        "eligibleSides": eligible_sides,
+        "note": "A Team-to-Score pick may select either qualified side. Each side must pass its own evidence gates; counts are never pooled. Global sign-off still requires both sides.",
     }
 
 
