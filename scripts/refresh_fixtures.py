@@ -144,10 +144,16 @@ def get_my_leagues():
             "subType":league.get("sub_type"),
             "country":(league.get("country") or {}).get("name") if isinstance(league.get("country"), dict) else None
         })
-    return sorted(
+    enabled = sorted(
         {x["id"]:x for x in result if x.get("id") is not None}.values(),
         key=lambda x:(x.get("countryId") or 0, x.get("name") or "")
     )
+    if not enabled:
+        raise RuntimeError(
+            "Sportmonks football leagues audit returned no identifiable enabled competitions; "
+            "subscription coverage cannot be verified."
+        )
+    return enabled
 
 def normalize(item):
     participants = item.get("participants") or []
