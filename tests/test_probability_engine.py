@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _recency_weighted_average, _recency_weighted_binary_rate
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -43,6 +43,24 @@ class ProbabilityEngineTests(unittest.TestCase):
             {"status": "NS", "date": "not-a-date"}, now
         ))
 
+    def test_recency_weighted_average_prioritizes_recent_matches_and_shrinks(self):
+        rows = [(0, 0, 1_000), (4, 0, 1_000 + 180 * 86400)]
+        weighted = _recency_weighted_average(rows, prior_mean=2.0, prior_matches=0, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertGreater(weighted, 3.0)
+        shrunk = _recency_weighted_average(rows, prior_mean=2.0, prior_matches=4, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertLess(shrunk, weighted)
+
+    def test_recency_weighted_binary_rate_uses_prior_and_recent_form(self):
+        rows = [(0, 0, 1_000), (2, 1, 1_000 + 180 * 86400)]
+        rate = _recency_weighted_binary_rate(rows, lambda gf, ga: gf > 0 and ga > 0, prior_rate=0.5, prior_weight=0, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertGreater(rate, 0.7)
+
+    def test_recency_weighted_mode_is_explicit_and_reported(self):
+        result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history, use_recency_weighting=True)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertTrue(result["marketPriorModel"]["recencyWeightingApplied"])
+        self.assertEqual(result["marketPriorModel"]["recencyHalfLifeDays"], 120)
+        self.assertEqual(result["teamScoringModel"]["recencyWeightedSamples"]["halfLifeDays"], 120)
     def test_finished_match_validation(self):
         self.assertTrue(valid_result(self.history[0]))
         self.assertFalse(valid_result({"status":"NS","homeGoals":None,"awayGoals":None}))
