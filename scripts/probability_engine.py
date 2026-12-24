@@ -21,6 +21,7 @@ THRESHOLDS = {
     "over_2_5": 0.75,
     "under_2_5": 0.75,
     "under_3_5": 0.75,
+    "under_4_5": 0.80,
     "either_team_to_score": 0.80,
     "home_team_to_score": 0.80,
     "away_team_to_score": 0.80,
@@ -336,6 +337,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     under15 = total_probs[0] + total_probs[1]
     under25 = sum(total_probs[:3])
     under35 = sum(total_probs[:4])
+    under45 = sum(total_probs[:5])
     over15 = 1 - under15
     over25 = 1 - under25
 
@@ -365,6 +367,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         "over_2_5": over25,
         "under_2_5": under25,
         "under_3_5": under35,
+        "under_4_5": under45,
         "either_team_to_score": either_team_to_score,
         "home_team_to_score": home_team_to_score,
         "away_team_to_score": away_team_to_score,
