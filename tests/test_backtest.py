@@ -71,7 +71,18 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(audit["malformedKickoffRecordsExcluded"], 1)
         self.assertEqual(audit["missingKickoffPredictionCount"], 0)
         self.assertEqual(audit["undatedHistoryUsedForPredictionCount"], 0)
-        self.assertEqual(audit["futureOrSameKickoffHistoryUsedCount"], 0)
+        self.assertEqual(
+            audit["chronologyEnforcement"]["missingKickoffTargetPolicy"],
+            "FAIL_CLOSED_NO_MARKETS",
+        )
+        self.assertEqual(
+            audit["chronologyEnforcement"]["futureOrSameKickoffHistoryPolicy"],
+            "EXCLUDED",
+        )
+        self.assertEqual(
+            audit["chronologyEnforcement"]["competitionTypePolicy"],
+            "EXACT_MATCH_REQUIRED",
+        )
         self.assertEqual(result["historyFixtures"], 12)
 
 
