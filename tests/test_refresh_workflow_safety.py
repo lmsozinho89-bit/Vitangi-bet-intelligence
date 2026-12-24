@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -99,6 +100,20 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("if not items or not history:", source)
         self.assertIn("len(history) < max(25, int(previous_history_count * 0.10))", source)
         self.assertIn("existing snapshots preserved", source)
+
+    def test_saved_provider_audit_distinguishes_current_plan_from_expansion(self):
+        status = json.loads(Path("data/refresh_status.json").read_text(encoding="utf-8"))
+        coverage = json.loads(Path("data/league_coverage.json").read_text(encoding="utf-8"))
+        if status.get("status") == "HEALTHY" and coverage.get("availabilityAuditStatus") == "available":
+            self.assertIs(status.get("subscriptionCoverageComplete"), True)
+            self.assertEqual(status.get("subscriptionCoverageStatus"), "AVAILABLE")
+            self.assertIs(coverage.get("subscriptionCoverageComplete"), True)
+            self.assertEqual(coverage.get("subscriptionCoverageStatus"), "AVAILABLE")
+            self.assertEqual(coverage.get("expansionTargetMinimum"), 15)
+            self.assertEqual(
+                coverage.get("expansionGap"),
+                max(0, 15 - coverage.get("availableLeagueCount", 0)),
+            )
 
     def test_provider_health_exposes_subscription_coverage_separately(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
