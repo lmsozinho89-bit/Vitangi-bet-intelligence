@@ -384,7 +384,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         )
         self.assertEqual(
             result["markets"]["over_1_5"]["calibrationMethod"],
-            "COMPETITION_TYPE_CALIBRATION_MISSING",
+            "COMPETITION_TYPE_UNKNOWN",
         )
 
     def test_stale_calibration_version_is_not_applied(self):
