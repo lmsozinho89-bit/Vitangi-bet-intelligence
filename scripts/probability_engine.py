@@ -375,12 +375,30 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             },
         }
 
-    # Only dated results strictly before kickoff are usable. Same-time,
-    # future, malformed and undated rows are excluded.
+    # A known competition type is mandatory. Team form and all other
+    # features may use same-type history only; unknown or cross-type records
+    # are not safe substitutes for the target competition.
+    target_type = str(fixture.get("type") or "").strip().lower()
+    if target_type in {"", "unknown", "none", "null"}:
+        return {
+            "status": "COMPETITION_TYPE_UNKNOWN",
+            "reason": "A classified competition type is required for isolated model evidence.",
+            "markets": {},
+            "sample": {"home": 0, "away": 0},
+            "scorelineCorrelationModel": {
+                "rho": None, "rawRho": None, "observations": 0,
+                "status": "COMPETITION_TYPE_UNKNOWN", "applied": False,
+            },
+        }
+
+    # Only dated results strictly before kickoff and from the same explicit
+    # competition type are usable. Same-time, future, malformed, undated,
+    # unknown-type and cross-type rows are excluded.
     history = [
         row for row in history
         if _recency_key(row) != float("-inf")
         and _recency_key(row) < fixture_time
+        and str(row.get("type") or "").strip().lower() == target_type
     ]
 
     home_id, away_id = fixture.get("homeId"), fixture.get("awayId")
@@ -399,18 +417,24 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
 
     # Model attack and defensive weakness relative to league venue averages.
     # Small venue samples are shrunk toward the relevant league baseline.
-    league = league_baseline(history, fixture.get("leagueId"), fixture.get("league"), competition_type=fixture.get("type"))
-    valid_history = [row for row in history if valid_result(row)]
-    if league.get("matches", 0):
-        league_home_avg = league["homeGoalsPerMatch"]
-        league_away_avg = league["awayGoalsPerMatch"]
-        league_prior_source = "competition"
-    elif valid_history:
-        league_home_avg = mean([row["homeGoals"] for row in valid_history])
-        league_away_avg = mean([row["awayGoals"] for row in valid_history])
-        league_prior_source = "global_history_fallback"
-    else:
-        return {"status": "INSUFFICIENT_DATA", "markets": {}}
+    league = league_baseline(
+        history, fixture.get("leagueId"), fixture.get("league"),
+        competition_type=fixture.get("type"),
+    )
+    # Never replace a missing target-league baseline with a pooled global
+    # history average. Comparable same-type priors are already handled by
+    # league_baseline's explicit shrinkage; absent target-league evidence
+    # remains an insufficient-data outcome.
+    if not league.get("matches", 0):
+        return {
+            "status": "INSUFFICIENT_COMPETITION_HISTORY",
+            "reason": "No valid prior results exist for the target league and competition type.",
+            "sample": {"home": len(home_form), "away": len(away_form)},
+            "markets": {},
+        }
+    league_home_avg = league["homeGoalsPerMatch"]
+    league_away_avg = league["awayGoalsPerMatch"]
+    league_prior_source = "competition"
 
     if league_home_avg <= 0 or league_away_avg <= 0:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
