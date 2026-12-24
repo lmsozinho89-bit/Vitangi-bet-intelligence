@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average
+from scripts.probability_engine import MODEL_VERSION, THRESHOLDS, estimate_fixture, team_matches, valid_result, is_upcoming_fixture, _scoring_probability, _calibrate_probability, poisson_probabilities, _shrunk_average, _recency_weighted_average, _recency_weighted_binary_rate
 
 
 class ProbabilityEngineTests(unittest.TestCase):
@@ -43,6 +43,24 @@ class ProbabilityEngineTests(unittest.TestCase):
             {"status": "NS", "date": "not-a-date"}, now
         ))
 
+    def test_recency_weighted_average_prioritizes_recent_matches_and_shrinks(self):
+        rows = [(0, 0, 1_000), (4, 0, 1_000 + 180 * 86400)]
+        weighted = _recency_weighted_average(rows, prior_mean=2.0, prior_matches=0, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertGreater(weighted, 3.0)
+        shrunk = _recency_weighted_average(rows, prior_mean=2.0, prior_matches=4, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertLess(shrunk, weighted)
+
+    def test_recency_weighted_binary_rate_uses_prior_and_recent_form(self):
+        rows = [(0, 0, 1_000), (2, 1, 1_000 + 180 * 86400)]
+        rate = _recency_weighted_binary_rate(rows, lambda gf, ga: gf > 0 and ga > 0, prior_rate=0.5, prior_weight=0, reference_timestamp=1_000 + 180 * 86400, half_life_days=90)
+        self.assertGreater(rate, 0.7)
+
+    def test_recency_weighted_mode_is_explicit_and_reported(self):
+        result = estimate_fixture({"home":"Alpha","away":"Beta"}, self.history, use_recency_weighting=True)
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertTrue(result["marketPriorModel"]["recencyWeightingApplied"])
+        self.assertEqual(result["marketPriorModel"]["recencyHalfLifeDays"], 120)
+        self.assertEqual(result["teamScoringModel"]["recencyWeightedSamples"]["halfLifeDays"], 120)
     def test_finished_match_validation(self):
         self.assertTrue(valid_result(self.history[0]))
         self.assertFalse(valid_result({"status":"NS","homeGoals":None,"awayGoals":None}))
@@ -310,6 +328,49 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(result["sample"]["home_all"], 5)
         self.assertEqual(result["sample"]["away_all"], 5)
         self.assertEqual(result["leagueBaseline"]["matches"], 10)
+
+    def test_recency_candidate_excludes_post_kickoff_results(self):
+        history = []
+        for day in range(1, 6):
+            history.append({
+                "status": "FT", "home": "Alpha", "away": f"Rival{day}",
+                "homeGoals": 2, "awayGoals": 0,
+                "date": f"2026-01-{day:02d}T12:00:00Z",
+                "leagueId": 77,
+            })
+            history.append({
+                "status": "FT", "home": f"Opponent{day}", "away": "Beta",
+                "homeGoals": 1, "awayGoals": 1,
+                "date": f"2026-01-{day:02d}T14:00:00Z",
+                "leagueId": 77,
+            })
+        fixture = {
+            "home": "Alpha", "away": "Beta", "leagueId": 77,
+            "date": "2026-02-01T12:00:00Z",
+        }
+        future = {
+            "status": "FT", "home": "Alpha", "away": "FutureRival",
+            "homeGoals": 8, "awayGoals": 0,
+            "date": "2026-02-02T12:00:00Z", "leagueId": 77,
+        }
+        clean = estimate_fixture(fixture, history, use_recency_weighting=True)
+        contaminated = estimate_fixture(
+            fixture, history + [future], use_recency_weighting=True
+        )
+
+        self.assertEqual(clean["status"], "ESTIMATED")
+        self.assertEqual(contaminated["status"], "ESTIMATED")
+        self.assertEqual(
+            clean["expectedGoals"], contaminated["expectedGoals"]
+        )
+        self.assertEqual(
+            clean["markets"]["btts"]["probability"],
+            contaminated["markets"]["btts"]["probability"],
+        )
+        self.assertEqual(
+            clean["teamScoringModel"]["recencyWeightedSamples"],
+            contaminated["teamScoringModel"]["recencyWeightedSamples"],
+        )
 
     def test_live_probabilities_apply_version_matched_calibration_before_thresholds(self):
         calibration_report = {
