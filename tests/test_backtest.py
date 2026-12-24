@@ -520,6 +520,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 4)
         self.assertAlmostEqual(result["brierScore"], 0.25, places=4)
         self.assertIsNotNone(result["expectedCalibrationError"])
+        self.assertEqual(result["observedSuccessRateCI95"], _wilson_interval(3, 4))
         self.assertIsNotNone(result["brierSkillScore"])
 
     def test_calibration_review_requires_strong_independent_holdout_evidence(self):
@@ -651,6 +652,7 @@ class BacktestTests(unittest.TestCase):
         self.assertEqual(result["observations"], 0)
         self.assertIsNone(result["brierScore"])
         self.assertIsNone(result["expectedCalibrationError"])
+        self.assertIsNone(result["observedSuccessRateCI95"])
 
     def test_empty_threshold_summary_is_explicit(self):
         result = _summarize_threshold([])
