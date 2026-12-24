@@ -26,6 +26,11 @@ THRESHOLDS = {
     "home_team_to_score": 0.80,
     "away_team_to_score": 0.80,
     "btts": 0.75,
+    "btts_no": 0.75,
+    "home_win": 0.75,
+    "away_win": 0.75,
+    "draw": 0.75,
+    "double_chance": 0.80,
     "straight_win": 0.75,
 }
 MIN_MATCHES = 5
@@ -362,6 +367,15 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
 
     straight_selection = "HOME" if home_win >= away_win else "AWAY"
     straight_probability = max(home_win, away_win)
+    double_chance_selection = (
+        "HOME_OR_DRAW"
+        if home_win + draw_probability >= away_win + draw_probability
+        else "AWAY_OR_DRAW"
+    )
+    double_chance_probability = max(
+        home_win + draw_probability,
+        away_win + draw_probability,
+    )
     values = {
         "over_1_5": over15,
         "over_2_5": over25,
@@ -372,6 +386,11 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
         "home_team_to_score": home_team_to_score,
         "away_team_to_score": away_team_to_score,
         "btts": btts,
+        "btts_no": 1 - btts,
+        "home_win": home_win,
+        "away_win": away_win,
+        "draw": draw_probability,
+        "double_chance": double_chance_probability,
         "straight_win": straight_probability,
     }
     markets = {}
@@ -395,6 +414,10 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "decision": "QUALIFIED" if qualified else "NO BET",
         }
         calibration_applied_markets[market] = calibration_applied
+        if market == "double_chance":
+            entry["selection"] = double_chance_selection
+            entry["homeOrDrawProbability"] = round(home_win + draw_probability, 4)
+            entry["awayOrDrawProbability"] = round(away_win + draw_probability, 4)
         if market == "straight_win":
             entry["selection"] = straight_selection
             entry["homeWinProbability"] = round(home_win, 4)
