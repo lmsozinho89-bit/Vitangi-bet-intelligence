@@ -19,7 +19,7 @@ except ImportError:
 
 MARKET_NAMES = (
     "over_1_5", "over_2_5", "under_2_5", "under_3_5",
-    "either_team_to_score", "home_team_to_score", "away_team_to_score",
+    "under_4_5", "either_team_to_score", "home_team_to_score", "away_team_to_score",
     "team_to_score", "btts", "straight_win",
 )
 MIN_OBSERVATIONS_FOR_REVIEW = 100
@@ -106,6 +106,7 @@ def outcomes(match):
         "over_2_5": int(hg + ag >= 3),
         "under_2_5": int(hg + ag <= 2),
         "under_3_5": int(hg + ag <= 3),
+        "under_4_5": int(hg + ag <= 4),
         "either_team_to_score": int(hg + ag >= 1),
         "home_team_to_score": int(hg >= 1),
         "away_team_to_score": int(ag >= 1),
