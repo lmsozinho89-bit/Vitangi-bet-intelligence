@@ -342,7 +342,9 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
- const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);\n // Keep the dashboard concise: no more than five unique fixtures across every market.\n const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,5);
+ const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
+ // Keep the dashboard concise: no more than five unique fixtures across every market.
+ const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,5);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
