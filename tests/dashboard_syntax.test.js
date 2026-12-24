@@ -60,7 +60,7 @@ test("runtime market allocation thresholds match the agreed policy", () => {
 test("approval gate is visible and fails closed when its report is unavailable", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /id="matches-tested"/);
-  assert.match(html, /data\.historyFixtures\|\|0/);
+  assert.match(html, /report\.historyFixtures\?\?0/);
   assert.match(html, /const testedCount=document\.getElementById\('matches-tested'\)/);
   assert.match(html, /testedCount\.textContent=Number\.isFinite\(historicalFixtures\)/);
   assert.match(html, /id="approval-status"/);
