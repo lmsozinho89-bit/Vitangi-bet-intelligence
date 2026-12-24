@@ -181,7 +181,29 @@ Promise.all([
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 
-fetch('./data/model_approval.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Approval report unavailable');return r.json();}).then(report=>{
+Promise.all([
+ fetch('./data/model_approval.json',{cache:'no-store'}).then(async r=>{
+  if(!r.ok)throw new Error('Approval report unavailable');
+  const bytes=await r.arrayBuffer();
+  if(!window.crypto?.subtle)throw new Error('Secure model integrity verification is unavailable');
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+   .map(value=>value.toString(16).padStart(2,'0')).join('');
+  return {report:JSON.parse(new TextDecoder().decode(bytes)),digest};
+ }),
+ fetch('./data/release_manifest.json',{cache:'no-store'}).then(r=>{
+  if(!r.ok)throw new Error('Release manifest unavailable');
+  return r.json();
+ })
+]).then(([approval,manifest])=>{
+ const report=approval.report;
+ if(manifest.schemaVersion!==1 ||
+    manifest.modelVersion!==report.modelVersion ||
+    manifest.modelVersion!==report.reportProvenance?.modelVersion ||
+    manifest.approvalSha256!==approval.digest ||
+    manifest.backtestSha256!==report.reportProvenance?.sourceSha256 ||
+    report.modelVersionMatchesCurrent!==true){
+  throw new Error('Dashboard and approval artifact model-version integrity mismatch');
+ }
  const host=document.getElementById('approval-summary');
  const marketNames={over_1_5:'Over 1.5',over_2_5:'Over 2.5',under_2_5:'Under 2.5',under_3_5:'Under 3.5',btts:'BTTS Yes',btts_no:'BTTS No',home_team_to_score:'Home Team to Score',away_team_to_score:'Away Team to Score',home_win:'Home Win',away_win:'Away Win',draw:'Draw',double_chance:'Double Chance',under_4_5:'Under 4.5',team_to_score:'Team to Score',straight_win:'Straight Win'};
  const markets=report.markets||{};
@@ -193,9 +215,17 @@ fetch('./data/model_approval.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw n
  const coreReady=Number(coreSummary.marketsEligibleForIndependentHumanReview)||0;
  const coreTotal=Number(coreSummary.marketsRequired)||12;
  host.className='';
- host.innerHTML='<p><strong>Overall:</strong> '+escapeHtml(report.modelApproval||'NOT APPROVED')+' · <strong>Activation:</strong> '+(active?'ALLOWED':'BLOCKED')+' · <strong>Holdout cutoff:</strong> '+escapeHtml(report.holdoutCutoff||'Not supplied')+' · <strong>History:</strong> '+(report.historyFixtures??0)+' fixtures.</p><p><strong>Core 12 markets:</strong> '+coreReady+' / '+coreTotal+' eligible for independent human review. Helper diagnostics are excluded from this count.</p><p class="muted">A market marked eligible is only eligible for independent human review. It is not activated and is not a betting recommendation.</p><div class="tablewrap"><table><thead><tr><th>Market</th><th>Readiness</th><th>Training picks</th><th>Holdout picks</th><th>Calibrated sample</th><th>Brier skill ↑</th><th>Calibration gap</th><th>Failed checks</th></tr></thead><tbody>'+rows+'</tbody></table></div><h3>Team to Score — side-specific evidence</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Readiness</th><th>Training</th><th>Holdout</th><th>Brier skill ↑</th><th>Failed checks</th></tr></thead><tbody>'+sideRows+'</tbody></table></div>';
+ host.innerHTML='<p><strong>Overall:</strong> '+escapeHtml(report.modelApproval||'NOT APPROVED')+' · <strong>Activation:</strong> '+(active?'ALLOWED':'BLOCKED')+' · <strong>Model:</strong> '+escapeHtml(manifest.modelVersion)+' · <strong>Holdout cutoff:</strong> '+escapeHtml(report.holdoutCutoff||'Not supplied')+' · <strong>History:</strong> '+(report.historyFixtures??0)+' fixtures.</p><p><strong>Core 12 markets:</strong> '+coreReady+' / '+coreTotal+' eligible for independent human review. Helper diagnostics are excluded from this count.</p><p class="muted">Dashboard release integrity verified against the exact approval report. A market eligible for human review is not activated and is not a betting recommendation.</p><div class="tablewrap"><table><thead><tr><th>Market</th><th>Readiness</th><th>Training picks</th><th>Holdout picks</th><th>Calibrated sample</th><th>Brier skill ↑</th><th>Calibration gap</th><th>Failed checks</th></tr></thead><tbody>'+rows+'</tbody></table></div><h3>Team to Score — side-specific evidence</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Readiness</th><th>Training</th><th>Holdout</th><th>Brier skill ↑</th><th>Failed checks</th></tr></thead><tbody>'+sideRows+'</tbody></table></div>';
  document.getElementById('approval-status').textContent=active?'Activation allowed':'Activation blocked · '+escapeHtml(report.modelApproval||'NOT APPROVED');
-}).catch(()=>{document.getElementById('approval-status').textContent='Approval report unavailable';document.getElementById('approval-summary').textContent='Could not load the latest model approval report. All markets remain NO BET until verified.';});
+}).catch(error=>{
+ document.getElementById('approval-status').textContent='Model integrity check failed';
+ document.getElementById('approval-summary').textContent='Dashboard model verification failed: '+String(error.message||error)+'. All markets remain NO BET until the exact release artifact is verified.';
+ document.getElementById('model-status')?.remove();
+ ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
+  const host=document.getElementById(id);
+  if(host){host.className='empty';host.innerHTML='<strong>NO BET — model integrity not verified</strong>The dashboard and approval artifact do not match.';}
+ });
+});
 fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
  const host=document.getElementById('audit-summary');
  const testedCount=document.getElementById('matches-tested');
