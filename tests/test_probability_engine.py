@@ -583,7 +583,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         history = []
         for i in range(120):
             history.append({
-                "status": "FT", "leagueId": 7,
+                "status": "FT", "leagueId": 7, "type": "men",
                 "home": "Alpha" if i < 5 else f"Home{i}",
                 "away": "Beta" if 5 <= i < 10 else f"Away{i}",
                 "homeGoals": i % 3, "awayGoals": (i + 1) % 3,
@@ -591,17 +591,17 @@ class ProbabilityEngineTests(unittest.TestCase):
             })
         history.extend([
             {
-                "status": "FT", "leagueId": 7, "home": "Alpha",
+                "status": "FT", "leagueId": 7, "type": "men", "home": "Alpha",
                 "away": "Undated", "homeGoals": 9, "awayGoals": 0,
             },
             {
-                "status": "FT", "leagueId": 7, "home": "Future",
+                "status": "FT", "leagueId": 7, "type": "men", "home": "Future",
                 "away": "Beta", "homeGoals": 0, "awayGoals": 9,
                 "date": "2026-03-01T12:00:00Z",
             },
         ])
         result = estimate_fixture({
-            "home": "Alpha", "away": "Beta", "leagueId": 7,
+            "home": "Alpha", "away": "Beta", "leagueId": 7, "type": "men",
             "date": "2026-02-01T12:00:00Z",
         }, history, use_dixon_coles=True, use_market_priors=False, use_elo=False)
 
@@ -616,11 +616,11 @@ class ProbabilityEngineTests(unittest.TestCase):
     def test_dixon_coles_uninformative_low_score_likelihood_keeps_neutral_rho(self):
         from scripts.probability_engine import estimate_dixon_coles_rho
         history = [
-            {"status": "FT", "leagueId": 8, "home": f"H{i}", "away": f"A{i}",
+            {"status": "FT", "leagueId": 8, "type": "men", "home": f"H{i}", "away": f"A{i}",
              "homeGoals": 2, "awayGoals": 2}
             for i in range(100)
         ]
-        result = estimate_dixon_coles_rho(history, 8)
+        result = estimate_dixon_coles_rho(history, 8, "men")
         self.assertEqual(result["status"], "AVAILABLE")
         self.assertEqual(result["rawRho"], 0.0)
         self.assertEqual(result["rho"], 0.0)
@@ -628,11 +628,11 @@ class ProbabilityEngineTests(unittest.TestCase):
     def test_dixon_coles_fit_fails_closed_below_same_league_sample_minimum(self):
         from scripts.probability_engine import estimate_dixon_coles_rho
         history = [
-            {"status": "FT", "leagueId": 7, "home": f"H{i}", "away": f"A{i}",
+            {"status": "FT", "leagueId": 7, "type": "men", "home": f"H{i}", "away": f"A{i}",
              "homeGoals": i % 3, "awayGoals": (i + 1) % 3}
             for i in range(99)
         ]
-        result = estimate_dixon_coles_rho(history, 7)
+        result = estimate_dixon_coles_rho(history, 7, "men")
         self.assertIsNone(result["rho"])
         self.assertEqual(result["observations"], 99)
         self.assertEqual(result["status"], "INSUFFICIENT_LEAGUE_HISTORY")
@@ -654,7 +654,7 @@ class ProbabilityEngineTests(unittest.TestCase):
             side_effect=reject_correction,
         ):
             dated_history = [
-                {**row, "date": "2026-01-01T12:00:00Z"}
+                {**row, "date": "2026-01-01T12:00:00Z", "type": "men"}
                 for row in self.history
             ]
             result = estimate_fixture(
@@ -678,7 +678,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         for index, (home_goals, away_goals) in enumerate(scores):
             history.append({
                 "status": "FT", "leagueId": 7,
-                "home": f"Club{index}", "away": f"Opponent{index}",
+                "home": f"Club{index}", "away": f"Opponent{index}", "type": "men",
                 "homeGoals": home_goals, "awayGoals": away_goals,
             })
         history.extend({**row, "leagueId": 7} for row in self.history)
@@ -715,25 +715,33 @@ class ProbabilityEngineTests(unittest.TestCase):
 
         target_league = [
             {
-                "status": "FT", "leagueId": 7,
+                "status": "FT", "leagueId": 7, "type": "men",
                 "home": f"TargetHome{i}", "away": f"TargetAway{i}",
                 "homeGoals": 0 if i % 2 == 0 else 2,
                 "awayGoals": 0 if i % 3 == 0 else 1,
             }
             for i in range(120)
         ]
+        other_type_same_league = [
+            {
+                "status": "FT", "leagueId": 7, "type": "women",
+                "home": f"OtherTypeHome{i}", "away": f"OtherTypeAway{i}",
+                "homeGoals": 5, "awayGoals": 0,
+            }
+            for i in range(500)
+        ]
         unrelated_league = [
             {
-                "status": "FT", "leagueId": 99,
+                "status": "FT", "leagueId": 99, "type": "men",
                 "home": f"OtherHome{i}", "away": f"OtherAway{i}",
                 "homeGoals": 5, "awayGoals": 0,
             }
             for i in range(500)
         ]
 
-        target_only = estimate_dixon_coles_rho(target_league, 7)
+        target_only = estimate_dixon_coles_rho(target_league, 7, "men")
         mixed_history = estimate_dixon_coles_rho(
-            target_league + unrelated_league, 7
+            target_league + other_type_same_league + unrelated_league, 7, "men"
         )
 
         self.assertEqual(target_only["observations"], 120)
@@ -744,12 +752,39 @@ class ProbabilityEngineTests(unittest.TestCase):
     def test_dixon_coles_fit_rejects_missing_league_identity(self):
         from scripts.probability_engine import estimate_dixon_coles_rho
 
-        result = estimate_dixon_coles_rho(self.history, None)
+        result = estimate_dixon_coles_rho(self.history, None, "men")
 
         self.assertIsNone(result["rho"])
         self.assertEqual(result["observations"], 0)
         self.assertEqual(result["status"], "INSUFFICIENT_LEAGUE_HISTORY")
 
+
+
+    def test_dixon_coles_fit_fails_closed_when_competition_type_is_missing(self):
+        from scripts.probability_engine import estimate_dixon_coles_rho, estimate_fixture
+
+        history = [
+            {"status": "FT", "leagueId": 7, "type": "men",
+             "home": f"H{i}", "away": f"A{i}",
+             "homeGoals": i % 3, "awayGoals": (i + 1) % 3,
+             "date": "2026-01-01T12:00:00Z"}
+            for i in range(120)
+        ]
+        direct = estimate_dixon_coles_rho(history, 7)
+        self.assertIsNone(direct["rho"])
+        self.assertEqual(direct["status"], "COMPETITION_TYPE_UNKNOWN")
+
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta", "leagueId": 7,
+             "date": "2026-02-01T12:00:00Z"},
+            self.history, use_dixon_coles=True, use_market_priors=False, use_elo=False,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertFalse(result["scorelineCorrelationModel"]["applied"])
+        self.assertEqual(
+            result["scorelineCorrelationModel"]["status"],
+            "COMPETITION_TYPE_UNKNOWN",
+        )
 
     def test_dixon_coles_fit_fails_closed_when_fixture_kickoff_is_missing(self):
         from scripts.probability_engine import estimate_fixture
