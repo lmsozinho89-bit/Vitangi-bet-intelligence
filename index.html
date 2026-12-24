@@ -222,7 +222,7 @@ releaseIntegrityPromise.then(({report,manifest})=>{
  document.getElementById('approval-status').textContent=active?'Activation allowed':'Activation blocked · '+escapeHtml(report.modelApproval||'NOT APPROVED');
 }).catch(error=>{
  document.getElementById('approval-status').textContent='Model integrity check failed';
- document.getElementById('approval-summary').textContent='Dashboard model verification failed: '+String(error.message||error)+'. All markets remain NO BET until the exact release artifact is verified.';
+ document.getElementById('approval-summary').textContent='Dashboard model verification failed: '+String(error.message||error)+'. All markets remain NO BET until verified; the exact release artifact must match.';
  document.getElementById('model-status')?.remove();
  ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
   const host=document.getElementById(id);
