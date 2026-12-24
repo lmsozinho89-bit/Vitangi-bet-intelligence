@@ -315,7 +315,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         calibration_report = {
             "modelVersion": MODEL_VERSION,
             "recentChronologicalHoldout": {
-                "markets": {
+                "competitionTypes": {"men": {"markets": {
                     "over_1_5": {"calibrationMethod": {
                         "intercept": -1.0, "slope": 0.5, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
@@ -328,11 +328,11 @@ class ProbabilityEngineTests(unittest.TestCase):
                         "intercept": 0.5, "slope": 1.1, "strength": 1.0,
                         "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
                     }},
-                }
+                }}},
             },
         }
         result = estimate_fixture(
-            {"home": "Alpha", "away": "Beta"}, self.history,
+            {"home": "Alpha", "away": "Beta", "type": "men"}, self.history,
             calibration_report=calibration_report,
         )
         over = result["markets"]["over_1_5"]
@@ -344,6 +344,48 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertIn("home_team_to_score", result["calibration"]["appliedMarkets"])
         self.assertIn("away_team_to_score", result["calibration"]["appliedMarkets"])
         self.assertNotIn("team_to_score", result["calibration"]["appliedMarkets"])
+
+    def test_calibration_is_not_borrowed_across_competition_types(self):
+        report = {
+            "modelVersion": MODEL_VERSION,
+            "recentChronologicalHoldout": {
+                "competitionTypes": {
+                    "men": {"markets": {
+                        "over_1_5": {"calibrationMethod": {
+                            "intercept": -2.0, "slope": 0.5, "strength": 1.0,
+                            "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                        }}
+                    }}
+                }
+            },
+        }
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta", "type": "women"}, self.history,
+            calibration_report=report,
+        )
+        entry = result["markets"]["over_1_5"]
+        self.assertFalse(entry["calibrationApplied"])
+        self.assertEqual(entry["probability"], entry["rawProbability"])
+        self.assertEqual(entry["calibrationMethod"], "COMPETITION_TYPE_CALIBRATION_MISSING")
+
+    def test_unknown_competition_type_does_not_fall_back_to_global_calibration(self):
+        report = {
+            "modelVersion": MODEL_VERSION,
+            "recentChronologicalHoldout": {
+                "markets": {"over_1_5": {"calibrationMethod": {
+                    "intercept": -2.0, "slope": 0.5, "strength": 1.0,
+                    "selection": "CHRONOLOGICALLY_VALIDATED_PLATT",
+                }}}
+            },
+        }
+        result = estimate_fixture(
+            {"home": "Alpha", "away": "Beta"}, self.history,
+            calibration_report=report,
+        )
+        self.assertEqual(
+            result["markets"]["over_1_5"]["calibrationMethod"],
+            "COMPETITION_TYPE_CALIBRATION_MISSING",
+        )
 
     def test_stale_calibration_version_is_not_applied(self):
         report = {
