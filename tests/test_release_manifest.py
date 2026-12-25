@@ -66,6 +66,12 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
         self.assertIn("python scripts/generate_release_manifest.py", pages)
         self.assertIn("python scripts/generate_release_manifest.py", android)
+        self.assertIn(
+            "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761",
+            android,
+        )
+        self.assertIn("keytool -list -v", android)
+        self.assertIn("APK is not signed with the persistent VITANGI signing certificate", android)
 
 
 if __name__ == "__main__":
