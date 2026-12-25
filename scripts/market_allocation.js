@@ -75,7 +75,11 @@ function allocateMarkets(predictions, config, thresholds) {
           ? item.label({ ...market, home: prediction.home, away: prediction.away })
           : "";
       }
-      if (!market || !isValidProbability(market.probability)) return;
+      // A probability crossing its numeric floor is not approval. Only a
+      // market explicitly cleared by the independent approval gate may reach
+      // the user-facing shortlist; experimental candidates remain NO BET.
+      if (!market || market.modelValidated !== true || market.decision !== "QUALIFIED") return;
+      if (!isValidProbability(market.probability)) return;
       const configuredMinimum = market.minimum;
       const thresholdMinimum = thresholds && thresholds[item.key];
       if (configuredMinimum !== undefined && configuredMinimum !== null && !isValidProbability(configuredMinimum)) return;
