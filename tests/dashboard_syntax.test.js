@@ -24,7 +24,7 @@ test("dashboard market labels match the agreed production thresholds", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Over 1\.5 Goals · 80%\+/);
   assert.match(html, /Team to Score · 80%\+/);
-  assert.match(html, /Team to Score \(At Least 1 Goal\)/);
+  assert.match(html, /Team to score at least one goal/);
   assert.match(html, /Select one team — home or away — to score at least one goal/);
   assert.match(html, /different from BTTS/);
   assert.match(html, /Straight Win · 75%\+/);
