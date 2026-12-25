@@ -1,6 +1,7 @@
 "use strict";
 
 const MAX_MARKETS_PER_FIXTURE = 1;
+const MAX_DAILY_FIXTURES = 5;
 
 function normalizeFixtureDate(prediction) {
   const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
@@ -115,6 +116,6 @@ function allocateMarkets(predictions, config, thresholds) {
   return [...byFixture.values()];
 }
 
-const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE };
+const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.VitangiMarketAllocation = api;
