@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from scripts.production_leagues import (
     PRODUCTION_LEAGUE_IDS,
@@ -45,6 +47,23 @@ class ProductionLeagueScopeTests(unittest.TestCase):
         self.assertEqual(audit["productionScopeCoverageStatus"], "INCOMPLETE")
         self.assertEqual(audit["productionScopeMissingFromSubscription"], [1659])
         self.assertEqual(audit["productionLeagueCount"], 6)
+
+    def test_current_sportmonks_history_and_fixtures_stay_inside_allowlist(self):
+        history = json.loads(Path("data/history.json").read_text(encoding="utf-8"))
+        fixtures = json.loads(Path("data/fixtures.json").read_text(encoding="utf-8"))
+        history_ids = {
+            int(row["leagueId"]) for row in history.get("fixtures", [])
+            if row.get("leagueId") is not None
+        }
+        fixture_ids = {
+            int(row["leagueId"]) for row in fixtures.get("fixtures", [])
+            if row.get("leagueId") is not None
+        }
+        self.assertTrue(history_ids)
+        self.assertTrue(fixture_ids)
+        self.assertLessEqual(history_ids, PRODUCTION_LEAGUE_IDS)
+        self.assertLessEqual(fixture_ids, PRODUCTION_LEAGUE_IDS)
+
 
     def test_unavailable_subscription_audit_fails_closed_as_unverified(self):
         audit = audit_production_scope([], [], audit_available=False)
