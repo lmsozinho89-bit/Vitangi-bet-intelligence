@@ -11,7 +11,7 @@ const config = [
   { key: "btts", label: () => "BTTS" },
 ];
 const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
-const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
+const market = (probability, minimum) => ({ probability, minimum, decision: "QUALIFIED", modelValidated: true });
 const fixture = (id, markets) => ({
   fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
   date: "2026-12-14T12:00:00Z", markets,
@@ -45,15 +45,15 @@ test("uses the highest-probability side for Team to Score", () => {
   assert.equal(rows[0].probability, 0.87);
 });
 
-test("does not replace the strongest probability with a weaker validated side", () => {
+test("excludes an unvalidated high-probability side and keeps a validated qualified side", () => {
   const rows = allocateMarkets([fixture(10, {
     home_team_to_score: { ...market(0.88, 0.70), decision: "NO BET", modelValidated: false },
     away_team_to_score: { ...market(0.80, 0.70), decision: "QUALIFIED", modelValidated: true },
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Alpha to score at least one goal");
-  assert.equal(rows[0].probability, 0.88);
-  assert.equal(rows[0].modelValidated, false);
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
+  assert.equal(rows[0].probability, 0.80);
+  assert.equal(rows[0].modelValidated, true);
 });
 
 test("returns one strongest option when duplicate rows exist for the same fixture", () => {
