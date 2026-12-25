@@ -113,6 +113,13 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertEqual(result["requiredProbability"], 0.80)
         self.assertEqual(result["holdoutHitRateLowerBound95"], 0.7999)
 
+    def test_malformed_reversed_confidence_interval_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = [0.90, 0.80]
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
+
     def test_missing_hit_rate_confidence_interval_fails_closed(self):
         market = passing_market()
         market["thresholdSelectionHoldout"]["calibrated"].pop("observedSuccessRateCI95")
