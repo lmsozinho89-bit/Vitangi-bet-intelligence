@@ -56,6 +56,25 @@ test("excludes an unvalidated high-probability side and keeps a validated qualif
   assert.equal(rows[0].modelValidated, true);
 });
 
+test("excludes every threshold-crossing experimental market from the dashboard", () => {
+  const rows = allocateMarkets([fixture(11, {
+    over_1_5: { ...market(0.99, 0.80), modelValidated: false, decision: "NO BET" },
+    btts: { ...market(0.99, 0.75), modelValidated: false, decision: "NO BET" },
+    straight_win: { ...market(0.99, 0.75), modelValidated: false, decision: "NO BET", selection: "HOME" },
+    home_team_to_score: { ...market(0.99, 0.80), modelValidated: false, decision: "NO BET" },
+    away_team_to_score: { ...market(0.98, 0.80), modelValidated: false, decision: "NO BET" },
+  })], config, thresholds);
+  assert.deepEqual(rows, []);
+});
+
+test("returns NO selection when neither Team to Score side is independently approved", () => {
+  const rows = allocateMarkets([fixture(12, {
+    home_team_to_score: { ...market(0.91, 0.80), modelValidated: false, decision: "NO BET" },
+    away_team_to_score: { ...market(0.89, 0.80), modelValidated: false, decision: "NO BET" },
+  })], config, thresholds);
+  assert.deepEqual(rows, []);
+});
+
 test("returns one strongest option when duplicate rows exist for the same fixture", () => {
   const rows = allocateMarkets([
     fixture(7, { over_1_5: market(0.84, 0.80) }),
