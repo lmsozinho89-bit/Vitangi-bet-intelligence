@@ -23,6 +23,8 @@ on:
       - "icon.svg"
       - "data/**"
       - "scripts/**"
+      - "styles/**"
+      - "assets/**"
       - "pwa-icons/**"
       - "package.json"
       - "capacitor.config.json"
