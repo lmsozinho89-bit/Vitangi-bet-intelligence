@@ -56,7 +56,7 @@ jobs:
       - name: Restore stable Android debug signing identity
         env:
           VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 }}
-          VITANGI_EXPECTED_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_EXPECTED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
         shell: bash
         run: |
           set -euo pipefail
@@ -120,7 +120,7 @@ jobs:
       - name: Verify APK output
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-          VITANGI_EXPECTED_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_EXPECTED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
         shell: bash
         run: |
           set -euo pipefail
