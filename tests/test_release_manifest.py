@@ -61,6 +61,7 @@ class ReleaseManifestTests(unittest.TestCase):
         dashboard = Path("index.html").read_text(encoding="utf-8")
         pages = Path(".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
         android = Path(".github/workflows/android-apk.yml").read_text(encoding="utf-8")
+        evidence = Path(".github/workflows/backtest-pr-evidence.yml").read_text(encoding="utf-8")
         self.assertIn("releaseIntegrityPromise", dashboard)
         self.assertIn("crypto.subtle.digest('SHA-256'", dashboard)
         self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
@@ -72,6 +73,10 @@ class ReleaseManifestTests(unittest.TestCase):
         )
         self.assertIn("keytool -list -v", android)
         self.assertIn("APK is not signed with the persistent VITANGI signing certificate", android)
+        self.assertIn("python scripts/backtest.py", evidence)
+        self.assertIn("python scripts/probability_engine.py", evidence)
+        self.assertIn("vitangi-pr-model-evidence", evidence)
+        self.assertIn('approval.get("modelApproval") != "NOT_APPROVED"', evidence)
 
 
 if __name__ == "__main__":
