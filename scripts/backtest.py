@@ -1282,13 +1282,18 @@ def evaluate(history):
             if holdout_cutoff is not None and _calendar_date(date) < holdout_cutoff
         ]
         scaler, calibration_method = _select_platt_scaler(dated_training_rows)
-        if market in ("over_1_5", "home_team_to_score", "away_team_to_score"):
-            # Team-to-Score challengers use each side own outcome stream.
+        if market in (
+            "over_1_5", "home_team_to_score", "away_team_to_score",
+            "btts", "straight_win",
+        ):
+            # Each market gets its own outcome stream. BTTS and Straight Win
+            # remain diagnostic challengers; their results never alter live
+            # probabilities, thresholds, or approval state.
             diagnostics["calibrationChallenger"] = _compare_calibration_strengths(
                 dated_training_rows
             )
+            diagnostics["calibrationChallenger"]["market"] = market
             if market in ("home_team_to_score", "away_team_to_score"):
-                diagnostics["calibrationChallenger"]["market"] = market
                 diagnostics["calibrationChallenger"]["side"] = (
                     "HOME" if market == "home_team_to_score" else "AWAY"
                 )
