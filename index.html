@@ -309,7 +309,6 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  // allocation. Provider fixture IDs are authoritative; legacy rows use a
  // stable kickoff/team/competition identity.
  const seenFixtures=new Set();
- let duplicatePredictionsRemoved=0;
  const predictions=rawPredictions.filter((p,index)=>{
   const kickoff=Number(p.timestamp);
   if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
@@ -319,7 +318,7 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
   const hasLegacyIdentity=identity.some(Boolean);
   const key=providerId!=null?'id:'+String(providerId):
    hasLegacyIdentity?'legacy:'+identity.join('|'):'unidentified:'+index;
-  if(seenFixtures.has(key)){duplicatePredictionsRemoved++;return false;}
+  if(seenFixtures.has(key))return false;
   seenFixtures.add(key);return true;
  });
  const config=[
