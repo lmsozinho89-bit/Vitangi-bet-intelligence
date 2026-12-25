@@ -53,6 +53,16 @@ test("service worker shell cache is versioned and old caches are cleared", () =>
 });
 
 
+test("dashboard does not expose an unapproved experimental-estimates panel", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.doesNotMatch(html, /id="experimental-estimates"/);
+  assert.doesNotMatch(html, /EXPERIMENTAL VIEW:.*approval is still pending/);
+  assert.doesNotMatch(html, /approval is not required to display them/);
+  for (const id of ["market-over15", "market-team-score", "market-win", "market-btts"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+});
+
 test("runtime market allocation thresholds match the agreed policy", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.80,straight_win:0\.75,btts:0\.75\};/);
