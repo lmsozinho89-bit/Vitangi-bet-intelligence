@@ -56,6 +56,7 @@ jobs:
           backtest = json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
           approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
           predictions = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
+          from scripts.probability_engine import THRESHOLDS
           expected = {
               "over_1_5": 0.80,
               "home_team_to_score": 0.80,
@@ -63,10 +64,9 @@ jobs:
               "btts": 0.75,
               "straight_win": 0.75,
           }
-          actual = backtest.get("coreTwelveMarketThresholds", {})
           for market, threshold in expected.items():
-              if actual.get(market) != threshold:
-                  raise SystemExit(f"Production threshold changed for {market}: {actual.get(market)!r}")
+              if THRESHOLDS.get(market) != threshold:
+                  raise SystemExit(f"Production threshold changed for {market}: {THRESHOLDS.get(market)!r}")
           if approval.get("modelApproval") != "NOT_APPROVED" or approval.get("activationAllowed") is not False:
               raise SystemExit("Evidence rebuild must remain unapproved and inactive.")
           for market in ("over_1_5", "away_team_to_score", "btts", "straight_win"):
