@@ -159,6 +159,29 @@ jobs:
           PY
           ls -lh "$APK"
 
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            adb install -r "$APK"
+            adb shell pm path com.vitangi.betintelligence
+            adb shell monkey -p com.vitangi.betintelligence 1
+            for attempt in {1..10}; do
+              if adb shell pidof com.vitangi.betintelligence >/dev/null; then
+                echo "VITANGI launched successfully in the Android emulator."
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "::error::VITANGI installed but did not remain running in the Android emulator."
+            exit 1
+
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
