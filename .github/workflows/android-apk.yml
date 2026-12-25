@@ -53,21 +53,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Restore stable Android debug signing identity when configured
+      - name: Restore stable Android debug signing identity
         env:
           VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 }}
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.android"
-          if [[ -n "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
-            printf '%s' "$VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
-            chmod 600 "$HOME/.android/debug.keystore"
-            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
-            echo "Stable VITANGI debug signing identity restored."
-          else
-            echo "::warning::VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 is not configured. This build uses a temporary runner-generated debug key and cannot be assumed update-compatible with another build."
+          if [[ -z "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
+            echo "::error::VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 is required. Refusing to publish an APK signed with a temporary runner-generated key."
+            exit 1
           fi
+          mkdir -p "$HOME/.android"
+          printf '%s' "$VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+          echo "Stable VITANGI debug signing identity restored and validated."
 
       - name: Install pinned Capacitor toolchain
         run: npm install --no-audit --no-fund
@@ -120,6 +120,7 @@ jobs:
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           file "$APK"
+          apksigner verify --verbose --print-certs "$APK"
           unzip -t "$APK"
           python - <<'PY'
           from pathlib import Path
