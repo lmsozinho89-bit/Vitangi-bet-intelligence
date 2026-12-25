@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
@@ -19,6 +19,10 @@ const fixture = (id, markets) => ({
 
 test("limit is exactly one strongest market per fixture", () => {
   assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
+});
+
+test("daily dashboard cap is exactly five unique fixtures across all markets", () => {
+  assert.equal(MAX_DAILY_FIXTURES, 5);
 });
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
