@@ -9,6 +9,8 @@ on:
       - "scripts/match_intelligence.py"
       - "scripts/market_activation.py"
       - "scripts/market_allocation.js"
+      - "scripts/production_leagues.py"
+      - "scripts/refresh_fixtures.py"
       - "data/history.json"
       - "data/fixtures.json"
       - "data/enrichment.json"
@@ -40,6 +42,10 @@ jobs:
 
       - name: Compile model pipeline
         run: python -m compileall -q scripts
+      - name: Verify fixed production league scope
+        run: |
+          python -m unittest discover -s tests -p "test_production_leagues.py" -v
+          python -m unittest discover -s tests -p "test_refresh_workflow_safety.py" -v
 
       - name: Rebuild chronological backtest and approval report
         run: python scripts/backtest.py
