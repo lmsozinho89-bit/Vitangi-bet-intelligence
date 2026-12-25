@@ -69,7 +69,7 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("python scripts/generate_release_manifest.py", android)
         import re
         fingerprints = re.findall(
-            r'VITANGI_EXPECTED_CERT_SHA256:\\s*"([A-F0-9]{64})"',
+            r'VITANGI_EXPECTED_CERT_SHA256: "([A-F0-9]{64})"',
             android,
         )
         self.assertEqual(len(fingerprints), 2)
