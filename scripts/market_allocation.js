@@ -1,6 +1,7 @@
 "use strict";
 
 const MAX_MARKETS_PER_FIXTURE = 1;
+const MAX_DAILY_FIXTURES = 5;
 
 function normalizeFixtureDate(prediction) {
   const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
@@ -63,7 +64,8 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && typeof markets.away_team_to_score === "object" &&
             !Array.isArray(markets.away_team_to_score) &&
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
-        ].filter(choice => choice && isValidProbability(choice.probability) &&
+        ].filter(choice => choice && choice.modelValidated === true && choice.decision === "QUALIFIED" &&
+          isValidProbability(choice.probability) &&
           (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
@@ -75,7 +77,11 @@ function allocateMarkets(predictions, config, thresholds) {
           ? item.label({ ...market, home: prediction.home, away: prediction.away })
           : "";
       }
-      if (!market || !isValidProbability(market.probability)) return;
+      // A probability crossing its numeric floor is not approval. Only a
+      // market explicitly cleared by the independent approval gate may reach
+      // the user-facing shortlist; experimental candidates remain NO BET.
+      if (!market || market.modelValidated !== true || market.decision !== "QUALIFIED") return;
+      if (!isValidProbability(market.probability)) return;
       const configuredMinimum = market.minimum;
       const thresholdMinimum = thresholds && thresholds[item.key];
       if (configuredMinimum !== undefined && configuredMinimum !== null && !isValidProbability(configuredMinimum)) return;
@@ -110,6 +116,6 @@ function allocateMarkets(predictions, config, thresholds) {
   return [...byFixture.values()];
 }
 
-const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE };
+const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.VitangiMarketAllocation = api;

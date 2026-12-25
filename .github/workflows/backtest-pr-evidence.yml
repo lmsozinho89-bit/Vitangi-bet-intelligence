@@ -83,7 +83,11 @@ jobs:
                   raise SystemExit(f"Missing raw threshold diagnostics for {market}.")
           dashboard = Path("index.html").read_text(encoding="utf-8")
           allocation = Path("scripts/market_allocation.js").read_text(encoding="utf-8")
-          if "slice(0,5)" not in dashboard or "MAX_MARKETS_PER_FIXTURE = 1" not in allocation:
+          if (
+              "window.VitangiMarketAllocation.MAX_DAILY_FIXTURES" not in dashboard
+              or "MAX_DAILY_FIXTURES = 5" not in allocation
+              or "MAX_MARKETS_PER_FIXTURE = 1" not in allocation
+          ):
               raise SystemExit("Daily five-fixture or one-market-per-fixture safeguards are missing.")
           print(json.dumps({
               "modelVersion": backtest.get("modelVersion"),

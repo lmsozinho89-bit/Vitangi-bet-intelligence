@@ -24,7 +24,7 @@ test("dashboard market labels match the agreed production thresholds", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Over 1\.5 Goals · 80%\+/);
   assert.match(html, /Team to Score · 80%\+/);
-  assert.match(html, /Team to Score \(At Least 1 Goal\)/);
+  assert.match(html, /Team to score at least one goal/);
   assert.match(html, /Select one team — home or away — to score at least one goal/);
   assert.match(html, /different from BTTS/);
   assert.match(html, /Straight Win · 75%\+/);
@@ -52,6 +52,16 @@ test("service worker shell cache is versioned and old caches are cleared", () =>
   assert.match(worker, /self\.clients\.claim\(\)/);
 });
 
+
+test("dashboard does not expose an unapproved experimental-estimates panel", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.doesNotMatch(html, /id="experimental-estimates"/);
+  assert.doesNotMatch(html, /EXPERIMENTAL VIEW:.*approval is still pending/);
+  assert.doesNotMatch(html, /approval is not required to display them/);
+  for (const id of ["market-over15", "market-team-score", "market-win", "market-btts"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+});
 
 test("runtime market allocation thresholds match the agreed policy", () => {
   const html = fs.readFileSync("index.html", "utf8");

@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
@@ -11,7 +11,7 @@ const config = [
   { key: "btts", label: () => "BTTS" },
 ];
 const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
-const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
+const market = (probability, minimum) => ({ probability, minimum, decision: "QUALIFIED", modelValidated: true });
 const fixture = (id, markets) => ({
   fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
   date: "2026-12-14T12:00:00Z", markets,
@@ -19,6 +19,10 @@ const fixture = (id, markets) => ({
 
 test("limit is exactly one strongest market per fixture", () => {
   assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
+});
+
+test("daily dashboard cap is exactly five unique fixtures across all markets", () => {
+  assert.equal(MAX_DAILY_FIXTURES, 5);
 });
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
@@ -45,15 +49,34 @@ test("uses the highest-probability side for Team to Score", () => {
   assert.equal(rows[0].probability, 0.87);
 });
 
-test("does not replace the strongest probability with a weaker validated side", () => {
+test("excludes an unvalidated high-probability side and keeps a validated qualified side", () => {
   const rows = allocateMarkets([fixture(10, {
     home_team_to_score: { ...market(0.88, 0.70), decision: "NO BET", modelValidated: false },
     away_team_to_score: { ...market(0.80, 0.70), decision: "QUALIFIED", modelValidated: true },
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Alpha to score at least one goal");
-  assert.equal(rows[0].probability, 0.88);
-  assert.equal(rows[0].modelValidated, false);
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
+  assert.equal(rows[0].probability, 0.80);
+  assert.equal(rows[0].modelValidated, true);
+});
+
+test("excludes every threshold-crossing experimental market from the dashboard", () => {
+  const rows = allocateMarkets([fixture(11, {
+    over_1_5: { ...market(0.99, 0.80), modelValidated: false, decision: "NO BET" },
+    btts: { ...market(0.99, 0.75), modelValidated: false, decision: "NO BET" },
+    straight_win: { ...market(0.99, 0.75), modelValidated: false, decision: "NO BET", selection: "HOME" },
+    home_team_to_score: { ...market(0.99, 0.80), modelValidated: false, decision: "NO BET" },
+    away_team_to_score: { ...market(0.98, 0.80), modelValidated: false, decision: "NO BET" },
+  })], config, thresholds);
+  assert.deepEqual(rows, []);
+});
+
+test("returns NO selection when neither Team to Score side is independently approved", () => {
+  const rows = allocateMarkets([fixture(12, {
+    home_team_to_score: { ...market(0.91, 0.80), modelValidated: false, decision: "NO BET" },
+    away_team_to_score: { ...market(0.89, 0.80), modelValidated: false, decision: "NO BET" },
+  })], config, thresholds);
+  assert.deepEqual(rows, []);
 });
 
 test("returns one strongest option when duplicate rows exist for the same fixture", () => {

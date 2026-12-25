@@ -149,9 +149,8 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
 <div class="rule"><strong>06 · Market Probabilities</strong><span>Over 1.5, BTTS, straight win and selected-team-to-score estimates.</span></div>
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
-<section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">EXPERIMENTAL VIEW: VITANGI compares the four market estimates and displays the strongest threshold-reaching estimate for each fixture, even when model approval is still pending. These are research estimates only — NOT APPROVED, not safe-bet confirmations, and not bookmaker-verified selections. A fixture appears in only one market.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
 <section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">One of 4–5 daily picks · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Team to Score (At Least 1 Goal)</h2><span class="pill">Home OR away · 80%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Team to score at least one goal</h2><span class="pill">Home OR away · 80%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">One of 4–5 daily picks · 75%+</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Daily Shortlist</h2><span class="pill">4–5 picks maximum · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The four-to-five daily pick cap never overrides those rules.</div></td></tr></tbody></table></div></section>
@@ -310,7 +309,6 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  // allocation. Provider fixture IDs are authoritative; legacy rows use a
  // stable kickoff/team/competition identity.
  const seenFixtures=new Set();
- let duplicatePredictionsRemoved=0;
  const predictions=rawPredictions.filter((p,index)=>{
   const kickoff=Number(p.timestamp);
   if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
@@ -320,19 +318,9 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
   const hasLegacyIdentity=identity.some(Boolean);
   const key=providerId!=null?'id:'+String(providerId):
    hasLegacyIdentity?'legacy:'+identity.join('|'):'unidentified:'+index;
-  if(seenFixtures.has(key)){duplicatePredictionsRemoved++;return false;}
+  if(seenFixtures.has(key))return false;
   seenFixtures.add(key);return true;
  });
- const experimentalHost=document.getElementById('experimental-estimates');
- const experimentalRows=predictions.filter(p=>p.status==='ESTIMATED');
- if(duplicatePredictionsRemoved){
-  const note=document.createElement('p');
-  note.className='muted';
-  note.textContent=duplicatePredictionsRemoved+' duplicate fixture record(s) excluded from dashboard display.';
-  experimentalHost.before(note);
- }
- experimentalHost.className='empty';
- experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Experimental estimates only — approval is not required to display them. Each fixture is assigned to at most one strongest threshold-reaching market; a match cannot appear in another market.';
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
   {id:'market-team-score',key:'team_score',title:'Team to Score at Least One Goal',label:p=>p.team+' to score at least one goal'},
@@ -344,7 +332,7 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
  const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
  // Keep the dashboard concise: no more than five unique fixtures across every market.
- const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,5);
+ const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,window.VitangiMarketAllocation.MAX_DAILY_FIXTURES);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
@@ -363,7 +351,6 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  config.forEach(render);
  document.getElementById('model-status')?.remove();
 }).catch(()=>{
- const experimentalHost=document.getElementById('experimental-estimates');if(experimentalHost){experimentalHost.className='empty';experimentalHost.innerHTML='<strong>Experimental model data unavailable</strong>Refresh the verified Sportmonks feed before displaying estimates.';}
  ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
   const host=document.getElementById(id);if(host){host.className='empty';host.innerHTML='<strong>NO BET — waiting for model data</strong>Market probabilities will appear after the next successful verified data refresh.';}
  });
