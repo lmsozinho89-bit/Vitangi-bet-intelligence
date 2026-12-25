@@ -67,7 +67,18 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
         self.assertIn("python scripts/generate_release_manifest.py", pages)
         self.assertIn("python scripts/generate_release_manifest.py", android)
-        self.assertIn(
+        import re
+        fingerprints = re.findall(
+            r'VITANGI_EXPECTED_CERT_SHA256:\\s*"([A-F0-9]{64})"',
+            android,
+        )
+        self.assertEqual(len(fingerprints), 2)
+        self.assertEqual(fingerprints[0], fingerprints[1])
+        self.assertEqual(
+            fingerprints[0],
+            "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D",
+        )
+        self.assertNotIn(
             "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761",
             android,
         )
