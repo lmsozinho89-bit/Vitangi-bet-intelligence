@@ -9,7 +9,10 @@ def passing_market():
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
             "observations": 100,
+            "threshold": 0.80,
             "calibrated": {
+                "observedSuccessRate": 0.85,
+                "observedSuccessRateCI95": [0.81, 0.89],
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -98,6 +101,22 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_hit_rate_confidence_lower_bound_must_meet_selection_threshold(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = [0.7999, 0.88]
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
+        self.assertEqual(result["requiredProbability"], 0.80)
+        self.assertEqual(result["holdoutHitRateLowerBound95"], 0.7999)
+
+    def test_missing_hit_rate_confidence_interval_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].pop("observedSuccessRateCI95")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()
