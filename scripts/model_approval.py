@@ -56,6 +56,13 @@ def assess_market(market_data):
     selected = selected if isinstance(selected, dict) else {}
     calibrated = selected.get("calibrated")
     calibrated = calibrated if isinstance(calibrated, dict) else {}
+    required_probability = selected.get("threshold")
+    confidence_interval = calibrated.get("observedSuccessRateCI95")
+    lower_bound = (
+        confidence_interval[0]
+        if isinstance(confidence_interval, list) and len(confidence_interval) == 2
+        else None
+    )
     checks = {
         "training_sample": _valid_count(
             selected.get("trainingObservations"),
@@ -65,6 +72,12 @@ def assess_market(market_data):
             selected.get("observations"),
             REQUIREMENTS["minimum_holdout_selections"],
         ),
+        # A high point-estimate hit rate is not enough: the lower 95% Wilson
+        # confidence bound must meet the exact probability threshold used to
+        # select the historical bets. Missing thresholds/intervals fail closed.
+        "hit_rate_confidence_floor": _valid_metric(required_probability)
+        and _valid_metric(lower_bound)
+        and lower_bound >= required_probability,
         "calibrated_holdout_available": bool(calibrated),
         "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
         and calibrated["brierSkillScore"] > REQUIREMENTS["minimum_brier_skill_score"],
@@ -93,6 +106,8 @@ def assess_market(market_data):
         "failedChecks": failed,
         "trainingSelections": selected.get("trainingObservations", 0),
         "holdoutSelections": selected.get("observations", 0),
+        "requiredProbability": required_probability,
+        "holdoutHitRateLowerBound95": lower_bound,
         "calibratedHoldout": calibrated or None,
     }
 
