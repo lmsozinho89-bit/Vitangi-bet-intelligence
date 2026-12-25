@@ -1,6 +1,7 @@
 "use strict";
 
 const MAX_MARKETS_PER_FIXTURE = 1;
+const MAX_DAILY_FIXTURES = 5;
 
 function normalizeFixtureDate(prediction) {
   const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
@@ -107,9 +108,13 @@ function allocateMarkets(predictions, config, thresholds) {
     }
   });
 
-  return [...byFixture.values()];
+  // Keep the published daily slate to at most five genuinely qualifying fixtures.
+  // If fewer qualify, return fewer; never manufacture selections to fill the slate.
+  return [...byFixture.values()]
+    .sort((a, b) => b.probability - a.probability || a.priority - b.priority)
+    .slice(0, MAX_DAILY_FIXTURES);
 }
 
-const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE };
+const api = { allocateMarkets, getFixtureKey, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof globalThis !== "undefined") globalThis.VitangiMarketAllocation = api;

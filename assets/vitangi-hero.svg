@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">VITANGI crowned football and analysis robot</title>
+<desc id="desc">A crowned football floats in a futuristic illuminated football stadium beside a friendly metallic analysis robot.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#17472f"/><stop offset="1" stop-color="#030907"/></radialGradient>
+ <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e5f4ed"/><stop offset=".42" stop-color="#6f9184"/><stop offset="1" stop-color="#172b25"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a1"/><stop offset=".5" stop-color="#d5a92f"/><stop offset="1" stop-color="#815d17"/></linearGradient>
+ <radialGradient id="ball"><stop stop-color="#fff"/><stop offset=".78" stop-color="#d8e8df"/><stop offset="1" stop-color="#6d8c7b"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="420" fill="url(#bg)"/>
+<g fill="none" stroke="#3bc9ff" opacity=".38">
+ <path d="M-20 290 Q450 -40 920 290" stroke-width="3"/><path d="M-20 320 Q450 10 920 320" stroke-width="2"/>
+ <path d="M30 360 Q450 120 870 360"/><path d="M0 390 Q450 170 900 390"/>
+</g>
+<g fill="#b9f7ff" filter="url(#glow)">
+ <circle cx="95" cy="105" r="4"/><circle cx="130" cy="88" r="3"/><circle cx="165" cy="76" r="4"/>
+ <circle cx="735" cy="76" r="4"/><circle cx="770" cy="88" r="3"/><circle cx="805" cy="105" r="4"/>
+</g>
+<g stroke="#47cfff" stroke-width="3" opacity=".8" fill="none"><path d="M35 95 L180 155"/><path d="M865 95 L720 155"/></g>
+<!-- robot -->
+<g transform="translate(170 150)" filter="url(#glow)">
+ <rect x="35" y="74" width="178" height="132" rx="48" fill="url(#metal)" stroke="#9deaff" stroke-width="4"/>
+ <rect x="55" y="92" width="138" height="78" rx="30" fill="#07130f" stroke="#48caff" stroke-width="3"/>
+ <ellipse cx="93" cy="130" rx="12" ry="17" fill="#a7ff4f"/><ellipse cx="155" cy="130" rx="12" ry="17" fill="#a7ff4f"/>
+ <path d="M106 153 Q124 166 143 153" stroke="#e2c15d" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="98" y="14" width="52" height="58" rx="18" fill="url(#metal)" stroke="#9deaff" stroke-width="4"/>
+ <path d="M124 14 V-4" stroke="#e2c15d" stroke-width="5"/><circle cx="124" cy="-9" r="8" fill="#a7ff4f"/>
+ <path d="M35 112 L5 130 L5 174 L35 184 M213 112 L243 130 L243 174 L213 184" stroke="#9deaff" stroke-width="13" fill="none" stroke-linecap="round"/>
+ <rect x="82" y="194" width="84" height="24" rx="10" fill="#244b3a" stroke="#a7ff4f" stroke-width="3"/>
+</g>
+<!-- crowned football -->
+<g transform="translate(590 210)" filter="url(#glow)">
+ <path d="M-84 -105 L-65 -163 L-18 -128 L20 -172 L53 -128 L91 -157 L81 -99 Z" fill="url(#gold)" stroke="#fff0a1" stroke-width="6" stroke-linejoin="round"/>
+ <circle cx="-65" cy="-163" r="9" fill="#fff1a3"/><circle cx="20" cy="-172" r="10" fill="#fff1a3"/><circle cx="91" cy="-157" r="9" fill="#fff1a3"/>
+ <circle r="112" fill="url(#ball)" stroke="#a7ff4f" stroke-width="6"/>
+ <g fill="#182b22" stroke="#526e5e" stroke-width="4">
+  <path d="M0 -38 L37 -12 L23 32 L-23 32 L-37 -12 Z"/>
+  <path d="M-37 -12 L-79 -37 L-98 8 L-65 47 L-23 32 Z"/>
+  <path d="M37 -12 L79 -37 L98 8 L65 47 L23 32 Z"/>
+  <path d="M-23 32 L-65 47 L-40 92 L0 106 L40 92 L65 47 L23 32 Z"/>
+  <path d="M-37 -12 L-15 -82 L15 -82 L37 -12 L0 -38 Z"/>
+ </g>
+ <circle r="123" fill="none" stroke="#43d2ff" stroke-width="2" opacity=".55"/>
+</g>
+<path d="M280 365 Q450 325 620 365" fill="none" stroke="#a7ff4f" stroke-width="3" opacity=".65"/>
+</svg>

@@ -9,7 +9,10 @@ def passing_market():
         "thresholdSelectionHoldout": {
             "trainingObservations": 120,
             "observations": 100,
+            "threshold": 0.80,
             "calibrated": {
+                "observedSuccessRate": 0.85,
+                "observedSuccessRateCI95": [0.81, 0.89],
                 "brierSkillScore": 0.02,
                 "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.03,
@@ -45,8 +48,9 @@ class ModelApprovalTests(unittest.TestCase):
     def test_team_to_score_sides_are_assessed_independently(self):
         sides = {
             "home_team_to_score": {"thresholdSelectionHoldout": {
-                "trainingObservations": 285, "observations": 227,
+                "trainingObservations": 285, "observations": 227, "threshold": 0.80,
                 "calibrated": {
+                    "observedSuccessRateCI95": [0.81, 0.89],
                     "brierSkillScore": 0.0242, "absoluteCalibrationGap": 0.0475,
                     "expectedCalibrationError": 0.0475, "maximumCalibrationError": 0.0656,
                     "equalFrequencyExpectedCalibrationError": 0.0475,
@@ -76,8 +80,9 @@ class ModelApprovalTests(unittest.TestCase):
 
     def test_missing_team_to_score_side_evidence_fails_closed(self):
         result = assess_team_to_score_sides({"home_team_to_score": {"thresholdSelectionHoldout": {
-            "trainingObservations": 200, "observations": 150,
+            "trainingObservations": 200, "observations": 150, "threshold": 0.80,
             "calibrated": {
+                "observedSuccessRateCI95": [0.81, 0.89],
                 "brierSkillScore": 0.02, "absoluteCalibrationGap": 0.02,
                 "expectedCalibrationError": 0.02, "maximumCalibrationError": 0.04,
                 "equalFrequencyExpectedCalibrationError": 0.02,
@@ -98,6 +103,29 @@ class ModelApprovalTests(unittest.TestCase):
         result = assess_market(passing_market())
         self.assertEqual(result["status"], "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW")
         self.assertEqual(result["failedChecks"], [])
+
+    def test_hit_rate_confidence_lower_bound_must_meet_selection_threshold(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = [0.7999, 0.88]
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
+        self.assertEqual(result["requiredProbability"], 0.80)
+        self.assertEqual(result["holdoutHitRateLowerBound95"], 0.7999)
+
+    def test_malformed_reversed_confidence_interval_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"]["observedSuccessRateCI95"] = [0.90, 0.80]
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
+
+    def test_missing_hit_rate_confidence_interval_fails_closed(self):
+        market = passing_market()
+        market["thresholdSelectionHoldout"]["calibrated"].pop("observedSuccessRateCI95")
+        result = assess_market(market)
+        self.assertEqual(result["status"], "NOT_READY")
+        self.assertIn("hit_rate_confidence_floor", result["failedChecks"])
 
     def test_equal_frequency_calibration_can_veto_fixed_width_pass(self):
         market = passing_market()

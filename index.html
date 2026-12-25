@@ -85,7 +85,8 @@ footer{color:#84988a}
 .vbi-market-status{font-size:12px!important;color:#e6d28a!important}
 .stat strong{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.vbi-live-summary{padding:12px}}
-</style></head>
+</style><link rel="stylesheet" href="./styles/launch_screen.css">
+</head>
 <body>
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
@@ -121,16 +122,18 @@ footer{color:#84988a}
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
 <section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">VITANGI compares the four market estimates internally, then displays each fixture under only its single strongest qualifying market below. Raw cross-market estimates are hidden here so the same match is never presented as multiple betting options.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
-<section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Aim: 4 different matches · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Team to Score (At Least 1 Goal)</h2><span class="pill">Home OR away · 70%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Aim: 3–4 different matches · home or away</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Daily Safe Tips</h2><span class="pill">4–5 total odds target · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The 4–5 combined-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Aim: 3–4 different matches · home or away</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Aim: 4 different matches · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
+
+
+
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Team to Score · 70%+</strong><span>The selected home or away team must reach at least 70% probability.</span></div><div class="rule"><strong>BTTS · 70%+</strong><span>Both Teams to Score must reach at least 70%.</span></div><div class="rule"><strong>Straight Win · 70%+</strong><span>Home or away win must reach at least 70%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 4–5 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
 <script src="./scripts/market_allocation.js"></script>
-<script>document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+<script>document.getElementById('today').textContent=new Date().toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg',weekday:'long',year:'numeric',month:'long',day:'numeric'});
 const fixtureHost=document.getElementById('fixtures');
 const statusHost=document.getElementById('feed-status');
 const predictionHost=document.getElementById('predictions');
@@ -224,6 +227,15 @@ fetch('./data/fixtures.json',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
 .then(data=>{
  const rawPredictions=Array.isArray(data.predictions)?data.predictions:[];
+ // The published five-fixture limit is a DAILY SAST slate, not a rolling
+ // five-fixture cap across several future dates. Keep tomorrow's fixtures out.
+ const saDay=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'});
+ function sastDateKey(value){
+  const parts=saDay.formatToParts(value);
+  const part=type=>parts.find(item=>item.type===type)?.value||'';
+  return part('year')+'-'+part('month')+'-'+part('day');
+ }
+ const todaySast=sastDateKey(new Date());
  // Reject duplicate fixture records before either the research table or market
  // allocation. Provider fixture IDs are authoritative; legacy rows use a
  // stable kickoff/team/competition identity.
@@ -232,6 +244,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const predictions=rawPredictions.filter((p,index)=>{
   const kickoff=Number(p.timestamp);
   if(!Number.isFinite(kickoff)||kickoff<=Date.now()/1000)return false;
+  if(sastDateKey(new Date(kickoff*1000))!==todaySast)return false;
   const providerId=p.fixtureId??p.fixture_id??p.id;
   const identity=[p.date,p.leagueId??p.league,p.home,p.away]
    .map(v=>String(v??'').trim().toLowerCase());
@@ -252,10 +265,10 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  experimentalHost.className='empty';
  experimentalHost.innerHTML='<strong>'+experimentalRows.length+' fixtures assessed</strong>Each fixture is assigned to at most one strongest qualifying market. See the four unique-market shortlists below; a match cannot appear in another market.';
  const config=[
-  {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
   {id:'market-team-score',key:'team_score',title:'Team to Score at Least One Goal',label:p=>p.team+' to score at least one goal'},
+  {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'},
   {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'},
-  {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
+  {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'}
  ];
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
@@ -319,5 +332,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  });
 }</script>
 <script src="./scripts/dashboard_live_summary.js"></script>
+<script src="./scripts/launch_screen.js"></script>
 </body>
 </html>

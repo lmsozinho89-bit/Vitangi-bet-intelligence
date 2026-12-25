@@ -2,13 +2,13 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
-  { key: "over_1_5", label: () => "Over 1.5" },
   { key: "team_score", label: () => "Team to score" },
-  { key: "straight_win", label: p => p.selection + " to win" },
   { key: "btts", label: () => "BTTS" },
+  { key: "straight_win", label: p => p.selection + " to win" },
+  { key: "over_1_5", label: () => "Over 1.5" },
 ];
 const thresholds = { over_1_5: 0.80, team_score: 0.70, straight_win: 0.70, btts: 0.70 };
 const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
@@ -19,6 +19,16 @@ const fixture = (id, markets) => ({
 
 test("limit is exactly one strongest market per fixture", () => {
   assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
+});
+
+test("daily slate is capped at five strongest qualifying fixtures", () => {
+  assert.equal(MAX_DAILY_FIXTURES, 5);
+  const rows = allocateMarkets(Array.from({ length: 7 }, (_, i) => ({
+    ...fixture(2000 + i, { over_1_5: market(0.80 + i * 0.01, 0.80) }),
+    home: "Home " + i,
+  })), config, thresholds);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(rows.map(row => Number(row.probability.toFixed(2))), [0.86, 0.85, 0.84, 0.83, 0.82]);
 });
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
@@ -32,6 +42,18 @@ test("selects only the highest-probability qualifying option across all four mar
   assert.equal(rows.length, 1);
   assert.equal(rows[0].item.key, "over_1_5");
   assert.equal(rows[0].probability, 0.88);
+});
+
+test("uses the agreed market priority to break equal-probability ties", () => {
+  const rows = allocateMarkets([fixture(2, {
+    home_team_to_score: market(0.80, 0.70),
+    away_team_to_score: market(0.75, 0.70),
+    btts: market(0.80, 0.70),
+    straight_win: { ...market(0.80, 0.70), selection: "HOME" },
+    over_1_5: market(0.80, 0.80),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.key, "team_score");
 });
 
 test("uses the highest-probability side for Team to Score", () => {

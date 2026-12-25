@@ -6,7 +6,10 @@ const APP_FILES = [
   "./icon.svg",
   "./pwa-icons/icon-192.png",
   "./pwa-icons/icon-512.png",
-  "./scripts/market_allocation.js"
+  "./scripts/market_allocation.js",
+  "./styles/launch_screen.css",
+  "./scripts/launch_screen.js",
+  "./assets/vitangi-hero.svg"
 ];
 
 self.addEventListener("install", event => {
