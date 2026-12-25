@@ -1,0 +1,108 @@
+name: VITANGI PR model evidence
+
+on:
+  pull_request:
+    paths:
+      - "scripts/backtest.py"
+      - "scripts/probability_engine.py"
+      - "scripts/model_approval.py"
+      - "scripts/match_intelligence.py"
+      - "scripts/market_activation.py"
+      - "scripts/market_allocation.js"
+      - "scripts/production_leagues.py"
+      - "scripts/refresh_fixtures.py"
+      - "data/history.json"
+      - "data/fixtures.json"
+      - "data/enrichment.json"
+      - "index.html"
+      - ".github/workflows/backtest-pr-evidence.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vbi-pr-model-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild-evidence:
+    name: Rebuild chronological model evidence without publishing
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile model pipeline
+        run: python -m compileall -q scripts
+      - name: Verify fixed production league scope
+        run: |
+          python -m unittest discover -s tests -p "test_production_leagues.py" -v
+          python -m unittest discover -s tests -p "test_refresh_workflow_safety.py" -v
+
+      - name: Rebuild chronological backtest and approval report
+        run: python scripts/backtest.py
+
+      - name: Regenerate upcoming predictions from the same evidence
+        run: python scripts/probability_engine.py
+
+      - name: Enforce unchanged production thresholds and fail-closed status
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          backtest = json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
+          approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
+          predictions = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
+          from scripts.probability_engine import THRESHOLDS
+          expected = {
+              "over_1_5": 0.80,
+              "home_team_to_score": 0.80,
+              "away_team_to_score": 0.80,
+              "btts": 0.75,
+              "straight_win": 0.75,
+          }
+          for market, threshold in expected.items():
+              if THRESHOLDS.get(market) != threshold:
+                  raise SystemExit(f"Production threshold changed for {market}: {THRESHOLDS.get(market)!r}")
+          if approval.get("modelApproval") != "NOT_APPROVED" or approval.get("activationAllowed") is not False:
+              raise SystemExit("Evidence rebuild must remain unapproved and inactive.")
+          for market in ("over_1_5", "away_team_to_score", "btts", "straight_win"):
+              row = (approval.get("markets") or {}).get(market) or {}
+              if not isinstance(row.get("thresholdSensitivity"), list):
+                  raise SystemExit(f"Missing calibrated threshold diagnostics for {market}.")
+              if not isinstance(row.get("rawThresholdSensitivity"), list):
+                  raise SystemExit(f"Missing raw threshold diagnostics for {market}.")
+          dashboard = Path("index.html").read_text(encoding="utf-8")
+          allocation = Path("scripts/market_allocation.js").read_text(encoding="utf-8")
+          if "slice(0,5)" not in dashboard or "MAX_MARKETS_PER_FIXTURE = 1" not in allocation:
+              raise SystemExit("Daily five-fixture or one-market-per-fixture safeguards are missing.")
+          print(json.dumps({
+              "modelVersion": backtest.get("modelVersion"),
+              "historyFixtures": backtest.get("historyFixtures"),
+              "holdoutCutoff": (backtest.get("recentChronologicalHoldout") or {}).get("cutoff"),
+              "modelApproval": approval.get("modelApproval"),
+              "activationAllowed": approval.get("activationAllowed"),
+              "predictionFixtures": predictions.get("fixtureCount"),
+              "thresholds": expected,
+          }, indent=2))
+          PY
+
+      - name: Upload reproducible PR evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-pr-model-evidence
+          path: |
+            data/backtest.json
+            data/model_approval.json
+            data/predictions.json
+          if-no-files-found: error
+          retention-days: 14

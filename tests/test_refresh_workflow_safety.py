@@ -98,6 +98,14 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         self.assertIn('cron: "0 5 * * *"', triggers)
         self.assertIn("code pushes must not consume quota", triggers)
 
+    def test_refresh_enforces_the_fixed_six_league_production_scope(self):
+        source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
+        self.assertIn("from production_leagues import PRODUCTION_LEAGUE_IDS, audit_production_scope, is_production_league", source)
+        self.assertIn("if not is_production_league(league.get(\"id\")):", source)
+        self.assertIn("scope_audit = audit_production_scope(", source)
+        self.assertIn('"productionScopeCoverageStatus": scope_audit["productionScopeCoverageStatus"]', source)
+
+
     def test_sportmonks_refresh_requests_country_and_season_metadata(self):
         source = Path("scripts/refresh_fixtures.py").read_text(encoding="utf-8")
         self.assertIn('"include":"participants;league.country;season;state;scores"', source)

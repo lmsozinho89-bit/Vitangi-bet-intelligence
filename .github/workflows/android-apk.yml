@@ -53,6 +53,28 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Restore stable Android debug signing identity
+        env:
+          VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 }}
+          VITANGI_EXPECTED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
+            echo "::error::VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 is required. Refusing to publish an APK signed with a temporary runner-generated key."
+            exit 1
+          fi
+          mkdir -p "$HOME/.android"
+          printf '%s' "$VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+          actual_cert_sha256="$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | awk -F': ' '/SHA256:/{gsub(":","",$2); print toupper($2); exit}')"
+          if [[ "$actual_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
+            echo "::error::Configured Android keystore fingerprint does not match the persistent VITANGI signing identity."
+            exit 1
+          fi
+          echo "Stable VITANGI debug signing identity restored; certificate fingerprint matches."
+
       - name: Install pinned Capacitor toolchain
         run: npm install --no-audit --no-fund
 
@@ -60,6 +82,11 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check Pillow
           python scripts/generate_pwa_icons.py
+
+      - name: Generate model release manifest
+        env:
+          VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/generate_release_manifest.py
 
       - name: Assemble complete local dashboard bundle
         shell: bash
@@ -91,12 +118,22 @@ jobs:
         run: ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Verify APK output
+        env:
+          VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          VITANGI_EXPECTED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
         shell: bash
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           file "$APK"
+          signer_report="$(apksigner verify --verbose --print-certs "$APK")"
+          printf '%s\\n' "$signer_report"
+          apk_cert_sha256="$(printf '%s\\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
+          if [[ "$apk_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
+            echo "::error::Built APK is not signed with the persistent VITANGI signing certificate."
+            exit 1
+          fi
           unzip -t "$APK"
           python - <<'PY'
           from pathlib import Path
@@ -108,9 +145,42 @@ jobs:
               missing = required - names
               if missing:
                   raise SystemExit(f"APK missing required entries: {sorted(missing)}")
-          print(f"APK integrity verified: {apk.stat().st_size} bytes")
+          with ZipFile(apk) as archive:
+              dashboard = archive.read("assets/public/index.html").decode("utf-8")
+              manifest = __import__("json").loads(archive.read("assets/public/data/release_manifest.json"))
+              if 'id="vbi-cover"' not in dashboard or "vbi-enter" not in dashboard:
+                  raise SystemExit("APK dashboard is missing the separate VITANGI cover screen.")
+              if "slice(0,5)" not in dashboard:
+                  raise SystemExit("APK dashboard is missing the five-fixture daily shortlist cap.")
+              expected = __import__("os").environ.get("VITANGI_SOURCE_COMMIT", "")
+              if expected and manifest.get("sourceCommit") != expected:
+                  raise SystemExit("APK release manifest source commit does not match the PR head.")
+          print(f"APK integrity and bundled dashboard verified: {apk.stat().st_size} bytes")
           PY
           ls -lh "$APK"
+
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            adb install -r "$APK"
+            adb shell pm path com.vitangi.betintelligence
+            adb shell monkey -p com.vitangi.betintelligence 1
+            for attempt in {1..10}; do
+              if adb shell pidof com.vitangi.betintelligence >/dev/null; then
+                echo "VITANGI launched successfully in the Android emulator."
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "::error::VITANGI installed but did not remain running in the Android emulator."
+            exit 1
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4

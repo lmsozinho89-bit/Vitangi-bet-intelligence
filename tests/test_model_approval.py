@@ -576,5 +576,48 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertFalse(report["activationAllowed"])
 
 
+    def test_approval_report_preserves_diagnostic_threshold_sensitivity_without_approving(self):
+        market_rows = {name: passing_market() for name in REQUIRED_MARKETS}
+        calibrated_sensitivity = [{
+            "threshold": 0.80,
+            "trainingSelections": 390,
+            "holdoutSelections": 292,
+            "holdoutHitRate": 0.839,
+            "holdoutHitRateCI95": [0.7925, 0.8767],
+            "holdoutHitRateLowerBound95": 0.7925,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW",
+        }]
+        raw_sensitivity = [{
+            "threshold": 0.80,
+            "trainingSelections": 500,
+            "holdoutSelections": 400,
+            "sampleStatus": "SUFFICIENT_FOR_REVIEW",
+        }]
+        market_rows["over_1_5"]["thresholdSensitivity"] = calibrated_sensitivity
+        market_rows["over_1_5"]["rawThresholdSensitivity"] = raw_sensitivity
+
+        report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01",
+                "markets": market_rows,
+            },
+            "leagueBreakdown": {},
+        })
+
+        self.assertEqual(
+            report["markets"]["over_1_5"]["thresholdSensitivity"],
+            calibrated_sensitivity,
+        )
+        self.assertEqual(
+            report["markets"]["over_1_5"]["rawThresholdSensitivity"],
+            raw_sensitivity,
+        )
+        self.assertEqual(report["markets"]["btts"]["thresholdSensitivity"], [])
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
+
 if __name__ == "__main__":
     unittest.main()

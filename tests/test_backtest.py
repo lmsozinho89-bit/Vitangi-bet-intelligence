@@ -373,6 +373,14 @@ class BacktestTests(unittest.TestCase):
         )
         self.assertEqual(result[0]["trainingSelections"], 16)
         self.assertEqual(result[1]["holdoutSelections"], 4)
+        self.assertEqual(result[1]["trainingHitRate"], 1.0)
+        self.assertEqual(result[1]["trainingHitRateCI95"], _wilson_interval(16, 16))
+        self.assertEqual(result[1]["holdoutHitRate"], 1.0)
+        self.assertEqual(result[1]["holdoutHitRateCI95"], _wilson_interval(4, 4))
+        self.assertEqual(result[1]["holdoutHitRateLowerBound95"], _wilson_interval(4, 4)[0])
+        self.assertEqual(result[1]["holdoutMeanPredictedProbability"], 0.51)
+        self.assertIsNone(result[-1]["holdoutHitRateCI95"])
+        self.assertIsNone(result[-1]["holdoutHitRateLowerBound95"])
 
     def test_threshold_sensitivity_keeps_holdout_separate_and_does_not_change_thresholds(self):
         from scripts.backtest import _threshold_sensitivity
