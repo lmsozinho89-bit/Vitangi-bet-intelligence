@@ -63,7 +63,8 @@ function allocateMarkets(predictions, config, thresholds) {
           markets.away_team_to_score && typeof markets.away_team_to_score === "object" &&
             !Array.isArray(markets.away_team_to_score) &&
             { ...markets.away_team_to_score, team: prediction.away, side: "AWAY" },
-        ].filter(choice => choice && isValidProbability(choice.probability) &&
+        ].filter(choice => choice && choice.modelValidated === true && choice.decision === "QUALIFIED" &&
+          isValidProbability(choice.probability) &&
           (choice.minimum === undefined || choice.minimum === null || isValidProbability(choice.minimum)));
         choices.sort((a, b) => Number(b.probability) - Number(a.probability));
         market = choices[0] || null;
