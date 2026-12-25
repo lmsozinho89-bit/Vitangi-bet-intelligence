@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-24T12:40:38.953462+00:00",
+  "updatedAt": "2026-12-25T11:58:39.679537+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
@@ -86,42 +86,46 @@
       "country": "Denmark"
     }
   ],
-  "lookbackDays": 730,
+  "lookbackDays": 1095,
   "upcomingDays": 14,
+  "subscriptionCoverageComplete": true,
+  "subscriptionCoverageStatus": "AVAILABLE",
+  "expansionTargetMinimum": 15,
+  "expansionGap": 9,
   "enrichmentAuditStatus": "partial",
-  "enrichmentFixtureCount": 12,
+  "enrichmentFixtureCount": 11,
   "enrichmentRequestedFixtureCount": 12,
   "enrichmentFeatureCoverage": {
     "requestedFixtures": 12,
     "features": {
       "statistics": {
         "availableFixtures": 0,
-        "coverageRate": 0,
+        "coverageRate": 0.0,
         "providerErrors": 0
       },
       "xG": {
         "availableFixtures": 0,
-        "coverageRate": 0,
+        "coverageRate": 0.0,
         "providerErrors": 12
       },
       "expectedLineups": {
         "availableFixtures": 0,
-        "coverageRate": 0,
+        "coverageRate": 0.0,
         "providerErrors": 12
       },
       "sidelined": {
-        "availableFixtures": 12,
-        "coverageRate": 1,
+        "availableFixtures": 11,
+        "coverageRate": 0.917,
         "providerErrors": 0
       },
       "prematchNews": {
         "availableFixtures": 0,
-        "coverageRate": 0,
+        "coverageRate": 0.0,
         "providerErrors": 12
       },
       "lineups": {
-        "availableFixtures": 12,
-        "coverageRate": 1,
+        "availableFixtures": 11,
+        "coverageRate": 0.917,
         "providerErrors": 0
       }
     },
@@ -131,21 +135,20 @@
     {
       "fixtureId": 19722043,
       "group": "xG",
+      "httpStatus": 403,
       "error": "HTTP 403: optional xG data unavailable"
     },
     {
       "fixtureId": 19722043,
       "group": "expectedLineups",
+      "httpStatus": 403,
       "error": "HTTP 403: optional expectedLineups data unavailable"
     },
     {
       "fixtureId": 19722043,
       "group": "prematchNews",
+      "httpStatus": 403,
       "error": "HTTP 403: optional prematchNews data unavailable"
     }
-  ],
-  "expansionTargetMinimum": 15,
-  "expansionGap": 9,
-  "subscriptionCoverageComplete": true,
-  "subscriptionCoverageStatus": "AVAILABLE"
+  ]
 }
