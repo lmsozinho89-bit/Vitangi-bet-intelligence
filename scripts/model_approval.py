@@ -58,11 +58,14 @@ def assess_market(market_data):
     calibrated = calibrated if isinstance(calibrated, dict) else {}
     required_probability = selected.get("threshold")
     confidence_interval = calibrated.get("observedSuccessRateCI95")
-    lower_bound = (
-        confidence_interval[0]
-        if isinstance(confidence_interval, list) and len(confidence_interval) == 2
-        else None
+    interval_valid = (
+        isinstance(confidence_interval, list)
+        and len(confidence_interval) == 2
+        and _valid_metric(confidence_interval[0])
+        and _valid_metric(confidence_interval[1])
+        and confidence_interval[0] <= confidence_interval[1]
     )
+    lower_bound = confidence_interval[0] if interval_valid else None
     checks = {
         "training_sample": _valid_count(
             selected.get("trainingObservations"),
@@ -76,7 +79,7 @@ def assess_market(market_data):
         # confidence bound must meet the exact probability threshold used to
         # select the historical bets. Missing thresholds/intervals fail closed.
         "hit_rate_confidence_floor": _valid_metric(required_probability)
-        and _valid_metric(lower_bound)
+        and interval_valid
         and lower_bound >= required_probability,
         "calibrated_holdout_available": bool(calibrated),
         "positive_brier_skill": _valid_metric(calibrated.get("brierSkillScore"))
