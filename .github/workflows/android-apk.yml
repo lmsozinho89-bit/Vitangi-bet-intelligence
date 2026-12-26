@@ -53,7 +53,8 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Restore stable Android debug signing identity
+      - name: Restore stable Android debug signing identity when available
+        id: signing
         env:
           VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 }}
           VITANGI_EXPECTED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
@@ -61,8 +62,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
-            echo "::error::VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 is required. Refusing to publish an APK signed with a temporary runner-generated key."
-            exit 1
+            echo "mode=diagnostic" >> "$GITHUB_OUTPUT"
+            echo "::warning::Original VITANGI signing key is unavailable. Continuing with a clearly labelled diagnostic APK; this artifact is not an update-compatible release."
+            exit 0
           fi
           mkdir -p "$HOME/.android"
           printf '%s' "$VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
@@ -73,7 +75,8 @@ jobs:
             echo "::error::Configured Android keystore fingerprint does not match the persistent VITANGI signing identity."
             exit 1
           fi
-          echo "Stable VITANGI debug signing identity restored; certificate fingerprint matches."
+          echo "mode=stable" >> "$GITHUB_OUTPUT"
+          echo "Stable VITANGI signing identity restored; certificate fingerprint matches."
 
       - name: Install pinned Capacitor toolchain
         run: npm install --no-audit --no-fund
@@ -129,10 +132,15 @@ jobs:
           file "$APK"
           signer_report="$(apksigner verify --verbose --print-certs "$APK")"
           printf '%s\\n' "$signer_report"
-          apk_cert_sha256="$(printf '%s\\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
-          if [[ "$apk_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
-            echo "::error::Built APK is not signed with the persistent VITANGI signing certificate."
-            exit 1
+          if [[ "${{ steps.signing.outputs.mode }}" == "stable" ]]; then
+            apk_cert_sha256="$(printf '%s\\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
+            if [[ "$apk_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
+              echo "::error::Built APK is not signed with the persistent VITANGI signing certificate."
+              exit 1
+            fi
+            echo "Verified stable VITANGI signing certificate."
+          else
+            echo "::warning::Diagnostic APK signature only; original VITANGI signing identity has not been verified."
           fi
           unzip -t "$APK"
           python - <<'PY'
@@ -185,7 +193,7 @@ jobs:
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: vitangi-android-debug-apk
+          name: vitangi-android-${{ steps.signing.outputs.mode }}-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
