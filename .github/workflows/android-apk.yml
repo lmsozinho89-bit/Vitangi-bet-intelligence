@@ -120,6 +120,20 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace assembleDebug
 
+      - name: Install Android build-tools for APK signature verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "$SDK_ROOT" || ! -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            echo "::error::Android SDK command-line tools are unavailable; cannot install pinned build-tools."
+            exit 1
+          fi
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0"
+          echo "$SDK_ROOT/build-tools/35.0.0" >> "$GITHUB_PATH"
+          test -x "$SDK_ROOT/build-tools/35.0.0/apksigner"
+          "$SDK_ROOT/build-tools/35.0.0/apksigner" version
+
       - name: Verify APK output
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
