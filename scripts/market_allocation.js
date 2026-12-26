@@ -19,20 +19,18 @@ function normalizeTeam(value) {
     .toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-function getFixtureKey(prediction, index) {
+function getFixtureKey(prediction) {
   const date = normalizeFixtureDate(prediction);
   const home = normalizeTeam(prediction.home);
   const away = normalizeTeam(prediction.away);
 
-  // Competition metadata is descriptive, not fixture identity. Providers can
-  // omit or disagree on it across duplicate feed rows for the same match.
+  // Provider IDs are not globally unique across feeds. Require the same
+  // canonical kickoff + home + away identity used for cross-source deduplication.
+  // Competition metadata is descriptive and deliberately excluded.
   if (date && home && away) {
     return "match:" + [date, home, away].join("|");
   }
-
-  const providerId = prediction.fixtureId ?? prediction.fixture_id ?? prediction.id;
-  if (providerId != null && String(providerId).trim() !== "") return "id:" + String(providerId).trim();
-  return "unidentified:" + index;
+  return "unidentified";
 }
 
 function deduplicatePredictions(predictions) {
@@ -48,7 +46,7 @@ function deduplicatePredictions(predictions) {
     const key = getFixtureKey(prediction, index);
     // The dashboard must use the same canonical identity as market allocation.
     // If identity is insufficient, suppress the row rather than risk duplicates.
-    if (key.startsWith("unidentified:")) {
+    if (key === "unidentified") {
       unidentifiedRemoved += 1;
       return;
     }
@@ -76,7 +74,7 @@ function allocateMarkets(predictions, config, thresholds) {
       !Array.isArray(prediction.markets) ? prediction.markets : {};
     const fixtureKey = getFixtureKey(prediction, index);
     // Fail closed when fixture identity cannot be established; exclusivity cannot be guaranteed.
-    if (fixtureKey.startsWith("unidentified:")) return;
+    if (fixtureKey === "unidentified") return;
 
     (Array.isArray(config) ? config : []).forEach((item, priority) => {
       if (!item || typeof item !== "object" || typeof item.key !== "string") return;
