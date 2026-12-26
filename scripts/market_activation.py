@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 
-MODEL_VERSION = "vbi-poisson-2026-12-24.2"
+MODEL_VERSION = "vbi-poisson-2026-12-26.1"
 
 def load_json(path):
     try:
