@@ -151,9 +151,9 @@ jobs:
           test -s "$APK"
           file "$APK"
           signer_report="$(apksigner verify --verbose --print-certs "$APK")"
-          printf '%s\\n' "$signer_report"
+          printf '%s\n' "$signer_report"
           if [[ "${{ steps.signing.outputs.mode }}" == "original-pinned" || "${{ steps.signing.outputs.mode }}" == "rotated" ]]; then
-            apk_cert_sha256="$(printf '%s\\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
+            apk_cert_sha256="$(printf '%s\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
             if [[ "${{ steps.signing.outputs.mode }}" == "original-pinned" ]]; then
               expected_cert_sha256="$VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256"
             else
