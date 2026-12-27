@@ -72,7 +72,8 @@ class ReleaseManifestTests(unittest.TestCase):
             android,
         )
         self.assertIn("keytool -list -v", android)
-        self.assertIn("APK is not signed with the persistent VITANGI signing certificate", android)
+        self.assertIn("Original VITANGI signing key is unavailable", android)
+        self.assertIn("diagnostic APK", android)
         self.assertIn("reactivecircus/android-emulator-runner@v2", android)
         self.assertIn("adb install -r", android)
         self.assertIn("adb shell monkey -p com.vitangi.betintelligence 1", android)
