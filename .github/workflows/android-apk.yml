@@ -181,8 +181,13 @@ jobs:
           with ZipFile(apk) as archive:
               dashboard = archive.read("assets/public/index.html").decode("utf-8")
               manifest = __import__("json").loads(archive.read("assets/public/data/release_manifest.json"))
-              if 'id="vbi-cover"' not in dashboard or "vbi-enter" not in dashboard:
-                  raise SystemExit("APK dashboard is missing the separate VITANGI cover screen.")
+              if 'id="vbi-cover"' not in dashboard or 'id="vbi-enter"' not in dashboard:
+                  raise SystemExit("APK dashboard is missing the separate VITANGI cover screen or its entry control.")
+              if ">ENTER DASHBOARD</button>" not in dashboard:
+                  raise SystemExit("APK dashboard launch control must be labelled ENTER DASHBOARD.")
+              for required_label in ("OVER 1.5", "STRAIGHT WIN", "BTTS", "ADVANCED STATS", "WIN SMARTER"):
+                  if required_label not in dashboard:
+                      raise SystemExit(f"APK dashboard cover is missing required label: {required_label}")
               if "slice(0,5)" not in dashboard:
                   raise SystemExit("APK dashboard is missing the five-fixture daily shortlist cap.")
               expected = __import__("os").environ.get("VITANGI_SOURCE_COMMIT", "")
