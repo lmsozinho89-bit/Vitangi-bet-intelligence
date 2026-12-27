@@ -67,25 +67,21 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
         self.assertIn("python scripts/generate_release_manifest.py", pages)
         self.assertIn("python scripts/generate_release_manifest.py", android)
-        import re
-        fingerprints = re.findall(
-            r'VITANGI_EXPECTED_CERT_SHA256: "([A-F0-9]{64})"',
+        self.assertIn(
+            'VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"',
             android,
         )
-        self.assertEqual(len(fingerprints), 2)
-        self.assertEqual(fingerprints[0], fingerprints[1])
-        self.assertEqual(
-            fingerprints[0],
-            "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D",
-        )
-        self.assertNotIn(
-            "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761",
+        self.assertIn(
+            'VITANGI_ROTATED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"',
             android,
         )
+        self.assertIn('mode=diagnostic', android)
+        self.assertIn('mode=original-pinned', android)
+        self.assertIn('mode=rotated', android)
         self.assertIn("keytool -list -v", android)
-        self.assertIn("APK is not signed with the persistent VITANGI signing certificate", android)
+        self.assertIn("not an update-compatible release", android)
         self.assertIn("reactivecircus/android-emulator-runner@v2", android)
-        self.assertIn("adb install -r", android)
+        self.assertIn("adb install --no-streaming -r", android)
         self.assertIn("adb shell monkey -p com.vitangi.betintelligence 1", android)
         self.assertIn("adb shell pidof com.vitangi.betintelligence", android)
         self.assertIn("python scripts/backtest.py", evidence)
