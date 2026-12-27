@@ -90,5 +90,16 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn('approval.get("modelApproval") != "NOT_APPROVED"', evidence)
 
 
+    def test_dashboard_shows_only_approved_qualified_picks_in_four_markets(self):
+        dashboard = Path("index.html").read_text(encoding="utf-8")
+        self.assertIn("x.modelValidated===true && x.decision==='QUALIFIED'", dashboard)
+        self.assertNotIn("experimental-estimates", dashboard)
+        self.assertNotIn("Core 12 Markets + Under 4.5", dashboard)
+        self.assertNotIn('<option value="women">', dashboard)
+        self.assertNotIn('<option value="amateur">', dashboard)
+        self.assertNotIn('<option value="u21">', dashboard)
+        self.assertIn("Team to score at least one goal", dashboard)
+        self.assertIn(".slice(0,5)", dashboard)
+
 if __name__ == "__main__":
     unittest.main()
