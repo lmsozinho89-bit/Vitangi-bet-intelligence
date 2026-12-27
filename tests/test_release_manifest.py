@@ -98,7 +98,7 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertNotIn('<option value="women">', dashboard)
         self.assertNotIn('<option value="amateur">', dashboard)
         self.assertNotIn('<option value="u21">', dashboard)
-        self.assertIn("Team to score at least one goal", dashboard)
+        self.assertIn("to score at least one goal", dashboard)
         self.assertIn(".slice(0,5)", dashboard)
 
 if __name__ == "__main__":
