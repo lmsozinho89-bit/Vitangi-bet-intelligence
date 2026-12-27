@@ -130,14 +130,14 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main,body:not(.vbi
 <nav class="navtabs" aria-label="Main navigation"><button type="button" data-tab="dashboard" aria-selected="true">Dashboard</button><button type="button" data-tab="health" aria-selected="false">System Health</button></nav>
 <nav class="vbi-market-shortcuts" aria-label="Prediction sections">
 <a href="#daily-safe-games" class="vbi-shortcut safe"><b>1</b><span>Daily Safe Games<small>Target odds 3.00–4.00</small></span><i>⚽</i></a>
-<a href="#team-to-score" class="vbi-shortcut score"><b>2</b><span>Team to Score<small>4–5 games max</small></span><i>⚽</i></a>
-<a href="#straight-win" class="vbi-shortcut win"><b>3</b><span>Straight Win<small>4–5 games max</small></span><i>🏆</i></a>
-<a href="#btts" class="vbi-shortcut btts"><b>4</b><span>BTTS – Both Teams to Score<small>4–5 games max</small></span><i>👕</i></a>
-<a href="#over-15" class="vbi-shortcut goals"><b>5</b><span>Over 1.5 Goals<small>4–5 games max</small></span><i>🥅</i></a>
+<a href="#team-to-score" class="vbi-shortcut score"><b>2</b><span>Team to Score<small>Part of 4–5 total daily games</small></span><i>⚽</i></a>
+<a href="#straight-win" class="vbi-shortcut win"><b>3</b><span>Straight Win<small>Part of 4–5 total daily games</small></span><i>🏆</i></a>
+<a href="#btts" class="vbi-shortcut btts"><b>4</b><span>BTTS – Both Teams to Score<small>Part of 4–5 total daily games</small></span><i>👕</i></a>
+<a href="#over-15" class="vbi-shortcut goals"><b>5</b><span>Over 1.5 Goals<small>Part of 4–5 total daily games</small></span><i>🥅</i></a>
 </nav>
 <div class="notice health-only"><strong>Data &amp; decision status:</strong> Sportmonks is the configured football data provider. Predictions remain experimental until independent validation passes. Bookmaker odds are not currently supplied, so no accumulator can be approved.</div>
 <section class="stats health-only" aria-label="VBI strategy overview">
-<div class="stat"><small>Daily selection target</small><strong>4–5 / Section</strong><em>Each market has its own limit · never forced</em></div>
+<div class="stat"><small>Daily selection target</small><strong>4–5 Total</strong><em>Across all markets · never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75–80%+</strong><em>Strict market-specific minimums</em></div>
 <div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
 <div class="stat"><small>Matches tested</small><strong id="matches-tested">—</strong><em id="matches-tested-detail">Loading historical test count</em></div><div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
@@ -152,7 +152,7 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main,body:not(.vbi
 <div class="controls"><input id="search" type="search" placeholder="Search team or league" aria-label="Search team or league"><select id="competition" aria-label="Competition type"><option value="all">All eligible competitions</option><option value="men">Men's football</option><option value="women">Women's football</option><option value="amateur">Amateur football</option><option value="u21">Under-21</option></select></div>
 <div id="fixtures" class="empty"><strong>Waiting for the first verified fixture update</strong>Worldwide competitions are being prepared. Under-18 and Under-19 competitions are excluded.</div>
 </section>
-<section class="section health-only"><div class="sectionhead"><h2>Prediction Markets</h2><span class="pill">Maximum 4–5 qualifying games per section</span></div><div class="markets">
+<section class="section health-only"><div class="sectionhead"><h2>Prediction Markets</h2><span class="pill">Maximum 4–5 unique fixtures total per day</span></div><div class="markets">
 <div class="market"><b>01</b><span>Over 1.5 Goals · 80%+</span></div><div class="market"><b>02</b><span>Team to Score · 80%+</span></div><div class="market"><b>03</b><span>Straight Win · 75%+</span></div><div class="market"><b>04</b><span>BTTS · 75%+</span></div>
 </div></section>
 <section class="section health-only"><div class="sectionhead"><h2>Core 12 Markets + Under 4.5</h2><span class="pill">VBI market catalogue</span></div><div class="market-catalog"><div class="market-card"><strong>Over 1.5 Goals · 80%+</strong><span>Research engine market</span></div><div class="market-card"><strong>Over 2.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 2.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 3.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 4.5 Goals · 80%+</strong><span>Newly integrated in probability engine and backtest; independent approval pending</span></div><div class="market-card"><strong>BTTS Yes · 75%+</strong><span>Research engine market</span></div><div class="market-card"><strong>BTTS No · 75%+</strong><span>Complement of the BTTS probability; independent backtest and approval required</span></div><div class="market-card"><strong>Home Team to Score · 80%+</strong><span>Team-to-score research market</span></div><div class="market-card"><strong>Away Team to Score · 80%+</strong><span>Team-to-score research market</span></div><div class="market-card"><strong>Home Win · 75%+</strong><span>Standalone outcome probability calculated; independent backtest and approval required</span></div><div class="market-card"><strong>Away Win · 75%+</strong><span>Outcome probability calculated; standalone calibration and approval pending</span></div><div class="market-card"><strong>Draw · 75%+</strong><span>Standalone draw probability calculated; independent backtest and approval required</span></div><div class="market-card"><strong>Double Chance · 80%+</strong><span>Home-or-draw / away-or-draw probability and selection now calculated; independent approval pending</span></div></div></section>
@@ -350,13 +350,12 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
  const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
- // Each market section has its own five-fixture cap; allocation still prevents duplicates across markets.
- const selected=allocated.sort((a,b)=>b.probability-a.probability);
+ // One strongest qualifying market per fixture, then a strict five-unique-fixture daily cap.
+ const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,window.VitangiMarketAllocation.MAX_DAILY_FIXTURES);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
-   .sort((a,b)=>b.probability-a.probability)
-   .slice(0,window.VitangiMarketAllocation.MAX_FIXTURES_PER_MARKET);
+   .sort((a,b)=>b.probability-a.probability);
  }
  function render(item){
   const host=document.getElementById(item.id),rows=rowsFor(item);
