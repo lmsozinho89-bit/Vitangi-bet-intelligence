@@ -34,14 +34,18 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.match(html, /Straight Win · 75%\+/);
 });
 
-test("dashboard clearly separates experimental catalogue markets from automated selections", () => {
+test("dashboard exposes only approved picks in the four production markets", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Four Automated Selection Markets/);
-  assert.match(html, /Experimental probability available; independent approval pending/);
-  assert.match(html, /BTTS No · 75%\+/);
-  assert.match(html, /Draw · 75%\+/);
-  assert.match(html, /Double Chance · 80%\+/);
-  assert.match(html, /Standalone outcome probability calculated; independent backtest and approval required/);
+  assert.match(html, /x\.modelValidated===true && x\.decision==='QUALIFIED'/);
+  assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.80,straight_win:0\.75,btts:0\.75\};/);
+  assert.doesNotMatch(html, /experimental-estimates/);
+  assert.doesNotMatch(html, /Core 12 Markets \+ Under 4\.5/);
+  assert.doesNotMatch(html, /<h2>Accumulator<\/h2>/);
+  assert.doesNotMatch(html, /<h2>Daily Shortlist<\/h2>/);
+  assert.doesNotMatch(html, /<option value="women">/);
+  assert.doesNotMatch(html, /<option value="amateur">/);
+  assert.doesNotMatch(html, /<option value="u21">/);
 });
 
 test("service worker shell cache is versioned and old caches are cleared", () => {
