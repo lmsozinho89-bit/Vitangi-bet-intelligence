@@ -100,7 +100,7 @@ test("dashboard exposes an install action and handles browser install events", (
   assert.match(html, /id="install-app"/);
   assert.match(html, /\.\/assets\/vitangi-cover\.webp/);
   assert.match(html, /vbi-cover-art/);
-  assert.match(html, /MAX_FIXTURES_PER_MARKET/);
+  assert.match(html, /MAX_DAILY_FIXTURES/);
   assert.match(html, /Daily Safe Games/);
   assert.match(html, /3\.00–4\.00/);
   assert.match(html, /beforeinstallprompt/);
