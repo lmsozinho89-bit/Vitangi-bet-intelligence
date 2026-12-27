@@ -21,7 +21,9 @@ test("limit is exactly one strongest market per fixture", () => {
   assert.equal(MAX_MARKETS_PER_FIXTURE, 1);
 });
 
-test("each dashboard market has its own five-fixture display cap", () => {\n  assert.equal(MAX_FIXTURES_PER_MARKET, 5);\n});
+test("each dashboard market has its own five-fixture display cap", () => {
+  assert.equal(MAX_FIXTURES_PER_MARKET, 5);
+});
 
 test("selects only the highest-probability qualifying option across all four markets", () => {
   const rows = allocateMarkets([fixture(1, {
