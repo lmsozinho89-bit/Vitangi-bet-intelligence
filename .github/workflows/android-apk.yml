@@ -121,6 +121,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Install approved VITANGI native launcher icon
+        run: python scripts/install_android_launcher_icons.py
+
       - name: Synchronize local dashboard into Android project
         run: npx cap sync android
 
