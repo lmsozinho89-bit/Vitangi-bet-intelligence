@@ -218,6 +218,10 @@ jobs:
 
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # GitHub-hosted runners disable hardware virtualization; explicitly allow
+          # the emulator's software CPU backend instead of timing out before ADB.
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           arch: x86_64
