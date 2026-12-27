@@ -91,6 +91,55 @@ footer{color:#84988a}
 .vbi-cover-footer{margin:19px 0 0;color:#e2c15d;font-size:11px;font-weight:900;letter-spacing:.35em}
 @media(max-width:560px){#vbi-cover{padding:24px 14px}.vbi-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}.vbi-hero-art{max-height:235px}}
 body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
+
+/* Premium betting-app presentation inspired by the supplied reference */
+:root{--green:#ff2c79;--green2:#b70d58;--gold:#ff4d91;--gold2:#ff9fc4;--ink:#f7efff;--muted:#b9a8ca;--paper:#100020;--white:#251039;--line:#4b2b65;--red:#ff718e}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -12%,#351052 0%,#18052d 44%,#0b0017 100%);color:#f8f1ff}
+header{background:linear-gradient(115deg,#120020,#210638 58%,#10001e);border-bottom:2px solid #f52c80;box-shadow:0 10px 35px #0008}
+.logo{border-color:#ff4d91;color:#ff8fbd;background:#ff2c7918}
+.tag{color:#d9c5eb}
+.wrap{max-width:900px;padding-top:18px}
+.stat,.section{background:linear-gradient(145deg,#29113e,#1d0b30);border:1px solid #56336c;border-radius:15px;box-shadow:0 8px 26px #0005}
+.stat strong{color:#ff5b9b}
+.stat small,.date,th{color:#c3b1d3}
+.notice{background:#30133d;border:1px solid #714064;border-left:4px solid #ff3e89;color:#f5dcec}
+.notice strong{color:#ff8fbd}
+.pill{background:#421338;color:#ff9ac0;border:1px solid #8c2859}
+.controls input,.controls select{background:#170626;border:1px solid #67427c;color:#f8efff}
+.controls input::placeholder{color:#b9a8ca}
+.market,.market-card{background:#1c0a2d;border:1px solid #56336c;color:#f8efff;border-radius:12px}
+.market b,.market-card strong{color:#ff6ba5}
+.market-card span,.market-description{color:#c6b3d6}
+table{color:#f8efff}th{border-bottom:1px solid #56336c}td{border-bottom:1px solid #3a2250}
+.empty{color:#c2b0d2}.empty strong{color:#ff82b4}
+.rule{background:#241039;border:1px solid #56336c}.rule strong{color:#ff6ba5}.rule span{color:#c8b6d8}
+footer{color:#b9a8ca}
+.navtabs{gap:9px}
+.navtabs button{border:1px solid #69345e;background:#210c34;color:#f6eaff;border-radius:12px}
+.navtabs button[aria-selected="true"]{background:linear-gradient(120deg,#ff2e80,#a72de0);color:white;border-color:#ff7ab0}
+.install-tools button{background:linear-gradient(110deg,#ff2e80,#bd49e8);border:0;color:#fff}
+#vbi-cover{background:radial-gradient(ellipse at 50% 45%,#40105d 0%,#1b0630 48%,#080012 100%)}
+#vbi-cover:before{border-color:#ff2e8050;filter:drop-shadow(0 0 18px #ff2e8045)}
+#vbi-cover:after{border-color:#b94cff55}
+.vbi-cover-kicker,.vbi-cover-footer{color:#ff70a8}
+.vbi-cover-title span{color:#ff6ba5}
+.vbi-cover-title{color:#fff;text-shadow:0 0 24px #ff2e8030}
+.vbi-cover-tagline{color:#e0cce9}
+.vbi-feature{border:1px solid #73375f;background:linear-gradient(145deg,#321347eb,#190729ef);color:#fff}
+.vbi-feature b{color:#ff77ad}
+#vbi-enter{background:linear-gradient(110deg,#ff2e80,#c54bdf);border:1px solid #ff9bc1;color:#fff}
+.category-hub{margin:0 0 18px;padding:18px;background:linear-gradient(145deg,#210b35,#160526);border:1px solid #63356e;border-radius:16px}
+.category-hub h2{font-size:23px;margin:0 0 14px;color:#fff}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-tile{display:flex;align-items:center;gap:11px;min-height:64px;padding:12px;background:#f8f1ff;color:#241033;border-radius:12px;text-decoration:none;font-size:14px;font-weight:750;box-shadow:0 4px 12px #0003}
+.category-tile .tile-icon{width:34px;height:34px;display:grid;place-items:center;color:#e32675;font-size:21px;flex:none}
+.category-tile small{display:block;font-size:10px;color:#775b8b;font-weight:600;margin-top:3px}
+.category-tile:focus-visible{outline:3px solid #ff8fbd;outline-offset:3px}
+.category-hub.vip{background:linear-gradient(145deg,#290b43,#1b062e);border-color:#9b3c83}
+.category-hub.vip h2{color:#ff8fc0}
+.section[id^="market-"]{scroll-margin-top:14px}
+@media(max-width:520px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-tile{font-size:12px;padding:10px;gap:7px}.category-tile .tile-icon{width:27px;font-size:18px}}
 </style></head>
 <body>
 <section id="vbi-cover" aria-label="VITANGI welcome screen">
@@ -118,6 +167,28 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
 <main class="wrap">
 <div class="topline"><div><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div><div class="install-tools"><button id="install-app" type="button">Install VITANGI</button><span id="install-help" role="status" aria-live="polite"></span></div></div>
 <nav class="navtabs" aria-label="Main navigation"><button type="button" data-tab="dashboard" aria-selected="true">Dashboard</button><button type="button" data-tab="health" aria-selected="false">System Health</button></nav>
+
+<section class="category-hub" aria-label="Free betting categories">
+ <h2>Free</h2>
+ <div class="category-grid">
+  <a class="category-tile" href="#daily-shortlist"><span class="tile-icon">▦</span><span>Daily Safe Games<small>Carefully qualified selections</small></span></a>
+  <a class="category-tile" href="#football-tips"><span class="tile-icon">⚽</span><span>Football Tips<small>Verified match intelligence</small></span></a>
+  <a class="category-tile" href="#market-over15"><span class="tile-icon">◉</span><span>Over 1.5 Goals<small>Approved market picks</small></span></a>
+  <a class="category-tile" href="#market-team-score"><span class="tile-icon">◎</span><span>Team to Score<small>Home or away</small></span></a>
+  <a class="category-tile" href="#market-win"><span class="tile-icon">♛</span><span>Straight Win<small>Match result</small></span></a>
+  <a class="category-tile" href="#market-btts"><span class="tile-icon">⇄</span><span>BTTS – Yes<small>Both teams to score</small></span></a>
+ </div>
+</section>
+<section class="category-hub vip" aria-label="VIP betting categories">
+ <h2>VIP</h2>
+ <div class="category-grid">
+  <a class="category-tile" href="#health-approval"><span class="tile-icon">◈</span><span>Advanced Analysis<small>Model validation and audit</small></span></a>
+  <a class="category-tile" href="#health-coverage"><span class="tile-icon">▤</span><span>Performance Centre<small>Historical evidence</small></span></a>
+  <a class="category-tile" href="#market-btts"><span class="tile-icon">✦</span><span>Premium BTTS<small>Only if approved</small></span></a>
+  <a class="category-tile" href="#daily-shortlist"><span class="tile-icon">♜</span><span>Premium Shortlist<small>Never force a bet</small></span></a>
+ </div>
+</section>
+
 <div class="notice"><strong>Data &amp; decision status:</strong> Sportmonks is the configured football data provider. Predictions remain experimental until independent validation passes. Bookmaker odds are not currently supplied, so no accumulator can be approved.</div>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily selection target</small><strong>4–5 Picks</strong><em>Across all markets · never forced</em></div>
@@ -130,8 +201,8 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
 <div id="audit-summary" class="empty">Loading verified data coverage and historical model test results.</div>
 </section>
 <section class="section health-only" id="health-approval"><div class="sectionhead"><h2>Model Approval &amp; Activation Gate</h2><span class="pill" id="approval-status">Loading approval</span></div><div id="approval-summary" class="empty">Loading independent market approval evidence.</div></section>
-<section class="section">
-<div class="sectionhead"><h2>Match Intelligence</h2><span class="pill" id="feed-status">Feed setup pending</span></div>
+<section class="section" id="football-tips">
+<div class="sectionhead"><h2>Football Tips</h2><span class="pill" id="feed-status">Feed setup pending</span></div>
 <div class="controls"><input id="search" type="search" placeholder="Search team or league" aria-label="Search team or league"><select id="competition" aria-label="Competition type"><option value="all">All eligible competitions</option><option value="men">Men's football</option><option value="women">Women's football</option><option value="amateur">Amateur football</option><option value="u21">Under-21</option></select></div>
 <div id="fixtures" class="empty"><strong>Waiting for the first verified fixture update</strong>Worldwide competitions are being prepared. Under-18 and Under-19 competitions are excluded.</div>
 </section>
@@ -153,7 +224,7 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
 <section class="section"><div class="sectionhead"><h2>Team to score at least one goal</h2><span class="pill">Home OR away · 80%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">One of 4–5 daily picks · 75%+</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Daily Shortlist</h2><span class="pill">3–4 total odds target · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The 3–4 combined-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
+<section class="section" id="daily-shortlist"><div class="sectionhead"><h2>Daily Safe Games</h2><span class="pill">3–4 total odds target · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The 3–4 combined-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
 <section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Team to Score · 80%+</strong><span>The selected home or away team must reach at least 80% probability.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
