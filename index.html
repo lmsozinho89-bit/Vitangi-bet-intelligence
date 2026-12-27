@@ -324,7 +324,7 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
  const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
- // Keep the dashboard concise: no more than five unique fixtures across every market.
+ // Each market section has its own five-fixture cap; allocation still prevents duplicates across markets.
  const selected=allocated.sort((a,b)=>b.probability-a.probability);
  function rowsFor(item){
   return selected
