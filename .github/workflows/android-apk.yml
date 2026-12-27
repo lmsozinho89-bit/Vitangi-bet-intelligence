@@ -9,6 +9,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "pwa-icons/**"
+      - "assets/**"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
@@ -21,6 +22,7 @@ on:
       - "data/**"
       - "scripts/**"
       - "pwa-icons/**"
+      - "assets/**"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
@@ -95,7 +97,7 @@ jobs:
           rm -rf web-build
           mkdir -p web-build
           cp index.html manifest.webmanifest sw.js icon.svg web-build/
-          cp -R data scripts pwa-icons web-build/
+          cp -R data scripts pwa-icons assets web-build/
           test -s web-build/index.html
           test -s web-build/manifest.webmanifest
           test -s web-build/data/fixtures.json
@@ -105,6 +107,7 @@ jobs:
           test -s web-build/scripts/market_allocation.js
           test -s web-build/pwa-icons/icon-192.png
           test -s web-build/pwa-icons/icon-512.png
+          test -s web-build/assets/vitangi-cover.webp
           echo "Local app bundle contains dashboard, market logic, provider snapshots and approval evidence."
 
       - name: Generate Android project
@@ -148,7 +151,7 @@ jobs:
           with ZipFile(apk) as archive:
               dashboard = archive.read("assets/public/index.html").decode("utf-8")
               manifest = __import__("json").loads(archive.read("assets/public/data/release_manifest.json"))
-              if 'id="vbi-cover"' not in dashboard or "vbi-enter" not in dashboard:
+              if 'id="vbi-cover"' not in dashboard or './assets/vitangi-cover.webp' not in dashboard or "vbi-cover-art" not in dashboard:
                   raise SystemExit("APK dashboard is missing the separate VITANGI cover screen.")
               allocation = archive.read("assets/public/scripts/market_allocation.js").decode("utf-8")
               if (
