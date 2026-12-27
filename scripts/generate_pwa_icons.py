@@ -13,7 +13,7 @@ if not SOURCE.is_file():
 
 source = Image.open(SOURCE).convert("RGB")
 for dimension in (192, 512):
-    canvas = Image.new("RGB", (dimension, dimension), "#030604")
+    canvas = Image.new("RGBA", (dimension, dimension), "#030604")
     image = source.copy()
     image.thumbnail((int(dimension * 0.94), int(dimension * 0.94)), Image.Resampling.LANCZOS)
     canvas.paste(image, ((dimension - image.width) // 2, (dimension - image.height) // 2))
