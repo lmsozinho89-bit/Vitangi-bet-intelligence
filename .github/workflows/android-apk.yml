@@ -185,7 +185,7 @@ jobs:
                   raise SystemExit("APK dashboard is missing the separate VITANGI cover screen or its entry control.")
               if ">ENTER DASHBOARD</button>" not in dashboard:
                   raise SystemExit("APK dashboard launch control must be labelled ENTER DASHBOARD.")
-              for required_label in ("OVER 1.5", "STRAIGHT WIN", "BTTS", "ADVANCED STATS", "WIN SMARTER"):
+              for required_label in ("Over 1.5 Goals", "Straight Win", "BTTS", "Advanced Stats", "WIN SMARTER"):
                   if required_label not in dashboard:
                       raise SystemExit(f"APK dashboard cover is missing required label: {required_label}")
               if "slice(0,5)" not in dashboard:
