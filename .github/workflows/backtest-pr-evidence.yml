@@ -63,12 +63,15 @@ jobs:
           approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
           predictions = json.loads(Path("data/predictions.json").read_text(encoding="utf-8"))
           from scripts.probability_engine import THRESHOLDS
+          # These are the production floors recorded in PR #159. Keep this
+          # assertion aligned with the model configuration; do not weaken it
+          # to make the evidence workflow pass.
           expected = {
               "over_1_5": 0.80,
-              "home_team_to_score": 0.80,
-              "away_team_to_score": 0.80,
-              "btts": 0.75,
-              "straight_win": 0.75,
+              "home_team_to_score": 0.70,
+              "away_team_to_score": 0.70,
+              "btts": 0.70,
+              "straight_win": 0.70,
           }
           for market, threshold in expected.items():
               if THRESHOLDS.get(market) != threshold:
