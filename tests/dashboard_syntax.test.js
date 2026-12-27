@@ -36,7 +36,7 @@ test("dashboard market labels match the agreed production thresholds", () => {
 
 test("dashboard clearly separates experimental catalogue markets from automated selections", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /Four Automated Selection Markets/);
+  assert.match(html, /Prediction Markets/);
   assert.match(html, /Experimental probability available; independent approval pending/);
   assert.match(html, /BTTS No · 75%\+/);
   assert.match(html, /Draw · 75%\+/);
@@ -97,7 +97,7 @@ test("approval dashboard reads the actual model approval report schema", () => {
 
 test("dashboard exposes an install action and handles browser install events", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /id="install-app"/);
+  assert.match(html, /id="install-app"/);\n  assert.match(html, /\.\/assets\/vitangi-cover\.webp/);\n  assert.match(html, /vbi-cover-art/);\n  assert.match(html, /MAX_FIXTURES_PER_MARKET/);\n  assert.match(html, /Daily Safe Games/);\n  assert.match(html, /3\.00–4\.00/);
   assert.match(html, /beforeinstallprompt/);
   assert.match(html, /appinstalled/);
   assert.match(html, /Add to Home screen/);
