@@ -95,7 +95,7 @@ class RefreshWorkflowSafetyTests(unittest.TestCase):
         triggers = workflow.split("jobs:", 1)[0]
         self.assertNotIn("\\n  push:", triggers)
         self.assertIn("workflow_dispatch:", triggers)
-        self.assertIn('cron: "0 5 * * *"', triggers)
+        self.assertIn('cron: "0 6 * * *"', triggers)
         self.assertIn("code pushes must not consume quota", triggers)
 
     def test_refresh_enforces_the_fixed_six_league_production_scope(self):
