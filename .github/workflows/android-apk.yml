@@ -221,11 +221,3 @@ jobs:
             done
             echo "::error::VITANGI installed but did not remain running in the Android emulator."
             exit 1
-
-      - name: Upload Android APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: vitangi-android-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
