@@ -45,7 +45,7 @@ class ProbabilityEngineTests(unittest.TestCase):
         self.assertEqual(_calibration_for_market(report, "over_1_5", "u21"), (None, "COMPETITION_TYPE_CALIBRATION_MISSING"))
 
     def test_user_agreed_market_thresholds_are_consistent(self):
-        self.assertEqual(THRESHOLDS['btts'], 0.75)
+        self.assertEqual(THRESHOLDS['btts'], 0.70)
         self.assertEqual(THRESHOLDS['btts_no'], 0.75)
         self.assertEqual(THRESHOLDS['home_win'], 0.75)
         self.assertEqual(THRESHOLDS['away_win'], 0.75)
