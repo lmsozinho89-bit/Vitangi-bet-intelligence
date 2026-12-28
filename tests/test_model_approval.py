@@ -619,5 +619,44 @@ class ModelApprovalTests(unittest.TestCase):
         self.assertFalse(report["activationAllowed"])
 
 
+    def test_launch_four_market_summary_is_separate_and_does_not_auto_approve(self):
+        markets = {name: passing_market() for name in REQUIRED_MARKETS}
+        markets["home_team_to_score"] = passing_market()
+        markets["away_team_to_score"] = passing_market()
+        markets["btts"] = {}
+        league_markets = {
+            name: {"chronologicalHoldout": {
+                "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+            }} for name in REQUIRED_MARKETS
+        }
+        league_markets["home_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+        }}
+        league_markets["away_team_to_score"] = {"chronologicalHoldout": {
+            "thresholdSelectionHoldout": passing_market()["thresholdSelectionHoldout"]
+        }}
+        report = build_approval_report({
+            "modelVersion": MODEL_VERSION,
+            "historyFixtures": 1000,
+            "recentChronologicalHoldout": {
+                "cutoff": "2026-12-01", "markets": markets
+            },
+            "leagueBreakdown": {"82::Bundesliga": {
+                "leagueId": 82, "league": "Bundesliga", "markets": league_markets
+            }},
+        })
+        summary = report["launchFourMarketSummary"]
+        self.assertEqual(summary["marketsRequired"], 4)
+        self.assertEqual(summary["marketsEligibleForIndependentHumanReview"], 3)
+        self.assertEqual(summary["marketsNotReady"], 1)
+        self.assertEqual(
+            set(summary["markets"]),
+            {"team_to_score", "btts", "straight_win", "over_1_5"},
+        )
+        self.assertEqual(summary["markets"]["btts"]["status"], "NOT_READY")
+        self.assertEqual(report["modelApproval"], "NOT_APPROVED")
+        self.assertFalse(report["activationAllowed"])
+
+
 if __name__ == "__main__":
     unittest.main()
