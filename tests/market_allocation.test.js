@@ -264,3 +264,12 @@ test("does not allocate when a required market threshold is missing", () => {
   })], config, {});
   assert.equal(rows.length, 0);
 });
+
+
+test("exposes each approved pick's probability margin above its strict market floor", () => {
+  const rows = allocateMarkets([fixture(996, {
+    over_1_5: market(0.86, 0.80),
+  })], config, thresholds);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].margin, 0.06);
+});
