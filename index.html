@@ -100,7 +100,7 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main,body:not(.vbi
 /* Reference-matched VITANGI visual pass: full-bleed cover and five neon market cards. */
 #vbi-cover{padding:0;min-height:100svh;height:100svh;background:#000;overflow:hidden}
 .vbi-cover-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.vbi-cover-art{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;transform:scale(1.035);filter:contrast(1.08) brightness(1.08) saturate(1.12)}
+.vbi-cover-art{display:block;width:100%;height:100%;max-width:100%;max-height:100svh;object-fit:contain;object-position:center;transform:none;filter:contrast(1.12) brightness(1.12) saturate(1.08)}
 .vbi-market-shortcuts{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 18px}
 .vbi-shortcut{position:relative;isolation:isolate;min-height:78px;display:flex;align-items:center;gap:13px;padding:12px 14px;border:1.5px solid #39f36c;border-radius:16px;overflow:hidden;text-decoration:none;color:#f4fff5;background:linear-gradient(100deg,#06130c 0%,#0a2818 55%,#07130d 100%);box-shadow:inset 0 0 18px #1cff6520,0 0 10px #18e85b25}
 .vbi-shortcut:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 90% 50%,#17db6840,transparent 48%),linear-gradient(115deg,transparent 55%,#d8ffef0b)}
@@ -113,7 +113,7 @@ body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main,body:not(.vbi
 .vbi-market-section .pill{background:#0a5d24;color:#baffb5;border-color:#30e84c}
 #daily-safe-games{border:1.5px solid #29ed65!important;border-radius:15px!important;background:linear-gradient(110deg,#111d14,#07100b)!important;box-shadow:inset 0 0 22px #20ed5a12,0 0 14px #19dc5520!important}
 @media(min-width:760px){.vbi-market-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.vbi-shortcut:first-child{grid-column:1/-1}}
-@media(max-width:420px){.vbi-shortcut{min-height:72px;padding:10px 11px}.vbi-shortcut span{font-size:14px}.vbi-shortcut i{font-size:29px}.vbi-cover-art{transform:scale(1.06)}}
+@media(max-width:420px){.vbi-shortcut{min-height:72px;padding:10px 11px}.vbi-shortcut span{font-size:14px}.vbi-shortcut i{font-size:29px}.vbi-cover-art{transform:none;object-fit:contain}}
 
 </style></head>
 <body>
