@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: vitangi-android-${{ github.ref }}
-  cancel-in-progress: true
+  # Let an in-flight APK verification finish instead of cancelling on every push.
+  cancel-in-progress: false
 
 jobs:
   build-debug-apk:
