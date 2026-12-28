@@ -30,6 +30,7 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.match(html, /Select one team — home or away — to score at least one goal/);
   assert.match(html, /different from BTTS/);
   assert.match(html, /Straight Win · 70%\+/);
+  assert.match(html, /One of 4–5 daily picks · 70%\+/);
   assert.match(html, /BTTS · 70%\+/);
   assert.doesNotMatch(html, /Either Team to Score · 80%\+/);
   assert.match(html, /BTTS · 70%\+/);
