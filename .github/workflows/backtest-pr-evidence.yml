@@ -22,7 +22,8 @@ permissions:
 
 concurrency:
   group: vbi-pr-model-evidence-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  # Preserve expensive chronological evidence runs when a newer commit is pushed.
+  cancel-in-progress: false
 
 jobs:
   rebuild-evidence:
