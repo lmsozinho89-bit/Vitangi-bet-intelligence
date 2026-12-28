@@ -23,15 +23,15 @@ THRESHOLDS = {
     "under_3_5": 0.75,
     "under_4_5": 0.80,
     "either_team_to_score": 0.80,
-    "home_team_to_score": 0.80,
-    "away_team_to_score": 0.80,
-    "btts": 0.75,
+    "home_team_to_score": 0.75,
+    "away_team_to_score": 0.75,
+    "btts": 0.70,
     "btts_no": 0.75,
     "home_win": 0.75,
     "away_win": 0.75,
     "draw": 0.75,
     "double_chance": 0.80,
-    "straight_win": 0.75,
+    "straight_win": 0.70,
 }
 MIN_MATCHES = 5
 FORM_WINDOW = 8
@@ -347,11 +347,21 @@ def dixon_coles_joint_probabilities(home_probabilities, away_probabilities, rho)
     return [[value / total for value in row] for row in joint]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles=False):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles=False, elo_blend_weight=None):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
         use_outcome_market_priors = use_market_priors
+    if elo_blend_weight is None:
+        elo_blend_weight = ELO_BLEND_WEIGHT
+    if (
+        not isinstance(elo_blend_weight, (int, float))
+        or isinstance(elo_blend_weight, bool)
+        or not math.isfinite(elo_blend_weight)
+        or not 0.0 <= elo_blend_weight <= 1.0
+    ):
+        raise ValueError("elo_blend_weight must be a finite number between 0 and 1.")
+    elo_blend_weight = float(elo_blend_weight)
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -590,8 +600,8 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     elo_home_win = max(0.0, min(1.0, elo["expectedHomeScore"] - 0.5 * draw_probability))
     elo_away_win = max(0.0, min(1.0, (1 - elo["expectedHomeScore"]) - 0.5 * draw_probability))
     if use_elo:
-        home_win = (1 - ELO_BLEND_WEIGHT) * home_win + ELO_BLEND_WEIGHT * elo_home_win
-        away_win = (1 - ELO_BLEND_WEIGHT) * away_win + ELO_BLEND_WEIGHT * elo_away_win
+        home_win = (1 - elo_blend_weight) * home_win + elo_blend_weight * elo_home_win
+        away_win = (1 - elo_blend_weight) * away_win + elo_blend_weight * elo_away_win
 
     # Clipping an extreme Elo component can otherwise leave the 1X2 vector
     # with total mass below one. Renormalize after blending so all three
