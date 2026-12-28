@@ -75,7 +75,7 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("Built APK signer does not match the keystore identity selected for this build.", android)
         self.assertIn("Diagnostic APK signature only; neither persistent signing identity has been verified.", android)
         self.assertIn("reactivecircus/android-emulator-runner@v2", android)
-        self.assertIn("adb install -r", android)
+        self.assertIn("adb install --no-streaming -r", android)
         self.assertIn("adb shell monkey -p com.vitangi.betintelligence 1", android)
         self.assertIn("adb shell pidof com.vitangi.betintelligence", android)
         self.assertIn("python scripts/backtest.py", evidence)
