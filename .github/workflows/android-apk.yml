@@ -215,4 +215,4 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
-            bash -euo pipefail -c 'APK="android/app/build/outputs/apk/debug/app-debug.apk"; test -s "$APK"; adb install --no-streaming -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; for attempt in {1..10}; do if adb shell pidof com.vitangi.betintelligence >/dev/null; then echo "VITANGI launched successfully in the Android emulator."; exit 0; fi; sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
+            bash -euo pipefail -c 'APK="android/app/build/outputs/apk/debug/app-debug.apk"; test -s "$APK"; adb install -r --no-streaming "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; for attempt in {1..10}; do if adb shell pidof com.vitangi.betintelligence >/dev/null; then echo "VITANGI launched successfully in the Android emulator."; exit 0; fi; sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
