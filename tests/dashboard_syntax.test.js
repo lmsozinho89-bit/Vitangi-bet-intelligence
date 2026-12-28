@@ -97,7 +97,10 @@ test("approval gate is visible and fails closed when its report is unavailable",
   assert.match(html, /testedCount\.textContent=Number\.isFinite\(historicalFixtures\)/);
   assert.match(html, /id="approval-status"/);
   assert.match(html, /id="approval-summary"/);
-  assert.match(html, /fetch\('\.\/data\/model_approval\.json'/);
+  assert.match(html, /get\('data\/model_approval\.json'\)/);
+  assert.match(html, /get\('data\/backtest\.json'\)/);
+  assert.match(html, /get\('data\/release_manifest\.json'\)/);
+  assert.match(html, /verifyReleaseAt\(VBI_REMOTE_DATA_BASE\)/);
   assert.match(html, /activationAllowed===true/);
   assert.match(html, /All markets remain NO BET until verified/);
   assert.match(html, /not activated and is not a betting recommendation/);
