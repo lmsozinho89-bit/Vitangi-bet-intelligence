@@ -1080,6 +1080,9 @@ def evaluate(history):
         "poisson_market_priors_and_elo": defaultdict(list),
         "poisson_plus_team_btts_form": defaultdict(list),
         "poisson_dixon_coles_correlation": defaultdict(list),
+        # Predeclared Elo-strength challengers; production remains at 0.35.
+        "poisson_elo_blend_50": defaultdict(list),
+        "poisson_elo_blend_65": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
