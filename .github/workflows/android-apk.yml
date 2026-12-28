@@ -229,8 +229,20 @@ jobs:
           disable-animations: true
           script: |
             set -euo pipefail
-            APK="android/app/build/outputs/apk/debug/app-debug.apk"
-            test -s "$APK"
+            APK=""
+            for candidate in "android/app/build/outputs/apk/debug/app-debug.apk" "app/build/outputs/apk/debug/app-debug.apk"; do
+              if [[ -s "$candidate" ]]; then
+                APK="$candidate"
+                break
+              fi
+            done
+            if [[ -z "$APK" ]]; then
+              echo "::error::Built APK was not found from the emulator runner working directory."
+              pwd
+              find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print
+              exit 1
+            fi
+            echo "Installing verified APK from: $APK"
             adb install -r "$APK"
             adb shell pm path com.vitangi.betintelligence
             adb shell monkey -p com.vitangi.betintelligence 1
