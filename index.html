@@ -260,11 +260,14 @@ Promise.all([
 ]).then(([feed,activation,refresh])=>{
  const host=document.querySelector('#today-prediction-status .empty');
  if(!host)return;
- const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const todayParts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+ const today=todayParts.year+'-'+todayParts.month+'-'+todayParts.day;
  const todays=(Array.isArray(feed.fixtures)?feed.fixtures:[]).filter(f=>{
   if(!['NS','TBD'].includes(f.status))return false;
   const ts=Number(f.timestamp);
-  return Number.isFinite(ts)&&new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts*1000))===today;
+  if(!Number.isFinite(ts))return false;
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts*1000)).map(p=>[p.type,p.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day===today;
  });
  const approved=Array.isArray(activation.approvedMarkets)?activation.approvedMarkets:[];
  const last=Date.parse(refresh.lastSuccessfulRefresh||'');
