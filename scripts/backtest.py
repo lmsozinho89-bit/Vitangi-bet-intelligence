@@ -1080,6 +1080,9 @@ def evaluate(history):
         "poisson_market_priors_and_elo": defaultdict(list),
         "poisson_plus_team_btts_form": defaultdict(list),
         "poisson_dixon_coles_correlation": defaultdict(list),
+        # Predeclared Elo-strength challengers; production remains at 0.35.
+        "poisson_elo_blend_50": defaultdict(list),
+        "poisson_elo_blend_65": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
@@ -1136,6 +1139,8 @@ def evaluate(history):
             "poisson_market_priors_and_elo": estimate_fixture(actual, prior, use_market_priors=True, use_outcome_market_priors=True, use_elo=True),
             "poisson_plus_team_btts_form": estimate_fixture(actual, prior, use_market_priors=True, use_elo=False, use_btts_team_form=True),
             "poisson_dixon_coles_correlation": estimate_fixture(actual, prior, use_dixon_coles=True),
+            "poisson_elo_blend_50": estimate_fixture(actual, prior, elo_blend_weight=0.50),
+            "poisson_elo_blend_65": estimate_fixture(actual, prior, elo_blend_weight=0.65),
         }
         # The production candidate owns the primary backtest denominator.
         # A failed baseline or experimental ablation must not erase a valid
