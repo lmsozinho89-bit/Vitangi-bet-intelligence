@@ -460,6 +460,13 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
  });
 });
 
+// Keep the four production market panels in the required user-facing order.
+const marketPanelOrder=['market-over15','market-btts','market-team-score','market-win']
+ .map(id=>document.getElementById(id)?.closest('.section'));
+const shortlistPanel=document.getElementById('daily-shortlist')?.closest('.section');
+if(shortlistPanel?.parentNode&&marketPanelOrder.every(Boolean)){
+ marketPanelOrder.forEach(panel=>shortlistPanel.parentNode.insertBefore(panel,shortlistPanel));
+}
 document.getElementById('vbi-enter').addEventListener('click',()=>{document.body.classList.add('vbi-inside');window.scrollTo(0,0);});
 let vbiInstallPrompt=null;
 const installButton=document.getElementById('install-app');
