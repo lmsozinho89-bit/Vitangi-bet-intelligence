@@ -190,6 +190,7 @@ footer{color:#b9a8ca}
 </section>
 
 <div class="notice"><strong>Data &amp; decision status:</strong> Sportmonks is the configured football data provider. Predictions remain experimental until independent validation passes. Bookmaker odds are not currently supplied, so no accumulator can be approved.</div>
+<section class="section" id="today-prediction-status" aria-live="polite"><div class="sectionhead"><h2>Today’s predictions</h2><span class="pill">Live feed check</span></div><div class="empty"><strong>Checking today’s Sportmonks fixtures and market approvals…</strong></div></section>
 <section class="stats" aria-label="VBI strategy overview">
 <div class="stat"><small>Daily selection target</small><strong>4–5 Picks</strong><em>Across all markets · never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75–80%+</strong><em>Strict market-specific minimums</em></div>
@@ -252,6 +253,33 @@ document.getElementById('search').addEventListener('input',renderFixtures);
 document.getElementById('competition').addEventListener('change',renderFixtures);
 fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];return fetch('./data/refresh_status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Provider refresh status unavailable');return r.json();}).then(refresh=>{const lastSuccess=Date.parse(refresh.lastSuccessfulRefresh||'');if(refresh.status!=='HEALTHY'||!Number.isFinite(lastSuccess)||Date.now()-lastSuccess>36*60*60*1000){statusHost.textContent='Provider refresh '+String(refresh.status||'UNKNOWN');fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Sportmonks data refresh is not healthy</strong>The last successful snapshot is preserved, but VITANGI is suppressing live fixtures and predictions until a successful provider refresh is verified.';return;}const blocked=(data.errors||[]).some(e=>/\b(access|suspend|ratelimit|rate limit)\b/i.test(String(e.error||'')));if(blocked){statusHost.textContent='Provider access blocked';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Football data access is suspended</strong>VBI is keeping the existing data safe. No new fixtures or predictions will be shown until the data provider restores access.';return;}statusHost.textContent=data.updatedAt?'Sportmonks updated '+new Date(data.updatedAt).toLocaleString():'Waiting for verified feed';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();});}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Verified fixture feed temporarily unavailable</strong>The last successful data snapshot is preserved. Check the GitHub refresh workflow for the latest provider response.';});
 
+Promise.all([
+ fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}),
+ fetch('./data/market_activation.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Market activation state unavailable');return r.json();}),
+ fetch('./data/refresh_status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Refresh status unavailable');return r.json();})
+]).then(([feed,activation,refresh])=>{
+ const host=document.querySelector('#today-prediction-status .empty');
+ if(!host)return;
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const todays=(Array.isArray(feed.fixtures)?feed.fixtures:[]).filter(f=>{
+  if(!['NS','TBD'].includes(f.status))return false;
+  const ts=Number(f.timestamp);
+  return Number.isFinite(ts)&&new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts*1000))===today;
+ });
+ const approved=Array.isArray(activation.approvedMarkets)?activation.approvedMarkets:[];
+ const last=Date.parse(refresh.lastSuccessfulRefresh||'');
+ const fresh=refresh.status==='HEALTHY'&&Number.isFinite(last)&&Date.now()-last<=24*60*60*1000;
+ const lines=[];
+ lines.push('<strong>'+todays.length+' scheduled fixtures found for '+today+' (South Africa time).</strong>');
+ if(!fresh)lines.push('The Sportmonks snapshot is stale or its latest refresh is not healthy. New predictions are withheld until a fresh successful refresh.');
+ else if(!todays.length)lines.push('The latest verified snapshot contains no fixtures for today. The dashboard will not reuse yesterday’s matches.');
+ if(!approved.length)lines.push('NO BET: all production markets are currently locked because no market has an active approval record.');
+ else lines.push(approved.length+' market approval record(s) are active; only fixtures that pass the live model gates can be shown.');
+ host.innerHTML=lines.join('<br>');
+}).catch(()=>{
+ const host=document.querySelector('#today-prediction-status .empty');
+ if(host)host.innerHTML='<strong>Today’s prediction status could not be verified.</strong>VITANGI is withholding selections rather than displaying stale fixtures or unapproved probabilities.';
+});
 let auditCoverageHtml='',auditBacktestHtml='';function renderAudit(){document.getElementById('audit-summary').innerHTML=auditCoverageHtml+auditBacktestHtml;}
 Promise.all([
  fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture report unavailable');return r.json();}),
