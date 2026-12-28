@@ -162,6 +162,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Install Pillow for native launcher icon generation
+        run: python -m pip install --disable-pip-version-check Pillow
+
       - name: Install approved VITANGI native launcher icon
         run: python scripts/install_android_launcher_icons.py
 
