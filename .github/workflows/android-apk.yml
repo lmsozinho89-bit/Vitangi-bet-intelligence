@@ -271,35 +271,6 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          # This action executes script input line-by-line; keep the complete shell program on one line.
           script: |
-            # android-emulator-runner executes this script with /usr/bin/sh.
-            # Keep it POSIX sh: no Bash options, [[ ]], or brace expansion.
-            set -eu
-            APK=""
-            for candidate in "android/app/build/outputs/apk/debug/app-debug.apk" "app/build/outputs/apk/debug/app-debug.apk"; do
-              if [ -s "$candidate" ]; then
-                APK="$candidate"
-                break
-              fi
-            done
-            if [ -z "$APK" ]; then
-              echo "::error::Built APK was not found from the emulator runner working directory."
-              pwd
-              find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print
-              exit 1
-            fi
-            echo "Installing verified APK from: $APK"
-            adb install -r "$APK"
-            adb shell pm path com.vitangi.betintelligence
-            adb shell monkey -p com.vitangi.betintelligence 1
-            attempt=1
-            while [ "$attempt" -le 10 ]; do
-              if adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then
-                echo "VITANGI launched successfully in the Android emulator."
-                exit 0
-              fi
-              attempt=$((attempt + 1))
-              sleep 1
-            done
-            echo "::error::VITANGI installed but did not remain running in the Android emulator."
-            exit 1
+            sh -c 'set -eu; APK=android/app/build/outputs/apk/debug/app-debug.apk; if [ ! -s "$APK" ]; then APK=app/build/outputs/apk/debug/app-debug.apk; fi; if [ ! -s "$APK" ]; then echo "::error::Built APK was not found"; pwd; find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print; exit 1; fi; echo "Installing verified APK from: $APK"; adb install -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; attempt=1; while [ "$attempt" -le 10 ]; do if adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then echo "VITANGI launched successfully in the Android emulator."; exit 0; fi; attempt=$((attempt + 1)); sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
