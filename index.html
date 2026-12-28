@@ -423,11 +423,13 @@ releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}
   if(seenFixtures.has(key))return false;
   seenFixtures.add(key);return true;
  });
+ // Market priority follows the production dashboard order. Allocation still
+ // assigns each fixture to only its strongest qualifying market.
  const config=[
   {id:'market-over15',key:'over_1_5',title:'Over 1.5 Goals',label:p=>'Over 1.5 Goals'},
+  {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'},
   {id:'market-team-score',key:'team_score',title:'Team to Score at Least One Goal',label:p=>p.team+' to score at least one goal'},
-  {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'},
-  {id:'market-btts',key:'btts',title:'BTTS',label:p=>'Both Teams to Score'}
+  {id:'market-win',key:'straight_win',title:'Straight Win',label:p=>(p.selection==='AWAY'?p.away:p.home)+' to win'}
  ];
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
