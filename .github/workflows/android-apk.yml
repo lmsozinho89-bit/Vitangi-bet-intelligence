@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           if [[ -z "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
             echo "mode=diagnostic" >> "$GITHUB_OUTPUT"
-            echo "::warning::Original VITANGI signing key is unavailable. Continuing with a clearly labelled diagnostic APK; this artifact is not an update-compatible release."
+            echo "::warning::Original VITANGI signing key is unavailable. Diagnostic APK is not signed with the persistent VITANGI signing certificate and is not an update-compatible release."
             exit 0
           fi
           mkdir -p "$HOME/.android"
