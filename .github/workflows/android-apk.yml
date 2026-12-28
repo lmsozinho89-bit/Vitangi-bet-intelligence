@@ -183,8 +183,8 @@ jobs:
               manifest = __import__("json").loads(archive.read("assets/public/data/release_manifest.json"))
               if 'id="vbi-cover"' not in dashboard or "vbi-enter" not in dashboard:
                   raise SystemExit("APK dashboard is missing the separate VITANGI cover screen.")
-              if "slice(0,5)" not in dashboard:
-                  raise SystemExit("APK dashboard is missing the five-fixture daily shortlist cap.")
+              if "MAX_DAILY_FIXTURES" not in dashboard or "slice(0,window.VitangiMarketAllocation.MAX_DAILY_FIXTURES)" not in dashboard:
+                  raise SystemExit("APK dashboard is missing the shared five-fixture daily shortlist cap.")
               expected = __import__("os").environ.get("VITANGI_SOURCE_COMMIT", "")
               if expected and manifest.get("sourceCommit") != expected:
                   raise SystemExit("APK release manifest source commit does not match the PR head.")
