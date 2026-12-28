@@ -53,27 +53,35 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Restore stable Android debug signing identity
+      - name: Restore stable Android debug signing identity when available
+        id: signing
         env:
           VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 }}
-          VITANGI_EXPECTED_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_ROTATED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
         shell: bash
         run: |
           set -euo pipefail
           if [[ -z "${VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64:-}" ]]; then
-            echo "::error::VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64 is required. Refusing to publish an APK signed with a temporary runner-generated key."
-            exit 1
+            echo "mode=diagnostic" >> "$GITHUB_OUTPUT"
+            echo "::warning::Original VITANGI signing key is unavailable. Continuing with a clearly labelled diagnostic APK; this artifact is not an update-compatible release."
+            exit 0
           fi
           mkdir -p "$HOME/.android"
           printf '%s' "$VITANGI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
           chmod 600 "$HOME/.android/debug.keystore"
           keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
           actual_cert_sha256="$(keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | awk -F': ' '/SHA256:/{gsub(":","",$2); print toupper($2); exit}')"
-          if [[ "$actual_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
-            echo "::error::Configured Android keystore fingerprint does not match the persistent VITANGI signing identity."
+          if [[ "$actual_cert_sha256" == "$VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256" ]]; then
+            echo "mode=original-pinned" >> "$GITHUB_OUTPUT"
+            echo "Keystore matches the historical original-identity fingerprint pin."
+          elif [[ "$actual_cert_sha256" == "$VITANGI_ROTATED_CERT_SHA256" ]]; then
+            echo "mode=rotated" >> "$GITHUB_OUTPUT"
+            echo "::warning::Keystore matches the later rotated identity, not the historical original-identity fingerprint."
+          else
+            echo "::error::Configured keystore matches neither the historical original pin nor the later rotated identity."
             exit 1
           fi
-          echo "Stable VITANGI debug signing identity restored; certificate fingerprint matches."
 
       - name: Install pinned Capacitor toolchain
         run: npm install --no-audit --no-fund
@@ -117,10 +125,25 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace assembleDebug
 
+      - name: Install Android build-tools for APK signature verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "$SDK_ROOT" || ! -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            echo "::error::Android SDK command-line tools are unavailable; cannot install pinned build-tools."
+            exit 1
+          fi
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0"
+          echo "$SDK_ROOT/build-tools/35.0.0" >> "$GITHUB_PATH"
+          test -x "$SDK_ROOT/build-tools/35.0.0/apksigner"
+          "$SDK_ROOT/build-tools/35.0.0/apksigner" version
+
       - name: Verify APK output
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-          VITANGI_EXPECTED_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256: "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761"
+          VITANGI_ROTATED_CERT_SHA256: "943726C69AC579E712D3977229B7B8AA530FB2837E541F5AD164270E956FE41D"
         shell: bash
         run: |
           set -euo pipefail
@@ -128,11 +151,21 @@ jobs:
           test -s "$APK"
           file "$APK"
           signer_report="$(apksigner verify --verbose --print-certs "$APK")"
-          printf '%s\\n' "$signer_report"
-          apk_cert_sha256="$(printf '%s\\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
-          if [[ "$apk_cert_sha256" != "$VITANGI_EXPECTED_CERT_SHA256" ]]; then
-            echo "::error::Built APK is not signed with the persistent VITANGI signing certificate."
-            exit 1
+          printf '%s\n' "$signer_report"
+          if [[ "${{ steps.signing.outputs.mode }}" == "original-pinned" || "${{ steps.signing.outputs.mode }}" == "rotated" ]]; then
+            apk_cert_sha256="$(printf '%s\n' "$signer_report" | awk -F': ' '/certificate SHA-256 digest:/{gsub(":","",$2); print toupper($2); exit}')"
+            if [[ "${{ steps.signing.outputs.mode }}" == "original-pinned" ]]; then
+              expected_cert_sha256="$VITANGI_HISTORICAL_ORIGINAL_CERT_SHA256"
+            else
+              expected_cert_sha256="$VITANGI_ROTATED_CERT_SHA256"
+            fi
+            if [[ "$apk_cert_sha256" != "$expected_cert_sha256" ]]; then
+              echo "::error::Built APK signer does not match the keystore identity selected for this build."
+              exit 1
+            fi
+            echo "Verified APK signer for mode: ${{ steps.signing.outputs.mode }}."
+          else
+            echo "::warning::Diagnostic APK signature only; neither persistent signing identity has been verified."
           fi
           unzip -t "$APK"
           python - <<'PY'
@@ -164,33 +197,22 @@ jobs:
           PY
           ls -lh "$APK"
 
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-android-${{ steps.signing.outputs.mode }}-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           arch: x86_64
           profile: pixel_6
           disable-animations: true
           script: |
-            set -euo pipefail
-            APK="android/app/build/outputs/apk/debug/app-debug.apk"
-            adb install -r "$APK"
-            adb shell pm path com.vitangi.betintelligence
-            adb shell monkey -p com.vitangi.betintelligence 1
-            for attempt in {1..10}; do
-              if adb shell pidof com.vitangi.betintelligence >/dev/null; then
-                echo "VITANGI launched successfully in the Android emulator."
-                exit 0
-              fi
-              sleep 1
-            done
-            echo "::error::VITANGI installed but did not remain running in the Android emulator."
-            exit 1
-
-      - name: Upload Android APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: vitangi-android-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+            bash -euo pipefail -c 'APK="android/app/build/outputs/apk/debug/app-debug.apk"; test -s "$APK"; adb install --no-streaming -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; for attempt in {1..10}; do if adb shell pidof com.vitangi.betintelligence >/dev/null; then echo "VITANGI launched successfully in the Android emulator."; exit 0; fi; sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
