@@ -186,6 +186,20 @@ const statusHost=document.getElementById('feed-status');
 const predictionHost=document.getElementById('predictions');
 const modelStatus=document.getElementById('model-status');
 let fixtureData=[];
+const VBI_REMOTE_DATA_BASE='https://lmsozinho89-bit.github.io/Vitangi-bet-intelligence/';
+let vbiDataBase='./';
+let resolveVbiDataBase;
+const vbiDataBaseReady=new Promise(resolve=>{resolveVbiDataBase=resolve;});
+async function fetchVbiData(path){
+ await vbiDataBaseReady;
+ const relative=String(path).replace(/^\.?\//,'');
+ try{
+  const response=await fetch(vbiDataBase+relative,{cache:'no-store'});
+  if(response.ok)return response;
+ }catch(error){}
+ if(vbiDataBase!=='./')return fetch('./'+relative,{cache:'no-store'});
+ return fetch('./'+relative,{cache:'no-store'});
+}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderFixtures(){
  const term=document.getElementById('search').value.trim().toLowerCase();
@@ -198,13 +212,13 @@ function renderFixtures(){
 }
 document.getElementById('search').addEventListener('input',renderFixtures);
 document.getElementById('competition').addEventListener('change',renderFixtures);
-fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];return fetch('./data/refresh_status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Provider refresh status unavailable');return r.json();}).then(refresh=>{const lastSuccess=Date.parse(refresh.lastSuccessfulRefresh||'');if(refresh.status!=='HEALTHY'||!Number.isFinite(lastSuccess)||Date.now()-lastSuccess>36*60*60*1000){statusHost.textContent='Provider refresh '+String(refresh.status||'UNKNOWN');fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Sportmonks data refresh is not healthy</strong>The last successful snapshot is preserved, but VITANGI is suppressing live fixtures and predictions until a successful provider refresh is verified.';return;}const blocked=(data.errors||[]).some(e=>/\b(access|suspend|ratelimit|rate limit)\b/i.test(String(e.error||'')));if(blocked){statusHost.textContent='Provider access blocked';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Football data access is suspended</strong>VBI is keeping the existing data safe. No new fixtures or predictions will be shown until the data provider restores access.';return;}statusHost.textContent=data.updatedAt?'Sportmonks updated '+new Date(data.updatedAt).toLocaleString():'Waiting for verified feed';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();});}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Verified fixture feed temporarily unavailable</strong>The last successful data snapshot is preserved. Check the GitHub refresh workflow for the latest provider response.';});
+fetchVbiData('data/fixtures.json').then(r=>{if(!r.ok)throw new Error('Fixture feed unavailable');return r.json();}).then(data=>{fixtureData=Array.isArray(data.fixtures)?data.fixtures:[];return fetchVbiData('data/refresh_status.json').then(r=>{if(!r.ok)throw new Error('Provider refresh status unavailable');return r.json();}).then(refresh=>{const lastSuccess=Date.parse(refresh.lastSuccessfulRefresh||'');if(refresh.status!=='HEALTHY'||!Number.isFinite(lastSuccess)||Date.now()-lastSuccess>36*60*60*1000){statusHost.textContent='Provider refresh '+String(refresh.status||'UNKNOWN');fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Sportmonks data refresh is not healthy</strong>The last successful snapshot is preserved, but VITANGI is suppressing live fixtures and predictions until a successful provider refresh is verified.';return;}const blocked=(data.errors||[]).some(e=>/\b(access|suspend|ratelimit|rate limit)\b/i.test(String(e.error||'')));if(blocked){statusHost.textContent='Provider access blocked';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Football data access is suspended</strong>VBI is keeping the existing data safe. No new fixtures or predictions will be shown until the data provider restores access.';return;}statusHost.textContent=data.updatedAt?'Sportmonks updated '+new Date(data.updatedAt).toLocaleString():'Waiting for verified feed';if(data.errors?.length)statusHost.textContent+=' · partial feed';renderFixtures();});}).catch(()=>{statusHost.textContent='Feed setup pending';fixtureHost.className='empty';fixtureHost.innerHTML='<strong>Verified fixture feed temporarily unavailable</strong>The last successful data snapshot is preserved. Check the GitHub refresh workflow for the latest provider response.';});
 
 let auditCoverageHtml='',auditBacktestHtml='';function renderAudit(){document.getElementById('audit-summary').innerHTML=auditCoverageHtml+auditBacktestHtml;}
 Promise.all([
- fetch('./data/fixtures.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixture report unavailable');return r.json();}),
- fetch('./data/league_coverage.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('League audit unavailable');return r.json();}).catch(()=>null),
- fetch('./data/league_expansion_targets.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+ fetchVbiData('data/fixtures.json').then(r=>{if(!r.ok)throw new Error('Fixture report unavailable');return r.json();}),
+ fetchVbiData('data/league_coverage.json').then(r=>{if(!r.ok)throw new Error('League audit unavailable');return r.json();}).catch(()=>null),
+ fetchVbiData('data/league_expansion_targets.json').then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([data,coverage,targets])=>{
  const leagues=Number(data.historyLeagueCount)||0;
  const summary=document.getElementById('audit-summary');
@@ -236,40 +250,60 @@ Promise.all([
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 
-const releaseIntegrityPromise=Promise.all([
- fetch('./data/model_approval.json',{cache:'no-store'}).then(async r=>{
-  if(!r.ok)throw new Error('Approval report unavailable');
-  const bytes=await r.arrayBuffer();
-  if(!window.crypto?.subtle)throw new Error('Secure model integrity verification is unavailable');
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
-   .map(value=>value.toString(16).padStart(2,'0')).join('');
-  return {report:JSON.parse(new TextDecoder().decode(bytes)),digest};
- }),
- fetch('./data/backtest.json',{cache:'no-store'}).then(async r=>{
-  if(!r.ok)throw new Error('Backtest artifact unavailable');
-  const bytes=await r.arrayBuffer();
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
-   .map(value=>value.toString(16).padStart(2,'0')).join('');
-  return {backtest:JSON.parse(new TextDecoder().decode(bytes)),digest};
- }),
- fetch('./data/release_manifest.json',{cache:'no-store'}).then(r=>{
-  if(!r.ok)throw new Error('Release manifest unavailable');
-  return r.json();
- })
-]).then(([approval,backtestResult,manifest])=>{
- const report=approval.report;
+async function verifyReleaseAt(base){
+ const get=async path=>{
+  const response=await fetch(base+path,{cache:'no-store'});
+  if(!response.ok)throw new Error('Release artifact unavailable: '+path);
+  return response;
+ };
+ const [approvalResponse,backtestResponse,manifestResponse]=await Promise.all([
+  get('data/model_approval.json'),
+  get('data/backtest.json'),
+  get('data/release_manifest.json')
+ ]);
+ const [approvalBytes,backtestBytes]=await Promise.all([
+  approvalResponse.arrayBuffer(),
+  backtestResponse.arrayBuffer()
+ ]);
+ if(!window.crypto?.subtle)throw new Error('Secure model integrity verification is unavailable');
+ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+  .map(value=>value.toString(16).padStart(2,'0')).join('');
+ const [approvalDigest,backtestDigest,manifest]=await Promise.all([
+  digest(approvalBytes),digest(backtestBytes),manifestResponse.json()
+ ]);
+ const report=JSON.parse(new TextDecoder().decode(approvalBytes));
+ const backtest=JSON.parse(new TextDecoder().decode(backtestBytes));
  if(manifest.schemaVersion!==1 ||
     manifest.modelVersion!==report.modelVersion ||
     manifest.modelVersion!==report.reportProvenance?.modelVersion ||
-    manifest.approvalSha256!==approval.digest ||
+    manifest.approvalSha256!==approvalDigest ||
     manifest.backtestSha256!==report.reportProvenance?.sourceSha256 ||
-    manifest.backtestFileSha256!==backtestResult.digest ||
-    backtestResult.backtest.modelVersion!==report.modelVersion ||
+    manifest.backtestFileSha256!==backtestDigest ||
+    backtest.modelVersion!==report.modelVersion ||
     report.modelVersionMatchesCurrent!==true){
   throw new Error('Dashboard and approval artifact model-version integrity mismatch');
  }
- return {report,manifest};
-});
+ return {report,manifest,base};
+}
+const releaseIntegrityPromise=(async()=>{
+ try{
+  const verified=await verifyReleaseAt(VBI_REMOTE_DATA_BASE);
+  vbiDataBase=verified.base;
+  resolveVbiDataBase();
+  return verified;
+ }catch(remoteError){
+  try{
+   const verified=await verifyReleaseAt('./');
+   vbiDataBase=verified.base;
+   resolveVbiDataBase();
+   return verified;
+  }catch(localError){
+   vbiDataBase='./';
+   resolveVbiDataBase();
+   throw localError;
+  }
+ }
+})();
 releaseIntegrityPromise.then(({report,manifest})=>{
  const host=document.getElementById('approval-summary');
  const marketNames={over_1_5:'Over 1.5',over_2_5:'Over 2.5',under_2_5:'Under 2.5',under_3_5:'Under 3.5',btts:'BTTS Yes',btts_no:'BTTS No',home_team_to_score:'Home Team to Score',away_team_to_score:'Away Team to Score',home_win:'Home Win',away_win:'Away Win',draw:'Draw',double_chance:'Double Chance',under_4_5:'Under 4.5',team_to_score:'Team to Score',straight_win:'Straight Win'};
@@ -293,7 +327,7 @@ releaseIntegrityPromise.then(({report,manifest})=>{
   if(host){host.className='empty';host.innerHTML='<strong>NO BET — model integrity not verified</strong>The dashboard and approval artifact do not match.';}
  });
 });
-fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
+fetchVbiData('data/backtest.json').then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
  const host=document.getElementById('audit-summary');
  const testedCount=document.getElementById('matches-tested');
  const testedDetail=document.getElementById('matches-tested-detail');
@@ -307,18 +341,18 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
  auditBacktestHtml=report;renderAudit();
  document.getElementById('audit-status').textContent='Audit report loaded · NOT APPROVED';
 }).catch(()=>{document.getElementById('audit-status').textContent='Backtest pending';});
-releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}))
+releaseIntegrityPromise.then(()=>fetchVbiData('data/fixtures.json'))
 .then(r=>{if(!r.ok)throw new Error('Cannot verify live fixture feed');return r.json();})
 .then(feed=>{
  const snapshotTime=Date.parse(feed.updatedAt||'');if(!Number.isFinite(snapshotTime)||Date.now()-snapshotTime>36*60*60*1000)throw new Error('Fixture snapshot is missing or older than 36 hours; suppressing stale predictions');
  const blocked=(feed.errors||[]).some(e=>/access|suspend|ratelimit|rate limit/i.test(String(e.error||'')));
  if(blocked)throw new Error('Sportmonks access is blocked; suppressing stale predictions');
- return fetch('./data/refresh_status.json',{cache:'no-store'})
+ return fetchVbiData('data/refresh_status.json')
   .then(r=>{if(!r.ok)throw new Error('Provider refresh status unavailable');return r.json();})
   .then(refresh=>{
    const lastSuccess=Date.parse(refresh.lastSuccessfulRefresh||'');
    if(refresh.status!=='HEALTHY'||!Number.isFinite(lastSuccess)||Date.now()-lastSuccess>36*60*60*1000)throw new Error('Sportmonks refresh is '+String(refresh.status||'UNKNOWN')+'; suppressing stale predictions');
-   return fetch('./data/predictions.json',{cache:'no-store'});
+   return fetchVbiData('data/predictions.json');
   });
 })
 .then(r=>{if(!r.ok)throw new Error('No model data');return r.json();})
