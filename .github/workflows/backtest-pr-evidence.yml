@@ -65,8 +65,8 @@ jobs:
           from scripts.probability_engine import THRESHOLDS
           expected = {
               "over_1_5": 0.80,
-              "home_team_to_score": 0.70,
-              "away_team_to_score": 0.70,
+              "home_team_to_score": 0.75,
+              "away_team_to_score": 0.75,
               "btts": 0.70,
               "straight_win": 0.70,
           }
