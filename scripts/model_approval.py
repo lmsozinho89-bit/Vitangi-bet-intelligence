@@ -36,6 +36,14 @@ REQUIRED_MARKETS = (
 # The twelve core product markets requested for the VBI launch. Other
 # assessments remain useful diagnostics, but must not inflate the product
 # readiness headline (for example, either_team_to_score is a diagnostic).
+LAUNCH_FOUR_MARKETS = (
+    "team_to_score",
+    "btts",
+    "straight_win",
+    "over_1_5",
+)
+
+# Retain the broader diagnostic and historical review set independently.
 CORE_TWELVE_MARKETS = (
     "over_1_5",
     "over_2_5",
@@ -435,6 +443,31 @@ def build_approval_report(backtest):
                 }
                 for market in CORE_TWELVE_MARKETS
             },
+        },
+        "launchFourMarketSummary": {
+            "marketsRequired": len(LAUNCH_FOUR_MARKETS),
+            "marketsEligibleForIndependentHumanReview": sum(
+                assessments[market]["status"] == "ELIGIBLE_FOR_INDEPENDENT_HUMAN_REVIEW"
+                for market in LAUNCH_FOUR_MARKETS
+            ),
+            "marketsNotReady": sum(
+                assessments[market]["status"] == "NOT_READY"
+                for market in LAUNCH_FOUR_MARKETS
+            ),
+            "markets": {
+                market: {
+                    "status": assessments[market]["status"],
+                    "failedChecks": assessments[market]["failedChecks"],
+                    "trainingSelections": assessments[market].get("trainingSelections"),
+                    "holdoutSelections": assessments[market].get("holdoutSelections"),
+                    "requiredProbability": assessments[market].get("requiredProbability"),
+                    "holdoutHitRateLowerBound95": assessments[market].get("holdoutHitRateLowerBound95"),
+                    "eligibleSides": assessments[market].get("eligibleSides"),
+                    "ineligibleSides": assessments[market].get("ineligibleSides"),
+                }
+                for market in LAUNCH_FOUR_MARKETS
+            },
+            "note": "Product launch markets are reported separately; this summary does not bypass global, league, calibration, sample-size, or human sign-off requirements.",
         },
         "missingMarkets": missing,
         "leagueAssessments": league_assessments,
