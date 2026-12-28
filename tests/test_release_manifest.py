@@ -71,6 +71,7 @@ class ReleaseManifestTests(unittest.TestCase):
         self.assertIn("python scripts/probability_engine.py", pages)
         self.assertIn("cp -R assets _site/assets", pages)
         self.assertIn("python scripts/generate_release_manifest.py", android)
+        self.assertIn("python -m pip install --disable-pip-version-check Pillow", android)
         self.assertIn(
             "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761",
             android,
