@@ -196,11 +196,11 @@ jobs:
                       raise SystemExit(f"APK dashboard is missing required prediction section: {required_id}")
               allocation = archive.read("assets/public/scripts/market_allocation.js").decode("utf-8")
               if (
-                  "window.VitangiMarketAllocation.MAX_FIXTURES_PER_MARKET" not in dashboard
-                  or "MAX_FIXTURES_PER_MARKET = 5" not in allocation
+                  "window.VitangiMarketAllocation.MAX_DAILY_FIXTURES" not in dashboard
+                  or "MAX_DAILY_FIXTURES = 5" not in allocation
                   or "MAX_MARKETS_PER_FIXTURE = 1" not in allocation
               ):
-                  raise SystemExit("APK dashboard is missing the per-market five-fixture or one-market-per-fixture safeguards.")
+                  raise SystemExit("APK dashboard is missing the five-unique-fixture daily cap or one-market-per-fixture safeguards.")
               expected = __import__("os").environ.get("VITANGI_SOURCE_COMMIT", "")
               if expected and manifest.get("sourceCommit") != expected:
                   raise SystemExit("APK release manifest source commit does not match the PR head.")
@@ -229,7 +229,20 @@ jobs:
           disable-animations: true
           script: |
             set -euo pipefail
-            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            APK=""
+            for candidate in "android/app/build/outputs/apk/debug/app-debug.apk" "app/build/outputs/apk/debug/app-debug.apk"; do
+              if [[ -s "$candidate" ]]; then
+                APK="$candidate"
+                break
+              fi
+            done
+            if [[ -z "$APK" ]]; then
+              echo "::error::Built APK was not found from the emulator runner working directory."
+              pwd
+              find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print
+              exit 1
+            fi
+            echo "Installing verified APK from: $APK"
             adb install -r "$APK"
             adb shell pm path com.vitangi.betintelligence
             adb shell monkey -p com.vitangi.betintelligence 1
