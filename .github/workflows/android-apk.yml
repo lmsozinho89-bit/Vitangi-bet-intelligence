@@ -93,6 +93,46 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow
           python scripts/generate_pwa_icons.py
 
+      - name: Set up Python for reproducible model evidence
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild chronological model evidence for this APK
+        run: |
+          python -m compileall -q scripts
+          python scripts/backtest.py
+          python scripts/probability_engine.py
+          python - <<'PY'
+          import json
+          from scripts.probability_engine import THRESHOLDS
+          from pathlib import Path
+
+          expected = {
+              "over_1_5": 0.80,
+              "home_team_to_score": 0.75,
+              "away_team_to_score": 0.75,
+              "btts": 0.70,
+              "straight_win": 0.70,
+          }
+          for market, threshold in expected.items():
+              if THRESHOLDS.get(market) != threshold:
+                  raise SystemExit(f"Unexpected release threshold for {market}: {THRESHOLDS.get(market)!r}")
+          approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
+          backtest = json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
+          if approval.get("modelVersion") != backtest.get("modelVersion"):
+              raise SystemExit("APK approval and backtest model versions do not match.")
+          if approval.get("modelVersionMatchesCurrent") is not True:
+              raise SystemExit("APK approval report does not match the current production model version.")
+          print(json.dumps({
+              "modelVersion": approval.get("modelVersion"),
+              "modelApproval": approval.get("modelApproval"),
+              "activationAllowed": approval.get("activationAllowed"),
+              "launchFourMarketSummary": approval.get("launchFourMarketSummary"),
+              "thresholds": expected,
+          }, indent=2))
+          PY
+
       - name: Generate model release manifest
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
