@@ -9,9 +9,9 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Each fixture receives **at most one** selection: the single strongest qualifying option after comparing all four markets. If none qualifies, the fixture is NO BET.
 - The currently implemented decision engine compares four markets: Over 1.5 Goals, BTTS, Straight Win and Team to Score. The other eight catalogue markets are not yet enabled for automated selection.
 - Over 1.5 Goals minimum estimated probability: 80%.
-- Team to Score minimum estimated probability: 80%.
-- Both Teams to Score minimum estimated probability: 75%.
-- Straight Win minimum estimated probability: 75%.
+- Team to Score minimum estimated probability: 75%.
+- Both Teams to Score minimum estimated probability: 70%.
+- Straight Win minimum estimated probability: 70%.
 - Team to Score is one market; choose the higher-probability scoring side for that fixture.
 - Each fixture appears in only one market section. Daily selections can be mixed across all four sections when supported by qualifying evidence.
 - If no market passes its own threshold, or model approval is missing, the fixture is NO BET. Never force a pick.
@@ -36,6 +36,9 @@ Sportmonks Football API v3 is the live-data provider. API-Football has been reti
 - Daily accumulator generation remains disabled until independent back-testing, calibration and bookmaker-odds integration are complete. The 3–4 combined-odds target is not a reason to force selections.
 
 See API_SETUP.md for setup instructions.
+
+## Android daily data updates
+The Android package keeps a bundled snapshot for offline fallback, but it fetches the latest model approval, backtest, fixtures, provider status and predictions from the verified GitHub Pages data bundle when online. GitHub Pages rebuilds the chronological evidence and predictions on each deployment; the Android dashboard accepts remote data only when the release manifest hashes and model version match, and falls back to the bundled snapshot if the remote bundle is unavailable. Stale or unverified provider data remains NO BET.
 
 ## Publish the dashboard
 GitHub Pages must be enabled with Settings → Pages → Build and deployment → Source: GitHub Actions. Dashboard URL: https://lmsozinho89-bit.github.io/Vitangi-bet-intelligence/
