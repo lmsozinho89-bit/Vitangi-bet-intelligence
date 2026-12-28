@@ -93,7 +93,7 @@ function allocateMarkets(predictions, config, thresholds) {
         fixtureKey, item, priority,
         home: prediction.home, away: prediction.away,
         league: prediction.league, date: prediction.date,
-        probability, minimum, selection,
+        probability, minimum, margin: Number((probability - minimum).toFixed(6)), selection,
         decision: market.decision || "NO BET",
         sample: prediction.sample || {},
         dataAvailability: prediction.dataAvailability || {},
