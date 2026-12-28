@@ -72,6 +72,23 @@ test("runtime market allocation thresholds match the agreed policy", () => {
 });
 
 
+test("Android dashboard loads a verified daily Pages data bundle with a bundled fallback", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /VBI_REMOTE_DATA_BASE='https:\/\/lmsozinho89-bit\.github\.io\/Vitangi-bet-intelligence\//);
+  assert.match(html, /async function fetchVbiData\(path\)/);
+  assert.match(html, /verifyReleaseAt\(VBI_REMOTE_DATA_BASE\)/);
+  assert.match(html, /verifyReleaseAt\('\.\/'\)/);
+  assert.match(html, /fetchVbiData\('data\/fixtures\.json'\)/);
+});
+
+test("GitHub Pages rebuilds model evidence and publishes the approved cover asset", () => {
+  const workflow = fs.readFileSync(".github/workflows/deploy-pages.yml", "utf8");
+  assert.match(workflow, /python scripts\/backtest\.py/);
+  assert.match(workflow, /python scripts\/probability_engine\.py/);
+  assert.match(workflow, /cp -R assets _site\/assets/);
+  assert.match(workflow, /test -s _site\/assets\/vitangi-cover\.webp/);
+});
+
 test("approval gate is visible and fails closed when its report is unavailable", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /id="matches-tested"/);
