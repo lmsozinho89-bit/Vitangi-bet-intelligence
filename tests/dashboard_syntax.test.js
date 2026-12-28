@@ -79,6 +79,8 @@ test("Android dashboard loads a verified daily Pages data bundle with a bundled 
   assert.match(html, /verifyReleaseAt\(VBI_REMOTE_DATA_BASE\)/);
   assert.match(html, /verifyReleaseAt\('\.\/'\)/);
   assert.match(html, /fetchVbiData\('data\/fixtures\.json'\)/);
+  assert.match(html, /Remote Sportmonks snapshot/);
+  assert.match(html, /Bundled offline snapshot/);
 });
 
 test("GitHub Pages rebuilds model evidence and publishes the approved cover asset", () => {
