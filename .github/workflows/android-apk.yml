@@ -125,6 +125,14 @@ jobs:
               raise SystemExit("APK approval and backtest model versions do not match.")
           if approval.get("modelVersionMatchesCurrent") is not True:
               raise SystemExit("APK approval report does not match the current production model version.")
+          if approval.get("modelApproval") != "NOT_APPROVED" or approval.get("activationAllowed") is not False:
+              raise SystemExit("APK evidence must remain fail-closed until formal market approval.")
+          for market in ("over_1_5", "away_team_to_score", "btts", "straight_win"):
+              row = (approval.get("markets") or {}).get(market) or {}
+              if not isinstance(row.get("thresholdSensitivity"), list):
+                  raise SystemExit(f"Missing calibrated threshold diagnostics for {market}.")
+              if not isinstance(row.get("rawThresholdSensitivity"), list):
+                  raise SystemExit(f"Missing raw threshold diagnostics for {market}.")
           print(json.dumps({
               "modelVersion": approval.get("modelVersion"),
               "modelApproval": approval.get("modelApproval"),
