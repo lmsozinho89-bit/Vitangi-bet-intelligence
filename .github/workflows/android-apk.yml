@@ -260,6 +260,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Upload Android emulator launch screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-android-emulator-launch-screen
+          path: vitangi-emulator-launch.png
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -273,4 +281,4 @@ jobs:
           disable-animations: true
           # This action executes script input line-by-line; keep the complete shell program on one line.
           script: |
-            sh -c 'set -eu; APK=android/app/build/outputs/apk/debug/app-debug.apk; if [ ! -s "$APK" ]; then APK=app/build/outputs/apk/debug/app-debug.apk; fi; if [ ! -s "$APK" ]; then echo "::error::Built APK was not found"; pwd; find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print; exit 1; fi; echo "Installing verified APK from: $APK"; adb install -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; attempt=1; while [ "$attempt" -le 10 ]; do if adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then echo "VITANGI launched successfully in the Android emulator."; exit 0; fi; attempt=$((attempt + 1)); sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
+            sh -c 'set -eu; APK=android/app/build/outputs/apk/debug/app-debug.apk; if [ ! -s "$APK" ]; then APK=app/build/outputs/apk/debug/app-debug.apk; fi; if [ ! -s "$APK" ]; then echo "::error::Built APK was not found"; pwd; find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print; exit 1; fi; echo "Installing verified APK from: $APK"; adb install -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; attempt=1; while [ "$attempt" -le 10 ]; do if adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then echo "VITANGI launched successfully in the Android emulator."; adb exec-out screencap -p > vitangi-emulator-launch.png; test -s vitangi-emulator-launch.png; echo "Captured VITANGI launch screen for visual QA."; exit 0; fi; attempt=$((attempt + 1)); sleep 1; done; echo "::error::VITANGI installed but did not remain running in the Android emulator."; exit 1'
