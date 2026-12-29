@@ -347,7 +347,7 @@ def dixon_coles_joint_probabilities(home_probabilities, away_probabilities, rho)
     return [[value / total for value in row] for row in joint]
 
 
-def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles=False, elo_blend_weight=None):
+def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, use_elo=True, activation=None, approval_report=None, calibration_report=None, use_outcome_market_priors=None, use_btts_team_form=False, use_dixon_coles=False, elo_blend_weight=None, btts_team_form_weight=4.0):
     # Keep goal/BTTS priors independently configurable from match-result priors.
     # When omitted, preserve the legacy behavior for existing callers.
     if use_outcome_market_priors is None:
@@ -362,6 +362,14 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     ):
         raise ValueError("elo_blend_weight must be a finite number between 0 and 1.")
     elo_blend_weight = float(elo_blend_weight)
+    if (
+        not isinstance(btts_team_form_weight, (int, float))
+        or isinstance(btts_team_form_weight, bool)
+        or not math.isfinite(btts_team_form_weight)
+        or not 0.0 <= btts_team_form_weight <= 32.0
+    ):
+        raise ValueError("btts_team_form_weight must be a finite number between 0 and 32.")
+    btts_team_form_weight = float(btts_team_form_weight)
     home, away = fixture.get("home"), fixture.get("away")
     if not home or not away:
         return {"status": "INSUFFICIENT_DATA", "markets": {}}
@@ -566,7 +574,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
     if use_btts_team_form and use_market_priors:
         # Modest effective sample weight for each side's recent BTTS frequency.
         btts_weight = float(form_evidence)
-        team_form_weight = 4.0
+        team_form_weight = btts_team_form_weight
         league_btts_weight = float(prior_evidence)
         btts = (
             raw_btts * btts_weight
@@ -735,6 +743,7 @@ def estimate_fixture(fixture, history, enrichment=None, use_market_priors=True, 
             "bttsProbabilitySource": "joint_independent_poisson_plus_team_form" if use_btts_team_form else "joint_independent_poisson_scoreline_distribution",
             "teamBttsFormRate": round(team_btts_form_rate, 4),
             "teamBttsFormApplied": bool(use_btts_team_form and use_market_priors),
+            "teamBttsFormWeight": btts_team_form_weight,
             "leagueBttsRate": round(prior_btts, 4),
             "rawHomeWinProbability": round(raw_home_win, 4),
             "adjustedHomeWinProbability": round(home_win, 4),
