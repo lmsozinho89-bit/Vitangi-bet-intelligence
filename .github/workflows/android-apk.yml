@@ -134,6 +134,17 @@ jobs:
           }, indent=2))
           PY
 
+      - name: Upload reproducible model evidence for this APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-model-evidence-${{ github.sha }}
+          path: |
+            data/backtest.json
+            data/model_approval.json
+            data/predictions.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Generate model release manifest
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
