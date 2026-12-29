@@ -1,21 +1,7 @@
-name: VITANGI PR model evidence
+name: VITANGI manual model evidence rebuild
 
 on:
-  pull_request:
-    paths:
-      - "scripts/backtest.py"
-      - "scripts/probability_engine.py"
-      - "scripts/model_approval.py"
-      - "scripts/match_intelligence.py"
-      - "scripts/market_activation.py"
-      - "scripts/market_allocation.js"
-      - "scripts/production_leagues.py"
-      - "scripts/refresh_fixtures.py"
-      - "data/history.json"
-      - "data/fixtures.json"
-      - "data/enrichment.json"
-      - "index.html"
-      - ".github/workflows/backtest-pr-evidence.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
