@@ -105,6 +105,7 @@ jobs:
           python scripts/backtest.py
           python scripts/probability_engine.py
           python - <<'PY'
+          import hashlib
           import json
           from scripts.probability_engine import THRESHOLDS
           from pathlib import Path
@@ -125,6 +126,19 @@ jobs:
               raise SystemExit("APK approval and backtest model versions do not match.")
           if approval.get("modelVersionMatchesCurrent") is not True:
               raise SystemExit("APK approval report does not match the current production model version.")
+          provenance = approval.get("reportProvenance")
+          if not isinstance(provenance, dict):
+              raise SystemExit("APK approval report is missing model-evidence provenance.")
+          if provenance.get("sourceArtifact") != "data/backtest.json":
+              raise SystemExit("APK approval report references an unexpected backtest source artifact.")
+          canonical_backtest = json.dumps(
+              backtest, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+          ).encode("utf-8")
+          expected_backtest_sha256 = hashlib.sha256(canonical_backtest).hexdigest()
+          if provenance.get("sourceSha256") != expected_backtest_sha256:
+              raise SystemExit("APK approval provenance SHA-256 does not match the regenerated backtest evidence.")
+          if provenance.get("modelVersion") != backtest.get("modelVersion"):
+              raise SystemExit("APK approval provenance model version does not match the regenerated backtest.")
           if approval.get("modelApproval") != "NOT_APPROVED" or approval.get("activationAllowed") is not False:
               raise SystemExit("APK evidence must remain fail-closed until formal market approval.")
           for market in ("over_1_5", "away_team_to_score", "btts", "straight_win"):
