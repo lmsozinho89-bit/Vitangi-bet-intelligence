@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-31T12:54:56.342570+00:00",
+  "updatedAt": "2026-12-31T18:24:16.233787+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
@@ -124,8 +124,8 @@
         "providerErrors": 12
       },
       "lineups": {
-        "availableFixtures": 6,
-        "coverageRate": 0.5,
+        "availableFixtures": 8,
+        "coverageRate": 0.667,
         "providerErrors": 0
       }
     },

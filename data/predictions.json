@@ -593,7 +593,7 @@
         "expectedLineupsCount": 0,
         "teamNews": false,
         "sidelined": true,
-        "sidelinedCount": 5,
+        "sidelinedCount": 6,
         "lineups": true,
         "lineupsCount": 22
       },
@@ -1354,8 +1354,8 @@
         "teamNews": false,
         "sidelined": true,
         "sidelinedCount": 7,
-        "lineups": false,
-        "lineupsCount": 0
+        "lineups": true,
+        "lineupsCount": 22
       },
       "advancedStats": {
         "homeXg": null,
@@ -1737,8 +1737,8 @@
         "teamNews": false,
         "sidelined": true,
         "sidelinedCount": 5,
-        "lineups": false,
-        "lineupsCount": 0
+        "lineups": true,
+        "lineupsCount": 22
       },
       "advancedStats": {
         "homeXg": null,
