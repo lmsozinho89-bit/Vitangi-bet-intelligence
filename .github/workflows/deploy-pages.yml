@@ -46,6 +46,31 @@ jobs:
           print("PWA manifest and 192px/512px PNG icons verified.")
           PY
 
+      - name: Set up Python for reproducible model evidence
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild current model evidence and daily predictions
+        run: |
+          python -m compileall -q scripts
+          python scripts/backtest.py
+          python scripts/probability_engine.py
+          python - <<'PY'
+          from scripts.probability_engine import THRESHOLDS
+          expected = {
+              "over_1_5": 0.80,
+              "home_team_to_score": 0.75,
+              "away_team_to_score": 0.75,
+              "btts": 0.70,
+              "straight_win": 0.70,
+          }
+          for market, threshold in expected.items():
+              if THRESHOLDS.get(market) != threshold:
+                  raise SystemExit(f"Unexpected Pages threshold for {market}: {THRESHOLDS.get(market)!r}")
+          print("Model evidence, daily predictions and launch thresholds rebuilt.")
+          PY
+
       - name: Generate model release manifest
         run: python scripts/generate_release_manifest.py
 
@@ -56,6 +81,7 @@ jobs:
           cp -R data _site/data
           cp -R scripts _site/scripts
           cp -R pwa-icons _site/pwa-icons
+          cp -R assets _site/assets
           test -s _site/index.html
           test -s _site/manifest.webmanifest
           test -s _site/data/fixtures.json
@@ -63,6 +89,7 @@ jobs:
           test -s _site/scripts/market_allocation.js
           test -s _site/pwa-icons/icon-192.png
           test -s _site/pwa-icons/icon-512.png
+          test -s _site/assets/vitangi-cover.webp
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

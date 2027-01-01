@@ -3,8 +3,10 @@ on:
   # Keep provider requests explicit/scheduled; code pushes must not consume quota.
   workflow_dispatch:
   schedule:
-    # Daily refresh at 07:00 South Africa time (UTC+2).
+    # Morning refresh at 07:00 South Africa time (UTC+2).
     - cron: "0 5 * * *"
+    # Second daily refresh at 13:00 South Africa time to recover missed morning runs.
+    - cron: "0 11 * * *"
 permissions:
   contents: write
 concurrency:

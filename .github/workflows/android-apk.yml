@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: vitangi-android-${{ github.ref }}
-  cancel-in-progress: true
+  # Let an in-flight APK verification finish instead of cancelling on every push.
+  cancel-in-progress: false
 
 jobs:
   build-debug-apk:
@@ -93,6 +94,65 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow
           python scripts/generate_pwa_icons.py
 
+      - name: Set up Python for reproducible model evidence
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild chronological model evidence for this APK
+        run: |
+          python -m compileall -q scripts
+          python scripts/backtest.py
+          python scripts/probability_engine.py
+          python - <<'PY'
+          import json
+          from scripts.probability_engine import THRESHOLDS
+          from pathlib import Path
+
+          expected = {
+              "over_1_5": 0.80,
+              "home_team_to_score": 0.75,
+              "away_team_to_score": 0.75,
+              "btts": 0.70,
+              "straight_win": 0.70,
+          }
+          for market, threshold in expected.items():
+              if THRESHOLDS.get(market) != threshold:
+                  raise SystemExit(f"Unexpected release threshold for {market}: {THRESHOLDS.get(market)!r}")
+          approval = json.loads(Path("data/model_approval.json").read_text(encoding="utf-8"))
+          backtest = json.loads(Path("data/backtest.json").read_text(encoding="utf-8"))
+          if approval.get("modelVersion") != backtest.get("modelVersion"):
+              raise SystemExit("APK approval and backtest model versions do not match.")
+          if approval.get("modelVersionMatchesCurrent") is not True:
+              raise SystemExit("APK approval report does not match the current production model version.")
+          if approval.get("modelApproval") != "NOT_APPROVED" or approval.get("activationAllowed") is not False:
+              raise SystemExit("APK evidence must remain fail-closed until formal market approval.")
+          for market in ("over_1_5", "away_team_to_score", "btts", "straight_win"):
+              row = (approval.get("markets") or {}).get(market) or {}
+              if not isinstance(row.get("thresholdSensitivity"), list):
+                  raise SystemExit(f"Missing calibrated threshold diagnostics for {market}.")
+              if not isinstance(row.get("rawThresholdSensitivity"), list):
+                  raise SystemExit(f"Missing raw threshold diagnostics for {market}.")
+          print(json.dumps({
+              "modelVersion": approval.get("modelVersion"),
+              "modelApproval": approval.get("modelApproval"),
+              "activationAllowed": approval.get("activationAllowed"),
+              "launchFourMarketSummary": approval.get("launchFourMarketSummary"),
+              "thresholds": expected,
+          }, indent=2))
+          PY
+
+      - name: Upload reproducible model evidence for this APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-model-evidence-${{ github.sha }}
+          path: |
+            data/backtest.json
+            data/model_approval.json
+            data/predictions.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Generate model release manifest
         env:
           VITANGI_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -120,6 +180,9 @@ jobs:
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Install Pillow for native launcher icon generation
+        run: python -m pip install --disable-pip-version-check Pillow
 
       - name: Install approved VITANGI native launcher icon
         run: python scripts/install_android_launcher_icons.py
@@ -227,31 +290,14 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          # This action executes script input line-by-line; keep the complete shell program on one line.
           script: |
-            set -euo pipefail
-            APK=""
-            for candidate in "android/app/build/outputs/apk/debug/app-debug.apk" "app/build/outputs/apk/debug/app-debug.apk"; do
-              if [[ -s "$candidate" ]]; then
-                APK="$candidate"
-                break
-              fi
-            done
-            if [[ -z "$APK" ]]; then
-              echo "::error::Built APK was not found from the emulator runner working directory."
-              pwd
-              find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print
-              exit 1
-            fi
-            echo "Installing verified APK from: $APK"
-            adb install -r "$APK"
-            adb shell pm path com.vitangi.betintelligence
-            adb shell monkey -p com.vitangi.betintelligence 1
-            for attempt in {1..10}; do
-              if adb shell pidof com.vitangi.betintelligence >/dev/null; then
-                echo "VITANGI launched successfully in the Android emulator."
-                exit 0
-              fi
-              sleep 1
-            done
-            echo "::error::VITANGI installed but did not remain running in the Android emulator."
-            exit 1
+            sh -c 'set -eu; APK=android/app/build/outputs/apk/debug/app-debug.apk; if [ ! -s "$APK" ]; then APK=app/build/outputs/apk/debug/app-debug.apk; fi; if [ ! -s "$APK" ]; then echo "::error::Built APK was not found"; pwd; find . -path "*/app/build/outputs/apk/debug/app-debug.apk" -type f -print; exit 1; fi; echo "Installing verified APK from: $APK"; adb install -r "$APK"; adb shell pm path com.vitangi.betintelligence; adb shell monkey -p com.vitangi.betintelligence 1; attempt=1; while [ "$attempt" -le 30 ]; do if adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then break; fi; attempt=$((attempt + 1)); sleep 1; done; if ! adb shell pidof com.vitangi.betintelligence >/dev/null 2>&1; then echo "::error::VITANGI process did not remain running."; exit 1; fi; sleep 5; adb shell input tap 540 1200; attempt=1; DASHBOARD_OK=0; while [ "$attempt" -le 30 ]; do adb shell uiautomator dump /sdcard/window.xml >/dev/null 2>&1 || true; if adb shell cat /sdcard/window.xml 2>/dev/null | grep -q "Daily Football Predictions"; then DASHBOARD_OK=1; break; fi; attempt=$((attempt + 1)); sleep 1; done; if [ "$DASHBOARD_OK" -ne 1 ]; then echo "::error::APK process launched, but the VITANGI dashboard did not become visible after tapping the welcome cover."; adb logcat -d -t 1200 | tail -n 200; exit 1; fi; adb exec-out screencap -p > vitangi-dashboard-screen.png; test -s vitangi-dashboard-screen.png; echo "VITANGI dashboard became visible after the welcome-cover tap; captured dashboard screenshot."'
+
+      - name: Upload Android emulator launch screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-android-dashboard-screen
+          path: vitangi-dashboard-screen.png
+          if-no-files-found: error
+          retention-days: 14

@@ -23,15 +23,18 @@ test("every inline dashboard script parses as JavaScript", () => {
 test("dashboard market labels match the agreed production thresholds", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Over 1\.5 Goals · 80%\+/);
-  assert.match(html, /Team to Score · 80%\+/);
+  assert.match(html, /Team to Score · 75%\+/);
+  assert.match(html, /Home Team to Score · 75%\+/);
+  assert.match(html, /Away Team to Score · 75%\+/);
   assert.match(html, /Team to score at least one goal/);
   assert.match(html, /Select one team — home or away — to score at least one goal/);
   assert.match(html, /different from BTTS/);
-  assert.match(html, /Straight Win · 75%\+/);
-  assert.match(html, /BTTS · 75%\+/);
+  assert.match(html, /Straight Win · 70%\+/);
+  assert.match(html, /One of 4–5 daily picks · 70%\+/);
+  assert.match(html, /BTTS · 70%\+/);
   assert.doesNotMatch(html, /Either Team to Score · 80%\+/);
-  assert.match(html, /BTTS · 75%\+/);
-  assert.match(html, /Straight Win · 75%\+/);
+  assert.match(html, /BTTS · 70%\+/);
+  assert.match(html, /Straight Win · 70%\+/);
 });
 
 test("dashboard clearly separates experimental catalogue markets from automated selections", () => {
@@ -65,9 +68,28 @@ test("dashboard does not expose an unapproved experimental-estimates panel", () 
 
 test("runtime market allocation thresholds match the agreed policy", () => {
   const html = fs.readFileSync("index.html", "utf8");
-  assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.80,straight_win:0\.75,btts:0\.75\};/);
+  assert.match(html, /const thresholds=\{over_1_5:0\.80,team_score:0\.75,straight_win:0\.70,btts:0\.70\};/);
 });
 
+
+test("Android dashboard loads a verified daily Pages data bundle with a bundled fallback", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /VBI_REMOTE_DATA_BASE='https:\/\/lmsozinho89-bit\.github\.io\/Vitangi-bet-intelligence\//);
+  assert.match(html, /async function fetchVbiData\(path\)/);
+  assert.match(html, /verifyReleaseAt\(VBI_REMOTE_DATA_BASE\)/);
+  assert.match(html, /verifyReleaseAt\('\.\/'\)/);
+  assert.match(html, /fetchVbiData\('data\/fixtures\.json'\)/);
+  assert.match(html, /Remote Sportmonks snapshot/);
+  assert.match(html, /Bundled offline snapshot/);
+});
+
+test("GitHub Pages rebuilds model evidence and publishes the approved cover asset", () => {
+  const workflow = fs.readFileSync(".github/workflows/deploy-pages.yml", "utf8");
+  assert.match(workflow, /python scripts\/backtest\.py/);
+  assert.match(workflow, /python scripts\/probability_engine\.py/);
+  assert.match(workflow, /cp -R assets _site\/assets/);
+  assert.match(workflow, /test -s _site\/assets\/vitangi-cover\.webp/);
+});
 
 test("approval gate is visible and fails closed when its report is unavailable", () => {
   const html = fs.readFileSync("index.html", "utf8");
@@ -77,7 +99,10 @@ test("approval gate is visible and fails closed when its report is unavailable",
   assert.match(html, /testedCount\.textContent=Number\.isFinite\(historicalFixtures\)/);
   assert.match(html, /id="approval-status"/);
   assert.match(html, /id="approval-summary"/);
-  assert.match(html, /fetch\('\.\/data\/model_approval\.json'/);
+  assert.match(html, /get\('data\/model_approval\.json'\)/);
+  assert.match(html, /get\('data\/backtest\.json'\)/);
+  assert.match(html, /get\('data\/release_manifest\.json'\)/);
+  assert.match(html, /verifyReleaseAt\(VBI_REMOTE_DATA_BASE\)/);
   assert.match(html, /activationAllowed===true/);
   assert.match(html, /All markets remain NO BET until verified/);
   assert.match(html, /not activated and is not a betting recommendation/);

@@ -64,9 +64,14 @@ class ReleaseManifestTests(unittest.TestCase):
         evidence = Path(".github/workflows/backtest-pr-evidence.yml").read_text(encoding="utf-8")
         self.assertIn("releaseIntegrityPromise", dashboard)
         self.assertIn("crypto.subtle.digest('SHA-256'", dashboard)
-        self.assertIn("releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json'", dashboard)
+        self.assertIn("releaseIntegrityPromise.then(()=>fetchVbiData('data/fixtures.json')", dashboard)
         self.assertIn("python scripts/generate_release_manifest.py", pages)
+        self.assertIn("VBI_REMOTE_DATA_BASE=", dashboard)
+        self.assertIn("python scripts/backtest.py", pages)
+        self.assertIn("python scripts/probability_engine.py", pages)
+        self.assertIn("cp -R assets _site/assets", pages)
         self.assertIn("python scripts/generate_release_manifest.py", android)
+        self.assertIn("python -m pip install --disable-pip-version-check Pillow", android)
         self.assertIn(
             "1EFAE29D767EB46562F73EE17D496E016E5A7F6C044239779B19E7CFE994A761",
             android,
