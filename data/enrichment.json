@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:27:00.876932+00:00",
+  "updatedAt": "2027-01-01T18:44:14.917538+00:00",
   "source": "Sportmonks Football API v3 optional fixture includes",
   "includeGroups": {
     "statisticsLineups": "statistics;lineups",
@@ -48,19 +48,19 @@
   "fixtures": [
     {
       "fixtureId": 19722018,
-      "fetchedAt": "2027-01-01T13:26:40.630556+00:00",
+      "fetchedAt": "2027-01-01T18:43:54.759971+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723407,
+          "id": 10726408,
           "fixture_id": 19722018,
           "sideline_id": 783396,
           "participant_id": 71,
           "player_id": 37568967,
-          "type_id": 1918
+          "type_id": 536
         }
       ],
       "prematchNews": [],
@@ -360,14 +360,14 @@
     },
     {
       "fixtureId": 19722697,
-      "fetchedAt": "2027-01-01T13:26:43.793916+00:00",
+      "fetchedAt": "2027-01-01T18:43:57.940166+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723351,
+          "id": 10726426,
           "fixture_id": 19722697,
           "sideline_id": 838380,
           "participant_id": 282,
@@ -375,7 +375,7 @@
           "type_id": 554
         },
         {
-          "id": 10723350,
+          "id": 10726425,
           "fixture_id": 19722697,
           "sideline_id": 849726,
           "participant_id": 282,
@@ -680,7 +680,7 @@
     },
     {
       "fixtureId": 19735071,
-      "fetchedAt": "2027-01-01T13:26:45.329734+00:00",
+      "fetchedAt": "2027-01-01T18:43:59.525094+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -769,14 +769,14 @@
     },
     {
       "fixtureId": 19722020,
-      "fetchedAt": "2027-01-01T13:26:46.904692+00:00",
+      "fetchedAt": "2027-01-01T18:44:01.135061+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10724556,
+          "id": 10726276,
           "fixture_id": 19722020,
           "sideline_id": 767810,
           "participant_id": 78,
@@ -784,7 +784,7 @@
           "type_id": 537
         },
         {
-          "id": 10724558,
+          "id": 10726278,
           "fixture_id": 19722020,
           "sideline_id": 790505,
           "participant_id": 78,
@@ -792,7 +792,7 @@
           "type_id": 535
         },
         {
-          "id": 10724554,
+          "id": 10726274,
           "fixture_id": 19722020,
           "sideline_id": 797905,
           "participant_id": 14,
@@ -800,7 +800,7 @@
           "type_id": 1918
         },
         {
-          "id": 10724557,
+          "id": 10726277,
           "fixture_id": 19722020,
           "sideline_id": 844518,
           "participant_id": 78,
@@ -808,7 +808,7 @@
           "type_id": 536
         },
         {
-          "id": 10724559,
+          "id": 10726279,
           "fixture_id": 19722020,
           "sideline_id": 849176,
           "participant_id": 78,
@@ -816,7 +816,7 @@
           "type_id": 551
         },
         {
-          "id": 10724555,
+          "id": 10726275,
           "fixture_id": 19722020,
           "sideline_id": 852521,
           "participant_id": 14,
@@ -1121,7 +1121,7 @@
     },
     {
       "fixtureId": 19722694,
-      "fetchedAt": "2027-01-01T13:26:48.434409+00:00",
+      "fetchedAt": "2027-01-01T18:44:02.657599+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
@@ -1424,7 +1424,7 @@
     },
     {
       "fixtureId": 19735063,
-      "fetchedAt": "2027-01-01T13:26:50.040782+00:00",
+      "fetchedAt": "2027-01-01T18:44:04.270868+00:00",
       "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
@@ -1440,14 +1440,14 @@
     },
     {
       "fixtureId": 19722014,
-      "fetchedAt": "2027-01-01T13:26:51.609935+00:00",
+      "fetchedAt": "2027-01-01T18:44:05.778001+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723411,
+          "id": 10726256,
           "fixture_id": 19722014,
           "sideline_id": 787489,
           "participant_id": 22,
@@ -1455,7 +1455,7 @@
           "type_id": 1918
         },
         {
-          "id": 10723415,
+          "id": 10726261,
           "fixture_id": 19722014,
           "sideline_id": 823886,
           "participant_id": 3,
@@ -1463,7 +1463,7 @@
           "type_id": 536
         },
         {
-          "id": 10723412,
+          "id": 10726258,
           "fixture_id": 19722014,
           "sideline_id": 830720,
           "participant_id": 22,
@@ -1471,7 +1471,7 @@
           "type_id": 1612
         },
         {
-          "id": 10723409,
+          "id": 10726250,
           "fixture_id": 19722014,
           "sideline_id": 830804,
           "participant_id": 22,
@@ -1479,7 +1479,7 @@
           "type_id": 1612
         },
         {
-          "id": 10723414,
+          "id": 10726260,
           "fixture_id": 19722014,
           "sideline_id": 844427,
           "participant_id": 3,
@@ -1487,7 +1487,7 @@
           "type_id": 554
         },
         {
-          "id": 10723410,
+          "id": 10726254,
           "fixture_id": 19722014,
           "sideline_id": 849656,
           "participant_id": 22,
@@ -1495,7 +1495,7 @@
           "type_id": 661
         },
         {
-          "id": 10723413,
+          "id": 10726259,
           "fixture_id": 19722014,
           "sideline_id": 851670,
           "participant_id": 3,
@@ -1800,14 +1800,14 @@
     },
     {
       "fixtureId": 19722695,
-      "fetchedAt": "2027-01-01T13:26:53.137536+00:00",
+      "fetchedAt": "2027-01-01T18:44:07.245644+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723330,
+          "id": 10726350,
           "fixture_id": 19722695,
           "sideline_id": 831911,
           "participant_id": 180,
@@ -1815,7 +1815,7 @@
           "type_id": 536
         },
         {
-          "id": 10723331,
+          "id": 10726351,
           "fixture_id": 19722695,
           "sideline_id": 833739,
           "participant_id": 314,
@@ -1823,7 +1823,7 @@
           "type_id": 536
         },
         {
-          "id": 10723334,
+          "id": 10726354,
           "fixture_id": 19722695,
           "sideline_id": 838384,
           "participant_id": 314,
@@ -1831,7 +1831,7 @@
           "type_id": 536
         },
         {
-          "id": 10723332,
+          "id": 10726352,
           "fixture_id": 19722695,
           "sideline_id": 847386,
           "participant_id": 314,
@@ -1839,7 +1839,7 @@
           "type_id": 532
         },
         {
-          "id": 10723335,
+          "id": 10726355,
           "fixture_id": 19722695,
           "sideline_id": 852169,
           "participant_id": 314,
@@ -1847,7 +1847,7 @@
           "type_id": 661
         },
         {
-          "id": 10723333,
+          "id": 10726353,
           "fixture_id": 19722695,
           "sideline_id": 852506,
           "participant_id": 314,
@@ -2152,7 +2152,7 @@
     },
     {
       "fixtureId": 19735065,
-      "fetchedAt": "2027-01-01T13:26:54.682113+00:00",
+      "fetchedAt": "2027-01-01T18:44:08.755667+00:00",
       "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
@@ -2168,14 +2168,14 @@
     },
     {
       "fixtureId": 19722015,
-      "fetchedAt": "2027-01-01T13:26:56.258282+00:00",
+      "fetchedAt": "2027-01-01T18:44:10.341009+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723337,
+          "id": 10726330,
           "fixture_id": 19722015,
           "sideline_id": 842884,
           "participant_id": 11,
@@ -2183,7 +2183,7 @@
           "type_id": 604
         },
         {
-          "id": 10723336,
+          "id": 10726329,
           "fixture_id": 19722015,
           "sideline_id": 845046,
           "participant_id": 11,
@@ -2191,7 +2191,7 @@
           "type_id": 339
         },
         {
-          "id": 10723338,
+          "id": 10726331,
           "fixture_id": 19722015,
           "sideline_id": 846978,
           "participant_id": 11,
@@ -2199,7 +2199,7 @@
           "type_id": 535
         },
         {
-          "id": 10723339,
+          "id": 10726332,
           "fixture_id": 19722015,
           "sideline_id": 846980,
           "participant_id": 11,
@@ -2207,7 +2207,7 @@
           "type_id": 537
         },
         {
-          "id": 10723340,
+          "id": 10726333,
           "fixture_id": 19722015,
           "sideline_id": 850309,
           "participant_id": 63,
@@ -2512,14 +2512,14 @@
     },
     {
       "fixtureId": 19722696,
-      "fetchedAt": "2027-01-01T13:26:57.776729+00:00",
+      "fetchedAt": "2027-01-01T18:44:11.870254+00:00",
       "status": "available",
       "statistics": [],
       "xGFixture": [],
       "expectedLineups": [],
       "sidelined": [
         {
-          "id": 10723381,
+          "id": 10726362,
           "fixture_id": 19722696,
           "sideline_id": 801168,
           "participant_id": 66,
@@ -2824,7 +2824,7 @@
     },
     {
       "fixtureId": 19735068,
-      "fetchedAt": "2027-01-01T13:26:59.310889+00:00",
+      "fetchedAt": "2027-01-01T18:44:13.393171+00:00",
       "status": "unavailable",
       "statistics": [],
       "xGFixture": [],
