@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-31T18:24:16.233787+00:00",
+  "updatedAt": "2027-01-01T13:27:00.876932+00:00",
   "timezone": "Africa/Johannesburg",
   "source": "Sportmonks Football API v3",
-  "fixtureCount": 55,
-  "historyCount": 3310,
+  "fixtureCount": 56,
+  "historyCount": 3309,
   "historyLeagueCount": 5,
   "datesRequested": [
-    "2024-01-01",
-    "2027-01-14"
+    "2024-01-02",
+    "2027-01-15"
   ],
   "errors": [],
   "fixtures": [
@@ -1108,6 +1108,26 @@
       "awayId": 82,
       "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/3/67.png",
       "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/18/82.png",
+      "homeGoals": null,
+      "awayGoals": null
+    },
+    {
+      "id": 19735052,
+      "date": "2027-01-15 19:30:00",
+      "timestamp": 1800041400,
+      "status": "NS",
+      "statusLong": "Not Started",
+      "leagueId": 82,
+      "league": "Bundesliga",
+      "country": "Germany",
+      "season": "2026/2027",
+      "type": "men",
+      "home": "VfB Stuttgart",
+      "away": "FSV Mainz 05",
+      "homeId": 3319,
+      "awayId": 794,
+      "homeLogo": "https://cdn.sportmonks.com/images/soccer/teams/23/3319.png",
+      "awayLogo": "https://cdn.sportmonks.com/images/soccer/teams/26/794.png",
       "homeGoals": null,
       "awayGoals": null
     }

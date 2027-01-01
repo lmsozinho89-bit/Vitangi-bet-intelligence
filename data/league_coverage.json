@@ -1,7 +1,7 @@
 {
   "availabilityAuditStatus": "available",
   "availabilityAuditError": null,
-  "updatedAt": "2026-12-31T18:24:16.233787+00:00",
+  "updatedAt": "2027-01-01T13:27:00.876932+00:00",
   "source": "Sportmonks Football API v3 /football/leagues",
   "availableLeagueCount": 6,
   "fixtureLeagueCount": 5,
@@ -93,7 +93,7 @@
   "expansionTargetMinimum": 15,
   "expansionGap": 9,
   "enrichmentAuditStatus": "partial",
-  "enrichmentFixtureCount": 8,
+  "enrichmentFixtureCount": 9,
   "enrichmentRequestedFixtureCount": 12,
   "enrichmentFeatureCoverage": {
     "requestedFixtures": 12,
@@ -114,8 +114,8 @@
         "providerErrors": 12
       },
       "sidelined": {
-        "availableFixtures": 7,
-        "coverageRate": 0.583,
+        "availableFixtures": 8,
+        "coverageRate": 0.667,
         "providerErrors": 0
       },
       "prematchNews": {
