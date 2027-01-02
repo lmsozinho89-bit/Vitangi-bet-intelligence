@@ -1,0 +1,148 @@
+name: VITANGI Signed Android Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vitangi-signed-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  signed-release:
+    name: Build, sign and verify production APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Require persistent Android signing identity
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required repository Actions secret: $name"
+              exit 1
+            fi
+          done
+          echo "All four signing inputs are present. Values remain masked and are never printed."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run regression suites
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python -m unittest discover -s tests -p "test_*.py" -v
+          python scripts/generate_pwa_icons.py
+          node --test tests/*.test.js
+
+      - name: Assemble complete VITANGI web bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          rm -rf web-build
+          mkdir -p web-build
+          cp index.html manifest.webmanifest sw.js icon.svg web-build/
+          cp -R data scripts pwa-icons web-build/
+          test -s web-build/index.html
+          test -s web-build/data/model_approval.json
+          test -s web-build/scripts/market_allocation.js
+          test -s web-build/pwa-icons/icon-192.png
+          test -s web-build/pwa-icons/icon-512.png
+
+      - name: Generate and synchronize Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Restore persistent signing keystore
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vitangi-signing"
+          KEYSTORE_PATH="$RUNNER_TEMP/vitangi-signing/vitangi-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          echo "VITANGI_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" >/dev/null
+          echo "Persistent keystore integrity check passed."
+
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon --stacktrace assembleRelease \
+            -Pandroid.injected.signing.store.file="$VITANGI_KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD" \
+            -Pandroid.injected.version.code="${{ github.run_number }}" \\
+            -Pandroid.injected.version.name="1.0.${{ github.run_number }}"
+
+      - name: Verify production APK signature and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/vitangi-signature-verification.txt"
+          grep -q "Verified using v2 scheme" "$RUNNER_TEMP/vitangi-signature-verification.txt"
+          ACTUAL_CERT="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/vitangi-signature-verification.txt" | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_CERT="$(printf '%s' "${{ vars.ANDROID_SIGNING_CERT_SHA256 }}" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          if [[ -z "$EXPECTED_CERT" || "$ACTUAL_CERT" != "$EXPECTED_CERT" ]]; then
+            echo "::error::Signing certificate fingerprint is missing or does not match the approved VITANGI identity."
+            exit 1
+          fi
+          unzip -t "$APK"
+          echo "PASS: release APK signature, v2 scheme and pinned VITANGI certificate fingerprint verified."
+
+      - name: Upload signed production APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-android-production-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish tagged GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true
