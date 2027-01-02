@@ -103,7 +103,7 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace assembleDebug
 
-      - name: Verify APK output
+      - name: Verify APK output and bundled VITANGI web assets
         shell: bash
         run: |
           set -euo pipefail
@@ -114,18 +114,34 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
+
           apk = Path("android/app/build/outputs/apk/debug/app-debug.apk")
+          required = {
+              "AndroidManifest.xml",
+              "classes.dex",
+              "assets/public/index.html",
+              "assets/public/manifest.webmanifest",
+              "assets/public/data/fixtures.json",
+              "assets/public/data/predictions.json",
+              "assets/public/data/model_approval.json",
+              "assets/public/data/refresh_status.json",
+              "assets/public/scripts/market_allocation.js",
+              "assets/public/pwa-icons/icon-192.png",
+              "assets/public/pwa-icons/icon-512.png",
+          }
           with ZipFile(apk) as archive:
               names = set(archive.namelist())
-              required = {"AndroidManifest.xml", "classes.dex"}
               missing = required - names
               if missing:
                   raise SystemExit(f"APK missing required entries: {sorted(missing)}")
-          print(f"APK integrity verified: {apk.stat().st_size} bytes")
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt APK ZIP entry: {bad}")
+          print(f"APK integrity and {len(required) - 2} bundled web assets verified: {apk.stat().st_size} bytes")
           PY
           ls -lh "$APK"
 
-      - name: Install and launch APK in Android emulator
+      - name: Install, launch and capture Android screen
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -159,7 +175,28 @@ jobs:
             fi
 
             adb exec-out screencap -p > artifacts/emulator-launch.png
-            echo "PASS: APK installed, launcher activity resumed, and app process remained alive."
+            python - <<'PY'
+            from pathlib import Path
+            from PIL import Image, ImageStat
+
+            shot = Path("artifacts/emulator-launch.png")
+            if not shot.is_file() or shot.stat().st_size < 10_000:
+                raise SystemExit("Emulator screenshot is missing or implausibly small.")
+            with Image.open(shot) as image:
+                image.verify()
+            with Image.open(shot) as image:
+                if image.width < 320 or image.height < 480:
+                    raise SystemExit(f"Unexpected emulator screenshot dimensions: {image.size}")
+                frame = image.convert("RGB")
+                region = frame.crop((int(frame.width * .05), int(frame.height * .10),
+                                     int(frame.width * .95), int(frame.height * .88)))
+                extrema = ImageStat.Stat(region).extrema
+                if max(high - low for low, high in extrema) < 12:
+                    raise SystemExit("App viewport screenshot appears visually blank.")
+            print(f"PASS: screenshot is valid and app viewport has visible visual variation: {image.size}")
+            PY
+            echo "PASS: APK installed, launcher activity resumed, process alive and screen captured."
+
       - name: Upload emulator diagnostics
         if: always()
         uses: actions/upload-artifact@v4
