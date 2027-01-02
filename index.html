@@ -75,15 +75,52 @@ table{color:var(--ink)}th{border-bottom:1px solid #34503a}td{border-bottom:1px s
 .rule{background:#142219;border:1px solid #294332}.rule strong{color:var(--green)}.rule span{color:#a8b9ac}
 footer{color:#84988a}
 @media(hover:hover){.stat,.section,.market{transition:border-color .18s ease,transform .18s ease}.stat:hover,.section:hover{border-color:#5e8c4c}.market:hover{border-color:var(--gold);transform:translateY(-2px)}}
+
+#vbi-cover{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background:radial-gradient(ellipse at 50% 45%,#153b28 0%,#08150e 48%,#020504 100%);color:#f3f8f1;position:relative;overflow:hidden}
+#vbi-cover:before,#vbi-cover:after{content:"";position:absolute;left:-10%;right:-10%;height:180px;border:1px solid #a7ff4f30;border-radius:50%;filter:drop-shadow(0 0 18px #a7ff4f35)}
+#vbi-cover:before{bottom:8%;transform:perspective(280px) rotateX(68deg)}#vbi-cover:after{bottom:2%;transform:perspective(280px) rotateX(68deg);border-color:#e2c15d30}
+.vbi-cover-inner{width:min(100%,980px);text-align:center;position:relative;z-index:1}
+.vbi-cover-kicker{color:#a7ff4f;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+.vbi-cover-title{font-size:clamp(29px,6vw,58px);line-height:1.05;letter-spacing:.06em;margin:12px 0 9px;color:#f7f4df;text-shadow:0 0 24px #a7ff4f25}
+.vbi-cover-title span{color:#e2c15d}.vbi-cover-tagline{color:#c3d4c6;letter-spacing:.13em;font-size:clamp(11px,2vw,14px);margin:0 0 14px}
+.vbi-hero-art{width:min(100%,540px);height:auto;max-height:290px;margin:0 auto;display:block;filter:drop-shadow(0 14px 35px #000b)}
+.vbi-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px auto 20px;max-width:760px}
+.vbi-feature{padding:13px 8px;border:1px solid #36583d;background:linear-gradient(145deg,#12251aeb,#07110beF);border-radius:11px;color:#eaf5e9;font-size:12px;font-weight:750;box-shadow:0 0 18px #a7ff4f0c}
+.vbi-feature b{display:block;color:#e2c15d;font-size:10px;letter-spacing:.1em;margin-bottom:5px}
+#vbi-enter{border:1px solid #f2d36b;border-radius:10px;padding:14px 27px;background:linear-gradient(110deg,#a7ff4f,#e2c15d);color:#08120a;font-weight:900;letter-spacing:.12em;font-size:13px;box-shadow:0 0 28px #a7ff4f35;cursor:pointer}
+.vbi-cover-footer{margin:19px 0 0;color:#e2c15d;font-size:11px;font-weight:900;letter-spacing:.35em}
+@media(max-width:560px){#vbi-cover{padding:24px 14px}.vbi-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}.vbi-hero-art{max-height:235px}}
+body.vbi-inside #vbi-cover{display:none}body:not(.vbi-inside) main{display:none}
 </style></head>
 <body>
+<section id="vbi-cover" aria-label="VITANGI welcome screen">
+ <div class="vbi-cover-inner">
+  <div class="vbi-cover-kicker">Next-generation football intelligence</div>
+  <h1 class="vbi-cover-title">VITANGI <span>BET INTELLIGENCE</span></h1>
+  <p class="vbi-cover-tagline">Intelligence. Analysis. Predictions.</p>
+  <svg class="vbi-hero-art" viewBox="0 0 620 300" role="img" aria-label="Crowned football, futuristic robot and illuminated stadium">
+   <defs><radialGradient id="stadiumGlow"><stop stop-color="#a7ff4f" stop-opacity=".35"/><stop offset="1" stop-color="#a7ff4f" stop-opacity="0"/></radialGradient><linearGradient id="ball" x2="1" y2="1"><stop stop-color="#fff8d7"/><stop offset=".5" stop-color="#b8c8b9"/><stop offset="1" stop-color="#33463a"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a1"/><stop offset="1" stop-color="#b88b2f"/></linearGradient></defs>
+   <ellipse cx="300" cy="245" rx="270" ry="45" fill="url(#stadiumGlow)"/>
+   <path d="M25 218 Q95 45 300 35 Q505 45 595 218" fill="none" stroke="#a7ff4f" stroke-opacity=".65" stroke-width="2"/>
+   <path d="M55 218 Q130 78 300 68 Q470 78 565 218" fill="none" stroke="#e2c15d" stroke-opacity=".45" stroke-width="2"/>
+   <path d="M90 210 L120 145 M150 200 L168 105 M470 200 L450 105 M530 210 L500 145" stroke="#b7ff79" stroke-opacity=".45" stroke-width="4"/>
+   <g transform="translate(215 78)"><path d="M-4 -5 L-26 -35 L0 -24 L18 -49 L27 -20 L51 -31 L34 0Z" fill="url(#gold)" stroke="#fff0a1" stroke-width="2"/><circle cx="12" cy="12" r="78" fill="url(#ball)" stroke="#e2c15d" stroke-width="5"/><path d="M12 -18 L38 -2 L28 28 L-4 28 L-15 -2Z M-52 -22 L-30 -35 L-15 -2 L-38 18 L-62 4Z M52 -22 L68 -4 L48 18 L28 28 L38 -2Z M-4 28 L-18 57 L8 85 L34 57 L28 28Z" fill="#15271c" stroke="#d7e2d6" stroke-width="2"/><path d="M-55 -48 Q12 -94 75 -43" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5"/></g>
+   <g transform="translate(430 122)" stroke="#a7ff4f" stroke-width="3"><rect x="-42" y="-15" width="84" height="91" rx="18" fill="#17251c" stroke="#e2c15d"/><rect x="-28" y="1" width="56" height="28" rx="8" fill="#07110b"/><circle cx="-13" cy="15" r="5" fill="#a7ff4f" stroke="none"/><circle cx="13" cy="15" r="5" fill="#a7ff4f" stroke="none"/><path d="M-12 43 Q0 54 12 43 M0 -15 V-35 M-9 -35 H9 M-42 15 H-58 M42 15 H58 M-22 76 L-30 105 M22 76 L30 105" fill="none" stroke-linecap="round"/><path d="M-53 105 H-12 M12 105 H53" stroke="#e2c15d" stroke-width="7" stroke-linecap="round"/></g>
+   <g fill="#e2c15d"><circle cx="92" cy="88" r="3"/><circle cx="530" cy="73" r="3"/><circle cx="160" cy="35" r="2"/><circle cx="490" cy="40" r="2"/></g>
+  </svg>
+  <div class="vbi-feature-grid"><div class="vbi-feature"><b>01 / GOALS</b>Over 1.5 Goals</div><div class="vbi-feature"><b>02 / RESULT</b>Straight Win</div><div class="vbi-feature"><b>03 / BOTH</b>BTTS – Yes</div><div class="vbi-feature"><b>04 / DATA</b>Advanced Stats</div></div>
+  <button id="vbi-enter" type="button">ENTER VITANGI</button>
+  <div class="vbi-cover-footer">WIN SMARTER</div>
+ </div>
+</section>
+
 <header><div class="brand"><div class="logo" aria-hidden="true">♛⚽</div><div><h1>VITANGI BET INTELLIGENCE</h1><p class="tag">Smart football analysis · Data · Discipline</p></div></div></header>
 <main class="wrap">
 <div class="topline"><div><h2>Intelligence Dashboard</h2><div class="date" id="today"></div></div><div class="install-tools"><button id="install-app" type="button">Install VITANGI</button><span id="install-help" role="status" aria-live="polite"></span></div></div>
 <nav class="navtabs" aria-label="Main navigation"><button type="button" data-tab="dashboard" aria-selected="true">Dashboard</button><button type="button" data-tab="health" aria-selected="false">System Health</button></nav>
 <div class="notice"><strong>Data &amp; decision status:</strong> Sportmonks is the configured football data provider. Predictions remain experimental until independent validation passes. Bookmaker odds are not currently supplied, so no accumulator can be approved.</div>
 <section class="stats" aria-label="VBI strategy overview">
-<div class="stat"><small>Daily Safe Bet target</small><strong>3–4 Odds</strong><em>Mixed markets · target only, never forced</em></div>
+<div class="stat"><small>Daily selection target</small><strong>4–5 Picks</strong><em>Across all markets · never forced</em></div>
 <div class="stat"><small>Market thresholds</small><strong>75–80%+</strong><em>Strict market-specific minimums</em></div>
 <div class="stat"><small>Over 1.5 goals</small><strong>80% min.</strong><em>Strict selection threshold</em></div>
 <div class="stat"><small>Matches tested</small><strong id="matches-tested">—</strong><em id="matches-tested-detail">Loading historical test count</em></div><div class="stat"><small>Prediction status</small><strong>NO BET</strong><em>Awaiting verified data</em></div>
@@ -102,7 +139,7 @@ footer{color:#84988a}
 <div class="market"><b>01</b><span>Over 1.5 Goals · 80%+</span></div><div class="market"><b>02</b><span>Team to Score · 80%+</span></div><div class="market"><b>03</b><span>Straight Win · 75%+</span></div><div class="market"><b>04</b><span>BTTS · 75%+</span></div>
 </div></section>
 <section class="section"><div class="sectionhead"><h2>Core 12 Markets + Under 4.5</h2><span class="pill">VBI market catalogue</span></div><div class="market-catalog"><div class="market-card"><strong>Over 1.5 Goals · 80%+</strong><span>Research engine market</span></div><div class="market-card"><strong>Over 2.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 2.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 3.5 Goals · 75%+</strong><span>Experimental probability available; independent approval pending</span></div><div class="market-card"><strong>Under 4.5 Goals · 80%+</strong><span>Newly integrated in probability engine and backtest; independent approval pending</span></div><div class="market-card"><strong>BTTS Yes · 75%+</strong><span>Research engine market</span></div><div class="market-card"><strong>BTTS No · 75%+</strong><span>Complement of the BTTS probability; independent backtest and approval required</span></div><div class="market-card"><strong>Home Team to Score · 80%+</strong><span>Team-to-score research market</span></div><div class="market-card"><strong>Away Team to Score · 80%+</strong><span>Team-to-score research market</span></div><div class="market-card"><strong>Home Win · 75%+</strong><span>Standalone outcome probability calculated; independent backtest and approval required</span></div><div class="market-card"><strong>Away Win · 75%+</strong><span>Outcome probability calculated; standalone calibration and approval pending</span></div><div class="market-card"><strong>Draw · 75%+</strong><span>Standalone draw probability calculated; independent backtest and approval required</span></div><div class="market-card"><strong>Double Chance · 80%+</strong><span>Home-or-draw / away-or-draw probability and selection now calculated; independent approval pending</span></div></div></section>
-<section class="section"><div class="sectionhead"><h2>Daily 10 Odds</h2><span class="pill">10.00 target · never forced</span></div><div class="empty"><strong>NO BET — accumulator generation is not approved</strong>The 10.00 target is a planning target only. This section will populate only when every leg passes its market threshold, model approval and verified bookmaker-odds checks.</div></section>
+<section class="section"><div class="sectionhead"><h2>Accumulator</h2><span class="pill">10.00 target · never forced</span></div><div class="empty"><strong>NO BET — accumulator generation is not approved</strong>The 10.00 target is a planning target only. This section will populate only when every leg passes its market threshold, model approval and verified bookmaker-odds checks.</div></section>
 <section class="section"><div class="sectionhead"><h2>Seven-Layer Match Analysis</h2><span class="pill">VITANGI framework</span></div><div class="rulegrid">
 <div class="rule"><strong>01 · Recent Form</strong><span>Last 5–8 matches, goals for and against, home/away split.</span></div>
 <div class="rule"><strong>02 · Goal Patterns</strong><span>Over 1.5/2.5, BTTS, clean sheets and failed-to-score rates.</span></div>
@@ -113,12 +150,12 @@ footer{color:#84988a}
 <div class="rule"><strong>07 · Final Decision</strong><span>Independent checks, odds verification and AVOID/NO BET when evidence is weak.</span></div>
 </div></section>
 <section class="section"><div class="sectionhead"><h2>Unique Match Allocation</h2><span class="pill">One match · one market</span></div><p class="muted">EXPERIMENTAL VIEW: VITANGI compares the four market estimates and displays the strongest threshold-reaching estimate for each fixture, even when model approval is still pending. These are research estimates only — NOT APPROVED, not safe-bet confirmations, and not bookmaker-verified selections. A fixture appears in only one market.</p><div id="experimental-estimates" class="empty">Waiting for unique market allocation…</div></section>
-<section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">Aim: 4 different matches · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Over 1.5 Goals</h2><span class="pill">One of 4–5 daily picks · no forced picks</span></div><div id="market-over15" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Team to Score (At Least 1 Goal)</h2><span class="pill">Home OR away · 80%+ · best scoring side</span></div><p class="market-description">Select one team — home or away — to score at least one goal. This is different from BTTS, which requires both teams to score.</p><div id="market-team-score" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">Aim: 3–4 different matches · 75%+</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
+<section class="section"><div class="sectionhead"><h2>Straight Win</h2><span class="pill">One of 4–5 daily picks · 75%+</span></div><div id="market-win" class="empty">Waiting for model data.</div></section>
 <section class="section"><div class="sectionhead"><h2>Both Teams to Score (BTTS)</h2><span class="pill">Highest probabilities first</span></div><div id="market-btts" class="empty">Waiting for model data.</div></section>
-<section class="section"><div class="sectionhead"><h2>Daily Safe Tips</h2><span class="pill">3–4 total odds target · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The 3–4 combined-odds target never overrides those rules.</div></td></tr></tbody></table></div></section>
-<section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Team to Score · 80%+</strong><span>The selected home or away team must reach at least 80% probability.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection just to reach the daily 3–4 total odds target.</span></div></div></section>
+<section class="section"><div class="sectionhead"><h2>Daily Shortlist</h2><span class="pill">4–5 picks maximum · mixed markets</span></div><div class="tablewrap"><table><thead><tr><th>Selection</th><th>Market</th><th>Est. probability</th><th>Odds</th><th>Decision</th></tr></thead><tbody><tr><td colspan="5"><div class="empty"><strong>NO BET — prediction model not validated</strong>Each market must meet its own probability threshold. The four-to-five daily pick cap never overrides those rules.</div></td></tr></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><h2>VBI Decision Rules</h2><span class="pill">Always enforced</span></div><div class="rulegrid"><div class="rule"><strong>Over 1.5 Goals · 80%+</strong><span>Only qualify at an estimated probability of at least 80%.</span></div><div class="rule"><strong>Team to Score · 80%+</strong><span>The selected home or away team must reach at least 80% probability.</span></div><div class="rule"><strong>BTTS · 75%+</strong><span>Both Teams to Score must reach at least 75%.</span></div><div class="rule"><strong>Straight Win · 75%+</strong><span>Home or away win must reach at least 75%.</span></div><div class="rule"><strong>Other markets</strong><span>No selections until their individual minimum thresholds are confirmed.</span></div><div class="rule"><strong>No forced odds</strong><span>Never add a weak selection to fill the daily five-pick maximum; show fewer picks or NO BET when necessary.</span></div></div></section>
 <footer>VITANGI BET INTELLIGENCE · Green &amp; Gold · Analysis support, not a guarantee of results.</footer>
 </main>
 <script src="./scripts/market_allocation.js"></script>
@@ -181,7 +218,41 @@ Promise.all([
  renderAudit();
 }).catch(()=>{document.getElementById('audit-status').textContent='Coverage unavailable';document.getElementById('audit-summary').textContent='Could not load the latest coverage report.';});
 
-fetch('./data/model_approval.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Approval report unavailable');return r.json();}).then(report=>{
+const releaseIntegrityPromise=Promise.all([
+ fetch('./data/model_approval.json',{cache:'no-store'}).then(async r=>{
+  if(!r.ok)throw new Error('Approval report unavailable');
+  const bytes=await r.arrayBuffer();
+  if(!window.crypto?.subtle)throw new Error('Secure model integrity verification is unavailable');
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+   .map(value=>value.toString(16).padStart(2,'0')).join('');
+  return {report:JSON.parse(new TextDecoder().decode(bytes)),digest};
+ }),
+ fetch('./data/backtest.json',{cache:'no-store'}).then(async r=>{
+  if(!r.ok)throw new Error('Backtest artifact unavailable');
+  const bytes=await r.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+   .map(value=>value.toString(16).padStart(2,'0')).join('');
+  return {backtest:JSON.parse(new TextDecoder().decode(bytes)),digest};
+ }),
+ fetch('./data/release_manifest.json',{cache:'no-store'}).then(r=>{
+  if(!r.ok)throw new Error('Release manifest unavailable');
+  return r.json();
+ })
+]).then(([approval,backtestResult,manifest])=>{
+ const report=approval.report;
+ if(manifest.schemaVersion!==1 ||
+    manifest.modelVersion!==report.modelVersion ||
+    manifest.modelVersion!==report.reportProvenance?.modelVersion ||
+    manifest.approvalSha256!==approval.digest ||
+    manifest.backtestSha256!==report.reportProvenance?.sourceSha256 ||
+    manifest.backtestFileSha256!==backtestResult.digest ||
+    backtestResult.backtest.modelVersion!==report.modelVersion ||
+    report.modelVersionMatchesCurrent!==true){
+  throw new Error('Dashboard and approval artifact model-version integrity mismatch');
+ }
+ return {report,manifest};
+});
+releaseIntegrityPromise.then(({report,manifest})=>{
  const host=document.getElementById('approval-summary');
  const marketNames={over_1_5:'Over 1.5',over_2_5:'Over 2.5',under_2_5:'Under 2.5',under_3_5:'Under 3.5',btts:'BTTS Yes',btts_no:'BTTS No',home_team_to_score:'Home Team to Score',away_team_to_score:'Away Team to Score',home_win:'Home Win',away_win:'Away Win',draw:'Draw',double_chance:'Double Chance',under_4_5:'Under 4.5',team_to_score:'Team to Score',straight_win:'Straight Win'};
  const markets=report.markets||{};
@@ -193,9 +264,17 @@ fetch('./data/model_approval.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw n
  const coreReady=Number(coreSummary.marketsEligibleForIndependentHumanReview)||0;
  const coreTotal=Number(coreSummary.marketsRequired)||12;
  host.className='';
- host.innerHTML='<p><strong>Overall:</strong> '+escapeHtml(report.modelApproval||'NOT APPROVED')+' · <strong>Activation:</strong> '+(active?'ALLOWED':'BLOCKED')+' · <strong>Holdout cutoff:</strong> '+escapeHtml(report.holdoutCutoff||'Not supplied')+' · <strong>History:</strong> '+(report.historyFixtures??0)+' fixtures.</p><p><strong>Core 12 markets:</strong> '+coreReady+' / '+coreTotal+' eligible for independent human review. Helper diagnostics are excluded from this count.</p><p class="muted">A market marked eligible is only eligible for independent human review. It is not activated and is not a betting recommendation.</p><div class="tablewrap"><table><thead><tr><th>Market</th><th>Readiness</th><th>Training picks</th><th>Holdout picks</th><th>Calibrated sample</th><th>Brier skill ↑</th><th>Calibration gap</th><th>Failed checks</th></tr></thead><tbody>'+rows+'</tbody></table></div><h3>Team to Score — side-specific evidence</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Readiness</th><th>Training</th><th>Holdout</th><th>Brier skill ↑</th><th>Failed checks</th></tr></thead><tbody>'+sideRows+'</tbody></table></div>';
+ host.innerHTML='<p><strong>Overall:</strong> '+escapeHtml(report.modelApproval||'NOT APPROVED')+' · <strong>Activation:</strong> '+(active?'ALLOWED':'BLOCKED')+' · <strong>Model:</strong> '+escapeHtml(manifest.modelVersion)+' · <strong>Holdout cutoff:</strong> '+escapeHtml(report.holdoutCutoff||'Not supplied')+' · <strong>History:</strong> '+(report.historyFixtures??0)+' fixtures.</p><p><strong>Core 12 markets:</strong> '+coreReady+' / '+coreTotal+' eligible for independent human review. Helper diagnostics are excluded from this count.</p><p class="muted">Dashboard release integrity verified against the exact approval report. A market eligible for human review is not activated and is not a betting recommendation.</p><div class="tablewrap"><table><thead><tr><th>Market</th><th>Readiness</th><th>Training picks</th><th>Holdout picks</th><th>Calibrated sample</th><th>Brier skill ↑</th><th>Calibration gap</th><th>Failed checks</th></tr></thead><tbody>'+rows+'</tbody></table></div><h3>Team to Score — side-specific evidence</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Readiness</th><th>Training</th><th>Holdout</th><th>Brier skill ↑</th><th>Failed checks</th></tr></thead><tbody>'+sideRows+'</tbody></table></div>';
  document.getElementById('approval-status').textContent=active?'Activation allowed':'Activation blocked · '+escapeHtml(report.modelApproval||'NOT APPROVED');
-}).catch(()=>{document.getElementById('approval-status').textContent='Approval report unavailable';document.getElementById('approval-summary').textContent='Could not load the latest model approval report. All markets remain NO BET until verified.';});
+}).catch(error=>{
+ document.getElementById('approval-status').textContent='Model integrity check failed';
+ document.getElementById('approval-summary').textContent='Dashboard model verification failed: '+String(error.message||error)+'. All markets remain NO BET until verified; the exact release artifact must match.';
+ document.getElementById('model-status')?.remove();
+ ['market-over15','market-team-score','market-win','market-btts'].forEach(id=>{
+  const host=document.getElementById(id);
+  if(host){host.className='empty';host.innerHTML='<strong>NO BET — model integrity not verified</strong>The dashboard and approval artifact do not match.';}
+ });
+});
 fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Backtest report not available');return r.json();}).then(data=>{
  const host=document.getElementById('audit-summary');
  const testedCount=document.getElementById('matches-tested');
@@ -210,7 +289,7 @@ fetch('./data/backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Err
  auditBacktestHtml=report;renderAudit();
  document.getElementById('audit-status').textContent='Audit report loaded · NOT APPROVED';
 }).catch(()=>{document.getElementById('audit-status').textContent='Backtest pending';});
-fetch('./data/fixtures.json',{cache:'no-store'})
+releaseIntegrityPromise.then(()=>fetch('./data/fixtures.json',{cache:'no-store'}))
 .then(r=>{if(!r.ok)throw new Error('Cannot verify live fixture feed');return r.json();})
 .then(feed=>{
  const snapshotTime=Date.parse(feed.updatedAt||'');if(!Number.isFinite(snapshotTime)||Date.now()-snapshotTime>36*60*60*1000)throw new Error('Fixture snapshot is missing or older than 36 hours; suppressing stale predictions');
@@ -263,7 +342,9 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  const fmt=n=>n===null||n===undefined||n===''||!Number.isFinite(Number(n))||Number(n)<0||Number(n)>1?'—':(Number(n)*100).toFixed(1)+'%';
  // Assign exactly one highest-probability qualifying market to each fixture.
  const thresholds={over_1_5:0.80,team_score:0.80,straight_win:0.75,btts:0.75};
- const selected=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
+ const allocated=window.VitangiMarketAllocation.allocateMarkets(predictions,config,thresholds);
+ // Keep the dashboard concise: no more than five unique fixtures across every market.
+ const selected=allocated.sort((a,b)=>b.probability-a.probability).slice(0,5);
  function rowsFor(item){
   return selected
    .filter(x=>x.item.key===item.key)
@@ -288,6 +369,7 @@ fetch('./data/fixtures.json',{cache:'no-store'})
  });
 });
 
+document.getElementById('vbi-enter').addEventListener('click',()=>{document.body.classList.add('vbi-inside');window.scrollTo(0,0);});
 let vbiInstallPrompt=null;
 const installButton=document.getElementById('install-app');
 const installHelp=document.getElementById('install-help');

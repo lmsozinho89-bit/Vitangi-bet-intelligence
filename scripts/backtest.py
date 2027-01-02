@@ -835,9 +835,16 @@ def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.45, 0.50, 0.55, 0.6
         training_rate = (
             sum(result for _, result in training) / len(training) if training else None
         )
+        training_ci = (
+            _wilson_interval(sum(result for _, result in training), len(training))
+            if training else None
+        )
         if holdout:
-            hit_rate = sum(result for _, result in holdout) / len(holdout)
+            holdout_successes = sum(result for _, result in holdout)
+            hit_rate = holdout_successes / len(holdout)
+            hit_rate_ci = _wilson_interval(holdout_successes, len(holdout))
             brier = sum((probability - result) ** 2 for probability, result in holdout) / len(holdout)
+            mean_probability = sum(probability for probability, _ in holdout) / len(holdout)
             reference = training_rate
             reference_brier = (
                 sum((reference - result) ** 2 for _, result in holdout) / len(holdout)
@@ -848,13 +855,18 @@ def _threshold_sensitivity(dated_rows, cutoff, thresholds=(0.45, 0.50, 0.55, 0.6
                 if reference_brier is not None and reference_brier > 0 else None
             )
         else:
-            hit_rate = brier = reference_brier = skill = None
+            hit_rate = hit_rate_ci = brier = mean_probability = reference_brier = skill = None
         ready = len(training) >= minimum_training and len(holdout) >= minimum_holdout
         report.append({
             "threshold": threshold,
             "trainingSelections": len(training),
+            "trainingHitRate": round(training_rate, 4) if training_rate is not None else None,
+            "trainingHitRateCI95": training_ci,
             "holdoutSelections": len(holdout),
             "holdoutHitRate": round(hit_rate, 4) if hit_rate is not None else None,
+            "holdoutHitRateCI95": hit_rate_ci,
+            "holdoutHitRateLowerBound95": hit_rate_ci[0] if hit_rate_ci else None,
+            "holdoutMeanPredictedProbability": round(mean_probability, 4) if mean_probability is not None else None,
             "holdoutBrierScore": round(brier, 4) if brier is not None else None,
             "trainingBaseRate": round(training_rate, 4) if training_rate is not None else None,
             "holdoutReferenceBrierScore": round(reference_brier, 4) if reference_brier is not None else None,

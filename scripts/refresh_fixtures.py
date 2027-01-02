@@ -6,6 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from competition_classification import excluded, competition_type
+from production_leagues import PRODUCTION_LEAGUE_IDS, audit_production_scope, is_production_league
 
 STATUS_PATH = Path("data/refresh_status.json")
 Path("data").mkdir(exist_ok=True)
@@ -164,6 +165,8 @@ def normalize(item):
     home, away = sides.get("home") or {}, sides.get("away") or {}
     if not home.get("name") or not away.get("name"): return None
     league = item.get("league") or {}
+    if not is_production_league(league.get("id")):
+        return None
     league_name = league.get("name") or "Unknown competition"
     season = item.get("season")
     season_name = season.get("name") if isinstance(season, dict) else season
@@ -424,7 +427,13 @@ updated = datetime.now(timezone.utc).isoformat()
 Path("data").mkdir(exist_ok=True)
 Path("data/history.json").write_text(json.dumps({"updatedAt":updated,"source":"Sportmonks Football API v3","leagueCount":league_count,"lookbackDays":effective_history_lookback_days,"fixtureCount":len(history),"fixtures":history},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 fixture_league_ids = {m.get("leagueId") for m in items if m.get("leagueId") is not None}
+scope_audit = audit_production_scope(
+    available_leagues,
+    fixture_league_ids,
+    audit_available=league_audit_error is None,
+)
 coverage = {
+    **scope_audit,
     "availabilityAuditStatus": "available" if league_audit_error is None else "unavailable",
     "availabilityAuditError": league_audit_error,
     "updatedAt": updated,
@@ -462,6 +471,8 @@ write_refresh_status(
         "historyFixtureCount": len(history),
         "subscriptionCoverageComplete": league_audit_error is None,
         "subscriptionCoverageStatus": "AVAILABLE" if league_audit_error is None else "UNVERIFIED",
+        "productionLeagueCount": len(PRODUCTION_LEAGUE_IDS),
+        "productionScopeCoverageStatus": scope_audit["productionScopeCoverageStatus"],
         "expansionTargetMinimum": 15,
         "expansionGap": max(0, 15 - len(available_leagues)) if league_audit_error is None else None,
     },

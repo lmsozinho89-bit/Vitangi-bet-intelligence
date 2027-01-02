@@ -293,6 +293,20 @@ def build_approval_report(backtest):
         market: assess_market(market_data.get(market), market=market)
         for market in REQUIRED_MARKETS
     }
+    # Carry the fixed-threshold sensitivity audit into the approval artifact.
+    # These lower cutoffs are diagnostic only: they never alter THRESHOLDS or
+    # contribute to approval, and the calibrated/raw views remain separate.
+    for market, assessment in assessments.items():
+        row = market_data.get(market)
+        row = row if isinstance(row, dict) else {}
+        assessment["thresholdSensitivity"] = (
+            row.get("thresholdSensitivity")
+            if isinstance(row.get("thresholdSensitivity"), list) else []
+        )
+        assessment["rawThresholdSensitivity"] = (
+            row.get("rawThresholdSensitivity")
+            if isinstance(row.get("rawThresholdSensitivity"), list) else []
+        )
     team_to_score_sides = assess_team_to_score_sides(market_data)
     assessments["team_to_score"] = _team_to_score_market_assessment(team_to_score_sides)
     missing = [market for market in REQUIRED_MARKETS if market not in market_data]
