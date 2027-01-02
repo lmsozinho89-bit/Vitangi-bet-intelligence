@@ -8,6 +8,7 @@ on:
       - "icon.svg"
       - "data/**"
       - "scripts/**"
+      - "tests/**"
       - "pwa-icons/**"
       - "package.json"
       - "capacitor.config.json"
@@ -20,6 +21,7 @@ on:
       - "icon.svg"
       - "data/**"
       - "scripts/**"
+      - "tests/**"
       - "pwa-icons/**"
       - "package.json"
       - "capacitor.config.json"
@@ -46,6 +48,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python regression suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run JavaScript regression suite
+        run: node --test tests/*.test.js
 
       - name: Set up Java
         uses: actions/setup-java@v4
