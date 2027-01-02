@@ -86,6 +86,7 @@ jobs:
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/vitangi-signing"
@@ -94,7 +95,7 @@ jobs:
           test -s "$KEYSTORE_PATH"
           chmod 600 "$KEYSTORE_PATH"
           echo "VITANGI_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
-          keytool -list -keystore "$KEYSTORE_PATH" -storepass "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" >/dev/null
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" >/dev/null
           echo "Persistent keystore integrity check passed."
 
       - name: Build signed release APK
@@ -120,8 +121,14 @@ jobs:
           test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/vitangi-signature-verification.txt"
           grep -q "Verified using v2 scheme" "$RUNNER_TEMP/vitangi-signature-verification.txt"
+          ACTUAL_CERT="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/vitangi-signature-verification.txt" | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_CERT="$(printf '%s' "${{ vars.ANDROID_SIGNING_CERT_SHA256 }}" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          if [[ -z "$EXPECTED_CERT" || "$ACTUAL_CERT" != "$EXPECTED_CERT" ]]; then
+            echo "::error::Signing certificate fingerprint is missing or does not match the approved VITANGI identity."
+            exit 1
+          fi
           unzip -t "$APK"
-          echo "PASS: signed release APK verified with Android APK Signature Scheme v2."
+          echo "PASS: release APK signature, v2 scheme and pinned VITANGI certificate fingerprint verified."
 
       - name: Upload signed production APK
         uses: actions/upload-artifact@v4
