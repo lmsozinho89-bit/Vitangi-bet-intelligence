@@ -1083,6 +1083,11 @@ def evaluate(history):
         # Predeclared Elo-strength challengers; production remains at 0.35.
         "poisson_elo_blend_50": defaultdict(list),
         "poisson_elo_blend_65": defaultdict(list),
+        "poisson_elo_blend_80": defaultdict(list),
+        "poisson_elo_blend_90": defaultdict(list),
+        "poisson_btts_form_weight_2": defaultdict(list),
+        "poisson_btts_form_weight_8": defaultdict(list),
+        "poisson_dixon_coles_btts_form_weight_2": defaultdict(list),
     }
     variant_threshold_samples = {
         name: defaultdict(list) for name in variant_samples
@@ -1141,6 +1146,11 @@ def evaluate(history):
             "poisson_dixon_coles_correlation": estimate_fixture(actual, prior, use_dixon_coles=True),
             "poisson_elo_blend_50": estimate_fixture(actual, prior, elo_blend_weight=0.50),
             "poisson_elo_blend_65": estimate_fixture(actual, prior, elo_blend_weight=0.65),
+            "poisson_elo_blend_80": estimate_fixture(actual, prior, elo_blend_weight=0.80),
+            "poisson_elo_blend_90": estimate_fixture(actual, prior, elo_blend_weight=0.90),
+            "poisson_btts_form_weight_2": estimate_fixture(actual, prior, use_btts_team_form=True, btts_team_form_weight=2.0),
+            "poisson_btts_form_weight_8": estimate_fixture(actual, prior, use_btts_team_form=True, btts_team_form_weight=8.0),
+            "poisson_dixon_coles_btts_form_weight_2": estimate_fixture(actual, prior, use_dixon_coles=True, use_btts_team_form=True, btts_team_form_weight=2.0),
         }
         # The production candidate owns the primary backtest denominator.
         # A failed baseline or experimental ablation must not erase a valid
