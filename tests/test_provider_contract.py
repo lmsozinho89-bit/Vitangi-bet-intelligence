@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from scripts.provider_contract import fixture_identity, validate_snapshot
 
@@ -107,6 +109,12 @@ class ProviderNeutralContractTests(unittest.TestCase):
     def test_rejects_invalid_snapshot_container(self):
         with self.assertRaises(ValueError):
             validate_snapshot({"id": 101})
+
+    def test_saved_offline_fixture_snapshot_passes_the_provider_contract(self):
+        payload = json.loads(Path('data/fixtures.json').read_text(encoding='utf-8'))
+        report = validate_snapshot(payload['fixtures'])
+        self.assertTrue(report['valid'], report['errors'])
+        self.assertEqual(report['fixtureCount'], len(payload['fixtures']))
 
     def test_identity_is_provider_independent_and_uses_absolute_kickoff(self):
         identity = fixture_identity(fixture(home=" Arsenal ", away="CHELSEA"))
