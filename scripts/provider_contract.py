@@ -8,8 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Iterable
 
-FINISHED_STATUSES = frozenset({"FT", "AET", "PEN"})
-ALLOWED_STATUS_TYPES = (str,)
+FINISHED_STATUSES = frozenset({"FT", "AET", "PEN", "FTP", "AWAR"})
 
 
 def _nonempty_text(value: Any) -> bool:
@@ -24,12 +23,17 @@ def _valid_identifier(value: Any) -> bool:
     )
 
 
+def _valid_timestamp(value: Any) -> bool:
+    """Require a positive Unix timestamp so kickoff identity is timezone-stable."""
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
 def _valid_kickoff(value: Any) -> bool:
     if not _nonempty_text(value):
         return False
     try:
-        # Accept ISO-8601 timestamps, including date-only values used by older
-        # snapshots. A timezone offset is preferred but not required here.
+        # Legacy snapshots retain local display time in date; timestamp is the
+        # authoritative absolute instant used for identity and chronology.
         datetime.fromisoformat(value.replace("Z", "+00:00"))
         return True
     except ValueError:
@@ -41,14 +45,16 @@ def _valid_score(value: Any) -> bool:
 
 
 def fixture_identity(fixture: dict[str, Any]) -> tuple[str, str, str] | None:
-    """Return a provider-independent identity for duplicate detection."""
-    kickoff = fixture.get("date")
+    """Return a provider-independent identity using UTC epoch and normalized teams."""
+    timestamp = fixture.get("timestamp")
     home = fixture.get("home")
     away = fixture.get("away")
-    if not all(_nonempty_text(x) for x in (kickoff, home, away)):
+    if not _valid_timestamp(timestamp) or not all(
+        _nonempty_text(x) for x in (home, away)
+    ):
         return None
     return (
-        kickoff.strip()[:16],
+        str(timestamp),
         " ".join(home.casefold().split()),
         " ".join(away.casefold().split()),
     )
@@ -57,8 +63,9 @@ def fixture_identity(fixture: dict[str, Any]) -> tuple[str, str, str] | None:
 def validate_snapshot(fixtures: Iterable[dict[str, Any]]) -> dict[str, Any]:
     """Validate normalized fixtures without changing data or contacting a provider.
 
-    Required fields are provider-neutral: id, date, leagueId, league, home,
-    away, and status. Finished fixtures must include integer full-time scores.
+    Required fields are provider-neutral: fixture ID, display kickoff, absolute
+    Unix kickoff timestamp, league/team IDs and names, and status. Finished
+    fixtures must include non-negative integer full-time scores.
     """
     if not isinstance(fixtures, (list, tuple)):
         raise ValueError("fixtures must be a list or tuple of normalized records")
@@ -77,9 +84,12 @@ def validate_snapshot(fixtures: Iterable[dict[str, Any]]) -> dict[str, Any]:
         required = {
             "id": _valid_identifier(fixture.get("id")),
             "date": _valid_kickoff(fixture.get("date")),
+            "timestamp": _valid_timestamp(fixture.get("timestamp")),
             "leagueId": _valid_identifier(fixture.get("leagueId")),
             "league": _nonempty_text(fixture.get("league")),
+            "homeId": _valid_identifier(fixture.get("homeId")),
             "home": _nonempty_text(fixture.get("home")),
+            "awayId": _valid_identifier(fixture.get("awayId")),
             "away": _nonempty_text(fixture.get("away")),
             "status": _nonempty_text(fixture.get("status")),
         }
@@ -92,6 +102,13 @@ def validate_snapshot(fixtures: Iterable[dict[str, Any]]) -> dict[str, Any]:
                 "fields": missing,
             })
             continue
+
+        if str(fixture["homeId"]).strip() == str(fixture["awayId"]).strip():
+            errors.append({
+                "index": index,
+                "fixtureId": fixture["id"],
+                "reason": "home_and_away_team_ids_must_differ",
+            })
 
         fixture_id = str(fixture["id"]).strip()
         if fixture_id in seen_ids:
@@ -116,7 +133,9 @@ def validate_snapshot(fixtures: Iterable[dict[str, Any]]) -> dict[str, Any]:
         status = fixture["status"].strip().upper()
         if status in FINISHED_STATUSES:
             finished_count += 1
-            if not _valid_score(fixture.get("homeGoals")) or not _valid_score(fixture.get("awayGoals")):
+            if not _valid_score(fixture.get("homeGoals")) or not _valid_score(
+                fixture.get("awayGoals")
+            ):
                 errors.append({
                     "index": index,
                     "fixtureId": fixture_id,
@@ -131,5 +150,5 @@ def validate_snapshot(fixtures: Iterable[dict[str, Any]]) -> dict[str, Any]:
         "finishedFixtureCount": finished_count,
         "nonFinishedFixtureCount": upcoming_count,
         "errors": errors,
-        "contractVersion": "1.0.0",
+        "contractVersion": "1.1.0",
     }
