@@ -74,7 +74,7 @@ class ProviderNeutralContractTests(unittest.TestCase):
         identity = fixture_identity(fixture(home=" Arsenal ", away="CHELSEA"))
         self.assertEqual(
             identity,
-            ("2027-01-03t15:00", "arsenal", "chelsea"),
+            ("2027-01-03T15:00", "arsenal", "chelsea"),
         )
 
 
