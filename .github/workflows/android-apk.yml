@@ -112,6 +112,50 @@ jobs:
           PY
           ls -lh "$APK"
 
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 600
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            mkdir -p artifacts
+            trap 'adb logcat -d -t 4000 > artifacts/emulator-logcat.txt || true' EXIT
+            APP_ID="com.vitangi.betintelligence"
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+
+            adb wait-for-device
+            adb install -r "$APK"
+            adb shell am force-stop "$APP_ID"
+            adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
+            sleep 12
+
+            if ! adb shell pidof "$APP_ID" >/dev/null 2>&1; then
+              echo "VITANGI process did not remain running after launch."
+              adb shell dumpsys activity activities > artifacts/emulator-activities.txt || true
+              exit 1
+            fi
+
+            if ! adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q "$APP_ID"; then
+              echo "VITANGI process exists but its launcher activity is not resumed."
+              adb shell dumpsys activity activities > artifacts/emulator-activities.txt || true
+              exit 1
+            fi
+
+            adb exec-out screencap -p > artifacts/emulator-launch.png
+            echo "PASS: APK installed, launcher activity resumed, and app process remained alive."
+      - name: Upload emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitangi-emulator-diagnostics
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
