@@ -245,9 +245,9 @@ test("does not allocate when a required market threshold is missing", () => {
 
 test("caps the daily shortlist at five strongest unique qualified fixtures", () => {
   const rows = allocateMarkets(Array.from({ length: 7 }, (_, index) =>
-    fixture(2000 + index, {
+    { ...fixture(2000 + index, {
       over_1_5: market(0.81 + index * 0.01, 0.80),
-    })
+    }), home: "Team " + index }
   ), config, thresholds);
   assert.equal(MAX_DAILY_FIXTURES, 5);
   assert.equal(rows.length, 5);
