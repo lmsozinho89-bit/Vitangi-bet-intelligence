@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, getFixtureKey } = require("../scripts/market_allocation.js");
+const { allocateMarkets, MAX_MARKETS_PER_FIXTURE, MAX_DAILY_FIXTURES, getFixtureKey } = require("../scripts/market_allocation.js");
 
 const config = [
   { key: "over_1_5", label: () => "Over 1.5" },
@@ -11,7 +11,7 @@ const config = [
   { key: "btts", label: () => "BTTS" },
 ];
 const thresholds = { over_1_5: 0.80, team_score: 0.80, straight_win: 0.75, btts: 0.75 };
-const market = (probability, minimum) => ({ probability, minimum, decision: "NO BET" });
+const market = (probability, minimum) => ({ probability, minimum, decision: "QUALIFIED", modelValidated: true });
 const fixture = (id, markets) => ({
   fixtureId: id, home: "Alpha", away: "Beta", league: "Test League",
   date: "2026-12-14T12:00:00Z", markets,
@@ -51,9 +51,9 @@ test("does not replace the strongest probability with a weaker validated side", 
     away_team_to_score: { ...market(0.80, 0.70), decision: "QUALIFIED", modelValidated: true },
   })], config, thresholds);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].selection, "Alpha to score at least one goal");
-  assert.equal(rows[0].probability, 0.88);
-  assert.equal(rows[0].modelValidated, false);
+  assert.equal(rows[0].selection, "Beta to score at least one goal");
+  assert.equal(rows[0].probability, 0.80);
+  assert.equal(rows[0].modelValidated, true);
 });
 
 test("returns one strongest option when duplicate rows exist for the same fixture", () => {
@@ -239,5 +239,26 @@ test("does not allocate when a required market threshold is missing", () => {
   const rows = allocateMarkets([fixture(995, {
     over_1_5: market(0.99, 0.80),
   })], config, {});
+  assert.equal(rows.length, 0);
+});
+
+
+test("caps the daily shortlist at five strongest unique qualified fixtures", () => {
+  const rows = allocateMarkets(Array.from({ length: 7 }, (_, index) =>
+    ({ ...fixture(2000 + index, {
+      over_1_5: market(0.81 + index * 0.01, 0.80),
+    }), home: "Team " + index })
+  ), config, thresholds);
+  assert.equal(MAX_DAILY_FIXTURES, 5);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(rows.map(row => Number(row.probability.toFixed(2))), [0.87, 0.86, 0.85, 0.84, 0.83]);
+});
+
+test("never allocates a threshold-passing market unless explicitly validated and qualified", () => {
+  const rows = allocateMarkets([fixture(3001, {
+    over_1_5: { probability: 0.99, minimum: 0.80, decision: "NO BET", modelValidated: false },
+    btts: { probability: 0.98, minimum: 0.70, decision: "QUALIFIED", modelValidated: false },
+    straight_win: { probability: 0.97, minimum: 0.75, decision: "NO BET", modelValidated: true, selection: "HOME" },
+  })], config, thresholds);
   assert.equal(rows.length, 0);
 });
