@@ -102,6 +102,7 @@ jobs:
       - name: Rebuild chronological model evidence for this APK
         run: |
           python -m compileall -q scripts
+          python -m unittest discover -s tests -p "test_provider_contract.py" -v
           python scripts/backtest.py
           python scripts/probability_engine.py
           python - <<'PY'
