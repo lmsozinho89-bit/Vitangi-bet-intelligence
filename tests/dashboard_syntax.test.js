@@ -34,6 +34,16 @@ test("dashboard market labels match the agreed production thresholds", () => {
   assert.match(html, /Straight Win · 75%\+/);
 });
 
+test("dashboard keeps the approved brand tagline and daily shortlist rules consistent", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  assert.match(html, /Predict Smarter\\. Play Smarter\\./);
+  assert.match(html, /Daily Safe Games/);
+  assert.match(html, /Combined odds target: 3\\.00–4\\.00/);
+  assert.match(html, /daily shortlist is capped at five unique fixtures/);
+  assert.doesNotMatch(html, /Daily 10 Odds|10\\.00 target/);
+  assert.doesNotMatch(html, /Aim: 4 different matches|Aim: 3–4 different matches/);
+});
+
 test("dashboard clearly separates experimental catalogue markets from automated selections", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Four Automated Selection Markets/);
