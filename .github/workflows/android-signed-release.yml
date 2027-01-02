@@ -109,7 +109,9 @@ jobs:
             -Pandroid.injected.signing.store.file="$VITANGI_KEYSTORE_PATH" \
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD" \\
+            -Pandroid.injected.version.code="${{ github.run_number }}" \\
+            -Pandroid.injected.version.name="1.0.${{ github.run_number }}"
 
       - name: Verify production APK signature and package
         shell: bash
