@@ -103,6 +103,7 @@ jobs:
         run: |
           python -m compileall -q scripts
           python -m unittest discover -s tests -p "test_provider_contract.py" -v
+          python scripts/validate_fixture_snapshot.py data/fixtures.json
           python scripts/backtest.py
           python scripts/probability_engine.py
           python - <<'PY'
