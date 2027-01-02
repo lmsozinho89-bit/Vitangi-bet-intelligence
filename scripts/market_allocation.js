@@ -2,7 +2,6 @@
 
 const MAX_MARKETS_PER_FIXTURE = 1;
 const MAX_DAILY_FIXTURES = 5;
-const MAX_DAILY_FIXTURES = 5;
 
 function normalizeFixtureDate(prediction) {
   const raw = prediction.timestamp ?? prediction.date ?? prediction.kickoff ?? "";
