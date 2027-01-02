@@ -1,6 +1,6 @@
 # VITANGI Android production signing
 
-The debug APK is not a production release. Production builds must be signed with the same persistent Android upload/release key on every release.
+The debug APK is not a production release. Production builds must be signed with the same persistent Android upload/release key on every release. A persistent debug keystore (including the previously saved VITANGI debug-keystore file) is still a debug identity: do not use it as the production release key or for Google Play distribution. Keep the debug and release identities separate.
 
 ## Required GitHub Actions repository secrets
 
