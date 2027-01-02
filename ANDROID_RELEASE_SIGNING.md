@@ -26,8 +26,9 @@ After all four secrets are saved, open **Actions → VITANGI Signed Android Rele
 1. Re-runs Python and JavaScript regression tests.
 2. Bundles the existing VITANGI dashboard and data.
 3. Builds the Android release variant using the persistent keystore.
-4. Verifies the APK signature using Android `apksigner` (including v2 verification) and compares the signer certificate fingerprint against the pinned repository variable.
-5. Uploads `app-release.apk` as the `vitangi-android-production-apk` artifact.
+4. Assigns a monotonically increasing version code to each release build so a newer APK can update an older installation.
+5. Verifies the APK signature using Android `apksigner` (including v2 verification) and compares the signer certificate fingerprint against the pinned repository variable.
+6. Uploads `app-release.apk` as the `vitangi-android-production-apk` artifact.
 
 Pushing a version tag beginning with `v` also publishes the verified APK as a GitHub Release. A successful debug build does not satisfy production signing. A missing or invalid signing secret fails closed; it never falls back to an ephemeral debug key.
 
