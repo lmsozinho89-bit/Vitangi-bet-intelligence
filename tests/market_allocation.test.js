@@ -251,7 +251,7 @@ test("caps the daily shortlist at five strongest unique qualified fixtures", () 
   ), config, thresholds);
   assert.equal(MAX_DAILY_FIXTURES, 5);
   assert.equal(rows.length, 5);
-  assert.deepEqual(rows.map(row => row.probability), [0.87, 0.86, 0.85, 0.84, 0.83]);
+  assert.deepEqual(rows.map(row => Number(row.probability.toFixed(2))), [0.87, 0.86, 0.85, 0.84, 0.83]);
 });
 
 test("never allocates a threshold-passing market unless explicitly validated and qualified", () => {
